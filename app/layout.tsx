@@ -1,8 +1,10 @@
 // app/layout.tsx
 import type { Metadata, Viewport } from "next";
-import "./globals.css";
 import { ReactNode } from "react";
 import { Toaster } from "react-hot-toast";
+import "./globals.css";
+
+const siteUrl = "https://hourbit.vercel.app";
 
 export const viewport: Viewport = {
   themeColor: "#0a0a0f",
@@ -11,16 +13,20 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hourbit.vercel.app"),
+  metadataBase: new URL(siteUrl),
+  applicationName: "Hour Bit",
   title: {
-    default: "Hour Bit — Free Work Hours Tracker & Leave Time Calculator",
+    default: "Free Work Hours Tracker & Productivity Tools",
     template: "%s | Hour Bit",
   },
   description:
-    "Free employee time tracking app for flexible schedules. Track clock-in, breaks, and get smart leave predictions. No spreadsheets. No credit card.",
+    "Track work hours, calculate your leave time, take knowledge quizzes, keep a private diary, test typing speed, and manage daily expenses with Hour Bit.",
   manifest: "/manifest.json",
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
     apple: "/apple-touch-icon.png",
   },
 };

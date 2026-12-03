@@ -1,9 +1,19 @@
 {
-    "name": "Hour Bit",
-    "short_name": "HourBit",
-    "start_url": "/",
-    "display": "standalone",
-    "background_color": "#0a0a0f",
-    "theme_color": "#7c3aed",
-    "icons": []
-  }
+  "id": "/",
+  "name": "Hour Bit",
+  "short_name": "Hour Bit",
+  "description": "A simple productivity app for tracking work hours and managing your day.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#0a0a0f",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
