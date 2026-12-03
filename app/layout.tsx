@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     icon: [
       {
         url: `/favicon.ico?v=${iconVersion}`,
-        sizes: "16x16 32x32 48x48 64x64",
+        sizes: "64x64",
         type: "image/x-icon",
       },
       {
