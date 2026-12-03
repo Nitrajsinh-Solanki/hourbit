@@ -1,65 +1,61 @@
-// proxy.ts  (root level, next to package.json)
-// Next.js 16: file is proxy.ts and the exported function must be named "proxy"
-// Edge runtime — uses jose (Web Crypto API), NOT jsonwebtoken (Node.js only)
+// proxy.ts
+// Protect private application routes and keep account/private pages out of search indexes.
 
 import { NextRequest, NextResponse } from "next/server";
-import { jwtVerify }                 from "jose";
+import { jwtVerify } from "jose";
+
+function noIndex(response: NextResponse) {
+  response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+  return response;
+}
 
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // Only guard dashboard and admin page routes
-  const isProtectedPage =
-    pathname.startsWith("/dashboard") ||
-    pathname.startsWith("/admin");
+  // Authentication screens are useful to users, not search results.
+  const isAuthPage = pathname === "/auth" || pathname.startsWith("/auth/");
+  if (isAuthPage) return noIndex(NextResponse.next());
 
-  if (!isProtectedPage) return NextResponse.next();
+  const isDashboardPage =
+    pathname === "/dashboard" || pathname.startsWith("/dashboard/");
+  const isAdminPage = pathname === "/admin" || pathname.startsWith("/admin/");
+  if (!isDashboardPage && !isAdminPage) return NextResponse.next();
 
   const token = req.cookies.get("token")?.value;
 
-  // No token → redirect to login immediately
   if (!token) {
     const url = req.nextUrl.clone();
     url.pathname = "/auth/login";
-    return NextResponse.redirect(url);
+    return noIndex(NextResponse.redirect(url));
   }
 
   try {
-    // jose uses Web Crypto API — Edge compatible
     const secret = new TextEncoder().encode(process.env.JWT_SECRET!);
     const { payload } = await jwtVerify(token, secret);
-
     const role = payload.role as string | undefined;
 
-    // Non-admin trying to reach /admin → redirect to dashboard
-    if (pathname.startsWith("/admin") && role !== "admin") {
+    if (isAdminPage && role !== "admin") {
       const url = req.nextUrl.clone();
       url.pathname = "/dashboard";
-      return NextResponse.redirect(url);
+      return noIndex(NextResponse.redirect(url));
     }
 
-    // Token valid, role correct → allow through
-    return NextResponse.next();
-
+    return noIndex(NextResponse.next());
   } catch {
-    // Token invalid or expired → clear cookie and redirect to login
     const url = req.nextUrl.clone();
     url.pathname = "/auth/login";
-    const response = NextResponse.redirect(url);
+    const response = noIndex(NextResponse.redirect(url));
     response.cookies.set("token", "", {
       httpOnly: true,
-      secure:   true,
+      secure: true,
       sameSite: "strict",
-      maxAge:   0,
-      path:     "/",
+      maxAge: 0,
+      path: "/",
     });
     return response;
   }
 }
 
 export const config = {
-  matcher: [
-    "/dashboard/:path*",
-    "/admin/:path*",
-  ],
+  matcher: ["/auth/:path*", "/dashboard/:path*", "/admin/:path*"],
 };

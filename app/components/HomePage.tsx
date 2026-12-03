@@ -186,8 +186,6 @@ export default function HomePage() {
   return (
     <main
       className="bg-[#0a0a0f] text-[#e8e8f0] overflow-x-hidden"
-      itemScope
-      itemType="https://schema.org/WebPage"
     >
 
       {/* ══════════════════════════════════════════════════════
@@ -255,20 +253,20 @@ export default function HomePage() {
         <h1
           className="relative z-10 font-extrabold leading-[0.92] tracking-tight mb-6 animate-fade-up delay-1"
           style={{ fontSize: "clamp(42px, 7vw, 84px)", fontFamily: "'Syne', system-ui, sans-serif" }}
-          itemProp="headline"
+         
         >
-          Your Free
+          Free Work Hours
           <br />
-          <span className="gradient-text">Productivity Suite</span>
+          <span className="gradient-text">Tracker & Tools</span>
           <br />
-          for Employees
+          for Your Day
         </h1>
 
         {/* subtitle */}
         <p
           className="relative z-10 font-mono text-[15px] text-[#9898b0] leading-[1.88] mb-10 animate-fade-up delay-2"
           style={{ maxWidth: 560 }}
-          itemProp="description"
+         
         >
           Track work hours &amp; predict leave time · Challenge yourself with Brain Quizzes ·
           Journal your day · Measure typing speed · Manage expenses.{" "}
@@ -874,8 +872,6 @@ export default function HomePage() {
         id="how-it-works"
         aria-label="How to get started with Hour Bit in 3 steps"
         className="px-6 py-24"
-        itemScope
-        itemType="https://schema.org/HowTo"
       >
         <div className="max-w-[800px] mx-auto">
           <p className="font-mono text-[11px] text-[#7c6ef3] tracking-[2px] uppercase mb-3">
@@ -884,11 +880,11 @@ export default function HomePage() {
           <h2
             className="font-extrabold leading-[1.05] mb-4"
             style={{ fontSize: "clamp(26px,3.5vw,42px)", fontFamily: "'Syne', system-ui, sans-serif" }}
-            itemProp="name"
+           
           >
             Up & Running in 3 Steps
           </h2>
-          <p className="font-mono text-[14px] text-[#9898b0] leading-[1.82] mb-14" itemProp="description">
+          <p className="font-mono text-[14px] text-[#9898b0] leading-[1.82] mb-14">
             No training required. No complex setup. Start using all 5 productivity tools
             in under 60 seconds.
           </p>
@@ -906,8 +902,6 @@ export default function HomePage() {
               <li
                 key={i}
                 className="flex gap-6 py-7"
-                itemScope
-                itemType="https://schema.org/HowToStep"
               >
                 <div
                   aria-hidden="true"
@@ -924,11 +918,11 @@ export default function HomePage() {
                   <h3
                     className="font-semibold text-[16px] text-[#e8e8f0] mb-2"
                     style={{ fontFamily: "'Syne', system-ui, sans-serif" }}
-                    itemProp="name"
+                   
                   >
                     {s.title}
                   </h3>
-                  <p className="font-mono text-[13px] text-[#9898b0] leading-[1.75]" itemProp="text">
+                  <p className="font-mono text-[13px] text-[#9898b0] leading-[1.75]">
                     {s.desc}
                   </p>
                 </div>
@@ -1038,8 +1032,6 @@ export default function HomePage() {
         id="faq"
         aria-label="Frequently asked questions about Hour Bit"
         className="px-6 py-24"
-        itemScope
-        itemType="https://schema.org/FAQPage"
       >
         <div className="max-w-[800px] mx-auto">
           <p className="font-mono text-[11px] text-[#7c6ef3] tracking-[2px] uppercase mb-3">
@@ -1060,22 +1052,18 @@ export default function HomePage() {
               <div
                 key={i}
                 className="p-6 rounded-2xl bg-[#111118] border border-[#1e1e2e]"
-                itemScope
-                itemType="https://schema.org/Question"
               >
                 <h3
                   className="font-semibold text-[15px] text-[#e8e8f0] mb-3"
                   style={{ fontFamily: "'Syne', system-ui, sans-serif" }}
-                  itemProp="name"
+                 
                 >
                   {faq.q}
                 </h3>
                 <div
-                  itemScope
-                  itemType="https://schema.org/Answer"
-                  itemProp="acceptedAnswer"
+                 
                 >
-                  <p className="font-mono text-[13px] text-[#9898b0] leading-[1.78]" itemProp="text">
+                  <p className="font-mono text-[13px] text-[#9898b0] leading-[1.78]">
                     {faq.a}
                   </p>
                 </div>

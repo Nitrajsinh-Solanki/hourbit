@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Hour Bit",
   "short_name": "Hour Bit",
-  "description": "A simple productivity app for tracking work hours and managing your day.",
+  "description": "A productivity workspace for tracking work hours and managing your day.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -19,7 +19,7 @@
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
       "src": "/icon.svg",

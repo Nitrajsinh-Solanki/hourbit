@@ -5,6 +5,7 @@ import { Toaster } from "react-hot-toast";
 import "./globals.css";
 
 const siteUrl = "https://hourbit-web.vercel.app";
+const iconVersion = "20261203";
 
 export const viewport: Viewport = {
   themeColor: "#0a0a0f",
@@ -21,15 +22,39 @@ export const metadata: Metadata = {
   },
   description:
     "Track work hours, calculate your leave time, take knowledge quizzes, keep a private diary, test typing speed, and manage daily expenses with Hour Bit.",
-  authors: [{ name: "Nitrajsinh Solanki", url: "https://nitrajsinh-solanki.vercel.app/" }],
+  authors: [
+    {
+      name: "Nitrajsinh Solanki",
+      url: "https://nitrajsinh-solanki.vercel.app/",
+    },
+  ],
   creator: "Nitrajsinh Solanki",
   manifest: "/manifest.json",
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.svg", type: "image/svg+xml" },
+      {
+        url: `/favicon.ico?v=${iconVersion}`,
+        sizes: "16x16 32x32 48x48 64x64",
+        type: "image/x-icon",
+      },
+      {
+        url: `/icon.svg?v=${iconVersion}`,
+        type: "image/svg+xml",
+      },
     ],
-    apple: "/apple-touch-icon.png",
+    shortcut: [
+      {
+        url: `/favicon.ico?v=${iconVersion}`,
+        type: "image/x-icon",
+      },
+    ],
+    apple: [
+      {
+        url: `/apple-touch-icon.png?v=${iconVersion}`,
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
   },
 };
 
