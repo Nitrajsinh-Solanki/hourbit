@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = "https://hourbit.vercel.app";
+const siteUrl = "https://hourbit-web.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import HomePage from "../components/HomePage";
 import AutoRedirect from "../components/AutoRedirect";
 
-const siteUrl = "https://hourbit.vercel.app";
+const siteUrl = "https://hourbit-web.vercel.app";
 
 export const metadata: Metadata = {
   title: "Free Work Hours Tracker, Leave Calculator & Productivity Tools",

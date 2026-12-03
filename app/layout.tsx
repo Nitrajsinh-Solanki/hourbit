@@ -4,7 +4,7 @@ import { ReactNode } from "react";
 import { Toaster } from "react-hot-toast";
 import "./globals.css";
 
-const siteUrl = "https://hourbit.vercel.app";
+const siteUrl = "https://hourbit-web.vercel.app";
 
 export const viewport: Viewport = {
   themeColor: "#0a0a0f",
