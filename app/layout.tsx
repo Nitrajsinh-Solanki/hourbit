@@ -28,11 +28,30 @@ export const metadata: Metadata = {
   creator: AUTHOR.name,
   manifest: "/manifest.json",
   icons: {
-    apple: [{
-      url: `/apple-touch-icon.png?v=${iconVersion}`,
-      sizes: "180x180",
-      type: "image/png",
-    }],
+    icon: [
+      {
+        url: `/favicon.ico?v=${iconVersion}`,
+        sizes: "64x64",
+        type: "image/x-icon",
+      },
+      {
+        url: `/icon.svg?v=${iconVersion}`,
+        type: "image/svg+xml",
+      },
+    ],
+    shortcut: [
+      {
+        url: `/favicon.ico?v=${iconVersion}`,
+        type: "image/x-icon",
+      },
+    ],
+    apple: [
+      {
+        url: `/apple-touch-icon.png?v=${iconVersion}`,
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
   },
 };
 

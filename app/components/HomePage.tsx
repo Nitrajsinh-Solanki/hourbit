@@ -1,7 +1,7 @@
 // app/components/HomePage.tsx
 // ─────────────────────────────────────────────────────────────────────────────
 // Fully redesigned — 2025
-// Showcases: Work Tracker · Brain Quiz · Diary · Typing Test · Expense Tracker · To-Do List · To-Do List
+// Showcases: Work Tracker · Brain Quiz · Diary · Typing Test · Expense Tracker · To-Do List
 // Fully SEO + AEO (Answer Engine Optimization) optimised
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -357,7 +357,7 @@ export default function HomePage() {
       </section>
 
       {/* ══════════════════════════════════════════════════════
-          5 TOOLS GRID
+          6 TOOLS GRID
       ══════════════════════════════════════════════════════ */}
       <section
         id="tools"
