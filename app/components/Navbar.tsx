@@ -12,9 +12,10 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
-  { href: "/#tools",       label: "Features"    },
+  { href: "/#tools", label: "Tools" },
+  { href: "/leave-time-calculator", label: "Free Calculator" },
   { href: "/#how-it-works", label: "How It Works" },
-  { href: "/#faq",         label: "FAQ"         },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export default function Navbar() {

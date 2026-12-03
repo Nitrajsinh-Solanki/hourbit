@@ -1,7 +1,7 @@
 // app/components/HomePage.tsx
 // ─────────────────────────────────────────────────────────────────────────────
 // Fully redesigned — 2025
-// Showcases: Work Tracker · Brain Quiz · Diary · Typing Test · Expense Tracker
+// Showcases: Work Tracker · Brain Quiz · Diary · Typing Test · Expense Tracker · To-Do List · To-Do List
 // Fully SEO + AEO (Answer Engine Optimization) optimised
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -10,6 +10,7 @@ import Link from "next/link";
 /* ─── Types ─────────────────────────────────────────────── */
 interface Tool {
   id:       string;
+  href:     string;
   emoji:    string;
   accent:   string;
   accentBg: string;
@@ -20,13 +21,13 @@ interface Tool {
 
 interface Step    { num: string; title: string; desc: string; }
 interface FAQ     { q: string; a: string; }
-interface Compare { label: string; ours: boolean; theirs: boolean | "partial"; }
 
 /* ─── Data ───────────────────────────────────────────────── */
 
 const TOOLS: Tool[] = [
   {
     id:       "work-tracker",
+    href:     "/work-hours-tracker",
     emoji:    "⏱️",
     accent:   "#a78bfa",
     accentBg: "rgba(124,110,243,0.10)",
@@ -43,6 +44,7 @@ const TOOLS: Tool[] = [
   },
   {
     id:       "brain-quiz",
+    href:     "/brain-quiz",
     emoji:    "🧠",
     accent:   "#fbbf24",
     accentBg: "rgba(251,191,36,0.10)",
@@ -59,6 +61,7 @@ const TOOLS: Tool[] = [
   },
   {
     id:       "diary",
+    href:     "/online-diary",
     emoji:    "📓",
     accent:   "#f472b6",
     accentBg: "rgba(244,114,182,0.10)",
@@ -75,6 +78,7 @@ const TOOLS: Tool[] = [
   },
   {
     id:       "typing-test",
+    href:     "/typing-speed-test",
     emoji:    "⌨️",
     accent:   "#22d3a0",
     accentBg: "rgba(34,211,160,0.10)",
@@ -91,6 +95,7 @@ const TOOLS: Tool[] = [
   },
   {
     id:       "expenses",
+    href:     "/expense-tracker",
     emoji:    "💰",
     accent:   "#34d399",
     accentBg: "rgba(52,211,153,0.10)",
@@ -105,42 +110,47 @@ const TOOLS: Tool[] = [
       "Daily & monthly financial breakdown",
     ],
   },
+  {
+    id: "todo-list", href: "/todo-list", emoji: "✅", accent: "#60a5fa", accentBg: "rgba(96,165,250,0.10)",
+    title: "Daily To-Do List", tagline: "Plan today, prepare tomorrow and track completed tasks.",
+    bullets: ["Create and edit daily tasks", "Mark tasks as complete", "Plan tomorrow's priorities", "Review recent task history", "Up to 20 tasks per day"],
+  },
 ];
 
 const STATS = [
-  { num: "5",       label: "Free Tools"          },
+  { num: "6",       label: "Free Tools"          },
   { num: "Live",    label: "Work Hours Counter"   },
   { num: "XP",      label: "Brain Quiz Rewards"   },
   { num: "WPM",     label: "Typing Speed Tracked" },
-  { num: "₹/$ 0",   label: "Forever Free"         },
+  { num: "Free",    label: "Current access"       },
 ];
 
 const STEPS: Step[] = [
   {
     num:   "01",
     title: "Create Your Free Account",
-    desc:  "Sign up in under 60 seconds — no credit card, no setup fees. Verify your email and you're immediately inside your personal productivity workspace.",
+    desc:  "Create your account and verify your email with a one-time code. Your account-based tools are then available in one personal workspace.",
   },
   {
     num:   "02",
     title: "Pick Your Tool & Start",
-    desc:  "Clock in for the day, take a Brain Quiz, write a diary entry, run a typing test, or add an expense. Each tool is independent — use what you need, when you need it.",
+    desc:  "Clock in for the day, take a Brain Quiz, write a diary entry, run a typing test, add an expense, or plan your tasks. Use the tools that fit your day.",
   },
   {
     num:   "03",
     title: "Build Habits. See Growth.",
-    desc:  "Your work logs, quiz XP, diary entries, WPM scores, and expenses are all tracked over time. Review your analytics and watch your productivity compound every week.",
+    desc:  "Your work logs, quiz XP, diary entries, WPM scores, expenses and tasks are organised in your account. Review your analytics and watch your productivity compound every week.",
   },
 ];
 
 const FAQS: FAQ[] = [
   {
     q: "Is Hour Bit completely free?",
-    a: "Yes — Hour Bit is 100% free. No credit card required, no subscription tiers, no hidden fees. All five tools are fully accessible from the moment you create your account.",
+    a: "Hour Bit is currently free to use. The registration form does not ask for payment details. The account-based tools are available after you create an account, and the leave-time calculator can be used without signing in.",
   },
   {
     q: "What tools does Hour Bit include?",
-    a: "Hour Bit includes: (1) Work Hours Tracker with real-time leave prediction, (2) Brain Quiz with XP & leaderboard, (3) Personal Diary for private journaling, (4) Typing Speed Test to measure WPM, and (5) Expense Tracker with wallet and spending analysis.",
+    a: "Hour Bit includes six account-based tools: Work Hours Tracker, Brain Quiz, Personal Diary, Typing Speed Test, Expense Tracker and Daily To-Do List. A separate leave-time calculator is also available publicly without signing in.",
   },
   {
     q: "How does the work hours leave time prediction work?",
@@ -156,37 +166,32 @@ const FAQS: FAQ[] = [
   },
   {
     q: "Is the personal diary private?",
-    a: "Yes. Your diary entries are tied to your account and secured by JWT authentication. No one else can access your entries. You can search past entries, configure diary settings, and enable reminder notifications.",
+    a: "Diary entries are stored against your account and diary APIs require authentication. Keep your sign-in details private. You can search past entries, configure diary settings and use reminders.",
   },
   {
     q: "Can I use Hour Bit for flexible work hours (not 9-to-5)?",
     a: "Yes. Hour Bit is purpose-built for flexible timing employees. Set your own daily target hours and the tracker adapts. You are not locked into a fixed 9-to-5 or any set schedule.",
   },
   {
+    q: "Does Hour Bit include a To-Do List?",
+    a: "Yes. The dashboard includes a daily To-Do List with today and tomorrow views, task completion and recent history.",
+  },
+  {
+    q: "Can I use the leave-time calculator without an account?",
+    a: "Yes. The public leave-time calculator works in your browser without registration. Saving work logs and using the dashboard requires an account.",
+  },
+  {
     q: "Is Hour Bit secure?",
-    a: "Yes. Hour Bit uses JWT authentication, bcrypt password hashing, email OTP verification for sensitive account changes, per-device session management, and rate limiting on all API endpoints.",
+    a: "Yes. Hour Bit uses JWT authentication, bcrypt password hashing, email OTP verification for sensitive account changes, per-device session management, and rate limiting on selected login, registration and OTP-related endpoints.",
   },
 ];
 
-const COMPARE: Compare[] = [
-  { label: "Work hours tracker for flexible schedules", ours: true,  theirs: false       },
-  { label: "Real-time leave time prediction",           ours: true,  theirs: false       },
-  { label: "Brain Quiz with XP & leaderboard",         ours: true,  theirs: false       },
-  { label: "Personal diary & journaling",               ours: true,  theirs: false       },
-  { label: "Typing speed test with history",            ours: true,  theirs: false       },
-  { label: "Expense tracking with analytics",           ours: true,  theirs: "partial"   },
-  { label: "Past attendance record editing",            ours: true,  theirs: false       },
-  { label: "Holiday auto-exclusion from stats",         ours: true,  theirs: false       },
-  { label: "All features in one free account",          ours: true,  theirs: false       },
-  { label: "100% free — no credit card ever",           ours: true,  theirs: false       },
-];
+
 
 /* ─── Component ──────────────────────────────────────────── */
 export default function HomePage() {
   return (
-    <main
-      className="bg-[#0a0a0f] text-[#e8e8f0] overflow-x-hidden"
-    >
+    <div className="bg-[#0a0a0f] text-[#e8e8f0] overflow-x-hidden">
 
       {/* ══════════════════════════════════════════════════════
           HERO
@@ -245,14 +250,14 @@ export default function HomePage() {
             className="w-2 h-2 rounded-full bg-[#22d3a0] animate-pulse-glow block"
           />
           <span className="font-mono text-[12px] text-[#9898b0]">
-            5 Free Tools · 1 Productivity Workspace
+            6 Free Tools · 1 Productivity Workspace
           </span>
         </div>
 
         {/* H1 */}
         <h1
           className="relative z-10 font-extrabold leading-[0.92] tracking-tight mb-6 animate-fade-up delay-1"
-          style={{ fontSize: "clamp(42px, 7vw, 84px)", fontFamily: "'Syne', system-ui, sans-serif" }}
+          style={{ fontSize: "clamp(42px, 7vw, 84px)", fontFamily: "var(--font-syne), system-ui, sans-serif" }}
          
         >
           Free Work Hours
@@ -271,7 +276,7 @@ export default function HomePage() {
           Track work hours &amp; predict leave time · Challenge yourself with Brain Quizzes ·
           Journal your day · Measure typing speed · Manage expenses.{" "}
           <strong className="text-[#e8e8f0] font-normal">
-            Five tools. One free account. Zero credit card.
+            Six tools. One account. No payment card at sign-up.
           </strong>
         </p>
 
@@ -284,9 +289,9 @@ export default function HomePage() {
               background: "linear-gradient(135deg,#7c6ef3,#6c5ee3)",
               boxShadow:  "0 0 30px rgba(124,110,243,0.4)",
             }}
-            aria-label="Create free Hour Bit account — all 5 tools, no credit card"
+            aria-label="Create free Hour Bit account — all 6 tools, no credit card"
           >
-            Start Free — All 5 Tools →
+            Start Free — All 6 Tools →
           </Link>
           <Link
             href="/auth/login"
@@ -294,6 +299,9 @@ export default function HomePage() {
             aria-label="Sign in to your Hour Bit account"
           >
             Sign In
+          </Link>
+          <Link href="/leave-time-calculator" className="font-mono text-[14px] text-[#22d3a0] hover:text-white px-8 py-3.5 rounded-xl border border-[#22d3a0]/30 hover:border-[#22d3a0]/60 transition-all no-underline">
+            Try Free Calculator →
           </Link>
         </div>
 
@@ -313,7 +321,7 @@ export default function HomePage() {
                 className="font-extrabold text-xl leading-none mb-1.5"
                 style={{
                   color:       "#a78bfa",
-                  fontFamily: "'Syne', system-ui, sans-serif",
+                  fontFamily: "var(--font-syne), system-ui, sans-serif",
                 }}
               >
                 {s.num}
@@ -330,17 +338,17 @@ export default function HomePage() {
           SOCIAL PROOF STRIP
       ══════════════════════════════════════════════════════ */}
       <section
-        aria-label="Who uses Hour Bit"
+        aria-label="Who Hour Bit is designed for"
         className="px-6 py-10 border-y border-[#1e1e2e] bg-[#0d0d14]"
       >
         <div className="max-w-[900px] mx-auto flex flex-wrap items-center justify-center gap-x-12 gap-y-5">
           <p className="font-mono text-[12px] text-[#5a5a72] tracking-widest uppercase">
-            Used by employees at
+            Designed for
           </p>
           {["Startups", "IT Companies", "Remote Teams", "BPO Firms", "Freelancers", "Agencies"].map(
             (label) => (
               <span key={label} className="font-extrabold text-[14px] text-[#2e2e42]"
-                style={{ fontFamily: "'Syne', system-ui, sans-serif" }}>
+                style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}>
                 {label}
               </span>
             )
@@ -362,9 +370,9 @@ export default function HomePage() {
           </p>
           <h2
             className="font-extrabold leading-[1.05] mb-5"
-            style={{ fontSize: "clamp(28px,4vw,46px)", fontFamily: "'Syne', system-ui, sans-serif" }}
+            style={{ fontSize: "clamp(28px,4vw,46px)", fontFamily: "var(--font-syne), system-ui, sans-serif" }}
           >
-            5 Tools in 1 Free Workspace
+            6 Tools in 1 Free Workspace
           </h2>
           <p className="font-mono text-[14px] text-[#9898b0] leading-[1.82] mb-14" style={{ maxWidth: 560 }}>
             Most productivity apps charge separately for every tool. Hour Bit gives you an entire
@@ -390,11 +398,8 @@ export default function HomePage() {
                 </div>
 
                 {/* title + tagline */}
-                <h3
-                  className="font-semibold text-[16px] text-[#e8e8f0] mb-1.5"
-                  style={{ fontFamily: "'Syne', system-ui, sans-serif" }}
-                >
-                  {tool.title}
+                <h3 className="font-semibold text-[16px] text-[#e8e8f0] mb-1.5" style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}>
+                  <Link href={tool.href} className="transition hover:text-[#a78bfa]">{tool.title}</Link>
                 </h3>
                 <p className="font-mono text-[12px] mb-5" style={{ color: tool.accent }}>
                   {tool.tagline}
@@ -409,6 +414,7 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ul>
+                <Link href={tool.href} className="mt-5 inline-flex text-xs font-mono text-[#a78bfa] transition hover:text-white">Explore {tool.title} →</Link>
               </article>
             ))}
 
@@ -423,11 +429,11 @@ export default function HomePage() {
                 </p>
                 <h3
                   className="font-bold text-[20px] text-[#e8e8f0] mb-3 leading-tight"
-                  style={{ fontFamily: "'Syne', system-ui, sans-serif" }}
+                  style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
                 >
-                  All 5 Tools
+                  All 6 Tools
                   <br />
-                  Free Forever
+                  Currently Free
                 </h3>
                 <p className="font-mono text-[13px] text-[#9898b0] leading-[1.72] mb-6">
                   No feature gating. No premium tier. Create one free account and access every tool
@@ -472,7 +478,7 @@ export default function HomePage() {
             </p>
             <h2
               className="font-extrabold leading-[1.06] mb-5"
-              style={{ fontSize: "clamp(26px,3.5vw,42px)", fontFamily: "'Syne', system-ui, sans-serif" }}
+              style={{ fontSize: "clamp(26px,3.5vw,42px)", fontFamily: "var(--font-syne), system-ui, sans-serif" }}
             >
               Know Exactly
               <br />
@@ -523,7 +529,7 @@ export default function HomePage() {
                 <div className="w-2.5 h-2.5 rounded-full bg-[#fbbf24]" />
                 <div className="w-2.5 h-2.5 rounded-full bg-[#22d3a0]" />
                 <span className="font-mono text-[11px] text-[#5a5a72] ml-2">
-                  hourbit — today&apos;s work session
+                  hourbit — illustrative work-session preview
                 </span>
               </div>
 
@@ -532,7 +538,7 @@ export default function HomePage() {
               </p>
               <p
                 className="font-extrabold text-[#a78bfa] leading-none tracking-tight mb-5"
-                style={{ fontSize: 52, fontFamily: "'Syne', system-ui, sans-serif" }}
+                style={{ fontSize: 52, fontFamily: "var(--font-syne), system-ui, sans-serif" }}
               >
                 05:42:17
               </p>
@@ -556,7 +562,7 @@ export default function HomePage() {
                   <p className="font-mono text-[10px] text-[#5a5a72] mb-1.5">Break Time</p>
                   <p
                     className="font-semibold text-[17px] text-[#fbbf24]"
-                    style={{ fontFamily: "'Syne', system-ui, sans-serif" }}
+                    style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
                   >
                     00:50:00
                   </p>
@@ -565,7 +571,7 @@ export default function HomePage() {
                   <p className="font-mono text-[10px] text-[#5a5a72] mb-1.5">Leave at</p>
                   <p
                     className="font-semibold text-[17px] text-[#22d3a0]"
-                    style={{ fontFamily: "'Syne', system-ui, sans-serif" }}
+                    style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
                   >
                     06:29 PM
                   </p>
@@ -619,7 +625,7 @@ export default function HomePage() {
               </p>
               <p
                 className="font-extrabold leading-none mb-6"
-                style={{ fontSize: 48, fontFamily: "'Syne', system-ui, sans-serif", color: "#fbbf24" }}
+                style={{ fontSize: 48, fontFamily: "var(--font-syne), system-ui, sans-serif", color: "#fbbf24" }}
               >
                 2,480 XP
               </p>
@@ -644,7 +650,7 @@ export default function HomePage() {
 
               {/* mini leaderboard */}
               <p className="font-mono text-[10px] text-[#5a5a72] tracking-widest uppercase mb-3">
-                Leaderboard
+                Sample leaderboard preview
               </p>
               <div className="flex flex-col gap-2">
                 {[
@@ -679,7 +685,7 @@ export default function HomePage() {
             </p>
             <h2
               className="font-extrabold leading-[1.06] mb-5"
-              style={{ fontSize: "clamp(26px,3.5vw,42px)", fontFamily: "'Syne', system-ui, sans-serif" }}
+              style={{ fontSize: "clamp(26px,3.5vw,42px)", fontFamily: "var(--font-syne), system-ui, sans-serif" }}
             >
               Challenge Your Mind
               <br />
@@ -721,18 +727,17 @@ export default function HomePage() {
           </p>
           <h2
             className="font-extrabold leading-[1.05] mb-14"
-            style={{ fontSize: "clamp(26px,3.5vw,42px)", fontFamily: "'Syne', system-ui, sans-serif" }}
+            style={{ fontSize: "clamp(26px,3.5vw,42px)", fontFamily: "var(--font-syne), system-ui, sans-serif" }}
           >
-            Three More Powerful Tools,
+            More Ways to Organise Your Day,
             <br />
-            All Completely Free
+            Across One Workspace
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
             {/* Diary */}
             <article
-              id="diary"
               className="shimmer-card bg-[#111118] border border-[#1e1e2e] rounded-2xl p-6 hover:border-[#f472b6]/30 hover:-translate-y-1 transition-all duration-300"
               aria-label="Personal Diary — private daily journaling"
             >
@@ -745,7 +750,7 @@ export default function HomePage() {
               </div>
               <h3
                 className="font-semibold text-[16px] text-[#e8e8f0] mb-2"
-                style={{ fontFamily: "'Syne', system-ui, sans-serif" }}
+                style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
               >
                 Personal Diary
               </h3>
@@ -758,7 +763,7 @@ export default function HomePage() {
               </p>
               <div className="bg-[#0a0a0f] rounded-xl p-4">
                 <p className="font-mono text-[10px] text-[#5a5a72] mb-2.5 tracking-wider uppercase">
-                  Today&apos;s Entry
+                  Example diary entry
                 </p>
                 <p className="font-mono text-[12px] text-[#9898b0] leading-[1.6] italic">
                   &ldquo;Had a productive morning session. Completed the feature review and submitted
@@ -769,8 +774,7 @@ export default function HomePage() {
 
             {/* Typing Test */}
             <article
-              id="typing-test"
-              className="shimmer-card bg-[#111118] border border-[#1e1e2e] rounded-2xl p-6 hover:border-[#22d3a0]/30 hover:-translate-y-1 transition-all duration-300"
+                            className="shimmer-card bg-[#111118] border border-[#1e1e2e] rounded-2xl p-6 hover:border-[#22d3a0]/30 hover:-translate-y-1 transition-all duration-300"
               aria-label="Typing Speed Test — measure WPM and track improvement"
             >
               <div
@@ -782,7 +786,7 @@ export default function HomePage() {
               </div>
               <h3
                 className="font-semibold text-[16px] text-[#e8e8f0] mb-2"
-                style={{ fontFamily: "'Syne', system-ui, sans-serif" }}
+                style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
               >
                 Typing Speed Test
               </h3>
@@ -798,7 +802,7 @@ export default function HomePage() {
                   <p className="font-mono text-[10px] text-[#5a5a72] mb-1">Best WPM</p>
                   <p
                     className="font-bold text-[20px] text-[#22d3a0]"
-                    style={{ fontFamily: "'Syne', system-ui, sans-serif" }}
+                    style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
                   >
                     84
                   </p>
@@ -807,18 +811,18 @@ export default function HomePage() {
                   <p className="font-mono text-[10px] text-[#5a5a72] mb-1">Accuracy</p>
                   <p
                     className="font-bold text-[20px] text-[#a78bfa]"
-                    style={{ fontFamily: "'Syne', system-ui, sans-serif" }}
+                    style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
                   >
                     97%
                   </p>
                 </div>
               </div>
+              <p className="mt-3 font-mono text-[10px] text-[#5a5a72]">Illustrative WPM and accuracy values, not a real user result.</p>
             </article>
 
             {/* Expense Tracker */}
             <article
-              id="expenses"
-              className="shimmer-card bg-[#111118] border border-[#1e1e2e] rounded-2xl p-6 hover:border-[#34d399]/30 hover:-translate-y-1 transition-all duration-300"
+                            className="shimmer-card bg-[#111118] border border-[#1e1e2e] rounded-2xl p-6 hover:border-[#34d399]/30 hover:-translate-y-1 transition-all duration-300"
               aria-label="Expense Tracker — manage your wallet and daily spending"
             >
               <div
@@ -830,7 +834,7 @@ export default function HomePage() {
               </div>
               <h3
                 className="font-semibold text-[16px] text-[#e8e8f0] mb-2"
-                style={{ fontFamily: "'Syne', system-ui, sans-serif" }}
+                style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
               >
                 Expense Tracker
               </h3>
@@ -879,13 +883,13 @@ export default function HomePage() {
           </p>
           <h2
             className="font-extrabold leading-[1.05] mb-4"
-            style={{ fontSize: "clamp(26px,3.5vw,42px)", fontFamily: "'Syne', system-ui, sans-serif" }}
+            style={{ fontSize: "clamp(26px,3.5vw,42px)", fontFamily: "var(--font-syne), system-ui, sans-serif" }}
            
           >
             Up & Running in 3 Steps
           </h2>
           <p className="font-mono text-[14px] text-[#9898b0] leading-[1.82] mb-14">
-            No training required. No complex setup. Start using all 5 productivity tools
+            No training required. No complex setup. Start using all 6 productivity tools
             in under 60 seconds.
           </p>
 
@@ -909,7 +913,7 @@ export default function HomePage() {
                 >
                   <span
                     className="font-bold text-[13px] text-[#a78bfa]"
-                    style={{ fontFamily: "'Syne', system-ui, sans-serif" }}
+                    style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
                   >
                     {s.num}
                   </span>
@@ -917,7 +921,7 @@ export default function HomePage() {
                 <div className="pt-2.5">
                   <h3
                     className="font-semibold text-[16px] text-[#e8e8f0] mb-2"
-                    style={{ fontFamily: "'Syne', system-ui, sans-serif" }}
+                    style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
                    
                   >
                     {s.title}
@@ -932,94 +936,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════
-          WHY HOUR BIT — COMPARISON TABLE
-      ══════════════════════════════════════════════════════ */}
-      <section
-        aria-label="Hour Bit vs other productivity apps comparison"
-        className="px-6 py-24 bg-[#0d0d14]"
-      >
-        <div className="max-w-[800px] mx-auto">
-          <p className="font-mono text-[11px] text-[#7c6ef3] tracking-[2px] uppercase mb-3 text-center">
-            Comparison
+      {/* WHY HOUR BIT */}
+      <section aria-label="Why use Hour Bit" className="px-6 py-20 bg-[#0d0d14]">
+        <div className="mx-auto max-w-[900px]">
+          <p className="mb-3 text-center font-mono text-[11px] uppercase tracking-[2px] text-[#7c6ef3]">One workspace</p>
+          <h2 className="mb-5 text-center text-3xl font-extrabold text-white">Everyday productivity tools, together</h2>
+          <p className="mx-auto max-w-3xl text-center font-mono text-[14px] leading-8 text-[#9898b0]">
+            Hour Bit brings time tracking, personal planning, learning, journaling and expense records into one account.
+            Use the public leave-time calculator for a quick estimate, then sign in when you want to keep your own history.
           </p>
-          <h2
-            className="font-extrabold leading-[1.05] mb-4 text-center"
-            style={{ fontSize: "clamp(24px,3.5vw,40px)", fontFamily: "'Syne', system-ui, sans-serif" }}
-          >
-            Hour Bit vs Other Apps
-          </h2>
-          <p className="font-mono text-[14px] text-[#9898b0] leading-[1.82] mb-12 text-center">
-            Toggl tracks projects. Clockify bills clients. Notion stores notes.{" "}
-            <em className="text-[#e8e8f0] not-italic font-semibold">
-              Hour Bit does all of it — built specifically for employees.
-            </em>
-          </p>
-
-          <div className="overflow-x-auto rounded-2xl border border-[#1e1e2e]">
-            <table
-              className="w-full"
-              role="table"
-              aria-label="Feature comparison between Hour Bit and other productivity apps"
-            >
-              <thead>
-                <tr className="border-b border-[#1e1e2e] bg-[#111118]">
-                  <th
-                    className="font-semibold text-[13px] text-[#e8e8f0] text-left px-5 py-4"
-                    scope="col"
-                    style={{ fontFamily: "'Syne', system-ui, sans-serif" }}
-                  >
-                    Feature
-                  </th>
-                  <th
-                    className="font-semibold text-[13px] text-center px-5 py-4"
-                    scope="col"
-                    style={{ color: "#7c6ef3", fontFamily: "'Syne', system-ui, sans-serif" }}
-                  >
-                    Hour Bit
-                  </th>
-                  <th
-                    className="font-semibold text-[13px] text-[#5a5a72] text-center px-5 py-4"
-                    scope="col"
-                    style={{ fontFamily: "'Syne', system-ui, sans-serif" }}
-                  >
-                    Others
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {COMPARE.map(({ label, ours, theirs }, i) => (
-                  <tr
-                    key={i}
-                    className={`border-b border-[#1e1e2e] last:border-0 ${i % 2 === 0 ? "bg-[#0a0a0f]" : "bg-[#111118]"}`}
-                  >
-                    <td className="font-mono text-[13px] text-[#9898b0] px-5 py-3.5">{label}</td>
-                    <td className="text-center px-5 py-3.5">
-                      <span className="font-mono text-[13px] font-semibold text-[#22d3a0]">
-                        {ours ? "✓ Yes" : "✗ No"}
-                      </span>
-                    </td>
-                    <td className="text-center px-5 py-3.5">
-                      <span
-                        className={`font-mono text-[13px] ${
-                          theirs === true
-                            ? "text-[#9898b0]"
-                            : theirs === "partial"
-                            ? "text-[#fbbf24]"
-                            : "text-[#3a3a55]"
-                        }`}
-                      >
-                        {theirs === true
-                          ? "✓ Some"
-                          : theirs === "partial"
-                          ? "~ Partial"
-                          : "✗ No"}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              ["Track a flexible workday", "Record work sessions, breaks and daily productive-hours targets."],
+              ["Plan tasks", "Organise today's priorities and prepare tomorrow's task list."],
+              ["Build a learning habit", "Practise with the Brain Quiz and review your typing results."],
+              ["Keep personal notes", "Write dated diary entries in your account."],
+              ["Review personal spending", "Record transactions and view category-based summaries."],
+              ["Calculate leave time", "Estimate your finish time instantly without creating an account."],
+            ].map(([title, description]) => (
+              <div key={title} className="rounded-xl border border-[#24243a] bg-[#111118] p-5">
+                <h3 className="font-semibold text-[#e8e8f0]">{title}</h3>
+                <p className="mt-2 font-mono text-[12px] leading-6 text-[#8f8da5]">{description}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Link href="/leave-time-calculator" className="inline-flex rounded-xl border border-[#4d477e] px-5 py-3 font-mono text-sm text-[#d8d3ff] transition hover:border-[#8b7cf6] hover:text-white">Try the free leave-time calculator →</Link>
           </div>
         </div>
       </section>
@@ -1039,12 +981,12 @@ export default function HomePage() {
           </p>
           <h2
             className="font-extrabold leading-[1.05] mb-4"
-            style={{ fontSize: "clamp(26px,3.5vw,40px)", fontFamily: "'Syne', system-ui, sans-serif" }}
+            style={{ fontSize: "clamp(26px,3.5vw,40px)", fontFamily: "var(--font-syne), system-ui, sans-serif" }}
           >
             Frequently Asked Questions
           </h2>
           <p className="font-mono text-[14px] text-[#9898b0] leading-[1.82] mb-14">
-            Everything you need to know about Hour Bit&apos;s five free productivity tools.
+            Everything you need to know about Hour Bit&apos;s six free productivity tools.
           </p>
 
           <div className="flex flex-col gap-4">
@@ -1055,7 +997,7 @@ export default function HomePage() {
               >
                 <h3
                   className="font-semibold text-[15px] text-[#e8e8f0] mb-3"
-                  style={{ fontFamily: "'Syne', system-ui, sans-serif" }}
+                  style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
                  
                 >
                   {faq.q}
@@ -1103,16 +1045,16 @@ export default function HomePage() {
 
           <h2
             className="font-extrabold leading-[1.1] mb-5"
-            style={{ fontSize: "clamp(26px,4.5vw,46px)", fontFamily: "'Syne', system-ui, sans-serif" }}
+            style={{ fontSize: "clamp(26px,4.5vw,46px)", fontFamily: "var(--font-syne), system-ui, sans-serif" }}
           >
-            Five Tools.
+            Six Tools.
             <br />
             <span className="gradient-text">One Free Account.</span>
           </h2>
           <p className="font-mono text-[14px] text-[#9898b0] leading-[1.85] mb-10">
-            Stop using five different apps with five different subscriptions. Hour Bit gives
-            you a complete employee productivity suite — work hours tracker, brain quiz, diary,
-            typing test, and expense manager — all free, all in one place.
+            Keep common daily activities together in one workspace. Hour Bit brings a work-hours tracker,
+            Brain Quiz, diary, typing test, expense tracker and daily To-Do List into one account.
+            The leave-time calculator is also available publicly without sign-in.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
@@ -1123,7 +1065,7 @@ export default function HomePage() {
                 background: "linear-gradient(135deg,#7c6ef3,#6c5ee3)",
                 boxShadow:  "0 0 36px rgba(124,110,243,0.4)",
               }}
-              aria-label="Create your free Hour Bit account — all 5 tools, no credit card"
+              aria-label="Create your free Hour Bit account — all 6 tools, no credit card"
             >
               Create Free Account →
             </Link>
@@ -1138,9 +1080,9 @@ export default function HomePage() {
 
           <div className="flex flex-wrap items-center justify-center gap-6">
             {[
-              "✓  Free forever",
+              "✓  Free to use today",
               "✓  No credit card",
-              "✓  All 5 tools included",
+              "✓  All 6 tools included",
               "✓  Setup in 60 seconds",
             ].map((item) => (
               <span key={item} className="font-mono text-[11px] text-[#5a5a72]">
@@ -1151,6 +1093,6 @@ export default function HomePage() {
         </div>
       </section>
 
-    </main>
+    </div>
   );
 }

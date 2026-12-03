@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Hour Bit",
   "short_name": "Hour Bit",
-  "description": "A productivity workspace for tracking work hours and managing your day.",
+  "description": "Track work hours, calculate leave time, plan tasks and use everyday productivity tools with Hour Bit.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -19,7 +19,7 @@
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/icon.svg",

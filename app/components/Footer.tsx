@@ -6,21 +6,23 @@ import Link from "next/link";
 import { Mail, Twitter, Linkedin, Github, Globe, PenLine } from "lucide-react";
 
 const FEATURE_LINKS = [
-  { href: "/#tools",          label: "All Features"    },
-  { href: "/#how-it-works",   label: "How It Works"    },
-  { href: "/#faq",            label: "FAQ"             },
-  { href: "/auth/register",   label: "Get Started Free" },
-  { href: "/auth/login",      label: "Sign In"         },
-  { href: "/auth/verify-account", label: "Verify Account" },
+  { href: "/#tools", label: "All Tools" },
+  { href: "/leave-time-calculator", label: "Free Leave-Time Calculator" },
+  { href: "/about", label: "About Hour Bit" },
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/terms", label: "Terms of Use" },
+  { href: "/contact", label: "Contact" },
+  { href: "/auth/register", label: "Create an Account" },
+  { href: "/auth/login", label: "Sign In" },
 ];
 
 const TOOL_LINKS = [
-  { label: "Work Hours Tracker",   href: "/#work-tracker"  },
-  { label: "Brain Quiz & XP",      href: "/#brain-quiz"    },
-  { label: "Personal Diary",       href: "/#diary"         },
-  { label: "Typing Speed Test",    href: "/#typing-test"   },
-  { label: "Expense Tracker",      href: "/#expenses"      },
-  { label: "Productivity Analytics", href: "/#tools"       },
+  { label: "Work Hours Tracker", href: "/work-hours-tracker" },
+  { label: "Brain Quiz & XP", href: "/brain-quiz" },
+  { label: "Personal Diary", href: "/online-diary" },
+  { label: "Typing Speed Test", href: "/typing-speed-test" },
+  { label: "Expense Tracker", href: "/expense-tracker" },
+  { label: "Daily To-Do List", href: "/todo-list" },
 ];
 
 const SOCIAL_LINKS = [
@@ -99,7 +101,7 @@ export default function Footer() {
                 className="w-1.5 h-1.5 rounded-full bg-[#22d3a0] animate-pulse-glow block"
                 aria-hidden="true"
               />
-              100% Free · No Credit Card
+              Currently Free · No Payment Card
             </span>
           </div>
 
@@ -183,7 +185,7 @@ export default function Footer() {
             </Link>
           </p>
           <p className="font-mono text-[11px] text-[#2a2a3a]">
-            Free forever · Secure · No ads
+            Free to use · Account-based tools
           </p>
         </div>
       </div>

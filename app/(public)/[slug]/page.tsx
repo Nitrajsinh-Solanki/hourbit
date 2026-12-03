@@ -1,0 +1,127 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import LeaveTimeCalculator from "@/app/components/LeaveTimeCalculator";
+import GuestTypingTest from "@/app/components/GuestTypingTest";
+import GuestQuiz from "@/app/components/GuestQuiz";
+import { JsonLd } from "@/app/components/JsonLd";
+import { PUBLIC_PAGES, PUBLIC_PAGE_SLUGS } from "@/app/lib/publicPages";
+import { absoluteUrl, pageMetadata, SITE_NAME } from "@/app/lib/seo";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return PUBLIC_PAGE_SLUGS.map((slug) => ({ slug }));
+}
+
+type PageProps = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const page = PUBLIC_PAGES[slug];
+  if (!page) return {};
+  return pageMetadata({ title: page.title, description: page.description, path: `/${page.slug}` });
+}
+
+export default async function PublicInfoPage({ params }: PageProps) {
+  const { slug } = await params;
+  const page = PUBLIC_PAGES[slug];
+  if (!page) notFound();
+
+  const pageUrl = absoluteUrl(`/${page.slug}`);
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        name: page.title,
+        description: page.description,
+        url: pageUrl,
+        isPartOf: { "@id": `${absoluteUrl("/")}#website` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: SITE_NAME, item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: page.title, item: pageUrl },
+        ],
+      },
+      ...(page.kind === "calculator" ? [{
+        "@type": "WebApplication",
+        name: page.title,
+        url: pageUrl,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Any device with a modern web browser",
+        browserRequirements: "Requires JavaScript enabled",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      }] : []),
+    ],
+  };
+
+  return (
+    <article className="min-h-[70vh] bg-[#0a0a0f] px-5 py-14 text-[#e8e8f0] sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-4xl">
+        <JsonLd data={structuredData} />
+        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-[#8e8ba7]">
+          <Link href="/" className="transition hover:text-white">Home</Link>
+          <span aria-hidden="true" className="mx-2">/</span>
+          <span aria-current="page" className="text-[#c7c3dc]">{page.title}</span>
+        </nav>
+        <header className="max-w-3xl">
+          <p className="mb-3 font-mono text-xs uppercase tracking-[0.22em] text-[#a78bfa]">{page.eyebrow}</p>
+          <h1 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">{page.heading}</h1>
+          <p className="mt-6 text-base leading-8 text-[#aaa8c0] sm:text-lg">{page.intro}</p>
+        </header>
+
+        {page.kind === "calculator" && <LeaveTimeCalculator />}
+        {page.kind === "typing" && <GuestTypingTest />}
+        {page.kind === "quiz" && <GuestQuiz />}
+
+        <div className="mt-12 space-y-10">
+          {page.sections.map((section) => (
+            <section key={section.heading} className="border-t border-[#242337] pt-8">
+              <h2 className="text-2xl font-semibold tracking-tight text-white">{section.heading}</h2>
+              <div className="mt-4 space-y-4 text-[15px] leading-8 text-[#aaa8c0]">
+                {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+              {section.bullets && <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {section.bullets.map((item) => <li key={item} className="flex gap-3 rounded-xl border border-[#29283c] bg-[#111118] p-4 text-sm text-[#d4d0e8]"><span aria-hidden="true" className="text-[#22d3a0]">✓</span><span>{item}</span></li>)}
+              </ul>}
+            </section>
+          ))}
+        </div>
+
+        {page.faqs && <section className="mt-14 border-t border-[#242337] pt-9" aria-labelledby="faq-title">
+          <h2 id="faq-title" className="text-2xl font-semibold text-white">Frequently asked questions</h2>
+          <div className="mt-6 divide-y divide-[#242337]">
+            {page.faqs.map((faq) => <article key={faq.question} className="py-5"><h3 className="text-base font-semibold text-[#e8e8f0]">{faq.question}</h3><p className="mt-2 text-sm leading-7 text-[#aaa8c0]">{faq.answer}</p></article>)}
+          </div>
+        </section>}
+
+        {page.related && <nav aria-label="Related Hour Bit pages" className="mt-14 border-t border-[#242337] pt-9">
+          <h2 className="text-xl font-semibold text-white">Explore more from Hour Bit</h2>
+          <div className="mt-4 flex flex-wrap gap-3">
+            {page.related.map((relatedSlug) => {
+              const related = PUBLIC_PAGES[relatedSlug];
+              return related ? <Link key={relatedSlug} href={`/${relatedSlug}`} className="rounded-full border border-[#36344c] px-4 py-2 text-sm text-[#cfcae8] transition hover:border-[#8b7cf6] hover:text-white">{related.title}</Link> : null;
+            })}
+          </div>
+        </nav>}
+
+        {page.kind !== "trust" && <section className="mt-12 rounded-2xl border border-[#39345f] bg-[#17152a] p-6 sm:p-8">
+          <h2 className="text-xl font-semibold text-white">{page.kind === "calculator" ? "Want to keep a daily work record?" : "Bring your daily tools together"}</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#b2aecb]">
+            {page.kind === "calculator"
+              ? "Create an account to record work sessions, breaks and attendance history in the Hour Bit dashboard."
+              : "Create a free Hour Bit account to use the full dashboard and keep your own records in one workspace."}
+          </p>
+          <Link href="/auth/register" className="mt-5 inline-flex rounded-xl bg-[#7868ef] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#897cf4]">Create an account</Link>
+        </section>}
+
+        <p className="mt-12 text-xs text-[#6f6c85]">Last updated: December 3, 2026</p>
+      </div>
+    </article>
+  );
+}

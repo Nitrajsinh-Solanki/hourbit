@@ -1,54 +1,34 @@
 // app/(public)/page.tsx
 import type { Metadata } from "next";
-import HomePage from "../components/HomePage";
-import AutoRedirect from "../components/AutoRedirect";
-
-const siteUrl = "https://hourbit-web.vercel.app";
-const portfolioUrl = "https://nitrajsinh-solanki.vercel.app/";
+import HomePage from "@/app/components/HomePage";
+import { AUTHOR, absoluteUrl } from "@/app/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Free Work Hours Tracker, Leave Calculator & Productivity Tools",
-  description:
-    "Hour Bit brings together a work hours tracker with leave-time estimates, knowledge quizzes, a private diary, typing speed tests, and an expense tracker in one simple app.",
-  authors: [{ name: "Nitrajsinh Solanki", url: portfolioUrl }],
-  creator: "Nitrajsinh Solanki",
-  alternates: {
-    canonical: siteUrl,
-  },
+  title: { absolute: "Hour Bit — Free Work Hours Tracker & Leave Time Calculator" },
+  description: "Track work hours, predict leave time, manage tasks and expenses, practise typing, take quizzes and journal in one free account.",
+  authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
+  creator: AUTHOR.name,
+  alternates: { canonical: absoluteUrl("/") },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteUrl,
+    url: absoluteUrl("/"),
     siteName: "Hour Bit",
     title: "Hour Bit — Work Smarter. Track Your Day.",
-    description:
-      "Track work hours, calculate leave time, take quizzes, write privately, test typing speed, and manage expenses.",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Hour Bit — Work smarter. Track your day.",
-      },
-    ],
+    description: "Track work hours, calculate leave time, plan tasks, take quizzes, write privately and manage expenses.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Hour Bit — Work smarter. Track your day." }],
   },
   twitter: {
     card: "summary_large_image",
+    creator: "@Nitrajsinh_S",
     title: "Hour Bit — Work Smarter. Track Your Day.",
-    description:
-      "Work hours, quizzes, diary, typing tests, and expenses in one productivity app.",
+    description: "Work hours, tasks, quizzes, diary, typing practice and expense tracking in one workspace.",
     images: ["/opengraph-image"],
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
 };
 
@@ -57,11 +37,11 @@ const structuredData = {
   "@graph": [
     {
       "@type": "Person",
-      "@id": `${portfolioUrl}#person`,
-      name: "Nitrajsinh Solanki",
-      url: portfolioUrl,
+      "@id": `${AUTHOR.url}#person`,
+      name: AUTHOR.name,
+      url: AUTHOR.url,
       sameAs: [
-        portfolioUrl,
+        AUTHOR.url,
         "https://github.com/Nitrajsinh-Solanki",
         "https://www.linkedin.com/in/nitrajsinh-solanki-647b11293",
         "https://x.com/Nitrajsinh_S",
@@ -69,36 +49,39 @@ const structuredData = {
     },
     {
       "@type": "Organization",
-      "@id": `${siteUrl}/#organization`,
+      "@id": `${absoluteUrl("/")}#organization`,
       name: "Hour Bit",
-      url: siteUrl,
-      logo: `${siteUrl}/apple-touch-icon.png`,
+      url: absoluteUrl("/"),
+      logo: absoluteUrl("/apple-touch-icon.png"),
     },
     {
       "@type": "WebSite",
-      "@id": `${siteUrl}/#website`,
+      "@id": `${absoluteUrl("/")}#website`,
       name: "Hour Bit",
-      url: siteUrl,
-      publisher: { "@id": `${siteUrl}/#organization` },
-      description:
-        "A productivity app for work-hour tracking, quizzes, journaling, typing practice, and expense tracking.",
+      url: absoluteUrl("/"),
+      publisher: { "@id": `${absoluteUrl("/")}#organization` },
+      description: "A productivity workspace for work-hour tracking, tasks, quizzes, journaling, typing practice and expense tracking.",
     },
     {
       "@type": "SoftwareApplication",
-      "@id": `${siteUrl}/#application`,
+      "@id": `${absoluteUrl("/")}#application`,
       name: "Hour Bit",
-      url: siteUrl,
+      url: absoluteUrl("/"),
       applicationCategory: "BusinessApplication",
       operatingSystem: "Any device with a modern web browser",
-      description:
-        "A web-based productivity app with work-hour tracking, leave-time estimates, quizzes, a private diary, typing tests, and expense tracking.",
-      author: { "@id": `${portfolioUrl}#person` },
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
-      publisher: { "@id": `${siteUrl}/#organization` },
+      description: "A web-based productivity app with work-hour tracking, leave-time estimates, tasks, quizzes, a private diary, typing tests and expense tracking.",
+      featureList: [
+        "Work hours tracking and leave-time prediction",
+        "Brain Quiz with categories, levels and XP",
+        "Private online diary",
+        "Typing speed test and history",
+        "Personal expense tracking",
+        "Daily To-Do List",
+        "Public leave-time calculator",
+      ],
+      author: { "@id": `${AUTHOR.url}#person` },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      publisher: { "@id": `${absoluteUrl("/")}#organization` },
     },
   ],
 };
@@ -106,13 +89,7 @@ const structuredData = {
 export default function Page() {
   return (
     <>
-      <AutoRedirect />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-        }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <HomePage />
     </>
   );

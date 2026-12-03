@@ -24,41 +24,41 @@ const Logo = memo(() => {
 
   useEffect(() => {
     const hand = handRef.current;
-    if (!hand) return;
-
-    const SPIN_MS = 60000; // 60 seconds per rotation
+    if (!hand || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const SPIN_MS = 60000;
     const HAND_LENGTH = 7;
     const CENTER = 17;
-    
     let startTime = performance.now();
 
     const animate = (currentTime: number) => {
       const elapsed = currentTime - startTime;
       const progress = (elapsed % SPIN_MS) / SPIN_MS;
       const angle = progress * Math.PI * 2 - Math.PI / 2;
-
-      const x = CENTER + Math.cos(angle) * HAND_LENGTH;
-      const y = CENTER + Math.sin(angle) * HAND_LENGTH;
-
-      hand.setAttribute("x2", x.toFixed(3));
-      hand.setAttribute("y2", y.toFixed(3));
-
+      hand.setAttribute("x2", (CENTER + Math.cos(angle) * HAND_LENGTH).toFixed(3));
+      hand.setAttribute("y2", (CENTER + Math.sin(angle) * HAND_LENGTH).toFixed(3));
       rafRef.current = requestAnimationFrame(animate);
     };
 
-    rafRef.current = requestAnimationFrame(animate);
-
-    return () => {
-      if (rafRef.current) {
-        cancelAnimationFrame(rafRef.current);
+    const onVisibilityChange = () => {
+      if (document.hidden) cancelAnimationFrame(rafRef.current);
+      else {
+        startTime = performance.now();
+        rafRef.current = requestAnimationFrame(animate);
       }
+    };
+
+    if (!document.hidden) rafRef.current = requestAnimationFrame(animate);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      cancelAnimationFrame(rafRef.current);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, []);
 
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&display=swap');
+        
 
         .hb-container {
           display: inline-flex;
@@ -83,7 +83,7 @@ const Logo = memo(() => {
         }
 
         .hb-label {
-          font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+          font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
           font-size: 1.25rem;
           font-weight: 800;
           letter-spacing: -0.03em;
