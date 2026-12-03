@@ -21,6 +21,8 @@ export const metadata: Metadata = {
   },
   description:
     "Track work hours, calculate your leave time, take knowledge quizzes, keep a private diary, test typing speed, and manage daily expenses with Hour Bit.",
+  authors: [{ name: "Nitrajsinh Solanki", url: "https://nitrajsinh-solanki.vercel.app/" }],
+  creator: "Nitrajsinh Solanki",
   manifest: "/manifest.json",
   icons: {
     icon: [

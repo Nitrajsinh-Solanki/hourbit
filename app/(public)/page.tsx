@@ -4,11 +4,14 @@ import HomePage from "../components/HomePage";
 import AutoRedirect from "../components/AutoRedirect";
 
 const siteUrl = "https://hourbit-web.vercel.app";
+const portfolioUrl = "https://nitrajsinh-solanki.vercel.app/";
 
 export const metadata: Metadata = {
   title: "Free Work Hours Tracker, Leave Calculator & Productivity Tools",
   description:
     "Hour Bit brings together a work hours tracker with leave-time estimates, knowledge quizzes, a private diary, typing speed tests, and an expense tracker in one simple app.",
+  authors: [{ name: "Nitrajsinh Solanki", url: portfolioUrl }],
+  creator: "Nitrajsinh Solanki",
   alternates: {
     canonical: siteUrl,
   },
@@ -53,6 +56,18 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Person",
+      "@id": `${portfolioUrl}#person`,
+      name: "Nitrajsinh Solanki",
+      url: portfolioUrl,
+      sameAs: [
+        portfolioUrl,
+        "https://github.com/Nitrajsinh-Solanki",
+        "https://www.linkedin.com/in/nitrajsinh-solanki-647b11293",
+        "https://x.com/Nitrajsinh_S",
+      ],
+    },
+    {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
       name: "Hour Bit",
@@ -77,6 +92,7 @@ const structuredData = {
       operatingSystem: "Any device with a modern web browser",
       description:
         "A web-based productivity app with work-hour tracking, leave-time estimates, quizzes, a private diary, typing tests, and expense tracking.",
+      author: { "@id": `${portfolioUrl}#person` },
       offers: {
         "@type": "Offer",
         price: "0",

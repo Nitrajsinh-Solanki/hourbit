@@ -455,7 +455,7 @@ function DashNavbar({
         {/* RIGHT */}
         <div className="flex items-center gap-3 shrink-0 ml-auto min-w-fit">
           <a
-            href="https://my-portfolio-xi-ochre-28.vercel.app/"
+            href="https://nitrajsinh-solanki.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
             className="hidden 2xl:block text-[13px] transition-colors no-underline whitespace-nowrap"
@@ -539,7 +539,7 @@ function DashFooter({ sidebarCollapsed }: { sidebarCollapsed: boolean }) {
             label: "GitHub",
           },
           {
-            href: "https://my-portfolio-xi-ochre-28.vercel.app/",
+            href: "https://nitrajsinh-solanki.vercel.app/",
             icon: Globe,
             label: "Portfolio",
           },

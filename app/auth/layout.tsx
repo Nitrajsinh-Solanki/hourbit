@@ -167,7 +167,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
             <p className="text-[#5a5a72] text-sm">
               Made with <span className="text-[#f87171]">♥</span> by{" "}
               <a
-                href="https://my-portfolio-xi-ochre-28.vercel.app/"
+                href="https://nitrajsinh-solanki.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#9898b0] hover:text-[#a78bfa] transition-colors"
@@ -221,7 +221,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
                 GitHub
               </a>
               <a
-                href="https://my-portfolio-xi-ochre-28.vercel.app/"
+                href="https://nitrajsinh-solanki.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-[#5a5a72] hover:text-[#a78bfa] text-sm transition-colors"

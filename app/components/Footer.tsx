@@ -55,7 +55,7 @@ const SOCIAL_LINKS = [
     rel:   "noopener noreferrer",
   },
   {
-    href:  "https://my-portfolio-xi-ochre-28.vercel.app/",
+    href:  "https://nitrajsinh-solanki.vercel.app/",
     label: "Portfolio",
     icon:  <Globe size={15} />,
     rel:   "noopener noreferrer",
@@ -174,7 +174,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Hour Bit · Built with{" "}
             <span className="text-[#f87171]" aria-hidden="true">♥</span> by{" "}
             <Link
-              href="https://my-portfolio-xi-ochre-28.vercel.app/"
+              href="https://nitrajsinh-solanki.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#6a6a82] hover:text-[#a78bfa] transition-colors no-underline"

@@ -501,7 +501,7 @@ useEffect(() => {
         <p className="text-xs" style={{ color: "var(--text4)", whiteSpace: "nowrap" }}>
           Made with <span style={{ color: "#f87171" }}>♥</span> by{" "}
           <a
-            href="https://my-portfolio-xi-ochre-28.vercel.app/"
+            href="https://nitrajsinh-solanki.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: "var(--text3)" }}
@@ -528,7 +528,7 @@ useEffect(() => {
             <Github size={13} /><span className="hidden sm:inline">GitHub</span>
           </a>
           <a
-            href="https://my-portfolio-xi-ochre-28.vercel.app/"
+            href="https://nitrajsinh-solanki.vercel.app/"
             target="_blank" rel="noopener noreferrer"
             className="flex items-center gap-1.5 text-xs transition-colors"
             style={{ color: "var(--text4)" }}
