@@ -8,12 +8,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin/", "/dashboard/", "/api/"],
+        disallow: ["/admin", "/dashboard", "/api"],
       },
       {
         userAgent: "OAI-SearchBot",
         allow: "/",
-        disallow: ["/admin/", "/dashboard/", "/api/"],
+        disallow: ["/admin", "/dashboard", "/api"],
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,
