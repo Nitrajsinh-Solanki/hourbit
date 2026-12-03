@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   description: "Track work hours, predict leave time, manage tasks and expenses, practise typing, take quizzes and journal in one productivity workspace.",
   authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
   creator: AUTHOR.name,
+  verification: {
+    google: "google2da5ac569292214b",
+  },
   manifest: "/manifest.json",
   icons: {
     icon: [
