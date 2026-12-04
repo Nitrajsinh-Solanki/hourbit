@@ -257,7 +257,7 @@ export default function HomePage() {
         {/* H1 */}
         <h1
           className="relative z-10 font-extrabold leading-[0.92] tracking-tight mb-6 animate-fade-up delay-1"
-          style={{ fontSize: "clamp(42px, 7vw, 84px)", fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+          style={{ fontSize: "clamp(42px, 7vw, 84px)", fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
          
         >
           Free Work Hours
@@ -321,7 +321,7 @@ export default function HomePage() {
                 className="font-extrabold text-xl leading-none mb-1.5"
                 style={{
                   color:       "#a78bfa",
-                  fontFamily: "var(--font-syne), system-ui, sans-serif",
+                  fontFamily: "var(--font-manrope), system-ui, sans-serif",
                 }}
               >
                 {s.num}
@@ -348,7 +348,7 @@ export default function HomePage() {
           {["Startups", "IT Companies", "Remote Teams", "BPO Firms", "Freelancers", "Agencies"].map(
             (label) => (
               <span key={label} className="font-extrabold text-[14px] text-[#2e2e42]"
-                style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}>
+                style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}>
                 {label}
               </span>
             )
@@ -370,7 +370,7 @@ export default function HomePage() {
           </p>
           <h2
             className="font-extrabold leading-[1.05] mb-5"
-            style={{ fontSize: "clamp(28px,4vw,46px)", fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+            style={{ fontSize: "clamp(28px,4vw,46px)", fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
           >
             6 Tools in 1 Free Workspace
           </h2>
@@ -398,7 +398,7 @@ export default function HomePage() {
                 </div>
 
                 {/* title + tagline */}
-                <h3 className="font-semibold text-[16px] text-[#e8e8f0] mb-1.5" style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}>
+                <h3 className="font-semibold text-[16px] text-[#e8e8f0] mb-1.5" style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}>
                   <Link href={tool.href} className="transition hover:text-[#a78bfa]">{tool.title}</Link>
                 </h3>
                 <p className="font-mono text-[12px] mb-5" style={{ color: tool.accent }}>
@@ -429,7 +429,7 @@ export default function HomePage() {
                 </p>
                 <h3
                   className="font-bold text-[20px] text-[#e8e8f0] mb-3 leading-tight"
-                  style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+                  style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
                 >
                   All 6 Tools
                   <br />
@@ -478,7 +478,7 @@ export default function HomePage() {
             </p>
             <h2
               className="font-extrabold leading-[1.06] mb-5"
-              style={{ fontSize: "clamp(26px,3.5vw,42px)", fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+              style={{ fontSize: "clamp(26px,3.5vw,42px)", fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
             >
               Know Exactly
               <br />
@@ -538,7 +538,7 @@ export default function HomePage() {
               </p>
               <p
                 className="font-extrabold text-[#a78bfa] leading-none tracking-tight mb-5"
-                style={{ fontSize: 52, fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+                style={{ fontSize: 52, fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
               >
                 05:42:17
               </p>
@@ -562,7 +562,7 @@ export default function HomePage() {
                   <p className="font-mono text-[10px] text-[#5a5a72] mb-1.5">Break Time</p>
                   <p
                     className="font-semibold text-[17px] text-[#fbbf24]"
-                    style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+                    style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
                   >
                     00:50:00
                   </p>
@@ -571,7 +571,7 @@ export default function HomePage() {
                   <p className="font-mono text-[10px] text-[#5a5a72] mb-1.5">Leave at</p>
                   <p
                     className="font-semibold text-[17px] text-[#22d3a0]"
-                    style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+                    style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
                   >
                     06:29 PM
                   </p>
@@ -625,7 +625,7 @@ export default function HomePage() {
               </p>
               <p
                 className="font-extrabold leading-none mb-6"
-                style={{ fontSize: 48, fontFamily: "var(--font-syne), system-ui, sans-serif", color: "#fbbf24" }}
+                style={{ fontSize: 48, fontFamily: "var(--font-manrope), system-ui, sans-serif", color: "#fbbf24" }}
               >
                 2,480 XP
               </p>
@@ -685,7 +685,7 @@ export default function HomePage() {
             </p>
             <h2
               className="font-extrabold leading-[1.06] mb-5"
-              style={{ fontSize: "clamp(26px,3.5vw,42px)", fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+              style={{ fontSize: "clamp(26px,3.5vw,42px)", fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
             >
               Challenge Your Mind
               <br />
@@ -727,7 +727,7 @@ export default function HomePage() {
           </p>
           <h2
             className="font-extrabold leading-[1.05] mb-14"
-            style={{ fontSize: "clamp(26px,3.5vw,42px)", fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+            style={{ fontSize: "clamp(26px,3.5vw,42px)", fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
           >
             More Ways to Organise Your Day,
             <br />
@@ -750,7 +750,7 @@ export default function HomePage() {
               </div>
               <h3
                 className="font-semibold text-[16px] text-[#e8e8f0] mb-2"
-                style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+                style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
               >
                 Personal Diary
               </h3>
@@ -786,7 +786,7 @@ export default function HomePage() {
               </div>
               <h3
                 className="font-semibold text-[16px] text-[#e8e8f0] mb-2"
-                style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+                style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
               >
                 Typing Speed Test
               </h3>
@@ -802,7 +802,7 @@ export default function HomePage() {
                   <p className="font-mono text-[10px] text-[#5a5a72] mb-1">Best WPM</p>
                   <p
                     className="font-bold text-[20px] text-[#22d3a0]"
-                    style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+                    style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
                   >
                     84
                   </p>
@@ -811,7 +811,7 @@ export default function HomePage() {
                   <p className="font-mono text-[10px] text-[#5a5a72] mb-1">Accuracy</p>
                   <p
                     className="font-bold text-[20px] text-[#a78bfa]"
-                    style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+                    style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
                   >
                     97%
                   </p>
@@ -834,7 +834,7 @@ export default function HomePage() {
               </div>
               <h3
                 className="font-semibold text-[16px] text-[#e8e8f0] mb-2"
-                style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+                style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
               >
                 Expense Tracker
               </h3>
@@ -883,7 +883,7 @@ export default function HomePage() {
           </p>
           <h2
             className="font-extrabold leading-[1.05] mb-4"
-            style={{ fontSize: "clamp(26px,3.5vw,42px)", fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+            style={{ fontSize: "clamp(26px,3.5vw,42px)", fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
            
           >
             Up & Running in 3 Steps
@@ -913,7 +913,7 @@ export default function HomePage() {
                 >
                   <span
                     className="font-bold text-[13px] text-[#a78bfa]"
-                    style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+                    style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
                   >
                     {s.num}
                   </span>
@@ -921,7 +921,7 @@ export default function HomePage() {
                 <div className="pt-2.5">
                   <h3
                     className="font-semibold text-[16px] text-[#e8e8f0] mb-2"
-                    style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+                    style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
                    
                   >
                     {s.title}
@@ -981,7 +981,7 @@ export default function HomePage() {
           </p>
           <h2
             className="font-extrabold leading-[1.05] mb-4"
-            style={{ fontSize: "clamp(26px,3.5vw,40px)", fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+            style={{ fontSize: "clamp(26px,3.5vw,40px)", fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
           >
             Frequently Asked Questions
           </h2>
@@ -997,7 +997,7 @@ export default function HomePage() {
               >
                 <h3
                   className="font-semibold text-[15px] text-[#e8e8f0] mb-3"
-                  style={{ fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+                  style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
                  
                 >
                   {faq.q}
@@ -1045,7 +1045,7 @@ export default function HomePage() {
 
           <h2
             className="font-extrabold leading-[1.1] mb-5"
-            style={{ fontSize: "clamp(26px,4.5vw,46px)", fontFamily: "var(--font-syne), system-ui, sans-serif" }}
+            style={{ fontSize: "clamp(26px,4.5vw,46px)", fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
           >
             Six Tools.
             <br />

@@ -152,7 +152,7 @@ const GLOBAL_CSS = `
 
   .exp-root * { box-sizing: border-box; margin: 0; padding: 0; }
   .exp-root {
-    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-family: var(--font-manrope), system-ui, sans-serif;
     background: var(--bg);
     color: var(--tx);
     min-height: 100vh;

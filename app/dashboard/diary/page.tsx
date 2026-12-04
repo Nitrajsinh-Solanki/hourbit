@@ -628,8 +628,6 @@ export default function DiaryPage() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Kalam:wght@300;400;700&display=swap');
-
         /* ── CSS VARIABLES — light & dark via JS class ── */
         .diary-root {
           --d-bg:      #ede4d4;
@@ -721,7 +719,7 @@ export default function DiaryPage() {
         }
 
         .d-editor {
-          font-family: 'Kalam', cursive;
+          font-family: var(--font-manrope), system-ui, sans-serif;
           font-size: 16px; font-weight: 400; line-height: 30px;
           color: var(--d-text); caret-color: var(--d-accent);
           outline: none; background: transparent;
@@ -818,7 +816,7 @@ export default function DiaryPage() {
           box-shadow: 0 12px 40px var(--d-shadow2);
         }
 
-        .d-serif  { font-family: 'Lora', Georgia, serif; font-style: italic; }
+        .d-serif  { font-family: var(--font-manrope), system-ui, sans-serif; font-style: normal; }
         .mood-sel { outline: 2.5px solid var(--d-accent); outline-offset: 2px; background: var(--d-stamp); }
 
         .nav-cooling { animation: navPulse 1s ease-in-out infinite; }
@@ -1274,7 +1272,7 @@ export default function DiaryPage() {
                         <span className="d-dot" />
                         <span className="d-dot" />
                       </div>
-                      <p className="text-xs font-medium" style={{ color: "var(--d-muted)", fontFamily: "'Kalam',cursive" }}>
+                      <p className="text-xs font-medium" style={{ color: "var(--d-muted)", fontFamily: "var(--font-manrope), system-ui, sans-serif" }}>
                         Opening page…
                       </p>
                     </div>

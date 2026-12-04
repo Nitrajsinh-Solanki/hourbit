@@ -639,8 +639,6 @@ export default function MotivationalQuoteBanner({
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap');
-
         /* ─────────────────────────────
            KEYFRAMES
         ───────────────────────────── */
@@ -897,8 +895,8 @@ export default function MotivationalQuoteBanner({
         }
 
         .mq-name {
-          font-family: 'DM Serif Display', Georgia, serif;
-          font-style: italic;
+          font-family: var(--font-manrope), system-ui, sans-serif;
+          font-style: normal;
           font-size: 13px;
           font-weight: 400;
           white-space: nowrap;
@@ -947,7 +945,7 @@ export default function MotivationalQuoteBanner({
         }
 
         .mq-quote {
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+          font-family: var(--font-manrope), system-ui, sans-serif;
           font-size: 12.5px;
           font-weight: 500;
           white-space: nowrap;
@@ -994,7 +992,7 @@ export default function MotivationalQuoteBanner({
         ───────────────────────────── */
         .mq-tag {
           flex-shrink: 0;
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+          font-family: var(--font-manrope), system-ui, sans-serif;
           font-size: 9.5px;
           font-weight: 700;
           text-transform: uppercase;

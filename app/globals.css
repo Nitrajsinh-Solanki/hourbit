@@ -9,6 +9,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-manrope);
+  --font-syne: var(--font-manrope);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
@@ -23,6 +24,20 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-manrope), Arial, Helvetica, sans-serif;
+}
+
+/* One consistent type system: Manrope for interface copy and headings.
+   Compact labels keep their monospace treatment, like the work-log screen. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-manrope), Arial, Helvetica, sans-serif !important;
+}
+
+.font-mono:not(.text-xs):not(.text-\[8px\]):not(.text-\[9px\]):not(.text-\[10px\]):not(.text-\[11px\]):not(.text-\[12px\]):not(button):not(input):not(textarea):not(select) {
+  font-family: var(--font-manrope), Arial, Helvetica, sans-serif !important;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
 }
 
 /* ── Keyframes ──────────────────────────────────────── */

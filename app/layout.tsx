@@ -1,12 +1,11 @@
 // app/layout.tsx
 import type { Metadata, Viewport } from "next";
 import { ReactNode } from "react";
-import { Manrope, Syne } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import { SITE_URL, AUTHOR } from "@/app/lib/seo";
 import "./globals.css";
 
-const syne = Syne({ subsets: ["latin"], display: "swap", variable: "--font-syne" });
 const manrope = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-manrope" });
 const iconVersion = "20261203";
 
@@ -60,7 +59,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${syne.variable} ${manrope.variable}`}>
+    <html lang="en" className={manrope.variable}>
       <body className="min-h-screen flex flex-col bg-[#0a0a0f] text-[#e8e8f0]">
         {children}
         <Toaster position="top-right" />
