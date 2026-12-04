@@ -43,7 +43,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         paragraphs: [
           "With a 9:00 AM start and a 30-minute break, an 8-hour productive target ends at 5:30 PM. With the same start and break, an 8.5-hour target ends at 6:00 PM. A 9-hour target ends at 6:30 PM.",
           "These examples are arithmetic illustrations, not workplace policy. Your employer may define paid breaks, attendance rounding, overtime or shift rules differently. Enter the break time that your own policy excludes from productive hours.",
-          "For an overnight shift, use the actual start time and let the calculator show a finish on the following day when the total duration crosses midnight. If your workday includes several breaks, add their durations together before entering the total. Do not add a break that your workplace counts as paid productive time."
+          "For an overnight shift, use the actual start time and let the calculator show a finish on the following day when the total duration crosses midnight. If your workday includes several breaks, add their durations together before entering the total. Do not add a break that your workplace counts as paid productive time. As another example, an 8:45 AM start, a 45-minute excluded break and a 7.5-hour productive target gives a 5:00 PM finish. Check whether your team rounds clock times before using the result for a timesheet."
         ]
       },
       {
@@ -76,7 +76,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         heading: "Track productive time, not just time at your desk",
         paragraphs: [
           "A workday includes more than the time between arrival and departure. Breaks change the amount of productive time completed, and a fixed office schedule does not suit every employee. Hour Bit records clock-in and clock-out information alongside break activity so the productive-hours total is easier to understand.",
-          "Set a default daily target in your account and use a per-day target when a particular date has different requirements. The dashboard updates the current work session and estimates when the target will be reached."
+          "Set a default daily target in your account and use a per-day target when a particular date has different requirements. The dashboard updates the current work session and estimates when the target will be reached. For example, a 9:30 AM clock-in, 60 minutes of recorded breaks and an 8.5-hour productive target gives an estimated 7:00 PM finish. This estimate changes when you add or edit break time, so keep break records up to date."
         ],
         bullets: ["Clock-in and clock-out records", "Break entries and total break duration", "Daily productive-hours target", "Live progress and estimated finish time"]
       },
@@ -116,7 +116,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         heading: "Practise by category and level",
         paragraphs: [
           "The signed-in quiz area organises questions into categories and subcategories, with levels that create a clear progression path. This structure helps you focus on a topic rather than moving through an unrelated stream of questions.",
-          "Each level has its own rules and question set. Your result records the questions attempted, the answers submitted and the outcome, so you can review how a session went after you finish."
+          "Each level has its own rules and question set. Your result records the questions attempted, the answers submitted and the outcome, so you can review how a session went after you finish. Use the answer review to identify a topic you want to practise again rather than treating one quiz score as a complete measure of knowledge."
         ]
       },
       {
@@ -149,7 +149,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         heading: "Understand words per minute",
         paragraphs: [
           "Words per minute (WPM) is a common way to express typing speed. This exercise uses the conventional five-character word: correctly typed characters are divided by five and then by elapsed minutes. Accuracy compares the characters you typed with the displayed passage.",
-          "A single result is only a snapshot. Typing speed can change with text difficulty, punctuation, familiarity with the keyboard, interruptions and the duration of the test."
+          "A single result is only a snapshot. Typing speed can change with text difficulty, punctuation, familiarity with the keyboard, interruptions and the duration of the test. Use the same test length when comparing sessions, and look at accuracy alongside WPM: a faster score with many missed characters may not represent more reliable typing."
         ]
       },
       {
@@ -190,7 +190,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         heading: "Use summaries to spot patterns",
         paragraphs: [
           "The dashboard includes analysis views and category-based summaries to help you understand your recorded transactions. These are personal records, not bank statements. The app does not connect to your bank account or independently verify that a transaction happened.",
-          "For a more useful summary, enter transactions consistently and use the correct date and category. You can review the records you have entered and use the available dashboard actions to manage them."
+          "For a more useful summary, enter transactions consistently and use the correct date and category. You can review the records you have entered and use the available dashboard actions to manage them. A simple routine is to log a purchase soon after it happens, add a short note when the category is not obvious, and review the week before drawing conclusions from a monthly chart. The totals reflect only the transactions you entered."
         ]
       },
       {
@@ -229,7 +229,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         heading: "Account-based access and personal content",
         paragraphs: [
           "Diary entries are associated with the account that created them. The app requires authentication to access diary APIs and dashboard pages. Do not write down passwords, banking credentials, payment-card details or other secrets in a journal entry.",
-          "The privacy page explains the categories of information Hour Bit stores and how to contact the operator with a data request. As with any online service, use a strong, unique password and sign out on shared devices."
+          "The privacy page explains the categories of information Hour Bit stores and how to contact the operator with a data request. As with any online service, use a strong, unique password and sign out on shared devices. Avoid entering sensitive account credentials or payment information in diary text. If a note is important, keep a separate backup rather than relying on an online journal as the only copy."
         ]
       },
       {
@@ -260,7 +260,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         heading: "Keep today's tasks visible",
         paragraphs: [
           "A daily task list turns a broad plan into a few clear actions. Hour Bit lets you add task descriptions, mark tasks complete and make changes as the day moves forward. The current task limit is 20 items per day, helping keep the view focused rather than becoming an unlimited backlog.",
-          "Use short, specific descriptions that make it obvious what the next action is. For example, replace a broad item such as 'project' with 'send the project status update'."
+          "Use short, specific descriptions that make it obvious what the next action is. For example, replace a broad item such as 'project' with 'send the project status update'. Put time-sensitive or blocking tasks near the top, and break a large task into a first step that can be completed in one sitting."
         ],
         bullets: ["Add, edit and remove tasks", "Mark tasks as complete", "Plan tomorrow's tasks", "Review recent task history", "Track daily completion"]
       },

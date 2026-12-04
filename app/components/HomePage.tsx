@@ -621,7 +621,7 @@ export default function HomePage() {
 
               {/* XP counter */}
               <p className="font-mono text-[11px] text-[#5a5a72] tracking-widest uppercase mb-2">
-                Your XP Balance
+                Example XP Balance
               </p>
               <p
                 className="font-extrabold leading-none mb-6"
@@ -633,7 +633,7 @@ export default function HomePage() {
               {/* last result */}
               <div className="bg-[#0a0a0f] rounded-xl p-4 mb-4">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="font-mono text-[11px] text-[#5a5a72]">Last Quiz · Level 3</p>
+                  <p className="font-mono text-[11px] text-[#5a5a72]">Example quiz result · Level 3</p>
                   <span
                     className="font-mono text-[10px] px-2 py-0.5 rounded-full"
                     style={{ background: "rgba(34,211,160,0.1)", color: "#22d3a0" }}
