@@ -39,7 +39,7 @@ const TOOLS: Tool[] = [
       "Predicted leave time — auto-updated",
       "Edit any past date's attendance log",
       "Holiday management & auto-exclusion",
-      "Analytics — CSV & PDF export",
+      "Monthly workday analytics and summaries",
     ],
   },
   {
@@ -71,9 +71,9 @@ const TOOLS: Tool[] = [
       "Date-tagged journal entries",
       "Full-text search across all entries",
       "Custom diary settings",
-      "Diary reminder notifications",
+      "After-work diary prompts",
       "Calendar-based date picker",
-      "Completely private to your account",
+      "Account-protected diary entries",
     ],
   },
   {
@@ -166,7 +166,7 @@ const FAQS: FAQ[] = [
   },
   {
     q: "Is the personal diary private?",
-    a: "Diary entries are stored against your account and diary APIs require authentication. Keep your sign-in details private. You can search past entries, configure diary settings and use reminders.",
+    a: "Diary entries are stored against your account and diary APIs require authentication. Keep your sign-in details private. You can search past entries, configure diary settings and receive an after-work prompt after recording a completed work session.",
   },
   {
     q: "Can I use Hour Bit for flexible work hours (not 9-to-5)?",
@@ -502,7 +502,7 @@ export default function HomePage() {
                 "Predicted leave time updates every second",
                 "Edit any past day's attendance record",
                 "Holiday auto-excluded from weekly stats",
-                "Productivity charts · CSV & PDF export",
+                "Productivity charts · Monthly summaries",
               ].map((item) => (
                 <p key={item} className="font-mono text-[12px] text-[#22d3a0] flex items-center gap-2">
                   <span aria-hidden="true">✓</span>{item}
@@ -758,8 +758,7 @@ export default function HomePage() {
                 Your private daily journal
               </p>
               <p className="font-mono text-[13px] text-[#9898b0] leading-[1.75] mb-5">
-                Write dated journal entries, search your entire history instantly, set up diary
-                reminders, and configure diary preferences — all secured to your account.
+                Write dated journal entries, search your history, receive an after-work diary prompt after a completed work session, and configure diary preferences.
               </p>
               <div className="bg-[#0a0a0f] rounded-xl p-4">
                 <p className="font-mono text-[10px] text-[#5a5a72] mb-2.5 tracking-wider uppercase">
