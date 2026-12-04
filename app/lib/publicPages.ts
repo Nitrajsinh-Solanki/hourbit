@@ -15,11 +15,13 @@ export interface PublicPage {
   faqs?: { question: string; answer: string }[];
   related?: string[];
   kind?: "feature" | "calculator" | "trust" | "typing" | "quiz";
+  updated?: string;
 }
 
 export const PUBLIC_PAGES: Record<string, PublicPage> = {
   "leave-time-calculator": {
     slug: "leave-time-calculator",
+    updated: "2026-12-04",
     title: "Work Hours & Leave Time Calculator",
     description: "Calculate your workday finish time from your start time, break duration and productive-hours target. Free calculator, no account needed.",
     eyebrow: "Free online calculator",
@@ -31,7 +33,8 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         heading: "How to calculate your leave time",
         paragraphs: [
           "The calculator adds your required productive time and your break duration to your clock-in time. For example, a 9:30 AM start, 60 minutes of breaks and an 8.5-hour productive target gives an expected finish time of 7:00 PM.",
-          "The result is an estimate based on the values you enter. It assumes the break minutes are outside your productive-hours target and that your workday follows one continuous shift. The calculator also identifies results that fall on a later day."
+          "The result is an estimate based on the values you enter. It assumes the break minutes are outside your productive-hours target and that your workday follows one continuous shift. The calculator also identifies results that fall on a later day.",
+          "The formula is: finish time = clock-in time + excluded break minutes + target productive minutes. For example, 10:15 AM + 45 minutes of breaks + 8 hours of productive time gives a 7:00 PM finish. You can use the same calculation for part-time shifts or longer targets by changing the inputs."
         ],
         bullets: ["Choose your actual clock-in time", "Add the total duration of breaks excluded from work", "Enter your daily productive-hours target", "Read the calculated office out-time"]
       },
@@ -39,7 +42,8 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         heading: "Examples for common workday targets",
         paragraphs: [
           "With a 9:00 AM start and a 30-minute break, an 8-hour productive target ends at 5:30 PM. With the same start and break, an 8.5-hour target ends at 6:00 PM. A 9-hour target ends at 6:30 PM.",
-          "These examples are arithmetic illustrations, not workplace policy. Your employer may define paid breaks, attendance rounding, overtime or shift rules differently. Enter the break time that your own policy excludes from productive hours."
+          "These examples are arithmetic illustrations, not workplace policy. Your employer may define paid breaks, attendance rounding, overtime or shift rules differently. Enter the break time that your own policy excludes from productive hours.",
+          "For an overnight shift, use the actual start time and let the calculator show a finish on the following day when the total duration crosses midnight. If your workday includes several breaks, add their durations together before entering the total. Do not add a break that your workplace counts as paid productive time. As another example, an 8:45 AM start, a 45-minute excluded break and a 7.5-hour productive target gives a 5:00 PM finish. Check whether your team rounds clock times before using the result for a timesheet."
         ]
       },
       {
@@ -60,7 +64,8 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
   },
   "work-hours-tracker": {
     slug: "work-hours-tracker",
-    title: "Work Hours Tracker",
+    updated: "2026-12-04",
+    title: "Free Work Hours Tracker with Leave Prediction",
     description: "Learn how Hour Bit tracks clock-in time, breaks, productive hours, leave-time estimates, attendance history and workday analytics.",
     eyebrow: "Attendance and time tracking",
     heading: "A Work Hours Tracker for Flexible Workdays",
@@ -71,15 +76,15 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         heading: "Track productive time, not just time at your desk",
         paragraphs: [
           "A workday includes more than the time between arrival and departure. Breaks change the amount of productive time completed, and a fixed office schedule does not suit every employee. Hour Bit records clock-in and clock-out information alongside break activity so the productive-hours total is easier to understand.",
-          "Set a default daily target in your account and use a per-day target when a particular date has different requirements. The dashboard updates the current work session and estimates when the target will be reached."
+          "Set a default daily target in your account and use a per-day target when a particular date has different requirements. The dashboard updates the current work session and estimates when the target will be reached. For example, a 9:30 AM clock-in, 60 minutes of recorded breaks and an 8.5-hour productive target gives an estimated 7:00 PM finish. This estimate changes when you add or edit break time, so keep break records up to date."
         ],
         bullets: ["Clock-in and clock-out records", "Break entries and total break duration", "Daily productive-hours target", "Live progress and estimated finish time"]
       },
       {
         heading: "Keep attendance history organised",
         paragraphs: [
-          "The date-wise area lets you add or edit a previous day's work record. This is useful when you forgot to start a timer, need to correct a break entry or want to complete a record after a holiday. Holiday records can be marked so they are treated separately in work summaries.",
-          "The analytics area brings logged workdays together for review. Hour Bit also provides CSV and PDF export actions in the dashboard, making it easier to keep a copy of your own records."
+          "The date-wise area lets you add or edit a previous day's work record. This is useful when you forgot to start a timer, need to correct a break entry or want to complete a record after a holiday. Holiday records can be marked so they are treated separately in work summaries. Before comparing days, check that the selected date, start time, exit time and break durations are correct; the summary is only as reliable as the entries behind it.",
+          "The analytics area brings logged workdays together for review. You can compare productive time with daily targets, review break totals and inspect date-wise patterns. Use the date-wise view to correct a missed or inaccurate record before relying on the monthly summary."
         ]
       },
       {
@@ -99,7 +104,8 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
   },
   "brain-quiz": {
     slug: "brain-quiz",
-    title: "Brain Quiz and Knowledge Practice",
+    updated: "2026-12-04",
+    title: "Free Brain Quiz with XP, Levels & Leaderboard",
     description: "Try a short sample brain quiz without signing in, then explore Hour Bit's categories, levels, hints, XP rewards and leaderboard.",
     eyebrow: "Knowledge and daily practice",
     heading: "Brain Quiz with Categories, Levels and XP",
@@ -110,7 +116,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         heading: "Practise by category and level",
         paragraphs: [
           "The signed-in quiz area organises questions into categories and subcategories, with levels that create a clear progression path. This structure helps you focus on a topic rather than moving through an unrelated stream of questions.",
-          "Each level has its own rules and question set. Your result records the questions attempted, the answers submitted and the outcome, so you can review how a session went after you finish."
+          "Each level has its own rules and question set. Your result records the questions attempted, the answers submitted and the outcome, so you can review how a session went after you finish. Use the answer review to identify a topic you want to practise again rather than treating one quiz score as a complete measure of knowledge."
         ]
       },
       {
@@ -131,7 +137,8 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
   },
   "typing-speed-test": {
     slug: "typing-speed-test",
-    title: "Typing Speed Test",
+    updated: "2026-12-04",
+    title: "Free Typing Speed Test - Check Your WPM",
     description: "Take a free guest typing speed test, measure words per minute and accuracy, then sign in to save your Hour Bit typing history.",
     eyebrow: "Typing practice and progress",
     heading: "Free Typing Speed Test with WPM and Accuracy",
@@ -142,7 +149,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         heading: "Understand words per minute",
         paragraphs: [
           "Words per minute (WPM) is a common way to express typing speed. This exercise uses the conventional five-character word: correctly typed characters are divided by five and then by elapsed minutes. Accuracy compares the characters you typed with the displayed passage.",
-          "A single result is only a snapshot. Typing speed can change with text difficulty, punctuation, familiarity with the keyboard, interruptions and the duration of the test."
+          "A single result is only a snapshot. Typing speed can change with text difficulty, punctuation, familiarity with the keyboard, interruptions and the duration of the test. Use the same test length when comparing sessions, and look at accuracy alongside WPM: a faster score with many missed characters may not represent more reliable typing."
         ]
       },
       {
@@ -163,7 +170,8 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
   },
   "expense-tracker": {
     slug: "expense-tracker",
-    title: "Daily Expense Tracker",
+    updated: "2026-12-04",
+    title: "Free Daily Expense Tracker with Wallet",
     description: "Explore Hour Bit's personal expense tracker for recording spending, adding money, categorising transactions and reviewing summaries.",
     eyebrow: "Personal expense records",
     heading: "A Simple Daily Expense Tracker",
@@ -182,7 +190,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         heading: "Use summaries to spot patterns",
         paragraphs: [
           "The dashboard includes analysis views and category-based summaries to help you understand your recorded transactions. These are personal records, not bank statements. The app does not connect to your bank account or independently verify that a transaction happened.",
-          "For a more useful summary, enter transactions consistently and use the correct date and category. You can review the records you have entered and use the available dashboard actions to manage them."
+          "For a more useful summary, enter transactions consistently and use the correct date and category. You can review the records you have entered and use the available dashboard actions to manage them. A simple routine is to log a purchase soon after it happens, add a short note when the category is not obvious, and review the week before drawing conclusions from a monthly chart. The totals reflect only the transactions you entered."
         ]
       },
       {
@@ -201,8 +209,9 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
   },
   "online-diary": {
     slug: "online-diary",
-    title: "Private Online Diary",
-    description: "Explore Hour Bit's private online diary with dated entries, headings, mood labels, search, reminders and account-based access.",
+    updated: "2026-12-04",
+    title: "Free Private Online Diary with Mood & Search",
+    description: "Explore Hour Bit's private online diary with dated entries, custom headings, mood labels, search and an after-work writing prompt.",
     eyebrow: "Private journaling",
     heading: "A Private Online Diary for Daily Notes",
     intro: "Hour Bit's online diary gives signed-in users a place to write dated personal entries. Keep notes together, organise entries with headings and mood labels, and return to earlier writing from your account.",
@@ -212,21 +221,21 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         heading: "Write entries by date",
         paragraphs: [
           "A dated diary makes it easier to connect an entry with a particular day. Hour Bit stores diary content alongside the entry date and optional heading, text colour and mood. The diary interface also provides date-based navigation so you can return to a previous entry.",
-          "Entries have application rules around editing and deleting. The current data model tracks edit and delete counts for each date, so the diary should be treated as a personal journal with controls rather than an unlimited version history."
+          "Entries can be edited or deleted subject to limits, which helps protect the continuity of a dated journal. Review an entry before saving it, and keep a separate copy of anything you cannot afford to lose."
         ],
-        bullets: ["Date-based diary entries", "Custom headings and mood labels", "Search across previous entries", "Diary settings and reminders", "Export action from the diary area"]
+        bullets: ["Date-based diary entries", "Custom headings and mood labels", "Search across previous entries", "Diary settings and an after-work writing prompt", "Export action from the diary area"]
       },
       {
         heading: "Account-based access and personal content",
         paragraphs: [
           "Diary entries are associated with the account that created them. The app requires authentication to access diary APIs and dashboard pages. Do not write down passwords, banking credentials, payment-card details or other secrets in a journal entry.",
-          "The privacy page explains the categories of information Hour Bit stores and how to contact the operator with a data request. As with any online service, use a strong, unique password and sign out on shared devices."
+          "The privacy page explains the categories of information Hour Bit stores and how to contact the operator with a data request. As with any online service, use a strong, unique password and sign out on shared devices. Avoid entering sensitive account credentials or payment information in diary text. If a note is important, keep a separate backup rather than relying on an online journal as the only copy."
         ]
       },
       {
         heading: "A simple writing habit",
         paragraphs: [
-          "A few lines at the end of the day can help you remember decisions, capture ideas or reflect on what went well. You do not need to write a long entry every time. Use the date and headings to make later search more effective, and choose reminders that fit your routine."
+          "A few lines at the end of the day can help you remember decisions, capture ideas or reflect on what went well. You do not need to write a long entry every time. Use the date and headings to make later search more effective. After a work session is recorded with both a start and an end time, Hour Bit can show a prompt to visit the diary when no entry exists for that date."
         ]
       }
     ],
@@ -239,7 +248,8 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
   },
   "todo-list": {
     slug: "todo-list",
-    title: "Daily To-Do List",
+    updated: "2026-12-04",
+    title: "Free Daily To-Do List for Today & Tomorrow",
     description: "Discover Hour Bit's daily to-do list for organising today's and tomorrow's tasks, marking completion and reviewing task history.",
     eyebrow: "Tasks and daily planning",
     heading: "A Daily To-Do List for Your Workday",
@@ -250,7 +260,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         heading: "Keep today's tasks visible",
         paragraphs: [
           "A daily task list turns a broad plan into a few clear actions. Hour Bit lets you add task descriptions, mark tasks complete and make changes as the day moves forward. The current task limit is 20 items per day, helping keep the view focused rather than becoming an unlimited backlog.",
-          "Use short, specific descriptions that make it obvious what the next action is. For example, replace a broad item such as 'project' with 'send the project status update'."
+          "Use short, specific descriptions that make it obvious what the next action is. For example, replace a broad item such as 'project' with 'send the project status update'. Put time-sensitive or blocking tasks near the top, and break a large task into a first step that can be completed in one sitting."
         ],
         bullets: ["Add, edit and remove tasks", "Mark tasks as complete", "Plan tomorrow's tasks", "Review recent task history", "Track daily completion"]
       },

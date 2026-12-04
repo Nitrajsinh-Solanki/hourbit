@@ -7,7 +7,6 @@ import { SITE_URL, AUTHOR } from "@/app/lib/seo";
 import "./globals.css";
 
 const manrope = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-manrope" });
-const iconVersion = "20261203";
 
 export const viewport: Viewport = {
   themeColor: "#0a0a0f",
@@ -29,32 +28,7 @@ export const metadata: Metadata = {
     google: "google2da5ac569292214b",
   },
   manifest: "/manifest.json",
-  icons: {
-    icon: [
-      {
-        url: `/favicon.ico?v=${iconVersion}`,
-        sizes: "64x64",
-        type: "image/x-icon",
-      },
-      {
-        url: `/icon.svg?v=${iconVersion}`,
-        type: "image/svg+xml",
-      },
-    ],
-    shortcut: [
-      {
-        url: `/favicon.ico?v=${iconVersion}`,
-        type: "image/x-icon",
-      },
-    ],
-    apple: [
-      {
-        url: `/apple-touch-icon.png?v=${iconVersion}`,
-        sizes: "180x180",
-        type: "image/png",
-      },
-    ],
-  },
+  icons: { apple: "/apple-touch-icon.png" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

@@ -52,7 +52,8 @@ const structuredData = {
       "@id": `${absoluteUrl("/")}#organization`,
       name: "Hour Bit",
       url: absoluteUrl("/"),
-      logo: absoluteUrl("/apple-touch-icon.png"),
+      logo: absoluteUrl("/icon.svg"),
+      sameAs: ["https://github.com/Nitrajsinh-Solanki/hourbit"],
     },
     {
       "@type": "WebSite",
