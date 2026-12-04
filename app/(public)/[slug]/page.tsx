@@ -29,6 +29,14 @@ export default async function PublicInfoPage({ params }: PageProps) {
   if (!page) notFound();
 
   const pageUrl = absoluteUrl(`/${page.slug}`);
+  const updatedLabel = page.updated
+    ? new Intl.DateTimeFormat("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      }).format(new Date(`${page.updated}T00:00:00.000Z`))
+    : null;
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -126,7 +134,10 @@ export default async function PublicInfoPage({ params }: PageProps) {
           <Link href="/auth/register" className="mt-5 inline-flex rounded-xl bg-[#7868ef] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#897cf4]">Create an account</Link>
         </section>}
 
-        <p className="mt-12 text-xs text-[#6f6c85]">Built by <a href={AUTHOR.url} className="underline underline-offset-4 hover:text-white">{AUTHOR.name}</a>.</p>
+        <p className="mt-12 text-xs text-[#6f6c85]">
+          {updatedLabel && <><span>Updated {updatedLabel} · </span></>}
+          Built by <a href={AUTHOR.url} className="underline underline-offset-4 hover:text-white">{AUTHOR.name}</a>.
+        </p>
       </div>
     </article>
   );
