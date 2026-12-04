@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://hourbit-web.vercel.app";
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://hourbit-web.vercel.app").replace(/\/+$/, "");
 
 export const SITE_NAME = "Hour Bit";
 export const AUTHOR = {

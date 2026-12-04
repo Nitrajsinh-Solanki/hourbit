@@ -9,10 +9,11 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: ["/api/"],
       },
+      // Keep training crawlers separate from search crawlers.
+      // OAI-SearchBot, Claude-SearchBot and PerplexityBot inherit the public-site allow rule above.
       {
-        userAgent: "OAI-SearchBot",
-        allow: "/",
-        disallow: ["/api/"],
+        userAgent: ["GPTBot", "ClaudeBot"],
+        disallow: "/",
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

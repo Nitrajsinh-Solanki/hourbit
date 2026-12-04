@@ -6,7 +6,7 @@ import GuestTypingTest from "@/app/components/GuestTypingTest";
 import GuestQuiz from "@/app/components/GuestQuiz";
 import { JsonLd } from "@/app/components/JsonLd";
 import { PUBLIC_PAGES, PUBLIC_PAGE_SLUGS } from "@/app/lib/publicPages";
-import { absoluteUrl, pageMetadata, SITE_NAME } from "@/app/lib/seo";
+import { absoluteUrl, pageMetadata, SITE_NAME, AUTHOR } from "@/app/lib/seo";
 
 export const dynamicParams = false;
 
@@ -39,6 +39,9 @@ export default async function PublicInfoPage({ params }: PageProps) {
         description: page.description,
         url: pageUrl,
         isPartOf: { "@id": `${absoluteUrl("/")}#website` },
+        author: { "@id": `${AUTHOR.url}#person` },
+        publisher: { "@id": `${absoluteUrl("/")}#organization` },
+        ...(page.updated ? { dateModified: page.updated } : {}),
       },
       {
         "@type": "BreadcrumbList",
@@ -47,14 +50,17 @@ export default async function PublicInfoPage({ params }: PageProps) {
           { "@type": "ListItem", position: 2, name: page.title, item: pageUrl },
         ],
       },
-      ...(page.kind === "calculator" ? [{
+      ...(["calculator", "typing", "quiz"].includes(page.kind ?? "") ? [{
         "@type": "WebApplication",
+        "@id": `${pageUrl}#application`,
         name: page.title,
         url: pageUrl,
         applicationCategory: "BusinessApplication",
         operatingSystem: "Any device with a modern web browser",
         browserRequirements: "Requires JavaScript enabled",
         isAccessibleForFree: true,
+        author: { "@id": `${AUTHOR.url}#person` },
+        publisher: { "@id": `${absoluteUrl("/")}#organization` },
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       }] : []),
     ],
@@ -120,7 +126,7 @@ export default async function PublicInfoPage({ params }: PageProps) {
           <Link href="/auth/register" className="mt-5 inline-flex rounded-xl bg-[#7868ef] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#897cf4]">Create an account</Link>
         </section>}
 
-        <p className="mt-12 text-xs text-[#6f6c85]">Last updated: December 3, 2026</p>
+        <p className="mt-12 text-xs text-[#6f6c85]">Built by <a href={AUTHOR.url} className="underline underline-offset-4 hover:text-white">{AUTHOR.name}</a>.</p>
       </div>
     </article>
   );
