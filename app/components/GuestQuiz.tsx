@@ -32,7 +32,7 @@ function shuffledQuestions(): Question[] {
 }
 
 export default function GuestQuiz() {
-  const [questions, setQuestions] = useState<Question[]>(() => shuffledQuestions());
+  const [questions, setQuestions] = useState<Question[]>(QUESTIONS);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [submitted, setSubmitted] = useState(false);
   const score = useMemo(() => questions.reduce((total, item, index) => total + (answers[index] === item.answer ? 1 : 0), 0), [answers, questions]);

@@ -141,32 +141,32 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
           "Hour Bit is intended as a personal productivity and attendance-organising tool. It does not verify physical presence, connect to an employer's payroll system or replace official attendance policies. Check your workplace rules for overtime, rounding, paid breaks and holiday treatment.",
           "The tracker and saved attendance history are available after account registration and sign-in. For a quick calculation without an account, use the public leave-time calculator."
         ]
-      }
-    ],
-    {
-      heading: "An example workday",
-      paragraphs: [
-        "A simple example shows how break time changes the finish estimate. Suppose you clock in at 9:30 AM, take an excluded one-hour break from 1:30 PM to 2:30 PM, and have an 8.5-hour productive target. You complete four productive hours before the break and need another four and a half afterwards, giving an estimated 7:00 PM finish.",
-        "This timeline is illustrative, not a prescribed schedule. Your actual break time and target may be different. The estimate moves when the times or break records change, so record breaks as they happen or correct them in the date-wise area."
-      ],
-      table: {
-        caption: "Illustrative 8.5-hour productive workday",
-        headers: ["Stage", "Example time", "Productive time completed"],
-        rows: [
-          ["Clock in", "9:30 AM", "0 h"],
-          ["Start break", "1:30 PM", "4 h"],
-          ["Resume work", "2:30 PM", "4 h"],
-          ["Expected finish", "7:00 PM", "8.5 h"]
+      },
+      {
+        heading: "An example workday",
+        paragraphs: [
+          "A simple example shows how break time changes the finish estimate. Suppose you clock in at 9:30 AM, take an excluded one-hour break from 1:30 PM to 2:30 PM, and have an 8.5-hour productive target. You complete four productive hours before the break and need another four and a half afterwards, giving an estimated 7:00 PM finish.",
+          "This timeline is illustrative, not a prescribed schedule. Your actual break time and target may be different. The estimate moves when the times or break records change, so record breaks as they happen or correct them in the date-wise area."
+        ],
+        table: {
+          caption: "Illustrative 8.5-hour productive workday",
+          headers: ["Stage", "Example time", "Productive time completed"],
+          rows: [
+            ["Clock in", "9:30 AM", "0 h"],
+            ["Start break", "1:30 PM", "4 h"],
+            ["Resume work", "2:30 PM", "4 h"],
+            ["Expected finish", "7:00 PM", "8.5 h"]
+          ]
+        }
+      },
+      {
+        heading: "Keep work records useful",
+        paragraphs: [
+          "A daily estimate is most useful when the underlying record is complete. Check that the correct date is selected, that the clock-in time is right and that every excluded break is represented. If you return to a past date to correct a missed break or an incorrect start time, review the resulting total before relying on the analytics view.",
+          "Targets can differ from one workday to another. A default target gives you a starting point, while a per-day override is useful for a shorter day, a different shift or a planned schedule change. Hour Bit organises the information you enter; it does not validate it against an employer's attendance or payroll system."
         ]
-      }
-    },
-    {
-      heading: "Keep work records useful",
-      paragraphs: [
-        "A daily estimate is most useful when the underlying record is complete. Check that the correct date is selected, that the clock-in time is right and that every excluded break is represented. If you return to a past date to correct a missed break or an incorrect start time, review the resulting total before relying on the analytics view.",
-        "Targets can differ from one workday to another. A default target gives you a starting point, while a per-day override is useful for a shorter day, a different shift or a planned schedule change. Hour Bit organises the information you enter; it does not validate it against an employer's attendance or payroll system."
-      ]
-    },
+      },
+    ],
     faqs: [
       { question: "Can I use my own daily work-hours target?", answer: "Yes. You can set a default work-hours target and use a per-day target override when a date has different requirements." },
       { question: "Can I correct a previous workday?", answer: "Yes. The date-wise feature lets you add or update earlier attendance records, including entry time, breaks and exit time." },
@@ -183,7 +183,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
     description: "Try a short sample brain quiz without signing in, then explore Hour Bit's categories, levels, hints, XP rewards and leaderboard.",
     eyebrow: "Knowledge and daily practice",
     heading: "Brain Quiz with Categories, Levels and XP",
-    intro: "The Hour Bit Brain Quiz lets you practise knowledge questions by category and level, review submitted answers and build XP progress in your account. A five-question sample is available on this page without signing in, but sample scores are not saved and do not award XP.",
+    intro: "The Hour Bit Brain Quiz lets you practise knowledge questions by category and level, review submitted answers and build XP progress in your account. A ten-question sample is available on this page without signing in, but sample scores are not saved and do not award XP.",
     kind: "quiz",
     sections: [
       {
@@ -200,47 +200,47 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
           "The sample quiz above is independent of your account and does not award XP or save a result. Create an account to use the full quiz levels, saved attempts and leaderboard."
         ],
         bullets: ["Category and subcategory navigation", "Progressive level-based quizzes", "Hints with XP deductions", "Attempt history and answer review", "Leaderboard and total XP"]
-      }
-    ],
-    {
-      heading: "Try the public sample before signing in",
-      paragraphs: [
-        "The sample quiz is a short way to see the question-and-answer interaction. Select one option for each question, submit the set and review the explanations shown with the results. You can restart the sample and try it again, but the sample runs only in your browser.",
-        "The public sample is intentionally separate from the signed-in quiz system. It does not create an attempt record, change your XP balance or place a result on the leaderboard. Treat it as a practice activity rather than an official account score."
-      ],
-      steps: [
-        "Read each question and its available answer choices.",
-        "Choose one answer for every question.",
-        "Submit the completed sample to see the score and explanations.",
-        "Restart the sample to practise again, or sign in to use the full quiz area."
-      ]
-    },
-    {
-      heading: "What the signed-in quiz adds",
-      paragraphs: [
-        "The full quiz area organises its question sets into categories, subcategories and progressive levels. It also keeps account-based attempt information so you can review submitted answers and see how your quiz activity affects your XP total. A hint can help when you are unsure, but hints have an XP cost under the current quiz rules.",
-        "The amount of XP awarded depends on the outcome and the configured rules for the level. Because the award can be affected by hints and exhausted attempts, it is better to read the result shown by the application than assume every correct answer has a fixed reward."
-      ],
-      table: {
-        caption: "Difference between the public sample and the signed-in quiz",
-        headers: ["Feature", "Public sample", "Signed-in quiz"],
-        rows: [
-          ["Question practice", "Five sample questions", "Category and level question sets"],
-          ["Answer review", "Explanations after submission", "Attempt and answer review"],
-          ["XP and levels", "No XP or level progress", "XP and progressive levels"],
-          ["Saved history", "Not saved", "Account-based attempts"]
+      },
+      {
+        heading: "Try the public sample before signing in",
+        paragraphs: [
+          "The sample quiz is a short way to see the question-and-answer interaction. Select one option for each question, submit the set and review the explanations shown with the results. You can restart the sample and try it again, but the sample runs only in your browser.",
+          "The public sample is intentionally separate from the signed-in quiz system. It does not create an attempt record, change your XP balance or place a result on the leaderboard. Treat it as a practice activity rather than an official account score."
+        ],
+        steps: [
+          "Read each question and its available answer choices.",
+          "Choose one answer for every question.",
+          "Submit the completed sample to see the score and explanations.",
+          "Restart the sample to practise again, or sign in to use the full quiz area."
         ]
-      }
-    },
-    {
-      heading: "Use results as a guide for what to practise",
-      paragraphs: [
-        "A quiz result tells you how you performed on one set of questions. It does not measure every part of a subject or replace deeper study. Review incorrect answers, note the topic that needs attention and return to the relevant category when you practise again.",
-        "For a fair comparison, use similar categories and levels rather than comparing unrelated question sets. Your saved account history is more useful as a record of practice over time than as a single final judgement about what you know."
-      ]
-    },
+      },
+      {
+        heading: "What the signed-in quiz adds",
+        paragraphs: [
+          "The full quiz area organises its question sets into categories, subcategories and progressive levels. It also keeps account-based attempt information so you can review submitted answers and see how your quiz activity affects your XP total. A hint can help when you are unsure, but hints have an XP cost under the current quiz rules.",
+          "The amount of XP awarded depends on the outcome and the configured rules for the level. Because the award can be affected by hints and exhausted attempts, it is better to read the result shown by the application than assume every correct answer has a fixed reward."
+        ],
+        table: {
+          caption: "Difference between the public sample and the signed-in quiz",
+          headers: ["Feature", "Public sample", "Signed-in quiz"],
+          rows: [
+            ["Question practice", "Ten sample questions", "Category and level question sets"],
+            ["Answer review", "Explanations after submission", "Attempt and answer review"],
+            ["XP and levels", "No XP or level progress", "XP and progressive levels"],
+            ["Saved history", "Not saved", "Account-based attempts"]
+          ]
+        }
+      },
+      {
+        heading: "Use results as a guide for what to practise",
+        paragraphs: [
+          "A quiz result tells you how you performed on one set of questions. It does not measure every part of a subject or replace deeper study. Review incorrect answers, note the topic that needs attention and return to the relevant category when you practise again.",
+          "For a fair comparison, use similar categories and levels rather than comparing unrelated question sets. Your saved account history is more useful as a record of practice over time than as a single final judgement about what you know."
+        ]
+      },
+    ],
     faqs: [
-      { question: "Does the public sample quiz award XP?", answer: "No. The five-question sample runs in your browser and does not save results or add XP to your account." },
+      { question: "Does the public sample quiz award XP?", answer: "No. The ten-question sample runs in your browser and does not save results or add XP to your account." },
       { question: "How does XP work in the full Brain Quiz?", answer: "XP is recorded for signed-in quiz activity. The amount depends on the level result and can be affected by hints or exhausted attempts." },
       { question: "Do hints affect my XP?", answer: "Yes. The current quiz rules deduct XP for hints, and the application calculates the final award." },
       { question: "Can I review my quiz answers?", answer: "Yes. The signed-in quiz records attempts and provides an answer review after a level is completed." },
@@ -272,44 +272,44 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
           "The guest test on this page stays in your browser and does not create a typing-history record. Create an account to use the full dashboard test and keep your results over time."
         ],
         bullets: ["Choose a one-, three- or five-minute exercise", "View WPM and accuracy as you type", "See the final result when the timer ends", "Use the account dashboard to save history"]
-      }
-    ],
-    {
-      heading: "How the WPM calculation works",
-      paragraphs: [
-        "This test uses the common five-character word convention. It counts correctly typed characters, divides that count by five and then divides by the elapsed time in minutes. For example, 250 correct characters in one minute equals 50 WPM. This makes scores easier to compare than counting spaces or visible words in a passage of different lengths.",
-        "Accuracy is a separate measure: it compares the characters entered with the characters at the same positions in the displayed passage. A high WPM score with lower accuracy may mean you are typing quickly but making more mistakes. Check both numbers when judging a practice session."
-      ],
-      table: {
-        caption: "Worked examples using five correct characters per standard word",
-        headers: ["Correct characters", "Elapsed time", "Calculated WPM"],
-        rows: [
-          ["250", "1 minute", "50 WPM"],
-          ["300", "2 minutes", "30 WPM"],
-          ["500", "5 minutes", "20 WPM"]
+      },
+      {
+        heading: "How the WPM calculation works",
+        paragraphs: [
+          "This test uses the common five-character word convention. It counts correctly typed characters, divides that count by five and then divides by the elapsed time in minutes. For example, 250 correct characters in one minute equals 50 WPM. This makes scores easier to compare than counting spaces or visible words in a passage of different lengths.",
+          "Accuracy is a separate measure: it compares the characters entered with the characters at the same positions in the displayed passage. A high WPM score with lower accuracy may mean you are typing quickly but making more mistakes. Check both numbers when judging a practice session."
+        ],
+        table: {
+          caption: "Worked examples using five correct characters per standard word",
+          headers: ["Correct characters", "Elapsed time", "Calculated WPM"],
+          rows: [
+            ["250", "1 minute", "50 WPM"],
+            ["300", "2 minutes", "30 WPM"],
+            ["500", "5 minutes", "20 WPM"]
+          ]
+        }
+      },
+      {
+        heading: "Build a consistent typing routine",
+        paragraphs: [
+          "Choose a test duration that fits the practice you want to do. A one-minute round is a quick check, while three- and five-minute rounds give you a longer sample. Use the same duration and similar conditions when comparing scores, and avoid judging progress from a single unusually good or difficult passage.",
+          "Start by aiming for accurate keystrokes and a comfortable pace. Keep your hands relaxed, look at the text rather than the keyboard when you are ready to do so, and take a break if your hands feel uncomfortable. Short, regular practice sessions can make it easier to notice changes than occasional long sessions."
+        ],
+        steps: [
+          "Choose the one-, three- or five-minute test duration.",
+          "Read the displayed passage before you begin typing.",
+          "Type the passage as accurately as you can; the timer starts with your first input.",
+          "Review WPM, accuracy and errors together when the test finishes."
         ]
-      }
-    },
-    {
-      heading: "Build a consistent typing routine",
-      paragraphs: [
-        "Choose a test duration that fits the practice you want to do. A one-minute round is a quick check, while three- and five-minute rounds give you a longer sample. Use the same duration and similar conditions when comparing scores, and avoid judging progress from a single unusually good or difficult passage.",
-        "Start by aiming for accurate keystrokes and a comfortable pace. Keep your hands relaxed, look at the text rather than the keyboard when you are ready to do so, and take a break if your hands feel uncomfortable. Short, regular practice sessions can make it easier to notice changes than occasional long sessions."
-      ],
-      steps: [
-        "Choose the one-, three- or five-minute test duration.",
-        "Read the displayed passage before you begin typing.",
-        "Type the passage as accurately as you can; the timer starts with your first input.",
-        "Review WPM, accuracy and errors together when the test finishes."
-      ]
-    },
-    {
-      heading: "Guest results and saved history",
-      paragraphs: [
-        "The guest test is designed for a quick try-out. Its typed text and result stay in the current browser session and are not saved to an Hour Bit account. The signed-in dashboard stores completed test summaries, including duration, mode, WPM, accuracy, errors and characters typed, so you can review earlier practice.",
-        "A saved history helps you compare sessions, but the test conditions still matter. Changes in passage difficulty, punctuation, keyboard layout or interruptions can affect a result. Use the figures as a personal progress guide rather than as a formal typing certification."
-      ]
-    },
+      },
+      {
+        heading: "Guest results and saved history",
+        paragraphs: [
+          "The guest test is designed for a quick try-out. Its typed text and result stay in the current browser session and are not saved to an Hour Bit account. The signed-in dashboard stores completed test summaries, including duration, mode, WPM, accuracy, errors and characters typed, so you can review earlier practice.",
+          "A saved history helps you compare sessions, but the test conditions still matter. Changes in passage difficulty, punctuation, keyboard layout or interruptions can affect a result. Use the figures as a personal progress guide rather than as a formal typing certification."
+        ]
+      },
+    ],
     faqs: [
       { question: "What does WPM mean?", answer: "WPM means words per minute. Hour Bit treats five correctly typed characters as one standard word, then divides by elapsed minutes." },
       { question: "How is typing accuracy calculated?", answer: "Accuracy compares the characters you typed with the characters at the matching positions in the displayed passage." },
@@ -349,37 +349,37 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         paragraphs: [
           "Expense data is attached to your Hour Bit account and is intended for your own workspace. Sign in to access the tracker and its transaction history. Do not enter card numbers, bank passwords, one-time codes or other payment credentials into the note field."
         ]
-      }
-    ],
-    {
-      heading: "Example transaction records",
-      paragraphs: [
-        "A transaction record is more useful when it includes the date, amount and enough context to recognise it later. The examples below are illustrative only; they are not real user transactions or a claim about a recommended budget. Add a category or note when that information helps you understand the entry.",
-        "The available summaries reflect the records you enter. If you miss a cash purchase or enter an incorrect amount, the totals will not represent all of your spending. Review the history and correct entries where the dashboard allows it before using a summary to make a decision."
-      ],
-      table: {
-        caption: "Illustrative entries showing how a personal transaction log can be organised",
-        headers: ["Entry type", "Example", "Why record it"],
-        rows: [
-          ["Money added", "₹2,000 added to wallet", "Record money placed into the wallet"],
-          ["Cash expense", "₹150 lunch purchase", "Record a cash payment and its category"],
-          ["Online expense", "₹499 online purchase", "Record the payment method and purchase note"]
+      },
+      {
+        heading: "Example transaction records",
+        paragraphs: [
+          "A transaction record is more useful when it includes the date, amount and enough context to recognise it later. The examples below are illustrative only; they are not real user transactions or a claim about a recommended budget. Add a category or note when that information helps you understand the entry.",
+          "The available summaries reflect the records you enter. If you miss a cash purchase or enter an incorrect amount, the totals will not represent all of your spending. Review the history and correct entries where the dashboard allows it before using a summary to make a decision."
+        ],
+        table: {
+          caption: "Illustrative entries showing how a personal transaction log can be organised",
+          headers: ["Entry type", "Example", "Why record it"],
+          rows: [
+            ["Money added", "₹2,000 added to wallet", "Record money placed into the wallet"],
+            ["Cash expense", "₹150 lunch purchase", "Record a cash payment and its category"],
+            ["Online expense", "₹499 online purchase", "Record the payment method and purchase note"]
+          ]
+        }
+      },
+      {
+        heading: "A simple transaction-recording routine",
+        paragraphs: [
+          "Logging a transaction soon after it happens can reduce forgotten details. Use the date that applies to the purchase, choose the payment method that matches how you paid and add a short note when the item name or category might be unclear later. Keep the note factual and avoid writing down card numbers, bank credentials or one-time codes.",
+          "At the end of a week or month, review the recorded transactions and category summaries. Look for patterns in the records you actually entered, not assumptions about spending that is missing from the app. Hour Bit is a personal record-keeping tool and does not independently reconcile your entries with a bank or payment provider."
+        ],
+        steps: [
+          "Open the expense tracker after signing in.",
+          "Choose whether you are adding money or recording an expense.",
+          "Enter the amount, date and payment method.",
+          "Add a category or note when useful, then review the saved transaction in your history."
         ]
-      }
-    },
-    {
-      heading: "A simple transaction-recording routine",
-      paragraphs: [
-        "Logging a transaction soon after it happens can reduce forgotten details. Use the date that applies to the purchase, choose the payment method that matches how you paid and add a short note when the item name or category might be unclear later. Keep the note factual and avoid writing down card numbers, bank credentials or one-time codes.",
-        "At the end of a week or month, review the recorded transactions and category summaries. Look for patterns in the records you actually entered, not assumptions about spending that is missing from the app. Hour Bit is a personal record-keeping tool and does not independently reconcile your entries with a bank or payment provider."
-      ],
-      steps: [
-        "Open the expense tracker after signing in.",
-        "Choose whether you are adding money or recording an expense.",
-        "Enter the amount, date and payment method.",
-        "Add a category or note when useful, then review the saved transaction in your history."
-      ]
-    },
+      },
+    ],
     faqs: [
       { question: "Does Hour Bit connect to my bank?", answer: "No. The expense tracker stores transactions that you enter; it does not connect to or verify activity with a bank." },
       { question: "Can I record cash and online transactions?", answer: "Yes. The transaction form supports cash and online payment methods." },
@@ -419,39 +419,39 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         paragraphs: [
           "A few lines at the end of the day can help you remember decisions, capture ideas or reflect on what went well. You do not need to write a long entry every time. Use the date and headings to make later search more effective. After a work session is recorded with both a start and an end time, Hour Bit can show a prompt to visit the diary when no entry exists for that date."
         ]
-      }
-    ],
-    {
-      heading: "What a diary entry can include",
-      paragraphs: [
-        "A dated entry connects your writing with the day it belongs to. Hour Bit stores the entry date and text, with optional presentation and organisation details such as a heading, text colour and mood. Date navigation helps you move between entries, while search helps locate earlier writing when you remember a word or phrase.",
-        "Use headings that describe the subject rather than trying to summarise the whole day. A short note about a decision, an idea or something you want to remember can be useful later. If an entry matters for work, legal or personal records, keep a separate backup instead of relying on an online diary as the only copy."
-      ],
-      table: {
-        caption: "Information supported by the diary entry interface",
-        headers: ["Entry detail", "How it helps"],
-        rows: [
-          ["Date and text", "Connects the writing with a particular day"],
-          ["Optional heading", "Makes an entry easier to recognise"],
-          ["Mood label", "Adds a personal reflection tag"],
-          ["Text colour", "Provides a display preference"],
-          ["Search and date navigation", "Helps return to previous writing"]
+      },
+      {
+        heading: "What a diary entry can include",
+        paragraphs: [
+          "A dated entry connects your writing with the day it belongs to. Hour Bit stores the entry date and text, with optional presentation and organisation details such as a heading, text colour and mood. Date navigation helps you move between entries, while search helps locate earlier writing when you remember a word or phrase.",
+          "Use headings that describe the subject rather than trying to summarise the whole day. A short note about a decision, an idea or something you want to remember can be useful later. If an entry matters for work, legal or personal records, keep a separate backup instead of relying on an online diary as the only copy."
+        ],
+        table: {
+          caption: "Information supported by the diary entry interface",
+          headers: ["Entry detail", "How it helps"],
+          rows: [
+            ["Date and text", "Connects the writing with a particular day"],
+            ["Optional heading", "Makes an entry easier to recognise"],
+            ["Mood label", "Adds a personal reflection tag"],
+            ["Text colour", "Provides a display preference"],
+            ["Search and date navigation", "Helps return to previous writing"]
+          ]
+        }
+      },
+      {
+        heading: "A simple way to keep a journal",
+        paragraphs: [
+          "A small routine can make journaling easier to maintain. You might write a few lines after work, note one important event or capture a task that should not be forgotten. You do not need to write a long entry each day; the purpose is to create a personal record that is understandable when you revisit it.",
+          "When a work session has both a start and an end time and no diary entry exists for that date, Hour Bit can show an after-work prompt to visit the diary. The prompt is a reminder in the workflow, not a scheduled notification sent outside the application. Keep entries focused on information you are comfortable storing in an online account."
+        ],
+        steps: [
+          "Open the diary while signed in and select the date for the entry.",
+          "Write the entry text and add a heading or mood label if useful.",
+          "Save the entry, then use search or date navigation to return to it later.",
+          "Use the diary export action when you need a copy of your saved writing."
         ]
-      }
-    },
-    {
-      heading: "A simple way to keep a journal",
-      paragraphs: [
-        "A small routine can make journaling easier to maintain. You might write a few lines after work, note one important event or capture a task that should not be forgotten. You do not need to write a long entry each day; the purpose is to create a personal record that is understandable when you revisit it.",
-        "When a work session has both a start and an end time and no diary entry exists for that date, Hour Bit can show an after-work prompt to visit the diary. The prompt is a reminder in the workflow, not a scheduled notification sent outside the application. Keep entries focused on information you are comfortable storing in an online account."
-      ],
-      steps: [
-        "Open the diary while signed in and select the date for the entry.",
-        "Write the entry text and add a heading or mood label if useful.",
-        "Save the entry, then use search or date navigation to return to it later.",
-        "Use the diary export action when you need a copy of your saved writing."
-      ]
-    },
+      },
+    ],
     faqs: [
       { question: "Can other users see my diary entries?", answer: "Diary entries are stored against your account and the diary API requires authentication. Keep your sign-in credentials private, especially on shared devices." },
       { question: "Can I search old entries?", answer: "Yes. The diary includes search and date-based navigation for your saved entries." },
@@ -491,28 +491,28 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         paragraphs: [
           "The task list sits alongside the work-hours tracker, diary, typing practice, quiz and expense tools. You can keep the day's priority actions near your attendance record without switching to another planning service. Task data is associated with your signed-in account."
         ]
-      }
+      },
+      {
+        heading: "Build a short plan for the day",
+        paragraphs: [
+          "Start by writing down the next action rather than a vague project name. For example, 'send the project status update' is easier to act on than 'project'. A short description makes it clearer what completion means and helps you decide what to work on next.",
+          "The daily limit of 20 tasks encourages a focused list. It is not intended to replace a large project-management backlog. Keep broader plans in the tool you use for project planning, then move a small number of practical next actions into the daily list."
+        ],
+        steps: [
+          "Open the To-Do List in your signed-in Hour Bit dashboard.",
+          "Choose today's view or tomorrow's view.",
+          "Add a short task description, then edit or remove it if the plan changes.",
+          "Mark a task complete when it is finished and review recent history when planning again."
+        ]
+      },
+      {
+        heading: "Use tomorrow's list to prepare",
+        paragraphs: [
+          "The tomorrow view lets you capture a next-day priority before you finish the current day. This can reduce the need to reconstruct your plan the following morning. Keep the list realistic: add the tasks you are likely to act on, not every possible idea or long-term project.",
+          "The history view provides a way to look back at recent daily lists and completion totals. Use it as a lightweight reflection tool. It does not create a shared team board, assign tasks to colleagues or synchronise with an external calendar, so it is best suited to personal planning."
+        ]
+      },
     ],
-    {
-      heading: "Build a short plan for the day",
-      paragraphs: [
-        "Start by writing down the next action rather than a vague project name. For example, 'send the project status update' is easier to act on than 'project'. A short description makes it clearer what completion means and helps you decide what to work on next.",
-        "The daily limit of 20 tasks encourages a focused list. It is not intended to replace a large project-management backlog. Keep broader plans in the tool you use for project planning, then move a small number of practical next actions into the daily list."
-      ],
-      steps: [
-        "Open the To-Do List in your signed-in Hour Bit dashboard.",
-        "Choose today's view or tomorrow's view.",
-        "Add a short task description, then edit or remove it if the plan changes.",
-        "Mark a task complete when it is finished and review recent history when planning again."
-      ]
-    },
-    {
-      heading: "Use tomorrow's list to prepare",
-      paragraphs: [
-        "The tomorrow view lets you capture a next-day priority before you finish the current day. This can reduce the need to reconstruct your plan the following morning. Keep the list realistic: add the tasks you are likely to act on, not every possible idea or long-term project.",
-        "The history view provides a way to look back at recent daily lists and completion totals. Use it as a lightweight reflection tool. It does not create a shared team board, assign tasks to colleagues or synchronise with an external calendar, so it is best suited to personal planning."
-      ]
-    },
     faqs: [
       { question: "Can I plan tomorrow's tasks?", answer: "Yes. The task area includes a tomorrow view so you can add items for the next day." },
       { question: "How many tasks can I add per day?", answer: "The current interface sets a limit of 20 tasks for a day." },
