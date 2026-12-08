@@ -22,6 +22,7 @@ export function pageMetadata({
   path: string;
 }): Metadata {
   const url = absoluteUrl(path);
+  const socialImage = `${path === "/" ? "" : path}/opengraph-image`;
   return {
     title,
     description,
@@ -33,14 +34,14 @@ export function pageMetadata({
       title: `${title} | ${SITE_NAME}`,
       description,
       locale: "en_US",
-      images: ["/opengraph-image"],
+      images: [{ url: socialImage, width: 1200, height: 630, alt: `${title} | ${SITE_NAME}` }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${title} | ${SITE_NAME}`,
       description,
       creator: "@Nitrajsinh_S",
-      images: ["/opengraph-image"],
+      images: [socialImage],
     },
   };
 }
