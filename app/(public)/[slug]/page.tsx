@@ -71,6 +71,14 @@ export default async function PublicInfoPage({ params }: PageProps) {
         publisher: { "@id": `${absoluteUrl("/")}#organization` },
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       }] : []),
+      ...(page.faqs?.length ? [{
+        "@type": "FAQPage",
+        mainEntity: page.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        })),
+      }] : []),
     ],
   };
 
@@ -97,9 +105,35 @@ export default async function PublicInfoPage({ params }: PageProps) {
           {page.sections.map((section) => (
             <section key={section.heading} className="border-t border-[#242337] pt-8">
               <h2 className="text-2xl font-semibold tracking-tight text-white">{section.heading}</h2>
-              <div className="mt-4 space-y-4 text-[15px] leading-8 text-[#aaa8c0]">
-                {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              </div>
+              {section.paragraphs.length > 0 && (
+                <div className="mt-4 space-y-4 text-[15px] leading-8 text-[#aaa8c0]">
+                  {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+              )}
+              {section.steps && section.steps.length > 0 && (
+                <ol className="mt-5 list-decimal space-y-2 pl-6 text-[15px] leading-8 text-[#aaa8c0]">
+                  {section.steps.map((step, index) => <li key={step}>{step}</li>)}
+                </ol>
+              )}
+              {section.table && (
+                <div className="mt-5 overflow-x-auto rounded-xl border border-[#29283c]">
+                  <table className="w-full min-w-[34rem] text-left text-sm">
+                    <caption className="px-4 py-3 text-left text-xs text-[#8e8ba7]">{section.table.caption}</caption>
+                    <thead className="bg-[#111118] text-[#e8e8f0]">
+                      <tr>{section.table.headers.map((header) => <th key={header} scope="col" className="px-4 py-3 font-semibold">{header}</th>)}</tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#242337] text-[#c7c3dc]">
+                      {section.table.rows.map((row, rowIndex) => (
+                        <tr key={rowIndex}>
+                          {row.map((cell, cellIndex) => cellIndex === 0
+                            ? <th key={cellIndex} scope="row" className="px-4 py-3 font-medium text-white">{cell}</th>
+                            : <td key={cellIndex} className="px-4 py-3">{cell}</td>)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
               {section.bullets && <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {section.bullets.map((item) => <li key={item} className="flex gap-3 rounded-xl border border-[#29283c] bg-[#111118] p-4 text-sm text-[#d4d0e8]"><span aria-hidden="true" className="text-[#22d3a0]">✓</span><span>{item}</span></li>)}
               </ul>}

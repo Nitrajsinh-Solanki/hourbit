@@ -1,7 +1,15 @@
+export interface PageTable {
+  caption: string;
+  headers: string[];
+  rows: string[][];
+}
+
 export interface PageSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  steps?: string[];
+  table?: PageTable;
 }
 
 export interface PublicPage {
@@ -21,12 +29,12 @@ export interface PublicPage {
 export const PUBLIC_PAGES: Record<string, PublicPage> = {
   "leave-time-calculator": {
     slug: "leave-time-calculator",
-    updated: "2026-12-04",
+    updated: "2026-12-08",
     title: "Work Hours & Leave Time Calculator",
     description: "Calculate your workday finish time from your start time, break duration and productive-hours target. Free calculator, no account needed.",
     eyebrow: "Free online calculator",
     heading: "Work Hours & Leave Time Calculator",
-    intro: "Find your expected office out-time in seconds. Enter when you start work, add your total break time and set the productive hours you need to complete. The calculation runs in your browser and does not require an account.",
+    intro: "To find your leave time, add your productive-hours target and your total excluded break time to your clock-in time. For example, a 9:30 AM start with 8.5 productive hours and a 60-minute break gives a 7:00 PM finish. Try your own times below: this calculator runs in your browser and needs no account.",
     kind: "calculator",
     sections: [
       {
@@ -47,6 +55,44 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         ]
       },
       {
+        heading: "Leave time for common shifts",
+        paragraphs: [
+          "The table assumes one continuous workday and a 60-minute break that is excluded from productive time. For a 30-minute excluded break, subtract 30 minutes from each result; for a 45-minute break, subtract 15 minutes. The calculation is based on time arithmetic, not an employer's attendance or payroll rules."
+        ],
+        table: {
+          caption: "Illustrative finish times with a 60-minute break excluded from the productive-hours target",
+          headers: ["Clock-in", "8 h productive", "8.5 h productive", "9 h productive"],
+          rows: [
+            ["8:00 AM", "5:00 PM", "5:30 PM", "6:00 PM"],
+            ["8:30 AM", "5:30 PM", "6:00 PM", "6:30 PM"],
+            ["9:00 AM", "6:00 PM", "6:30 PM", "7:00 PM"],
+            ["9:30 AM", "6:30 PM", "7:00 PM", "7:30 PM"],
+            ["10:00 AM", "7:00 PM", "7:30 PM", "8:00 PM"],
+            ["10:30 AM", "7:30 PM", "8:00 PM", "8:30 PM"]
+          ]
+        }
+      },
+      {
+        heading: "Productive hours versus time at the office",
+        paragraphs: [
+          "Productive hours are the time counted toward your work target. Gross time at the office includes both productive work and any breaks taken during the shift. A 9:30 AM start and a 7:00 PM finish is 9.5 hours at the workplace. When a 60-minute break is excluded, the productive portion is 8.5 hours.",
+          "Break rules differ between workplaces. Some employers count short breaks as paid working time, while others exclude lunch or other breaks. Enter only the minutes your own policy excludes from the productive-hours target. When a shift crosses midnight, the calculator keeps the clock time and identifies that the result falls on the next day."
+        ]
+      },
+      {
+        heading: "How to use the calculator",
+        paragraphs: [
+          "The estimate is only as accurate as the times and break duration you enter. Add together separate excluded breaks before entering the total. For example, a 30-minute lunch and two 10-minute breaks add up to 50 minutes. If the employer counts one of those breaks as working time, leave those minutes out of the total.",
+          "You can use the same formula for part-time shifts, longer targets and overnight schedules. A target of 7.5 hours is entered as 7.5, while 8 hours and 30 minutes is entered as 8.5. The result is an estimate for planning your day; use the official timekeeping system and workplace policy for payroll or attendance decisions."
+        ],
+        steps: [
+          "Enter the time you started work.",
+          "Enter the total minutes of breaks that do not count toward productive time.",
+          "Enter the productive-hours target for the day, such as 8 or 8.5.",
+          "Read the estimated finish time and check whether it falls on the next day."
+        ]
+      },
+      {
         heading: "Use Hour Bit to track the whole day",
         paragraphs: [
           "A one-time calculation is useful when you only need an answer for today. Hour Bit's account-based work-hours tracker is designed for people who want to record clock-in and break activity, see productive time update during the day, and keep attendance history.",
@@ -55,10 +101,12 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
       }
     ],
     faqs: [
-      { question: "Does this leave-time calculator need a sign-up?", answer: "No. The calculator works in this page without registration and calculates the result in your browser." },
-      { question: "Are breaks included in productive hours?", answer: "No. Break minutes are added on top of your target productive hours, so enter only the time that should be excluded from work." },
-      { question: "Can it calculate an overnight shift?", answer: "Yes. If the finish time passes midnight, the result indicates the next day. Longer values are also shown with the number of days after the start." },
-      { question: "What if my company counts lunch as working time?", answer: "Enter zero for any break that your employer counts as productive or paid time. The result depends entirely on the values you enter." }
+      { question: "What time can I leave if I start at 9:30 AM and need 8.5 hours?", answer: "You can leave at 7:00 PM when a 60-minute break is excluded from your 8.5 productive hours, or at 6:30 PM with a 30-minute excluded break." },
+      { question: "How do I calculate office out-time?", answer: "Add your productive-hours target and excluded break time to your clock-in time. For example, 9:00 AM + 8 productive hours + 60 minutes of breaks = 6:00 PM." },
+      { question: "Do breaks count toward my productive hours?", answer: "Not in this calculator: excluded break minutes are added on top of the productive-hours target. Enter only the breaks your workplace does not count as work." },
+      { question: "How do I calculate a 9-hour workday?", answer: "Add 9 productive hours and your excluded break time to your start time. A 9:00 AM start with a 60-minute break ends at 7:00 PM." },
+      { question: "Can I use the calculator without creating an account?", answer: "Yes. The calculator runs in your browser without registration. An account is only needed to save work logs and use the dashboard." },
+      { question: "Can I calculate an overnight shift?", answer: "Yes. When the total duration crosses midnight, the calculator shows the finish time and labels it as the next day or a later day." }
     ],
     related: ["work-hours-tracker", "todo-list", "about"]
   },
