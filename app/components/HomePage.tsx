@@ -143,7 +143,7 @@ const STEPS: Step[] = [
   },
 ];
 
-const FAQS: FAQ[] = [
+export const HOME_FAQS: FAQ[] = [
   {
     q: "Is Hour Bit completely free?",
     a: "Hour Bit is currently free to use. The registration form does not ask for payment details. The account-based tools are available after you create an account, and the leave-time calculator can be used without signing in.",
@@ -989,7 +989,7 @@ export default function HomePage() {
           </p>
 
           <div className="flex flex-col gap-4">
-            {FAQS.map((faq, i) => (
+            {HOME_FAQS.map((faq, i) => (
               <div
                 key={i}
                 className="p-6 rounded-2xl bg-[#111118] border border-[#1e1e2e]"

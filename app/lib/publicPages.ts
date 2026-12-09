@@ -217,8 +217,8 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
       {
         heading: "What the signed-in quiz adds",
         paragraphs: [
-          "The full quiz area organises its question sets into categories, subcategories and progressive levels. It also keeps account-based attempt information so you can review submitted answers and see how your quiz activity affects your XP total. A hint can help when you are unsure, but hints have an XP cost under the current quiz rules.",
-          "The amount of XP awarded depends on the outcome and the configured rules for the level. Because the award can be affected by hints and exhausted attempts, it is better to read the result shown by the application than assume every correct answer has a fixed reward."
+          "The full quiz area keeps account-based attempt information, so you can revisit submitted answers and compare results from different sessions. The level result screen brings the score and review together after you finish a set of questions.",
+          "Use the category and level history to choose what to practise next. This makes the saved quiz record useful as a learning log rather than just a running XP total."
         ],
         table: {
           caption: "Difference between the public sample and the signed-in quiz",
@@ -261,7 +261,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
       {
         heading: "Understand words per minute",
         paragraphs: [
-          "Words per minute (WPM) is a common way to express typing speed. This exercise uses the conventional five-character word: correctly typed characters are divided by five and then by elapsed minutes. Accuracy compares the characters you typed with the displayed passage.",
+          "Words per minute (WPM) is a common measure of typing pace. Accuracy is a separate measure of how closely your entered text matches the displayed passage. Looking at both numbers gives a more useful picture than speed alone.",
           "A single result is only a snapshot. Typing speed can change with text difficulty, punctuation, familiarity with the keyboard, interruptions and the duration of the test. Use the same test length when comparing sessions, and look at accuracy alongside WPM: a faster score with many missed characters may not represent more reliable typing."
         ]
       },
@@ -311,7 +311,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
       },
     ],
     faqs: [
-      { question: "What does WPM mean?", answer: "WPM means words per minute. Hour Bit treats five correctly typed characters as one standard word, then divides by elapsed minutes." },
+      { question: "What does WPM mean?", answer: "WPM means words per minute, a standard way to compare typing pace across tests. Hour Bit uses the same scoring convention for each guest-test duration." },
       { question: "How is typing accuracy calculated?", answer: "Accuracy compares the characters you typed with the characters at the matching positions in the displayed passage." },
       { question: "Does the guest typing test save my result?", answer: "No. The guest exercise runs in your browser and does not save the typed text or score to your account." },
       { question: "Which test durations are available?", answer: "The guest test offers one-, three- and five-minute modes." },
@@ -475,7 +475,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         heading: "Keep today's tasks visible",
         paragraphs: [
           "A daily task list turns a broad plan into a few clear actions. Hour Bit lets you add task descriptions, mark tasks complete and make changes as the day moves forward. The current task limit is 20 items per day, helping keep the view focused rather than becoming an unlimited backlog.",
-          "Use short, specific descriptions that make it obvious what the next action is. For example, replace a broad item such as 'project' with 'send the project status update'. Put time-sensitive or blocking tasks near the top, and break a large task into a first step that can be completed in one sitting."
+          "Decide which tasks are time-sensitive or blocking before working through the list. Put work that affects another person or a deadline where you can see it, then fit smaller tasks around those priorities."
         ],
         bullets: ["Add, edit and remove tasks", "Mark tasks as complete", "Plan tomorrow's tasks", "Review recent task history", "Track daily completion"]
       },
@@ -495,7 +495,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
       {
         heading: "Build a short plan for the day",
         paragraphs: [
-          "Start by writing down the next action rather than a vague project name. For example, 'send the project status update' is easier to act on than 'project'. A short description makes it clearer what completion means and helps you decide what to work on next.",
+          "Estimate how much time remains in your workday before adding tasks. Keep the list realistic, and split anything too large for one sitting into a smaller action that can be completed or reviewed today.",
           "The daily limit of 20 tasks encourages a focused list. It is not intended to replace a large project-management backlog. Keep broader plans in the tool you use for project planning, then move a small number of practical next actions into the daily list."
         ],
         steps: [
@@ -509,7 +509,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         heading: "Use tomorrow's list to prepare",
         paragraphs: [
           "The tomorrow view lets you capture a next-day priority before you finish the current day. This can reduce the need to reconstruct your plan the following morning. Keep the list realistic: add the tasks you are likely to act on, not every possible idea or long-term project.",
-          "The history view provides a way to look back at recent daily lists and completion totals. Use it as a lightweight reflection tool. It does not create a shared team board, assign tasks to colleagues or synchronise with an external calendar, so it is best suited to personal planning."
+          "Use tomorrow's list for work that will become actionable after today is finished, rather than automatically copying every unfinished item. Check deadlines and dependencies, and leave room for new requests that may arrive before the next workday."
         ]
       },
     ],
@@ -581,6 +581,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         heading: "How information is used and shared",
         paragraphs: [
           "Information is used to operate your account, save and display the tools you choose to use, calculate summaries, provide authentication and protect the service. The application is hosted on Vercel and stores application records in a MongoDB database. Account verification and security emails are sent through the configured email delivery service, currently using Gmail SMTP.",
+          "Hour Bit uses Vercel Web Analytics on public website routes to understand aggregate site usage. Vercel states that Web Analytics records anonymized page-view and event data and does not use cookies. Depending on the event, data points may include the event time, page URL and route, referrer, filtered query parameters, approximate geolocation, device type, operating system and browser information. Analytics is not mounted on signed-in dashboard or administration routes. See Vercel's current Web Analytics privacy information at https://vercel.com/docs/analytics/privacy-policy.",
           "These infrastructure and delivery providers may process information as needed to host the website, store data or deliver messages. Hour Bit does not publish your private diary, personal work records or expenses as public pages."
         ]
       },

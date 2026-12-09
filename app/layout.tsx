@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next";
 import { ReactNode } from "react";
 import { Manrope } from "next/font/google";
 import { Toaster } from "react-hot-toast";
-import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL, AUTHOR } from "@/app/lib/seo";
 import "./globals.css";
 
@@ -26,7 +25,13 @@ export const metadata: Metadata = {
   authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
   creator: AUTHOR.name,
   manifest: "/manifest.json",
-  icons: { apple: "/apple-touch-icon.png" },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml", sizes: "any" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -34,7 +39,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={manrope.variable}>
       <body className="min-h-screen flex flex-col bg-[#0a0a0f] text-[#e8e8f0]">
         {children}
-        <Analytics />
         <Toaster position="top-right" />
       </body>
     </html>

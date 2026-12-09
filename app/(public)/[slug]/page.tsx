@@ -112,7 +112,7 @@ export default async function PublicInfoPage({ params }: PageProps) {
               )}
               {section.steps && section.steps.length > 0 && (
                 <ol className="mt-5 list-decimal space-y-2 pl-6 text-[15px] leading-8 text-[#aaa8c0]">
-                  {section.steps.map((step, index) => <li key={step}>{step}</li>)}
+                  {section.steps.map((step) => <li key={step}>{step}</li>)}
                 </ol>
               )}
               {section.table && (

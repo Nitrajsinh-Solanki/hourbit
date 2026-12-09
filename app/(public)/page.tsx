@@ -1,6 +1,6 @@
 // app/(public)/page.tsx
 import type { Metadata } from "next";
-import HomePage from "@/app/components/HomePage";
+import HomePage, { HOME_FAQS } from "@/app/components/HomePage";
 import { AUTHOR, absoluteUrl } from "@/app/lib/seo";
 
 export const metadata: Metadata = {
@@ -62,6 +62,15 @@ const structuredData = {
       url: absoluteUrl("/"),
       publisher: { "@id": `${absoluteUrl("/")}#organization` },
       description: "A productivity workspace for work-hour tracking, tasks, quizzes, journaling, typing practice and expense tracking.",
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${absoluteUrl("/")}#faq`,
+      mainEntity: HOME_FAQS.map((faq) => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: { "@type": "Answer", text: faq.a },
+      })),
     },
     {
       "@type": "SoftwareApplication",
