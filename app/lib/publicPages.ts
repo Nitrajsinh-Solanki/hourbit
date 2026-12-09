@@ -468,21 +468,21 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
     description: "Discover Hour Bit's daily to-do list for organising today's and tomorrow's tasks, marking completion and reviewing task history.",
     eyebrow: "Tasks and daily planning",
     heading: "A Daily To-Do List for Your Workday",
-    intro: "A daily to-do list helps turn a broad plan into actions you can complete. Hour Bit lets signed-in users add, edit and remove tasks for today or tomorrow, mark tasks complete and review recent task history, with a limit of 20 tasks per day.",
+    intro: "A daily to-do list helps turn a broad plan into actions you can complete. Hour Bit lets signed-in users add, edit and remove tasks for today or tomorrow, mark tasks complete and adjust the day's plan, with a limit of 20 tasks per day.",
     kind: "feature",
     sections: [
       {
         heading: "Keep today's tasks visible",
         paragraphs: [
-          "A daily task list turns a broad plan into a few clear actions. Hour Bit lets you add task descriptions, mark tasks complete and make changes as the day moves forward. The current task limit is 20 items per day, helping keep the view focused rather than becoming an unlimited backlog.",
+          "A daily task list turns a broad plan into a few clear actions. Hour Bit lets you organise up to 20 items per day, mark work complete and adjust the plan as the day moves forward. The limit helps keep the view focused rather than becoming an unlimited backlog.",
           "Decide which tasks are time-sensitive or blocking before working through the list. Put work that affects another person or a deadline where you can see it, then fit smaller tasks around those priorities."
         ],
-        bullets: ["Add, edit and remove tasks", "Mark tasks as complete", "Plan tomorrow's tasks", "Review recent task history", "Track daily completion"]
+        bullets: ["Add, edit and remove tasks", "Mark tasks as complete", "Plan tomorrow's tasks", "See daily completion totals", "Track daily completion"]
       },
       {
         heading: "Plan today and tomorrow",
         paragraphs: [
-          "The To-Do List has views for today's tasks and tomorrow's tasks, so you can make a small plan before finishing the current day. The history view helps you look back at recent daily task lists and completion totals.",
+          "The To-Do List has separate views for today's tasks and tomorrow's tasks, so you can prepare the next day before you finish the current one. Choose the view that matches when each task needs attention.",
           "This is a lightweight personal planner. It is not a shared team project board and does not currently advertise collaboration, assignment or external calendar synchronisation."
         ]
       },
@@ -501,7 +501,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         steps: [
           "Open the To-Do List in your signed-in Hour Bit dashboard.",
           "Choose today's view or tomorrow's view.",
-          "Add a short task description, then edit or remove it if the plan changes.",
+          "Write one actionable next step, then edit or remove it if your priorities change.",
           "Mark a task complete when it is finished and review recent history when planning again."
         ]
       },
@@ -581,7 +581,7 @@ export const PUBLIC_PAGES: Record<string, PublicPage> = {
         heading: "How information is used and shared",
         paragraphs: [
           "Information is used to operate your account, save and display the tools you choose to use, calculate summaries, provide authentication and protect the service. The application is hosted on Vercel and stores application records in a MongoDB database. Account verification and security emails are sent through the configured email delivery service, currently using Gmail SMTP.",
-          "Hour Bit uses Vercel Web Analytics on public website routes to understand aggregate site usage. Vercel states that Web Analytics records anonymized page-view and event data and does not use cookies. Depending on the event, data points may include the event time, page URL and route, referrer, filtered query parameters, approximate geolocation, device type, operating system and browser information. Analytics is not mounted on signed-in dashboard or administration routes. See Vercel's current Web Analytics privacy information at https://vercel.com/docs/analytics/privacy-policy.",
+          "The public website layout is configured to use Vercel Web Analytics when the feature is enabled for this Vercel project. When enabled, Vercel states that Web Analytics records anonymized page-view and event data and does not use cookies. Depending on the event, data points may include the event time, page URL and route, referrer, filtered query parameters, approximate geolocation, device type, operating system and browser information. The Analytics component is mounted only on public website routes, not on signed-in dashboard or administration routes. Web Analytics must be enabled in the Vercel project dashboard before page-view data is collected. See Vercel's current Web Analytics privacy information at https://vercel.com/docs/analytics/privacy-policy.",
           "These infrastructure and delivery providers may process information as needed to host the website, store data or deliver messages. Hour Bit does not publish your private diary, personal work records or expenses as public pages."
         ]
       },
