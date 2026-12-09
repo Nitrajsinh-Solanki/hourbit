@@ -27,6 +27,7 @@ import {
 
 import Logo from "../components/Logo";
 import MotivationalQuoteBanner from "../components/MotivationalQuoteBanner";
+import LogoutConfirmDialog from "../components/LogoutConfirmDialog";
 
 // ─────────────────────────────────────────────────────────────
 // NAV ITEMS
@@ -174,9 +175,34 @@ function Sidebar({
   const pathname = usePathname();
   const router = useRouter();
 
+  const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState<string | null>(null);
+
+  const requestLogout = () => {
+    if (loggingOut) return;
+    setLogoutError(null);
+    setLogoutDialogOpen(true);
+  };
+
+  const cancelLogout = () => {
+    if (!loggingOut) setLogoutDialogOpen(false);
+  };
+
   const handleLogout = async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
-    router.push("/auth/login");
+    if (loggingOut) return;
+    setLoggingOut(true);
+    setLogoutError(null);
+
+    try {
+      const response = await fetch("/api/auth/logout", { method: "POST" });
+      if (!response.ok) throw new Error("Logout request failed");
+      router.replace("/auth/login");
+      router.refresh();
+    } catch {
+      setLoggingOut(false);
+      setLogoutError("We couldn't sign you out. Please try again.");
+    }
   };
 
   const sidebarWidth = collapsed ? SIDEBAR_COLLAPSED : SIDEBAR_WIDTH;
@@ -209,7 +235,7 @@ function Sidebar({
           pathname={pathname}
           collapsed={false}
           onLinkClick={onMobileClose}
-          onLogout={handleLogout}
+          onLogout={requestLogout}
           onToggleCollapse={undefined}
         />
       </aside>
@@ -231,10 +257,18 @@ function Sidebar({
           pathname={pathname}
           collapsed={collapsed}
           onLinkClick={() => {}}
-          onLogout={handleLogout}
+          onLogout={requestLogout}
           onToggleCollapse={onToggleCollapse}
         />
       </aside>
+
+      <LogoutConfirmDialog
+        open={logoutDialogOpen}
+        onCancel={cancelLogout}
+        onConfirm={handleLogout}
+        isLoading={loggingOut}
+        error={logoutError}
+      />
     </>
   );
 }
