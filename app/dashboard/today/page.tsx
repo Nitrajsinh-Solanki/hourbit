@@ -616,16 +616,25 @@ function LiveTimer({
           style={{ width: `${pct}%`, background: rawColor }} />
       </div>
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="font-mono text-[11px]" style={{ color: "var(--text3)" }}>
           {Math.round(pct)}% of {fmtHoursLabel(requiredHours)} target
         </p>
         {pct < 100 ? (
-          <p className="font-mono text-[11px]" style={{ color: "var(--text3)" }}>
-            {fmtSecs(remainSecs)} remaining
-          </p>
+          <div
+            className="flex flex-col items-start rounded-xl px-4 py-3 sm:items-end"
+            style={{ background: "rgba(245,158,11,0.12)", border: "1px solid rgba(245,158,11,0.32)" }}
+            aria-label={`${fmtSecs(remainSecs)} remaining to reach your work-hours target`}
+          >
+            <span className="font-mono text-[10px] uppercase tracking-widest" style={{ color: "#fbbf24" }}>
+              Time left
+            </span>
+            <span className="mt-1 font-syne font-extrabold text-[24px] leading-none tabular-nums" style={{ color: "#fbbf24" }}>
+              {fmtSecs(remainSecs)}
+            </span>
+          </div>
         ) : (
-          <p className="font-mono text-[11px]" style={{ color: "#22d3a0" }}>
+          <p className="font-mono text-[11px] font-semibold" style={{ color: "#22d3a0" }}>
             Target reached ✓
           </p>
         )}
@@ -1132,25 +1141,36 @@ export default function TodayTrackPage() {
           <>
             {/* Predicted leave banner */}
             {calc.predictedLeave && (
-              <div className="flex items-center justify-between px-5 py-4 rounded-2xl"
-                style={{ background: "rgba(124,110,243,0.08)", border: "1px solid rgba(124,110,243,0.28)" }}>
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-xl flex items-center justify-center"
+              <div
+                className="flex flex-col gap-4 rounded-2xl px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+                style={{ background: "rgba(124,110,243,0.08)", border: "1px solid rgba(124,110,243,0.28)" }}
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl"
                     style={{ background: "rgba(124,110,243,0.15)" }}>
                     <Clock size={15} style={{ color: "var(--accent)" }} />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-mono text-[11px] uppercase tracking-widest" style={{ color: "var(--accent)" }}>
                       Predicted Leave
                     </p>
-                    <p className="font-syne font-bold text-[18px]" style={{ color: "var(--text)" }}>
+                    <p className="font-syne text-[17px] font-bold leading-snug sm:text-[18px]" style={{ color: "var(--text)" }}>
                       You can leave at {to12h(calc.predictedLeave)} 🎉
                     </p>
                   </div>
                 </div>
-                <p className="font-mono text-[12px] whitespace-nowrap" style={{ color: "var(--text3)" }}>
-                  {fmtDuration(calc.remaining)} left
-                </p>
+                <div
+                  className="flex w-full shrink-0 flex-col items-start rounded-xl px-4 py-3 sm:w-auto sm:items-end"
+                  style={{ background: "rgba(245,158,11,0.12)", border: "1px solid rgba(245,158,11,0.35)" }}
+                  aria-label={`${fmtDuration(calc.remaining)} remaining until your predicted leave time`}
+                >
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-widest" style={{ color: "#fbbf24" }}>
+                    Time left
+                  </span>
+                  <span className="mt-1 font-syne text-[24px] font-extrabold leading-none tracking-tight tabular-nums sm:text-[28px]" style={{ color: "#fbbf24" }}>
+                    {fmtDuration(calc.remaining)}
+                  </span>
+                </div>
               </div>
             )}
 
@@ -1378,9 +1398,9 @@ export default function TodayTrackPage() {
                     {
                       label: calc.pct >= 100 ? "Completed!" : "Remaining",
                       value: !entryTime ? fmtDuration(calc.remaining) : calc.pct >= 100 ? "Done ✓" : fmtDuration(calc.remaining),
-                      color: calc.pct >= 100 ? "var(--green)" : "var(--text2)",
+                      color: calc.pct >= 100 ? "var(--green)" : "#fbbf24",
                       icon:  calc.pct >= 100 ? CheckCircle2 : Timer,
-                      bg:    calc.pct >= 100 ? "rgba(34,211,160,0.14)" : "var(--surface2)",
+                      bg:    calc.pct >= 100 ? "rgba(34,211,160,0.14)" : "rgba(245,158,11,0.14)",
                     },
                     {
                       label: "Overtime",
@@ -1400,7 +1420,7 @@ export default function TodayTrackPage() {
                           <Icon size={12} style={{ color }} />
                         </div>
                       </div>
-                      <p className="font-syne font-extrabold text-[20px] leading-none" style={{ color }}>{value}</p>
+                      <p className={`font-syne font-extrabold ${label === "Remaining" ? "text-[22px] sm:text-[24px]" : "text-[20px]"} leading-none tabular-nums`} style={{ color }}>{value}</p>
                     </div>
                   ))}
                 </div>
@@ -1435,8 +1455,8 @@ export default function TodayTrackPage() {
                       </div>
                       {calc.remaining > 0 && (
                         <div className="flex items-center justify-between">
-                          <span className="font-mono text-[11px]" style={{ color: "var(--text3)" }}>Still needed</span>
-                          <span className="font-mono text-[11px] font-semibold" style={{ color: "#f59e0b" }}>
+                          <span className="font-mono text-[12px] sm:text-[13px]" style={{ color: "var(--text3)" }}>Still needed</span>
+                          <span className="font-syne text-[15px] font-extrabold tabular-nums sm:text-[16px]" style={{ color: "#fbbf24" }}>
                             {fmtDuration(calc.remaining)}
                           </span>
                         </div>

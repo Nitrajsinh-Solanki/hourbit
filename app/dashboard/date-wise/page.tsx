@@ -1233,9 +1233,9 @@ function LogForm({
           {
             label: calc.pct >= 100 ? "Completed!" : "Remaining",
             value: calc.pct >= 100 ? "Done ✓" : fmtDuration(calc.remaining),
-            color: calc.pct >= 100 ? "var(--green)" : "var(--text2)",
+            color: calc.pct >= 100 ? "var(--green)" : "#fbbf24",
             icon:  calc.pct >= 100 ? Zap : Clock,
-            bg:    calc.pct >= 100 ? "rgba(34,211,160,0.12)" : "var(--surface2)",
+            bg:    calc.pct >= 100 ? "rgba(34,211,160,0.12)" : "rgba(245,158,11,0.14)",
           },
         ].map(({ label, value, color, icon: Icon, bg }) => (
           <div
@@ -1249,7 +1249,7 @@ function LogForm({
                 <Icon size={11} style={{ color }} />
               </div>
             </div>
-            <p className="font-syne font-extrabold text-[16px] sm:text-[20px] leading-none" style={{ color }}>{value}</p>
+            <p className={`font-syne font-extrabold ${label === "Remaining" ? "text-[18px] sm:text-[22px]" : "text-[16px] sm:text-[20px]"} leading-none tabular-nums`} style={{ color }}>{value}</p>
           </div>
         ))}
       </div>
