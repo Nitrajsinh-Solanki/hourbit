@@ -245,6 +245,9 @@ function TaskItem({
   };
 
   const handleDelete = async () => {
+    const confirmed = window.confirm(`Delete this task?\n\n"${task.text}"\n\nThis action cannot be undone.`);
+    if (!confirmed) return;
+
     setDeleting(true);
     try {
       onDelete(task.id);
