@@ -670,10 +670,10 @@ function TodayTab({ userName }: { userName: string }) {
       )}
 
       <div
-        className="rounded-2xl px-4 sm:px-5 py-4 w-full"
+        className="rounded-xl px-3.5 sm:px-4 py-2.5 w-full"
         style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
       >
-        <div className="flex items-center justify-between gap-3 mb-3 flex-wrap">
+        <div className="flex items-center justify-between gap-2 mb-2 flex-wrap" >
           <p className="text-[13px] font-semibold" style={{ color: "var(--text2)" }}>
             {allDone
               ? "🎉 All done for today!"
@@ -711,7 +711,7 @@ function TodayTab({ userName }: { userName: string }) {
           </div>
         </div>
 
-        <div className="rounded-full overflow-hidden" style={{ height: 7, background: "var(--surface2)" }}>
+        <div className="rounded-full overflow-hidden" style={{ height: 5, background: "var(--surface2)" }}>
           <div
             className="h-full rounded-full transition-all duration-700"
             style={{
@@ -731,7 +731,6 @@ function TodayTab({ userName }: { userName: string }) {
           <Plus size={13} style={{ color: "var(--accent)" }} />
           <div className="min-w-0">
             <p className="text-[13px] font-semibold" style={{ color: "var(--text)" }}>Add a task</p>
-            <p className="text-[11px] mt-0.5" style={{ color: "var(--text4)" }}>Keep it short and clear. You can edit it later.</p>
             <div role="group" aria-label="Task category" className="flex items-center gap-1 mt-2">
               {(["personal", "work"] as const).map((value) => (
                 <button key={value} type="button" onClick={() => setCategory(value)} aria-pressed={category === value}
@@ -742,13 +741,6 @@ function TodayTab({ userName }: { userName: string }) {
               ))}
             </div>
           </div>
-          <span
-            className="ml-auto text-[11px] font-mono"
-            aria-live="polite"
-            style={{ color: tasks.length >= MAX_TASKS ? "#f87171" : "var(--text4)" }}
-          >
-            {tasks.length} of {MAX_TASKS}
-          </span>
         </div>
 
         <div className="flex gap-2 w-full">
@@ -781,12 +773,6 @@ function TodayTab({ userName }: { userName: string }) {
                 e.currentTarget.style.boxShadow   = "none";
               }}
             />
-            <span
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono pointer-events-none"
-              style={{ color: inputVal.length > MAX_CHAR - 20 ? "#f59e0b" : "var(--text4)" }}
-            >
-              {inputVal.length}/{MAX_CHAR}
-            </span>
           </div>
 
           <button
@@ -805,9 +791,6 @@ function TodayTab({ userName }: { userName: string }) {
             <span>Add task</span>
           </button>
         </div>
-        <p id="todo-add-hint" className="text-[11px] mt-2" style={{ color: "var(--text4)" }}>
-          Press Enter or choose Add task. {MAX_CHAR} characters maximum.
-        </p>
 
         {tasks.length >= MAX_TASKS && (
           <div className="flex items-center gap-2 mt-2">
@@ -1145,7 +1128,6 @@ function TomorrowTab({ userName }: { userName: string }) {
           <Plus size={13} style={{ color: "var(--accent)" }} />
           <div className="min-w-0">
             <p className="text-[13px] font-semibold" style={{ color: "var(--text)" }}>Plan for tomorrow</p>
-            <p className="text-[11px] mt-0.5" style={{ color: "var(--text4)" }}>Add a few priorities so you can start with a plan.</p>
             <div role="group" aria-label="Task category" className="flex items-center gap-1 mt-2">
               {(["personal", "work"] as const).map((value) => (
                 <button key={value} type="button" onClick={() => setCategory(value)} aria-pressed={category === value}
@@ -1195,12 +1177,6 @@ function TomorrowTab({ userName }: { userName: string }) {
                 e.currentTarget.style.boxShadow   = "none";
               }}
             />
-            <span
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono pointer-events-none"
-              style={{ color: inputVal.length > MAX_CHAR - 20 ? "#f59e0b" : "var(--text4)" }}
-            >
-              {inputVal.length}/{MAX_CHAR}
-            </span>
           </div>
 
           <button
@@ -1219,9 +1195,6 @@ function TomorrowTab({ userName }: { userName: string }) {
             <span>Add task</span>
           </button>
         </div>
-        <p id="todo-tomorrow-hint" className="text-[11px] mt-2" style={{ color: "var(--text4)" }}>
-          Press Enter or choose Add task. {MAX_CHAR} characters maximum.
-        </p>
 
         {tasks.length >= MAX_TASKS && (
           <div className="flex items-center gap-2 mt-2">
@@ -1441,9 +1414,6 @@ export default function TodoPage() {
             </h1>
             <p className="text-[11px]" style={{ color: "var(--text4)" }}>
               {new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "short" })}
-            </p>
-            <p className="text-[12px] mt-1" style={{ color: "var(--text3)" }}>
-              A simple place to plan your day, one task at a time.
             </p>
           </div>
         </div>
