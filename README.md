@@ -37,6 +37,8 @@ Required environment variable names:
 - `JWT_SECRET` — secret used to sign and verify session tokens.
 - `EMAIL_USER` — account used by the configured email sender.
 - `EMAIL_PASS` — email sender credential or app password.
+- `OPENAI_API_KEY` — server-side OpenAI API key used by Hourbit AI.
+- `OPENAI_MODEL` — optional model override (defaults to `gpt-4.1-mini`).
 
 Never commit real credentials or secret values to this repository.
 
@@ -45,6 +47,8 @@ Never commit real credentials or secret values to this repository.
 ```bash
 npm run dev
 npm run lint
+npm test
+npm run typecheck
 npm run build
 npm run start
 ```
@@ -54,3 +58,9 @@ npm run start
 Nitrajsinh Solanki — https://nitrajsinh-solanki.vercel.app/
 
 Feedback and project questions: nrsolanki2005@gmail.com.
+
+## Hourbit AI
+
+The signed-in dashboard includes **Hourbit AI** at `/dashboard/ai`. Its Node.js route (`POST /api/ai/chat`) uses the existing JWT-cookie authentication and queries only the authenticated user's recent MongoDB records. Diary entries are loaded only when the latest question is about diary or journal content. Configure `OPENAI_API_KEY` in the deployment's server environment; never expose it to browser code. Requests are sent to OpenAI's Responses API with storage disabled. The app sends relevant account data to OpenAI to generate answers, so users should avoid asking for or sharing information they do not want processed by the AI provider.
+
+Run the focused input-safety tests with `npm test`.
