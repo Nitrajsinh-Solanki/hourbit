@@ -255,12 +255,8 @@ function TaskItem({
     <div
       className="group flex items-start gap-3 rounded-xl px-4 py-3 transition-all duration-200"
       style={{
-        background: task.completed
-          ? "rgba(34,211,160,0.05)"
-          : "var(--surface)",
-        border: task.completed
-          ? "1px solid rgba(34,211,160,0.15)"
-          : "1px solid var(--border2)",
+        background: `color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "#60a5fa" : "#a78bfa"} 12%, var(--surface))`,
+        border: `1px solid color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "#60a5fa" : "#a78bfa"} ${task.completed ? "28%" : "20%"}, var(--border2))`,
         opacity: deleting ? 0.5 : 1,
       }}
     >
@@ -335,7 +331,7 @@ function TaskItem({
             >
               {task.text}
             </p>
-            <span className="inline-flex mt-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-md" style={{ color: (task.category ?? "personal") === "work" ? "#60a5fa" : "var(--text4)", background: (task.category ?? "personal") === "work" ? "rgba(96,165,250,0.10)" : "var(--surface2)" }}>
+            <span className="inline-flex mt-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-md" style={{ color: (task.category ?? "personal") === "work" ? "color-mix(in srgb, #60a5fa 85%, var(--foreground))" : "color-mix(in srgb, #a78bfa 85%, var(--foreground))", background: `color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "#60a5fa" : "#a78bfa"} 18%, var(--surface))`, border: `1px solid color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "#60a5fa" : "#a78bfa"} 24%, var(--border2))` }}>
               {(task.category ?? "personal") === "work" ? "Work" : "Personal"}
             </span>
           </>
