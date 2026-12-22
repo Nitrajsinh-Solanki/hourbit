@@ -37,7 +37,7 @@ export default function HourbitAIPage() {
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl" style={{ background: "linear-gradient(135deg, rgba(124,110,243,.22), rgba(34,211,160,.16))", border: "1px solid rgba(124,110,243,.28)" }}><Sparkles size={20} style={{ color: "var(--accent)" }} /></div>
-          <div className="min-w-0"><h1 className="text-lg font-bold sm:text-xl" style={{ color: "var(--text)" }}>Hourbit AI</h1><p className="text-xs sm:text-sm" style={{ color: "var(--text3)" }}>Your personal productivity assistant</p></div>
+          <div className="min-w-0"><h1 className="text-lg font-bold sm:text-xl" style={{ color: "var(--text)" }}>Hourbit AI</h1></div>
         </div>
         <button type="button" onClick={() => { setMessages([]); setError(""); setInput(""); }} disabled={messages.length === 0 || loading} className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-40" style={{ color: "var(--text2)", background: "var(--surface)", border: "1px solid var(--border2)" }}><RotateCcw size={13} /> New chat</button>
       </header>
@@ -49,7 +49,7 @@ export default function HourbitAIPage() {
             <div className="mx-auto my-auto flex w-full max-w-2xl flex-col items-center py-8 text-center">
               <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl" style={{ background: "var(--surface2)", color: "var(--accent)" }}><Bot size={28} /></div>
               <h2 className="text-lg font-bold sm:text-xl" style={{ color: "var(--text)" }}>What would you like to know?</h2>
-              <p className="mt-2 max-w-md text-sm leading-6" style={{ color: "var(--text3)" }}>Ask about your work hours, expenses, tasks, typing progress, or diary.</p>
+              
               <div className="mt-6 grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
                 {STARTERS.map((starter) => <button key={starter} type="button" onClick={() => void sendMessage(undefined, starter)} className="rounded-xl p-3 text-left text-xs font-medium transition sm:text-sm" style={{ background: "var(--surface2)", border: "1px solid var(--border2)", color: "var(--text2)" }}><span className="mb-1 block" style={{ color: "var(--accent)" }}><Sparkles size={13} /></span>{starter}</button>)}
               </div>
