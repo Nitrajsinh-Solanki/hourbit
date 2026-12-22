@@ -73,7 +73,7 @@ export default function HourbitAIPage() {
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-1"><span className="text-[10px]" style={{ color: "var(--text4)" }}>Enter to send · Shift + Enter for a new line</span><span className="inline-flex items-center gap-1 text-[10px]" style={{ color: "var(--text4)" }}><ShieldCheck size={12} /> Your account data stays scoped to your login</span></div>
         </form>
       </div>
-      <p className="px-1 text-center text-[10px] leading-5" style={{ color: "var(--text4)" }}>AI responses can be inaccurate. Avoid relying on them for financial or other high-stakes decisions. Relevant information is sent to OpenAI to generate your answer.</p>
+      <p className="px-1 text-center text-[10px] leading-5" style={{ color: "var(--text4)" }}>AI responses can be inaccurate. Avoid relying on them for financial or other high-stakes decisions. Relevant information is sent to Groq to generate your answer. The AI endpoint allows 60 requests per IP per hour.</p>
     </section>
   );
 }
