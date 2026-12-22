@@ -653,12 +653,8 @@ function TimeButton({ label, icon: Icon, value, accentColor, onClick, readOnly =
         </div>
       ) : (
         <div>
-          <p className="font-syne font-bold text-[18px] sm:text-[22px] leading-none" style={{ color: "var(--text4)" }}>
-            {readOnly ? "Not recorded" : "Tap to set"}
-          </p>
-          <p className="font-mono text-[10px] sm:text-[11px] mt-1" style={{ color: "var(--text4)" }}>
-            {readOnly ? "—" : "click to open clock"}
-          </p>
+          
+          
         </div>
       )}
       {!readOnly && (
@@ -1212,9 +1208,7 @@ function LogForm({
             ))}
           </div>
         ) : (
-          <p className="font-mono text-[11px] sm:text-[12px] text-center py-3" style={{ color: "var(--text4)" }}>
-            {readOnly ? "No breaks recorded for this day." : "No breaks yet — tap a button above to add one"}
-          </p>
+          
         )}
       </Card>
 
