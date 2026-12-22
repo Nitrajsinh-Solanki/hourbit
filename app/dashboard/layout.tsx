@@ -21,6 +21,8 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
+  ChevronDown,
   GripVertical,
   Wallet,
   ListChecks,
@@ -403,14 +405,14 @@ function SidebarContent({
       )}
 
       <nav className="flex-1 overflow-y-auto overflow-x-hidden px-3 py-4 space-y-1">
-        {navItems.map(({ label, href, icon: Icon }) => {
+        {navItems.map(({ label, href, icon: Icon }, index) => {
           const active =
             pathname === href ||
             (href === "/dashboard/today" && pathname === "/dashboard");
 
           return (
+            <div key={href} className="flex items-center gap-1">
             <Link
-              key={href}
               href={href}
               onClick={onLinkClick}
               title={collapsed ? label : "Drag to reorder"}
@@ -432,9 +434,9 @@ function SidebarContent({
                 const fromHref = e.dataTransfer.getData("text/plain");
                 if (fromHref) onReorder(fromHref, href);
               }}
-              className="flex items-center gap-3 rounded-2xl text-[13px] font-medium transition-all duration-150 no-underline"
-              style={{ cursor: collapsed ? "pointer" : "grab" }}
+              className="flex-1 min-w-0 flex items-center gap-3 rounded-2xl text-[13px] font-medium transition-all duration-150 no-underline"
               style={{
+                cursor: collapsed ? "pointer" : "grab",
                 background: active ? "rgba(124,110,243,0.14)" : "transparent",
                 border: active
                   ? "1px solid rgba(124,110,243,0.22)"
@@ -468,6 +470,33 @@ function SidebarContent({
               {!collapsed && <span className="flex-1 min-w-0">{label}</span>}
               {!collapsed && <GripVertical size={15} aria-hidden="true" style={{ color: "var(--text4)", flexShrink: 0 }} />}
             </Link>
+            {!collapsed && (
+              <div className="flex flex-col shrink-0">
+                <button
+                  type="button"
+                  aria-label={"Move " + label + " up"}
+                  title="Move up"
+                  disabled={index === 0}
+                  onClick={() => index > 0 && onReorder(href, navItems[index - 1].href)}
+                  className="p-0.5 rounded border-0 bg-transparent disabled:opacity-20 cursor-pointer"
+                  style={{ color: "var(--text3)" }}
+                >
+                  <ChevronUp size={13} />
+                </button>
+                <button
+                  type="button"
+                  aria-label={"Move " + label + " down"}
+                  title="Move down"
+                  disabled={index === navItems.length - 1}
+                  onClick={() => index < navItems.length - 1 && onReorder(href, navItems[index + 1].href)}
+                  className="p-0.5 rounded border-0 bg-transparent disabled:opacity-20 cursor-pointer"
+                  style={{ color: "var(--text3)" }}
+                >
+                  <ChevronDown size={13} />
+                </button>
+              </div>
+            )}
+            </div>
           );
         })}
       </nav>
