@@ -33,7 +33,7 @@ No remaining P0 finding is being declared resolved solely from source inspection
 |---|---|---|---|
 | M-01 | Typing results | The result endpoint verified the JWT directly, bypassing the shared account suspension and device-ban checks; numeric fields were insufficiently constrained. | **Fixed in this branch:** uses `requireAuth` and validates timer, mode, WPM, accuracy, errors and character counts. |
 | M-02 | Protected API consistency | Several feature routes previously verified JWTs directly, bypassing current account/device status checks. | **Mostly fixed in this branch:** admin, diary, todo, typing, work, current-user and session endpoints now use the shared guard. Auth profile and password-change handlers retain their own equivalent checks and should be consolidated in a follow-up pass. |
-| M-03 | OTP storage | OTP values are stored as plaintext in the user document. A database read compromise could expose currently valid OTPs. | **Open — follow-up required:** store a keyed/hash representation and compare safely, with a coordinated migration and updates to all OTP flows. |
+| M-03 | OTP storage | OTP values were stored as plaintext in the user document, so a database read compromise could expose valid codes. | **Fixed in this branch:** new OTPs are stored as HMAC-SHA256 digests (using `OTP_SECRET`, falling back to `JWT_SECRET`); verification uses constant-time comparison and accepts legacy plaintext codes during rollout. |
 | M-04 | Financial workflow coverage | The single-transaction and batch-delete paths were hardened, but add-money/add-expense, clear-history, imports/exports and all UI workflows still need end-to-end concurrency and reconciliation tests. | **Partially addressed / verification required.** |
 | M-05 | Quiz lifecycle | Submission has stronger validation, but the full start/hint/submit/retry/unlock lifecycle still needs concurrency tests to prove attempt counts and XP can never be awarded twice across racing requests. | **Open — test and lifecycle audit required.** |
 | M-06 | Error handling | Some routes still need a consistent malformed-body response and bounded input validation. | **Open — full API pass required.** |
@@ -56,6 +56,7 @@ No remaining P0 finding is being declared resolved solely from source inspection
 - `app/api/auth/reset-password/route.ts`
 - `app/lib/rateLimiter.ts`
 - `app/lib/authGuard.ts`
+- `app/lib/otp.ts`
 - `app/models/User.ts`
 - `app/api/admin/**/route.ts` (routes with duplicated local admin guards)
 - `app/api/quiz/submit/route.ts`
