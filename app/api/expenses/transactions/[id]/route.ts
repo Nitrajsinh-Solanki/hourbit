@@ -99,26 +99,34 @@ export async function PATCH(
 
       const newAmount = amount !== undefined ? Number(amount) : transaction.amount;
       const newMethod = paymentMethod ?? transaction.paymentMethod;
-      const newDate = date !== undefined ? new Date(date) : transaction.date;
+      const requestedDate = date !== undefined ? new Date(date) : transaction.date;
       if (!Number.isFinite(newAmount) || newAmount <= 0 || !["cash", "online"].includes(newMethod)) {
         response = { status: 400, body: { error: "Invalid amount or payment method" } };
         return;
       }
+      if (!Number.isFinite(requestedDate.getTime())) {
+        response = { status: 400, body: { error: "Invalid transaction date" } };
+        return;
+      }
 
-      const now = new Date();
-      now.setHours(23, 59, 59, 999);
-      if (newDate > now) {
+      // Transaction dates are calendar dates, not instants. Compare date keys
+      // in the app's business timezone so a UTC server cannot shift the day.
+      const newDateKey = requestedDate.toISOString().slice(0, 10);
+      const todayKey = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kolkata",
+      }).format(new Date());
+      const oldest = new Date(todayKey + "T00:00:00.000Z");
+      oldest.setUTCDate(oldest.getUTCDate() - 90);
+      const oldestKey = oldest.toISOString().slice(0, 10);
+      if (newDateKey > todayKey) {
         response = { status: 400, body: { error: "Cannot set future date" } };
         return;
       }
-
-      const ninetyDaysAgo = new Date();
-      ninetyDaysAgo.setDate(ninetyDaysAgo.getDate() - 90);
-      ninetyDaysAgo.setHours(0, 0, 0, 0);
-      if (newDate < ninetyDaysAgo) {
+      if (newDateKey < oldestKey) {
         response = { status: 400, body: { error: "Date cannot be older than 90 days" } };
         return;
       }
+      const newDate = new Date(newDateKey + "T00:00:00.000Z");
 
       // Calculate the net change per wallet bucket before writing anything.
       let nextCash = wallet.cashBalance;
