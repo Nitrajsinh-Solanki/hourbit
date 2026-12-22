@@ -195,6 +195,21 @@ export async function POST(req: NextRequest) {
     .sort({ displayOrder: 1 })
     .lean();
 
+  if (questions.length === 0) {
+    return NextResponse.json(
+      { success: false, message: "This level has no published questions." },
+      { status: 409 }
+    );
+  }
+
+  const levelQuestionIds = new Set(questions.map((question) => String(question._id)));
+  if (answers && Object.keys(answers).some((questionId) => !levelQuestionIds.has(questionId))) {
+    return NextResponse.json(
+      { success: false, message: "Submission contains a question that does not belong to this level." },
+      { status: 400 }
+    );
+  }
+
   // ── Grade answers ─────────────────────────────────────────────────────────
   let correctCount         = 0;
   let totalHintXpDeduction = 0;
