@@ -45,6 +45,25 @@ export function getDateKeyParts(value) {
   return { year, month, day };
 }
 
+export function dateTimeKeyToUTCDate(dateKey, timeKey, timeZone = APP_TIME_ZONE) {
+  if (!isValidDateKey(dateKey) || typeof timeKey !== "string" || !/^([01]\\d|2[0-3]):[0-5]\\d$/.test(timeKey)) {
+    throw new RangeError("Invalid date or time key");
+  }
+  const { year, month, day } = getDateKeyParts(dateKey);
+  const [hour, minute] = timeKey.split(":").map(Number);
+  const targetAsUTC = Date.UTC(year, month - 1, day, hour, minute);
+  let candidate = targetAsUTC;
+  for (let i = 0; i < 3; i++) {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23",
+    }).formatToParts(new Date(candidate));
+    const part = (type) => Number(parts.find((item) => item.type === type)?.value);
+    const representedAsUTC = Date.UTC(part("year"), part("month") - 1, part("day"), part("hour"), part("minute"), part("second"));
+    candidate += targetAsUTC - representedAsUTC;
+  }
+  return new Date(candidate);
+}
 export function dateKeyToUTCDate(value) {
   const { year, month, day } = getDateKeyParts(value);
   return new Date(Date.UTC(year, month - 1, day));
