@@ -252,8 +252,9 @@ export async function POST(req: NextRequest) {
       {
         userId:   user._id,
         email:    user.email,
-        role:     user.role,
-        deviceId: deviceId,
+        role:         user.role,
+        deviceId:     deviceId,
+        tokenVersion: user.tokenVersion ?? 0,
       },
       process.env.JWT_SECRET!,
       {
