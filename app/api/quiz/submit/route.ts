@@ -140,6 +140,23 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  if (answers && Object.entries(answers).some(([questionId, value]: [string, any]) =>
+    !mongoose.Types.ObjectId.isValid(questionId) ||
+    !value ||
+    typeof value !== "object" ||
+    Array.isArray(value) ||
+    (value.userAnswer != null && typeof value.userAnswer !== "string") ||
+    String(value.userAnswer ?? "").length > 1000 ||
+    !Number.isFinite(Number(value.timeTakenSecs ?? 0)) ||
+    Number(value.timeTakenSecs ?? 0) < 0 ||
+    Number(value.timeTakenSecs ?? 0) > 24 * 60 * 60
+  )) {
+    return NextResponse.json(
+      { success: false, message: "One or more submitted answers are invalid." },
+      { status: 400 }
+    );
+  }
+
   // Verify session
   const session = await UserLevelSession.findOne({
     _id:    sessionId,
@@ -190,15 +207,6 @@ export async function POST(req: NextRequest) {
     const userAnswer = typeof rawAnswer === "string" ? rawAnswer.trim() : "";
     const rawTimeTaken = submitted?.timeTakenSecs ?? 0;
     const timeTakenSecs = Number(rawTimeTaken);
-    if (
-      userAnswer.length > 1000 ||
-      !Number.isFinite(timeTakenSecs) ||
-      timeTakenSecs < 0 ||
-      timeTakenSecs > 24 * 60 * 60
-    ) {
-      throw new Error("Invalid answer payload");
-    }
-
     // Hint use and XP deduction are authoritative only when recorded by
     // the server-side hint endpoint. Never trust a client hintUsed flag.
     const serverHintKey = `hint:${String(q._id)}`;
