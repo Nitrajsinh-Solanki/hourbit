@@ -41,6 +41,7 @@ test("converts India wall-clock times to instants without host timezone dependen
 });
 test("converts date keys to UTC midnight without local-time interpretation", () => {
   assert.equal(dateKeyToUTCDate("2026-12-23").toISOString(), "2026-12-23T00:00:00.000Z");
+  assert.equal(dateKeyToUTCDate("0001-01-01").toISOString(), "0001-01-01T00:00:00.000Z");
   assert.deepEqual(getDateKeyParts("2024-02-29"), { year: 2024, month: 2, day: 29 });
 });
 
