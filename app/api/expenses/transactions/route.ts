@@ -45,9 +45,11 @@ export async function GET(request: Request) {
 
     if (month) {
       const [year, monthNum] = month.split("-").map(Number);
-      const startDate = new Date(year, monthNum - 1, 1);
-      const endDate = new Date(year, monthNum, 0, 23, 59, 59, 999);
-      query.date = { $gte: startDate, $lte: endDate };
+      if (Number.isInteger(year) && Number.isInteger(monthNum) && monthNum >= 1 && monthNum <= 12) {
+        const startDate = new Date(Date.UTC(year, monthNum - 1, 1));
+        const endDate = new Date(Date.UTC(year, monthNum, 1));
+        query.date = { $gte: startDate, $lt: endDate };
+      }
     }
 
     if (search) {

@@ -1,0 +1,79 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
+
+test("category removal is authenticated, user-scoped, and preserves transaction history", async () => {
+  const route = await read("app/api/expenses/categories/route.ts");
+  assert.match(route, /export async function DELETE/);
+  assert.match(route, /requireAuth\(\)/);
+  assert.match(route, /ExpenseCategory\.deleteOne\(\{ userId, name \}\)/);
+  assert.match(route, /isHidden: true/);
+  assert.doesNotMatch(route, /Transaction\.(delete|update|find)/);
+});
+test("default category visibility is persisted per user", async () => {
+  const model = await read("app/models/ExpenseCategory.ts");
+  const route = await read("app/api/expenses/categories/route.ts");
+  assert.match(model, /isHidden:[\s\S]*default: false/);
+  assert.match(route, /savedCategories\.filter\(\(category\) => category\.isHidden\)/);
+  assert.match(route, /hiddenDefaults\.has\(name\.toLowerCase\(\)\)/);
+});
+test("clear history requires auth and atomically scopes deletion and resets both balances", async () => {
+  const route = await read("app/api/expenses/transactions/clear-history/route.ts");
+  assert.match(route, /requireAuth\(\)/);
+  assert.match(route, /withTransaction/);
+  assert.match(route, /Transaction\.deleteMany\(\{ userId \}\)/);
+  assert.match(route, /cashBalance: 0, onlineBalance: 0/);
+  assert.match(route, /Wallet\.updateOne\(\s*\{ userId \}/);
+});
+test("transaction date validation uses strict date-only parsing and client timezone offset", async () => {
+  const money = await read("app/api/expenses/add-money/route.ts");
+  const expense = await read("app/api/expenses/add-expense/route.ts");
+  for (const source of [money, expense]) {
+    assert.ok(source.includes("/^\\d{4}-\\d{2}-\\d{2}$/"));
+    assert.match(source, /timezoneOffsetMinutes/);
+    assert.match(source, /Date\.UTC\(/);
+    assert.match(source, /T00:00:00\.000Z/);
+  }
+  assert.match(expense, /category, note, date, timezoneOffsetMinutes/);
+});
+test("history month filters use UTC half-open month boundaries", async () => {
+  const route = await read("app/api/expenses/transactions/route.ts");
+  assert.match(route, /Date\.UTC\(year, monthNum - 1, 1\)/);
+  assert.match(route, /Date\.UTC\(year, monthNum, 1\)/);
+  assert.match(route, /\$lt: endDate/);
+});
+test("successful transaction additions refresh mounted history views", async () => {
+  const page = await read("app/dashboard/expenses/page.tsx");
+  assert.ok((page.match(/dispatchEvent\(new Event\("expenses:changed"\)\)/g) || []).length >= 3);
+  assert.match(page, /addEventListener\("expenses:changed", refreshRecent\)/);
+  assert.match(page, /addEventListener\("expenses:changed", refreshTransactions\)/);
+});
+test("mobile footer is compact and content clears it", async () => {
+  const source = await read("app/dashboard/layout.tsx");
+  assert.match(source, /@media \(max-width: 767px\)/);
+  assert.match(source, /height: 50px !important/);
+  assert.match(source, /padding-bottom: 72px !important/);
+});
+
+test("analysis, daily buckets and trend calculations share UTC date-only boundaries", async () => {
+  const route = await read("app/api/expenses/analysis/route.ts");
+  assert.match(route, /Date\.UTC\(year, monthNum - 1, 1\)/);
+  assert.match(route, /date: \{ \$gte: startDate, \$lt: endDate \}/);
+  assert.match(route, /getUTCDate\(\)/);
+  assert.match(route, /timeZone: "UTC"/);
+});
+
+test("wallet and transaction mutations use one database transaction", async () => {
+  const money = await read("app/api/expenses/add-money/route.ts");
+  const expense = await read("app/api/expenses/add-expense/route.ts");
+  const batchDelete = await read("app/api/expenses/transactions/batch-delete/route.ts");
+  for (const source of [money, expense, batchDelete]) {
+    assert.match(source, /startSession\(\)/);
+    assert.match(source, /withTransaction/);
+    assert.match(source, /endSession\(\)/);
+  }
+  assert.match(money, /Transaction\.create\(\[\{/);
+  assert.match(expense, /Transaction\.create\(\[\{/);
+  assert.match(batchDelete, /Transaction\.deleteMany\(\{ _id: \{ \$in: ids \}, userId \}\)/);
+});

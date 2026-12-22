@@ -96,12 +96,12 @@ const minDateStr = () => {
   return `${y}-${m}-${day}`;
 };
 
-const formatDisplayDate = (dateString: string) =>
-  new Date(dateString).toLocaleDateString("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
+const formatDisplayDate = (dateString: string) => {
+  // Transaction dates are stored as UTC date-only anchors; render their calendar parts locally.
+  const [year, month, day] = dateString.slice(0, 10).split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+  return date.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+};
 
 const DEFAULT_CATEGORIES = [
   "Food", "Travel", "Petrol", "Shopping", "Bills",
@@ -749,10 +749,11 @@ function AddMoneyModal({
       const res = await fetch("/api/expenses/add-money", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount: amt, paymentMethod: method, note, date }),
+        body: JSON.stringify({ amount: amt, paymentMethod: method, note, date, timezoneOffsetMinutes: new Date().getTimezoneOffset() }),
       });
       const data = await res.json();
       if (!res.ok) return setError(data.error || "Failed to add money.");
+      window.dispatchEvent(new Event("expenses:changed"));
       onSuccess(data.wallet);
       handleClose();
     } catch {
@@ -891,10 +892,12 @@ function AddExpenseModal({
           category,
           note,
           date,
+          timezoneOffsetMinutes: new Date().getTimezoneOffset(),
         }),
       });
       const data = await res.json();
       if (!res.ok) return setError(data.error || "Failed to add expense.");
+      window.dispatchEvent(new Event("expenses:changed"));
       onSuccess(data.wallet);
       handleClose();
     } catch {
@@ -1404,6 +1407,11 @@ function OverviewTab({
   }, [filterMonth]);
 
   useEffect(() => { fetchRecent(); }, [fetchRecent]);
+  useEffect(() => {
+    const refreshRecent = () => { void fetchRecent(); };
+    window.addEventListener("expenses:changed", refreshRecent);
+    return () => window.removeEventListener("expenses:changed", refreshRecent);
+  }, [fetchRecent]);
 
   const monthExpenses = recentTxns.filter((t) => t.type === "expense").reduce((s, t) => s + t.amount, 0);
   const monthIncome = recentTxns.filter((t) => t.type === "add_money").reduce((s, t) => s + t.amount, 0);
@@ -1533,6 +1541,11 @@ function TransactionsTab({
   }, [page, filterType, filterMethod, filterCategory, filterMonth, search]);
 
   useEffect(() => { fetchTxns(); }, [fetchTxns]);
+  useEffect(() => {
+    const refreshTransactions = () => { void fetchTxns(); };
+    window.addEventListener("expenses:changed", refreshTransactions);
+    return () => window.removeEventListener("expenses:changed", refreshTransactions);
+  }, [fetchTxns]);
   useEffect(() => { setSelected(new Set()); }, [filterType, filterMethod, filterCategory, filterMonth, search, page]);
 
   const toggleSelect = (id: string) => {
@@ -1967,6 +1980,51 @@ function ManageTab({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [removingCategory, setRemovingCategory] = useState<string | null>(null);
+  const [clearingHistory, setClearingHistory] = useState(false);
+  const [clearHistoryError, setClearHistoryError] = useState("");
+  const [clearHistorySuccess, setClearHistorySuccess] = useState("");
+
+  const removeCategory = async (category: string) => {
+    if (!window.confirm('Remove "' + category + '" from your categories? Existing transactions will keep this category label.')) return;
+    setRemovingCategory(category);
+    setError("");
+    try {
+      const response = await fetch("/api/expenses/categories", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: category }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Failed to remove category.");
+      setSuccess('"' + category + '" removed. Historical transactions are unchanged.');
+      onCategoriesUpdate();
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Failed to remove category.");
+    } finally {
+      setRemovingCategory(null);
+    }
+  };
+
+  const clearExpenseHistory = async () => {
+    const confirmed = window.confirm("Permanently delete ALL your expense history? Your Cash Balance and Online Balance will each be set to ₹0. This cannot be undone.");
+    if (!confirmed) return;
+    setClearingHistory(true);
+    setClearHistoryError("");
+    setClearHistorySuccess("");
+    try {
+      const response = await fetch("/api/expenses/transactions/clear-history", { method: "POST" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Failed to clear history.");
+      setClearHistorySuccess("Deleted " + data.deletedCount + " transaction(s). Cash and Online balances are now ₹0.");
+      window.dispatchEvent(new Event("expenses:changed"));
+      window.dispatchEvent(new Event("expenses:history-cleared"));
+    } catch (error) {
+      setClearHistoryError(error instanceof Error ? error.message : "Failed to clear history.");
+    } finally {
+      setClearingHistory(false);
+    }
+  };
 
   const addCategory = async () => {
     setError(""); setSuccess("");
@@ -2022,12 +2080,28 @@ function ManageTab({
         <p className="section-title"><Layers size={14} color="var(--ac)" />All Categories ({categories.length})</p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
           {categories.map((cat, i) => (
-            <span key={cat} style={{ padding: "6px 12px", borderRadius: 7, fontSize: 12, fontWeight: 500, background: "var(--sf2)", border: "1px solid var(--b1)", color: "var(--tx2)", display: "flex", alignItems: "center", gap: 6 }}>
+            <span key={cat} style={{ padding: "6px 9px 6px 12px", borderRadius: 7, fontSize: 12, fontWeight: 500, background: "var(--sf2)", border: "1px solid var(--b1)", color: "var(--tx2)", display: "inline-flex", alignItems: "center", gap: 7 }}>
               <span style={{ width: 6, height: 6, borderRadius: "50%", background: CAT_COLORS[i % CAT_COLORS.length], flexShrink: 0 }} />
               {cat}
+              <button type="button" aria-label={"Remove " + cat + " category"} title="Remove category" disabled={removingCategory === cat} onClick={() => removeCategory(cat)} style={{ border: 0, background: "transparent", color: "var(--tx3)", padding: 2, display: "inline-flex", cursor: "pointer", opacity: removingCategory === cat ? 0.5 : 1 }}>
+                {removingCategory === cat ? <Loader2 size={12} className="spin" /> : <X size={12} />}
+              </button>
             </span>
           ))}
         </div>
+      </div>
+
+      <div className="surface" style={{ padding: 20, border: "1px solid rgba(248,113,113,0.35)" }}>
+        <p className="section-title"><ShieldAlert size={14} color="#f87171" />Danger Zone</p>
+        <p style={{ color: "var(--tx3)", fontSize: 13, lineHeight: 1.6, margin: "0 0 12px" }}>
+          Permanently remove all of your expense transactions and reset Cash Balance and Online Balance independently to ₹0. This does not affect other account data.
+        </p>
+        <button type="button" className="btn" onClick={clearExpenseHistory} disabled={clearingHistory} style={{ background: "rgba(248,113,113,0.1)", color: "#f87171", border: "1px solid rgba(248,113,113,0.35)" }}>
+          {clearingHistory ? <Loader2 size={13} className="spin" /> : <Trash2 size={13} />}
+          {clearingHistory ? "Clearing…" : "Delete complete expense history"}
+        </button>
+        {clearHistoryError && <div className="err-box" style={{ marginTop: 10 }}>{clearHistoryError}</div>}
+        {clearHistorySuccess && <p role="status" style={{ color: "var(--green)", fontSize: 12, marginTop: 10 }}>{clearHistorySuccess}</p>}
       </div>
     </div>
   );
@@ -2064,6 +2138,11 @@ export default function ExpensesPage() {
     fetchWallet();
     fetchCategories();
   }, [fetchWallet, fetchCategories]);
+  useEffect(() => {
+    const refreshWallet = () => { void fetchWallet(); };
+    window.addEventListener("expenses:history-cleared", refreshWallet);
+    return () => window.removeEventListener("expenses:history-cleared", refreshWallet);
+  }, [fetchWallet]);
 
   const TABS = [
     { key: "overview" as const, label: "Overview", icon: Wallet },

@@ -4,6 +4,7 @@ import mongoose, { Schema, Document, Model } from "mongoose";
 export interface IExpenseCategory extends Document {
   userId: mongoose.Types.ObjectId;
   name: string;
+  isHidden?: boolean;
   createdAt: Date;
 }
 
@@ -19,6 +20,11 @@ const ExpenseCategorySchema = new Schema<IExpenseCategory>(
       type: String,
       required: true,
       trim: true,
+    },
+    // Default categories are stored only when hidden; custom categories remain visible.
+    isHidden: {
+      type: Boolean,
+      default: false,
     },
   },
   { timestamps: true }

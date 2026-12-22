@@ -1,9 +1,28 @@
 // app/api/expenses/add-expense/route.ts
+import mongoose from "mongoose";
 import { NextResponse } from "next/server";
 import { connectDB } from "@/app/lib/mongodb";
 import Wallet from "@/app/models/Wallet";
 import Transaction from "@/app/models/Transaction";
 import { requireAuth } from "@/app/lib/authGuard";
+
+function parseTransactionDate(date: unknown, timezoneOffsetMinutes: unknown) {
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const [year, month, day] = date.split("-").map(Number);
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+  if (parsed.getUTCFullYear() !== year || parsed.getUTCMonth() !== month - 1 || parsed.getUTCDate() !== day) return null;
+
+  const offset = Number.isInteger(timezoneOffsetMinutes) && Math.abs(Number(timezoneOffsetMinutes)) <= 840
+    ? Number(timezoneOffsetMinutes)
+    : 0;
+  const localToday = new Date(Date.now() - offset * 60_000).toISOString().slice(0, 10);
+  const oldestAllowed = new Date(Date.parse(localToday + "T00:00:00.000Z") - 90 * 86_400_000)
+    .toISOString().slice(0, 10);
+  if (date > localToday) return { error: "FUTURE" as const };
+  if (date < oldestAllowed) return { error: "TOO_OLD" as const };
+  return { date: new Date(date + "T00:00:00.000Z") };
+}
+
 
 export async function POST(request: Request) {
   try {
@@ -17,9 +36,9 @@ export async function POST(request: Request) {
 
     const userId = authResult.payload.userId;
     const body = await request.json();
-    const { amount, paymentMethod, category, note, date } = body;
+    const { amount, paymentMethod, category, note, date, timezoneOffsetMinutes } = body;
 
-    if (!amount || amount <= 0) {
+    if (typeof amount !== "number" || !Number.isFinite(amount) || amount <= 0) {
       return NextResponse.json(
         { error: "Amount must be a positive number" },
         { status: 400 }
@@ -40,72 +59,64 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!date) {
+    const parsedDate = parseTransactionDate(date, timezoneOffsetMinutes);
+    if (!parsedDate) {
+      return NextResponse.json({ error: "Date must be a valid YYYY-MM-DD value" }, { status: 400 });
+    }
+    if ("error" in parsedDate) {
       return NextResponse.json(
-        { error: "Date is required" },
+        { error: parsedDate.error === "FUTURE" ? "Cannot add expense for future dates" : "Cannot add expense for dates older than 90 days" },
         { status: 400 }
       );
     }
-
-    // Parse date string (YYYY-MM-DD) as local midnight to avoid timezone shift
-    // Compare only date parts — not time — to avoid "future date" false positives
-    const [year, month, day] = (date as string).split("-").map(Number);
-    const transactionDate = new Date(year, month - 1, day, 0, 0, 0, 0);
-
-    const today = new Date();
-    today.setHours(23, 59, 59, 999); // allow entire today
-    if (transactionDate > today) {
-      return NextResponse.json(
-        { error: "Cannot add expense for future dates" },
-        { status: 400 }
-      );
-    }
-
-    const ninetyDaysAgo = new Date();
-    ninetyDaysAgo.setDate(ninetyDaysAgo.getDate() - 90);
-    ninetyDaysAgo.setHours(0, 0, 0, 0);
-    if (transactionDate < ninetyDaysAgo) {
-      return NextResponse.json(
-        { error: "Cannot add expense for dates older than 90 days" },
-        { status: 400 }
-      );
-    }
+    const transactionDate = parsedDate.date;
 
     await connectDB();
 
-    let wallet = await Wallet.findOne({ userId });
-    if (!wallet) {
-      wallet = await Wallet.create({ userId, cashBalance: 0, onlineBalance: 0 });
+    let wallet: any = null;
+    let transaction: any = null;
+    let insufficientBalance: number | undefined;
+    let session: mongoose.ClientSession | undefined;
+    try {
+      session = await mongoose.startSession();
+      await session.withTransaction(async () => {
+        insufficientBalance = undefined;
+        wallet = await Wallet.findOneAndUpdate(
+          { userId },
+          { $setOnInsert: { cashBalance: 0, onlineBalance: 0 } },
+          { new: true, upsert: true, setDefaultsOnInsert: true, session }
+        );
+        const currentBalance = paymentMethod === "cash" ? wallet.cashBalance : wallet.onlineBalance;
+        if (currentBalance < amount) {
+          insufficientBalance = currentBalance;
+          return;
+        }
+
+        if (paymentMethod === "cash") wallet.cashBalance -= amount;
+        else wallet.onlineBalance -= amount;
+        await wallet.save({ session });
+
+        const created = await Transaction.create([{
+          userId,
+          type: "expense",
+          amount,
+          paymentMethod,
+          category,
+          note: note || "",
+          date: transactionDate,
+        }], { session });
+        transaction = created[0];
+      });
+    } finally {
+      if (session) await session.endSession();
     }
 
-    const currentBalance =
-      paymentMethod === "cash" ? wallet.cashBalance : wallet.onlineBalance;
-
-    if (currentBalance < amount) {
+    if (insufficientBalance !== undefined) {
       return NextResponse.json(
-        {
-          error: `Insufficient ${paymentMethod} balance. Available: ₹${currentBalance}`,
-        },
+        { error: `Insufficient ${paymentMethod} balance. Available: ₹${insufficientBalance}` },
         { status: 400 }
       );
     }
-
-    if (paymentMethod === "cash") {
-      wallet.cashBalance -= amount;
-    } else {
-      wallet.onlineBalance -= amount;
-    }
-    await wallet.save();
-
-    const transaction = await Transaction.create({
-      userId,
-      type: "expense",
-      amount,
-      paymentMethod,
-      category,
-      note: note || "",
-      date: transactionDate,
-    });
 
     return NextResponse.json({
       success: true,
