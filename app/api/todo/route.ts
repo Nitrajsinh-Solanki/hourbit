@@ -49,13 +49,12 @@ export async function GET(req: NextRequest) {
   if (!user)
     return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
 
-  await connectDB();
-
   const { searchParams } = new URL(req.url);
   const date = resolveTodoDate(searchParams.get("date"), todayISO());
   if (!date)
     return NextResponse.json({ success: false, message: "Invalid date. Use YYYY-MM-DD." }, { status: 400 });
 
+  await connectDB();
   const todo = await Todo.findOne({ userId: user.userId, date }).lean();
 
   return NextResponse.json({
@@ -222,7 +221,7 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
 
   const { searchParams } = new URL(req.url);
-  const taskId = searchParams.get("taskId");
+  const taskId = searchParams.get("taskId")?.trim();
   const date = resolveTodoDate(searchParams.get("date"), todayISO());
 
   if (!taskId)

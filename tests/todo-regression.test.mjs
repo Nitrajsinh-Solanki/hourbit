@@ -70,8 +70,19 @@ test("DELETE is atomic and scoped to owner, date, and the requested task id", as
 
 test("all CRUD date inputs are strictly validated before database access", async () => {
   const route = await read("app/api/todo/route.ts");
-  assert.equal((route.match(/resolveTodoDate\(/g) || []).length, 4);
-  assert.equal((route.match(/Invalid date\. Use YYYY-MM-DD\./g) || []).length, 4);
+  assert.equal(route.split("resolveTodoDate(").length - 1, 4);
+  assert.equal(route.split("Invalid date. Use YYYY-MM-DD.").length - 1, 4);
+
+  for (const method of ["GET", "POST", "PATCH", "DELETE"]) {
+    const start = route.indexOf(`export async function ${method}`);
+    const next = route.indexOf("export async function ", start + 1);
+    const section = route.slice(start, next === -1 ? undefined : next);
+    const validationIndex = section.indexOf("resolveTodoDate(");
+    const databaseIndex = section.indexOf("await connectDB()");
+    assert.ok(validationIndex >= 0, `${method} must resolve its requested date`);
+    assert.ok(databaseIndex >= 0, `${method} must connect to the database`);
+    assert.ok(validationIndex < databaseIndex, `${method} must reject invalid dates before connecting`);
+  }
 });
 
 test("POST and PATCH reject malformed bodies and PATCH actions", async () => {
