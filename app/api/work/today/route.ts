@@ -6,12 +6,7 @@ import jwt              from "jsonwebtoken";
 import { connectDB }    from "@/app/lib/mongodb";
 import WorkLog          from "@/app/models/WorkLog";
 import User             from "@/app/models/User";
-
-/** Return midnight UTC for today */
-function todayMidnightUTC(): Date {
-  const d = new Date();
-  return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
-}
+import { dateKeyToUTCDate, getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 
 // ── GET /api/work/today ────────────────────────────────────────
 // Returns today's work log. Includes effective requiredWorkHours:
@@ -38,7 +33,7 @@ export async function GET() {
     const [log, user] = await Promise.all([
       WorkLog.findOne({
         userId: decoded.userId,
-        date:   todayMidnightUTC(),
+        date:   dateKeyToUTCDate(getDateKeyInTimeZone(new Date())),
       }).lean(),
       User.findById(decoded.userId).select("defaultWorkHours").lean(),
     ]);
