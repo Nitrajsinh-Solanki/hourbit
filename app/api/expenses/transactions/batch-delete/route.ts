@@ -28,6 +28,7 @@ export async function POST(request: Request) {
     await connectDB();
     session = await mongoose.startSession();
     let deletedCount = 0;
+    let insufficientBalance = false;
     let walletResult: { cashBalance: number; onlineBalance: number; totalBalance: number } | null = null;
 
     await session.withTransaction(async () => {
@@ -46,8 +47,10 @@ export async function POST(request: Request) {
             wallet.onlineBalance += txn.amount;
           }
         }
-        wallet.cashBalance = Math.max(0, wallet.cashBalance);
-        wallet.onlineBalance = Math.max(0, wallet.onlineBalance);
+        if (wallet.cashBalance < 0 || wallet.onlineBalance < 0) {
+          insufficientBalance = true;
+          return;
+        }
         await wallet.save({ session });
         walletResult = {
           cashBalance: wallet.cashBalance,
@@ -59,6 +62,13 @@ export async function POST(request: Request) {
       const deletion = await Transaction.deleteMany({ _id: { $in: ids }, userId }).session(session!);
       deletedCount = deletion.deletedCount || 0;
     });
+
+    if (insufficientBalance) {
+      return NextResponse.json(
+        { error: "Some added funds have already been spent; the selected transactions cannot be deleted." },
+        { status: 409 }
+      );
+    }
 
     if (deletedCount === 0) {
       return NextResponse.json({ error: "No matching transactions found" }, { status: 404 });
