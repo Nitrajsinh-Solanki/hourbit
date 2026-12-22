@@ -34,6 +34,7 @@ const MAX_CHAR  = 150;
 interface Task {
   id:          string;
   text:        string;
+  category:    "personal" | "work";
   completed:   boolean;
   createdAt:   string;
   completedAt: string | null;
@@ -340,6 +341,9 @@ function TaskItem({
           >
             {task.text}
           </p>
+          <span className="inline-flex mt-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-md" style={{ color: (task.category ?? "personal") === "work" ? "#60a5fa" : "var(--text4)", background: (task.category ?? "personal") === "work" ? "rgba(96,165,250,0.10)" : "var(--surface2)" }}>
+            {(task.category ?? "personal") === "work" ? "Work" : "Personal"}
+          </span>
         )}
 
         {task.completedAt && task.completed && (
@@ -476,6 +480,7 @@ function TodayTab({ userName }: { userName: string }) {
   const [tasks, setTasks]       = useState<Task[]>([]);
   const [loading, setLoading]   = useState(true);
   const [inputVal, setInputVal] = useState("");
+  const [category, setCategory] = useState<"personal" | "work">("personal");
   const [adding, setAdding]     = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [toastShownToday, setToastShownToday] = useState(false);
@@ -537,7 +542,7 @@ function TodayTab({ userName }: { userName: string }) {
       const res  = await fetch("/api/todo", {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
-        body:    JSON.stringify({ text }),
+        body:    JSON.stringify({ text, category }),
       });
       const data = await res.json();
       if (data.success) {
@@ -725,6 +730,15 @@ function TodayTab({ userName }: { userName: string }) {
           <div className="min-w-0">
             <p className="text-[13px] font-semibold" style={{ color: "var(--text)" }}>Add a task</p>
             <p className="text-[11px] mt-0.5" style={{ color: "var(--text4)" }}>Keep it short and clear. You can edit it later.</p>
+            <div role="group" aria-label="Task category" className="flex items-center gap-1 mt-2">
+              {(["personal", "work"] as const).map((value) => (
+                <button key={value} type="button" onClick={() => setCategory(value)} aria-pressed={category === value}
+                  className="px-2 py-1 rounded-lg text-[10px] font-semibold border cursor-pointer transition-colors"
+                  style={{ color: category === value ? "var(--accent)" : "var(--text4)", background: category === value ? "rgba(124,110,243,0.10)" : "transparent", borderColor: category === value ? "rgba(124,110,243,0.30)" : "var(--border2)" }}>
+                  {value === "personal" ? "Personal" : "Work"}
+                </button>
+              ))}
+            </div>
           </div>
           <span
             className="ml-auto text-[11px] font-mono"
@@ -901,6 +915,7 @@ function TomorrowTab({ userName }: { userName: string }) {
   const [tasks, setTasks]       = useState<Task[]>([]);
   const [loading, setLoading]   = useState(true);
   const [inputVal, setInputVal] = useState("");
+  const [category, setCategory] = useState<"personal" | "work">("personal");
   const [adding, setAdding]     = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -939,7 +954,7 @@ function TomorrowTab({ userName }: { userName: string }) {
       const res  = await fetch("/api/todo", {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
-        body:    JSON.stringify({ text, date: tomorrow }),
+        body:    JSON.stringify({ text, category, date: tomorrow }),
       });
       const data = await res.json();
       if (data.success) {
@@ -1129,6 +1144,15 @@ function TomorrowTab({ userName }: { userName: string }) {
           <div className="min-w-0">
             <p className="text-[13px] font-semibold" style={{ color: "var(--text)" }}>Plan for tomorrow</p>
             <p className="text-[11px] mt-0.5" style={{ color: "var(--text4)" }}>Add a few priorities so you can start with a plan.</p>
+            <div role="group" aria-label="Task category" className="flex items-center gap-1 mt-2">
+              {(["personal", "work"] as const).map((value) => (
+                <button key={value} type="button" onClick={() => setCategory(value)} aria-pressed={category === value}
+                  className="px-2 py-1 rounded-lg text-[10px] font-semibold border cursor-pointer transition-colors"
+                  style={{ color: category === value ? "var(--accent)" : "var(--text4)", background: category === value ? "rgba(124,110,243,0.10)" : "transparent", borderColor: category === value ? "rgba(124,110,243,0.30)" : "var(--border2)" }}>
+                  {value === "personal" ? "Personal" : "Work"}
+                </button>
+              ))}
+            </div>
           </div>
           <span
             className="ml-auto text-[11px] font-mono"
