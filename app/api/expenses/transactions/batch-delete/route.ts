@@ -29,6 +29,7 @@ export async function POST(request: Request) {
     session = await mongoose.startSession();
     let deletedCount = 0;
     let insufficientBalance = false;
+    let missingWallet = false;
     let walletResult: { cashBalance: number; onlineBalance: number; totalBalance: number } | null = null;
 
     await session.withTransaction(async () => {
@@ -36,6 +37,10 @@ export async function POST(request: Request) {
       if (transactions.length === 0) return;
 
       const wallet = await Wallet.findOne({ userId }).session(session!);
+      if (!wallet) {
+        missingWallet = true;
+        return;
+      }
       if (wallet) {
         for (const txn of transactions) {
           if (txn.type === "add_money") {
@@ -59,9 +64,15 @@ export async function POST(request: Request) {
         };
       }
 
+      if (insufficientBalance || missingWallet) return;
+
       const deletion = await Transaction.deleteMany({ _id: { $in: ids }, userId }).session(session!);
       deletedCount = deletion.deletedCount || 0;
     });
+
+    if (missingWallet) {
+      return NextResponse.json({ error: "Wallet not found; no transactions were deleted." }, { status: 404 });
+    }
 
     if (insufficientBalance) {
       return NextResponse.json(
