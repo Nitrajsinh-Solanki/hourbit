@@ -27,7 +27,7 @@ function jsonError(message: string, status: number, headers?: HeadersInit) {
 }
 
 function getClientIp(request: NextRequest) {
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim();
   const ip = request.headers.get("x-real-ip")?.trim() || forwarded;
   return ip && ip.length <= 128 ? ip : null;
 }
