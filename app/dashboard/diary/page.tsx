@@ -817,12 +817,7 @@ export default function DiaryPage() {
             <div className="d-overlay" onClick={() => setShowSettings(false)}>
               <div className="d-modal" onClick={e => e.stopPropagation()}>
                 <h2 className="text-base font-bold mb-1 d-serif" style={{ color: "var(--d-text)" }}>📖 Diary Headings</h2>
-                <p className="text-xs mb-3" style={{ color: "var(--d-muted)" }}>
-                  Quick headings for every page.&nbsp;
-                  <span style={{ color: headings.length >= MAX_HEADINGS ? "#ef4444" : "var(--d-accent)", fontWeight: 700 }}>
-                    {headings.length}/{MAX_HEADINGS}
-                  </span>
-                </p>
+                
                 <div className="space-y-2 mb-3 max-h-44 overflow-y-auto d-scroll">
                   {headings.length === 0 && (
                     <p className="text-xs italic text-center py-3" style={{ color: "var(--d-muted)" }}>No headings yet</p>
@@ -1118,9 +1113,7 @@ export default function DiaryPage() {
                           className="w-full text-left px-4 py-2 text-xs italic transition-opacity hover:opacity-70"
                           style={{ color: "var(--d-muted)" }}>— No heading —</button>
                         {headings.length === 0 && (
-                          <p className="px-4 py-2 text-xs" style={{ color: "var(--d-muted)" }}>
-                            Add headings via ⚙ settings
-                          </p>
+                          
                         )}
                         {headings.map((h, i) => (
                           <button key={i}
@@ -1216,8 +1209,7 @@ export default function DiaryPage() {
 
                       {showInkPicker && (
                         <div className="ink-pop" onMouseDown={e => e.preventDefault()}>
-                          <p className="text-[9px] font-bold mb-2 uppercase tracking-widest"
-                            style={{ color: "var(--d-muted)" }}>Select text then tap colour</p>
+                          
                           <div className="grid grid-cols-4 gap-1.5 mb-3">
                             {INK_COLORS.map(c => (
                               <button key={c.hex} title={c.label} onClick={() => applyInk(c.hex)}
