@@ -140,6 +140,14 @@ const UserSchema = new Schema(
       default: null,
     },
 
+    // Incremented after password changes/resets to revoke all previously
+    // issued JWT sessions without maintaining a server-side session table.
+    tokenVersion: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
     /* Login security — brute-force lockout */
     loginAttempts: {
       type:    Number,
