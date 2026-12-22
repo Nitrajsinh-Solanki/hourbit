@@ -30,8 +30,6 @@ function timeStrToUTC(timeStr: string, midnightUTC: Date): Date {
 }
 
 function daysDiff(dateStr: string, todayStr: string): number {
-  const [ty, tm, td] = todayStr.split("-").map(Number);
-  const [fy, fm, fd] = dateStr.split("-").map(Number);
   return differenceInDateKeys(todayStr, dateStr);
 }
 
