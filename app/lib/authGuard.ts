@@ -67,7 +67,7 @@ export async function requireAuth(): Promise<AuthResult> {
       }
     }
 
-    return { ok: true, payload: decoded };
+    // Role claims in an otherwise-valid JWT can become stale after an admin\n    // is demoted. Always return the current database role, not the token role.\n    return { ok: true, payload: { ...decoded, role: user.role } };
 
   } catch {
     return { ok: false, status: 401, message: "Invalid or expired token" };
