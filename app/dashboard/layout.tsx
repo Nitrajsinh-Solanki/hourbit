@@ -21,6 +21,7 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  GripVertical,
   Wallet,
   ListChecks,
   Sparkles,
@@ -180,6 +181,42 @@ function Sidebar({
   const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState<string | null>(null);
+  const [navItems, setNavItems] = useState(NAV_ITEMS);
+
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem("hb-sidebar-nav-order-v1");
+      if (!stored) return;
+      const parsed: unknown = JSON.parse(stored);
+      if (!Array.isArray(parsed)) return;
+      const byHref = new Map(NAV_ITEMS.map((item) => [item.href, item]));
+      const ordered = parsed
+        .filter((href): href is string => typeof href === "string" && byHref.has(href))
+        .map((href) => byHref.get(href)!)
+        .filter((item, index, all) => all.findIndex((candidate) => candidate.href === item.href) === index);
+      const seen = new Set(ordered.map((item) => item.href));
+      setNavItems([...ordered, ...NAV_ITEMS.filter((item) => !seen.has(item.href))]);
+    } catch {
+      // Ignore invalid or unavailable browser storage and keep the default order.
+    }
+  }, []);
+
+  const reorderNavItems = (fromHref: string, toHref: string) => {
+    setNavItems((current) => {
+      const fromIndex = current.findIndex((item) => item.href === fromHref);
+      const toIndex = current.findIndex((item) => item.href === toHref);
+      if (fromIndex < 0 || toIndex < 0 || fromIndex === toIndex) return current;
+      const next = [...current];
+      const [moved] = next.splice(fromIndex, 1);
+      next.splice(toIndex, 0, moved);
+      try {
+        localStorage.setItem("hb-sidebar-nav-order-v1", JSON.stringify(next.map((item) => item.href)));
+      } catch {
+        // The in-memory order still works if browser storage is unavailable.
+      }
+      return next;
+    });
+  };
 
   const requestLogout = () => {
     if (loggingOut) return;
@@ -239,6 +276,8 @@ function Sidebar({
           onLinkClick={onMobileClose}
           onLogout={requestLogout}
           onToggleCollapse={undefined}
+          navItems={navItems}
+          onReorder={reorderNavItems}
         />
       </aside>
 
@@ -261,6 +300,8 @@ function Sidebar({
           onLinkClick={() => {}}
           onLogout={requestLogout}
           onToggleCollapse={onToggleCollapse}
+          navItems={navItems}
+          onReorder={reorderNavItems}
         />
       </aside>
 
@@ -282,6 +323,8 @@ function SidebarContent({
   onLinkClick,
   onLogout,
   onToggleCollapse,
+  navItems,
+  onReorder,
 }: {
   fullName: string;
   pathname: string;
@@ -289,6 +332,8 @@ function SidebarContent({
   onLinkClick: () => void;
   onLogout: () => void;
   onToggleCollapse?: () => void;
+  navItems: typeof NAV_ITEMS;
+  onReorder: (fromHref: string, toHref: string) => void;
 }) {
   return (
     <>
@@ -358,7 +403,7 @@ function SidebarContent({
       )}
 
       <nav className="flex-1 overflow-y-auto overflow-x-hidden px-3 py-4 space-y-1">
-        {NAV_ITEMS.map(({ label, href, icon: Icon }) => {
+        {navItems.map(({ label, href, icon: Icon }) => {
           const active =
             pathname === href ||
             (href === "/dashboard/today" && pathname === "/dashboard");
@@ -368,8 +413,27 @@ function SidebarContent({
               key={href}
               href={href}
               onClick={onLinkClick}
-              title={collapsed ? label : undefined}
+              title={collapsed ? label : "Drag to reorder"}
+              draggable={!collapsed}
+              onDragStart={(e) => {
+                if (collapsed) return;
+                e.dataTransfer.effectAllowed = "move";
+                e.dataTransfer.setData("text/plain", href);
+              }}
+              onDragOver={(e) => {
+                if (!collapsed) {
+                  e.preventDefault();
+                  e.dataTransfer.dropEffect = "move";
+                }
+              }}
+              onDrop={(e) => {
+                if (collapsed) return;
+                e.preventDefault();
+                const fromHref = e.dataTransfer.getData("text/plain");
+                if (fromHref) onReorder(fromHref, href);
+              }}
               className="flex items-center gap-3 rounded-2xl text-[13px] font-medium transition-all duration-150 no-underline"
+              style={{ cursor: collapsed ? "pointer" : "grab" }}
               style={{
                 background: active ? "rgba(124,110,243,0.14)" : "transparent",
                 border: active
@@ -401,7 +465,8 @@ function SidebarContent({
                   flexShrink: 0,
                 }}
               />
-              {!collapsed && label}
+              {!collapsed && <span className="flex-1 min-w-0">{label}</span>}
+              {!collapsed && <GripVertical size={15} aria-hidden="true" style={{ color: "var(--text4)", flexShrink: 0 }} />}
             </Link>
           );
         })}
