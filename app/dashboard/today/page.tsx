@@ -403,12 +403,8 @@ function TimeButton({
           </div>
         ) : (
           <div>
-            <p className="font-syne font-bold text-[22px] leading-none" style={{ color: "var(--text3)" }}>
-              Tap to set
-            </p>
-            <p className="font-mono text-[11px] mt-1" style={{ color: "var(--text4)" }}>
-              click to open clock
-            </p>
+            
+            
           </div>
         )}
 
@@ -1417,9 +1413,7 @@ export default function TodayTrackPage() {
                       ))}
                     </div>
                   ) : (
-                    <p className="font-mono text-[12px] text-center py-3" style={{ color: "var(--text4)" }}>
-                      No breaks yet — tap a button above to add one
-                    </p>
+                    
                   )}
                 </Card>
 
