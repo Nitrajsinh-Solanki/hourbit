@@ -7,6 +7,7 @@ import {
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   RadialBarChart, RadialBar, PolarAngleAxis, Cell,
 } from "recharts";
+import { formatDateKey, getDateKeyInTimeZone, getDateKeyParts } from "@/app/lib/date-utils.mjs";
 import {
   ChevronLeft, ChevronRight, RefreshCw, AlertCircle,
   ArrowUpDown, TrendingUp, TrendingDown, CheckCircle2,
@@ -108,7 +109,7 @@ function buildCalendarWeeks(days: DayData[], year: number, month: number): WeekS
   const daysInMonth = days.length;
 
   // Find the day-of-week of day 1 (0=Sun,1=Mon,...,6=Sat)
-  const firstDow = new Date(year, month - 1, 1).getDay();
+  const firstDow = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
 
   // Find the first Friday on or after day 1
   // dow: 0=Sun,1=Mon,2=Tue,3=Wed,4=Thu,5=Fri,6=Sat
@@ -122,7 +123,7 @@ function buildCalendarWeeks(days: DayData[], year: number, month: number): WeekS
 
   while (weekStart <= daysInMonth) {
     // Determine the day-of-week for weekStart
-    const startDow = new Date(year, month - 1, weekStart).getDay();
+    const startDow = new Date(Date.UTC(year, month - 1, weekStart)).getUTCDay();
 
     // Find the next Friday from weekStart (inclusive)
     const daysToFri = (5 - startDow + 7) % 7;
@@ -156,7 +157,7 @@ function buildCalendarWeeks(days: DayData[], year: number, month: number): WeekS
 
     // Next week starts the following Monday
     // Move past the weekend after weekEnd
-    const endDow = new Date(year, month - 1, weekEnd).getDay();
+    const endDow = new Date(Date.UTC(year, month - 1, weekEnd)).getUTCDay();
     // Days until next Monday
     const daysToMon = (8 - endDow) % 7 || 7;
     weekStart = weekEnd + daysToMon;
@@ -253,7 +254,7 @@ function computeSliceStats(days: DayData[]) {
 
 // ─── Month Nav ────────────────────────────────────────────────────────────────
 function MonthNav({ year, month, onChange }: { year: number; month: number; onChange: (y: number, m: number) => void }) {
-  const now = new Date(), ty = now.getFullYear(), tm = now.getMonth() + 1;
+  const { year: ty, month: tm } = getDateKeyParts(getDateKeyInTimeZone(new Date()));
   const canNext = year < ty || (year === ty && month < tm);
   function nav(delta: number) {
     let m = month + delta, y = year;
@@ -497,7 +498,7 @@ function HeatmapCalendar({
   days: DayData[]; year: number; month: number; maxH: number; highlightWeek: WeekSummary | null;
 }) {
   const [hov, setHov] = useState<number | null>(null);
-  const firstDow = new Date(year, month - 1, 1).getDay();
+  const firstDow = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
   function cellBg(d: DayData): string {
     if (d.isHoliday) return "rgba(245,158,11,0.55)";
     if (d.isWeekend) return "var(--surface2)";
@@ -671,8 +672,7 @@ function DailyLogTable({ days, year, month }: { days: DayData[]; year: number; m
                 const isOT = d.hasEntry && d.productiveH > d.requiredH;
                 const isUW = d.hasEntry && d.productiveH < d.requiredH;
                 const pct  = d.requiredH > 0 ? Math.min(100, (d.productiveH / d.requiredH) * 100) : 0;
-                const dateStr = new Date(year, month - 1, d.day)
-                  .toLocaleDateString("en-IN", { day: "2-digit", month: "short", weekday: "short" });
+                const dateStr = formatDateKey(`${year}-${String(month).padStart(2, "0")}-${String(d.day).padStart(2, "0")}`, "en-IN", { day: "2-digit", month: "short", weekday: "short" });
                 return (
                   <tr key={d.day}
                     style={{ borderBottom: "1px solid var(--border)", background: idx % 2 ? "rgba(255,255,255,0.015)" : "transparent" }}
@@ -767,9 +767,8 @@ function DailyLogTable({ days, year, month }: { days: DayData[]; year: number; m
 
 // ─── MAIN PAGE ────────────────────────────────────────────────────────────────
 export default function AnalysisPage() {
-  const now = new Date();
-  const [year,         setYear]         = useState(now.getFullYear());
-  const [month,        setMonth]        = useState(now.getMonth() + 1);
+  const [year,         setYear]         = useState(() => getDateKeyParts(getDateKeyInTimeZone(new Date())).year);
+  const [month,        setMonth]        = useState(() => getDateKeyParts(getDateKeyInTimeZone(new Date())).month);
   const [data,         setData]         = useState<AnalysisData | null>(null);
   const [loading,      setLoading]      = useState(true);
   const [error,        setError]        = useState("");
