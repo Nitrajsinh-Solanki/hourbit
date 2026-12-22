@@ -330,7 +330,7 @@ export default function InsightsTab() {
 
   // ── derived values ────────────────────────────────────────────────────────
   const todayKey = getDateKeyInTimeZone(new Date());
-  const { year: currentYear, month: currentMonth } = getDateKeyParts(todayKey);
+  const { year: currentYear } = getDateKeyParts(todayKey);
   const thisMonthPfx = todayKey.slice(0, 7);
   const currentMonthLabel = formatDateKey(`${thisMonthPfx}-01`, "en-IN", { month: "long" });
   const diaryThisMonth = diary?.dates.filter((d) => d.startsWith(thisMonthPfx)).length ?? 0;
@@ -629,7 +629,7 @@ export default function InsightsTab() {
       <section>
         <SectionHeader
           icon={Wallet}
-          title={`Expenses — ${now.toLocaleString("default", { month: "long" })} ${now.getFullYear()}`}
+          title={`Expenses — ${currentMonthLabel} ${currentYear}`}
           color="var(--accent)"
         />
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
