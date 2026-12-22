@@ -10,6 +10,7 @@ export interface AuthPayload {
   email:    string;
   role:     string;
   deviceId: string;
+  tokenVersion?: number;
 }
 
 export type AuthResult =
@@ -38,11 +39,16 @@ export async function requireAuth(): Promise<AuthResult> {
     await connectDB();
 
     const user = await User.findById(decoded.userId).select(
-      "status isBlocked blockedUntil devices role"
+      "status isBlocked blockedUntil devices role tokenVersion"
     );
 
     if (!user) {
       return { ok: false, status: 401, message: "User not found" };
+    }
+
+    // Password changes increment tokenVersion, invalidating every older JWT.
+    if ((decoded.tokenVersion ?? 0) !== (user.tokenVersion ?? 0)) {
+      return { ok: false, status: 401, message: "Session expired. Please sign in again." };
     }
 
     // Check account-level ban
