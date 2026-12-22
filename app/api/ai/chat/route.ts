@@ -196,7 +196,11 @@ export async function POST(request: NextRequest) {
           },
           ...validation.messages,
         ],
-        max_tokens: 700,
+        // GPT-OSS spends part of its completion budget on reasoning. Keep that
+        // effort bounded and reserve a larger budget for the user-facing answer.
+        max_completion_tokens: 1600,
+        reasoning_effort: "low",
+        include_reasoning: false,
         temperature: 0.3,
         stream: false,
       }),
@@ -214,8 +218,16 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const answer = result.choices?.[0]?.message?.content?.trim();
-    if (typeof answer !== "string" || !answer) {
+    const choice = result.choices?.[0];
+    const rawAnswer = choice?.message?.content;
+    const answer = typeof rawAnswer === "string" ? rawAnswer.trim() : "";
+    if (!answer) {
+      // Keep diagnostics useful without logging prompts, account data, or model output.
+      console.error("Groq returned an empty completion:", {
+        finishReason: choice?.finish_reason ?? null,
+        usage: result?.usage ?? null,
+        model: result?.model ?? MODEL,
+      });
       return jsonError("The AI returned an empty response. Please try again.", 502);
     }
     return NextResponse.json({
