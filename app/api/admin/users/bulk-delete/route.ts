@@ -9,32 +9,16 @@ import User            from "@/app/models/User";
 import { DiaryEntry }  from "@/app/models/DiaryEntry";
 import { Transaction } from "@/app/models/Transaction";
 import { Wallet }      from "@/app/models/Wallet";
-import { cookies }     from "next/headers";
-import jwt             from "jsonwebtoken";
+import { requireAdmin } from "@/app/lib/authGuard";
 import mongoose        from "mongoose";
 import WorkLog from "@/app/models/WorkLog";
 
-async function requireAdmin(): Promise<{ userId: string } | null> {
-  try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("token")?.value;
-    if (!token) return null;
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as {
-      userId: string;
-      role:   string;
-    };
-    if (decoded.role !== "admin") return null;
-    return { userId: decoded.userId };
-  } catch {
-    return null;
-  }
-}
-
 export async function DELETE(req: NextRequest) {
-  const admin = await requireAdmin();
-  if (!admin) {
-    return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+  const auth = await requireAdmin();
+  if (!auth.ok) {
+    return NextResponse.json({ success: false, message: auth.message }, { status: auth.status });
   }
+  const admin = auth.payload;
 
   let userIds: string[];
   try {
