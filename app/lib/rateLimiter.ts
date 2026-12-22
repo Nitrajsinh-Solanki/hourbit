@@ -112,24 +112,38 @@ export async function rateLimit(
     };
   }
 
-  // Step 2: No active window — create / reset
-  await RateLimit.findOneAndUpdate(
-    { key },
+  // Step 2: Atomically reset an expired window if its document still exists.
+  const expired = await RateLimit.findOneAndUpdate(
+    {
+      key,
+      windowStart: { $lt: windowCutoff },
+    },
     {
       $set: {
-        count:       1,
+        count: 1,
         windowStart: now,
         expiresAt,
       },
     },
-    { upsert: true }
+    { new: true }
   );
 
-  return {
-    allowed:   true,
-    remaining: Math.max(0, max - 1),
-    resetIn:   windowSecs,
-  };
+  if (expired) {
+    return { allowed: true, remaining: Math.max(0, max - 1), resetIn: windowSecs };
+  }
+
+  // Step 3: Create the first window. A concurrent creator may win the unique
+  // key race; in that case retry against the now-existing active window so
+  // concurrent first requests cannot overwrite each other's counter.
+  try {
+    await RateLimit.create({ key, count: 1, windowStart: now, expiresAt });
+    return { allowed: true, remaining: Math.max(0, max - 1), resetIn: windowSecs };
+  } catch (error: any) {
+    if (error?.code === 11000) {
+      return rateLimit(key, max, windowSecs);
+    }
+    throw error;
+  }
 }
 
 // ── 4. OTP Brute-Force Protection ─────────────────────────────────────────────
