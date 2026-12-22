@@ -272,8 +272,10 @@ function TaskItem({
       {!readOnly ? (
         <button
           onClick={() => !editing && onToggle(task.id)}
-          className="shrink-0 mt-0.5 border-none bg-transparent cursor-pointer p-0 transition-transform active:scale-90"
+          className="shrink-0 w-10 h-10 -ml-1 rounded-xl flex items-center justify-center border-none bg-transparent cursor-pointer transition-all active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           aria-label={task.completed ? "Mark incomplete" : "Mark complete"}
+          aria-pressed={task.completed}
+          title={task.completed ? "Mark as not done" : "Mark as done"}
         >
           {task.completed
             ? <CheckCircle2 size={20} style={{ color: "#22d3a0" }} />
@@ -347,11 +349,12 @@ function TaskItem({
       </div>
 
       {!readOnly && !editing && (
-        <div className="flex items-center gap-1 shrink-0 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-150">
+        <div className="flex items-center gap-1 shrink-0 opacity-100 transition-opacity duration-150">
           {!task.completed && (
             <button
               onClick={() => { setDraft(task.text); setEditing(true); }}
-              className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all"
+              className="w-9 h-9 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all hover:bg-[var(--surface2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              aria-label={`Edit task: ${task.text}`}
               style={{ background: "transparent", color: "var(--text4)" }}
               onMouseEnter={(e) => {
                 (e.currentTarget as HTMLElement).style.background = "rgba(124,110,243,0.12)";
@@ -369,7 +372,8 @@ function TaskItem({
           <button
             onClick={handleDelete}
             disabled={deleting}
-            className="w-8 h-8 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all disabled:opacity-40"
+            className="w-9 h-9 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all disabled:opacity-40 hover:bg-red-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+            aria-label={`Delete task: ${task.text}`}
             style={{ background: "transparent", color: "var(--text4)" }}
             onMouseEnter={(e) => {
               (e.currentTarget as HTMLElement).style.background = "rgba(248,113,113,0.12)";
@@ -404,7 +408,9 @@ function HistoryDayCard({ day }: { day: HistoryDay }) {
     >
       <button
         onClick={() => setExpanded((p) => !p)}
-        className="w-full flex items-center gap-4 px-5 py-4 border-none bg-transparent cursor-pointer text-left"
+        aria-expanded={expanded}
+        aria-label={`${expanded ? "Collapse" : "View"} tasks for ${fmtDate(day.date)}`}
+        className="w-full flex items-center gap-4 px-4 sm:px-5 py-4 border-none bg-transparent cursor-pointer text-left hover:bg-[var(--surface2)]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
       >
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
@@ -716,14 +722,16 @@ function TodayTab({ userName }: { userName: string }) {
       >
         <div className="flex items-center gap-2 mb-3">
           <Plus size={13} style={{ color: "var(--accent)" }} />
-          <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--text4)" }}>
-            Add Task
-          </p>
+          <div className="min-w-0">
+            <p className="text-[13px] font-semibold" style={{ color: "var(--text)" }}>Add a task</p>
+            <p className="text-[11px] mt-0.5" style={{ color: "var(--text4)" }}>Keep it short and clear. You can edit it later.</p>
+          </div>
           <span
             className="ml-auto text-[11px] font-mono"
+            aria-live="polite"
             style={{ color: tasks.length >= MAX_TASKS ? "#f87171" : "var(--text4)" }}
           >
-            {tasks.length}/{MAX_TASKS}
+            {tasks.length} of {MAX_TASKS}
           </span>
         </div>
 
@@ -734,7 +742,11 @@ function TodayTab({ userName }: { userName: string }) {
               value={inputVal}
               onChange={(e) => setInputVal(e.target.value.slice(0, MAX_CHAR))}
               onKeyDown={(e) => { if (e.key === "Enter") handleAdd(); }}
-              placeholder="What needs to be done today?"
+              placeholder="e.g. Finish the report"
+              aria-label="Task to add for today"
+              aria-describedby="todo-add-hint"
+              autoComplete="off"
+              enterKeyHint="done"
               disabled={tasks.length >= MAX_TASKS || adding}
               className="w-full rounded-xl px-4 py-3 text-[14px] outline-none transition-all disabled:opacity-50"
               style={{
@@ -764,7 +776,7 @@ function TodayTab({ userName }: { userName: string }) {
           <button
             onClick={handleAdd}
             disabled={adding || !inputVal.trim() || tasks.length >= MAX_TASKS}
-            className="flex items-center gap-1.5 px-4 py-3 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+            className="flex items-center gap-1.5 px-3 sm:px-4 py-3 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent)]"
             style={{
               background: "var(--accent)",
               color:      "#fff",
@@ -774,9 +786,12 @@ function TodayTab({ userName }: { userName: string }) {
             }}
           >
             {adding ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />}
-            <span>Add</span>
+            <span>Add task</span>
           </button>
         </div>
+        <p id="todo-add-hint" className="text-[11px] mt-2" style={{ color: "var(--text4)" }}>
+          Press Enter or choose Add task. {MAX_CHAR} characters maximum.
+        </p>
 
         {tasks.length >= MAX_TASKS && (
           <div className="flex items-center gap-2 mt-2">
@@ -1112,14 +1127,16 @@ function TomorrowTab({ userName }: { userName: string }) {
       >
         <div className="flex items-center gap-2 mb-3">
           <Plus size={13} style={{ color: "var(--accent)" }} />
-          <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--text4)" }}>
-            Plan for Tomorrow
-          </p>
+          <div className="min-w-0">
+            <p className="text-[13px] font-semibold" style={{ color: "var(--text)" }}>Plan for tomorrow</p>
+            <p className="text-[11px] mt-0.5" style={{ color: "var(--text4)" }}>Add a few priorities so you can start with a plan.</p>
+          </div>
           <span
             className="ml-auto text-[11px] font-mono"
+            aria-live="polite"
             style={{ color: tasks.length >= MAX_TASKS ? "#f87171" : "var(--text4)" }}
           >
-            {tasks.length}/{MAX_TASKS}
+            {tasks.length} of {MAX_TASKS}
           </span>
         </div>
 
@@ -1130,7 +1147,11 @@ function TomorrowTab({ userName }: { userName: string }) {
               value={inputVal}
               onChange={(e) => setInputVal(e.target.value.slice(0, MAX_CHAR))}
               onKeyDown={(e) => { if (e.key === "Enter") handleAdd(); }}
-              placeholder="What needs to be done tomorrow?"
+              placeholder="e.g. Prepare for your meeting"
+              aria-label="Task to add for tomorrow"
+              aria-describedby="todo-tomorrow-hint"
+              autoComplete="off"
+              enterKeyHint="done"
               disabled={tasks.length >= MAX_TASKS || adding}
               className="w-full rounded-xl px-4 py-3 text-[14px] outline-none transition-all disabled:opacity-50"
               style={{
@@ -1160,7 +1181,7 @@ function TomorrowTab({ userName }: { userName: string }) {
           <button
             onClick={handleAdd}
             disabled={adding || !inputVal.trim() || tasks.length >= MAX_TASKS}
-            className="flex items-center gap-1.5 px-4 py-3 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+            className="flex items-center gap-1.5 px-3 sm:px-4 py-3 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent)]"
             style={{
               background: "var(--accent)",
               color:      "#fff",
@@ -1170,9 +1191,12 @@ function TomorrowTab({ userName }: { userName: string }) {
             }}
           >
             {adding ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />}
-            <span>Add</span>
+            <span>Add task</span>
           </button>
         </div>
+        <p id="todo-tomorrow-hint" className="text-[11px] mt-2" style={{ color: "var(--text4)" }}>
+          Press Enter or choose Add task. {MAX_CHAR} characters maximum.
+        </p>
 
         {tasks.length >= MAX_TASKS && (
           <div className="flex items-center gap-2 mt-2">
@@ -1375,7 +1399,7 @@ export default function TodoPage() {
   return (
     <div className="flex flex-col gap-4 w-full px-0">
 
-      <div className="flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <div
             className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
@@ -1393,18 +1417,24 @@ export default function TodoPage() {
             <p className="text-[11px]" style={{ color: "var(--text4)" }}>
               {new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "short" })}
             </p>
+            <p className="text-[12px] mt-1" style={{ color: "var(--text3)" }}>
+              A simple place to plan your day, one task at a time.
+            </p>
           </div>
         </div>
 
         <div
-          className="flex items-center gap-1 p-1 rounded-2xl"
+          role="group"
+          aria-label="To-do list sections"
+          className="grid grid-cols-3 sm:flex items-center gap-1 p-1 rounded-2xl w-full sm:w-auto"
           style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
         >
           {TABS.map(({ key, label, icon: Icon }) => (
             <button
               key={key}
               onClick={() => setTab(key)}
-              className="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-[12px] font-semibold border-none cursor-pointer transition-all duration-150 whitespace-nowrap"
+              aria-pressed={tab === key}
+              className="flex items-center justify-center gap-1.5 px-1.5 sm:px-3.5 py-2.5 rounded-xl text-[11px] sm:text-[12px] font-semibold border-none cursor-pointer transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               style={{
                 background: tab === key ? "var(--accent)" : "transparent",
                 color:      tab === key ? "#fff" : "var(--text3)",
@@ -1412,13 +1442,14 @@ export default function TodoPage() {
               }}
             >
               <Icon size={13} />
-              <span className="hidden xs:inline sm:inline">{label}</span>
+              <span className="sm:hidden">{key === "today" ? "Today" : key === "tomorrow" ? "Tomorrow" : "History"}</span>
+              <span className="hidden sm:inline">{label}</span>
             </button>
           ))}
         </div>
       </div>
 
-      <div className="w-full">
+      <div id={`todo-panel-${tab}`} className="w-full">
         {tab === "today"    && <TodayTab userName={userName} />}
         {tab === "tomorrow" && <TomorrowTab userName={userName} />}
         {tab === "history"  && <HistoryTab />}
