@@ -51,7 +51,7 @@ export function dateTimeKeyToUTCDate(dateKey, timeKey, timeZone = APP_TIME_ZONE)
   }
   const { year, month, day } = getDateKeyParts(dateKey);
   const [hour, minute] = timeKey.split(":").map(Number);
-  const targetAsUTC = Date.UTC(year, month - 1, day, hour, minute);
+  const targetAsUTC = dateKeyToUTCDate(dateKey).getTime() + hour * 60 * 60_000 + minute * 60_000;
   let candidate = targetAsUTC;
   for (let i = 0; i < 3; i++) {
     const parts = new Intl.DateTimeFormat("en-CA", {
@@ -66,7 +66,10 @@ export function dateTimeKeyToUTCDate(dateKey, timeKey, timeZone = APP_TIME_ZONE)
 }
 export function dateKeyToUTCDate(value) {
   const { year, month, day } = getDateKeyParts(value);
-  return new Date(Date.UTC(year, month - 1, day));
+  const date = new Date(0);
+  date.setUTCFullYear(year, month - 1, day);
+  date.setUTCHours(0, 0, 0, 0);
+  return date;
 }
 
 export function addDaysToDateKey(value, days) {
