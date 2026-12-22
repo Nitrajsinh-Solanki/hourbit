@@ -12,6 +12,7 @@ import { connectDB }                 from "@/app/lib/mongodb";
 import { DiaryEntry }                from "@/app/models/DiaryEntry";
 import { cookies }                   from "next/headers";
 import jwt                           from "jsonwebtoken";
+import { dateKeyToUTCDate, isValidDateKey } from "@/app/lib/date-utils.mjs";
 
 async function getUserId(): Promise<string | null> {
   try {
@@ -28,7 +29,7 @@ async function getUserId(): Promise<string | null> {
 }
 
 function toMidnightUTC(s: string): Date {
-  return new Date(s + "T00:00:00.000Z");
+  return dateKeyToUTCDate(s);
 }
 
 export async function GET(req: NextRequest) {
@@ -38,7 +39,7 @@ export async function GET(req: NextRequest) {
   }
 
   const date = new URL(req.url).searchParams.get("date");
-  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+  if (!isValidDateKey(date)) {
     return NextResponse.json(
       { error: "date param required (YYYY-MM-DD)" },
       { status: 400 }
