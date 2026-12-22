@@ -331,19 +331,21 @@ function TaskItem({
             </button>
           </div>
         ) : (
-          <p
-            className="text-[14px] leading-relaxed break-words transition-all duration-200"
-            style={{
-              color:          task.completed ? "var(--text4)" : "var(--text)",
-              textDecoration: task.completed ? "line-through" : "none",
-              fontStyle:      task.completed ? "italic" : "normal",
-            }}
-          >
-            {task.text}
-          </p>
-          <span className="inline-flex mt-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-md" style={{ color: (task.category ?? "personal") === "work" ? "#60a5fa" : "var(--text4)", background: (task.category ?? "personal") === "work" ? "rgba(96,165,250,0.10)" : "var(--surface2)" }}>
-            {(task.category ?? "personal") === "work" ? "Work" : "Personal"}
-          </span>
+          <>
+            <p
+              className="text-[14px] leading-relaxed break-words transition-all duration-200"
+              style={{
+                color:          task.completed ? "var(--text4)" : "var(--text)",
+                textDecoration: task.completed ? "line-through" : "none",
+                fontStyle:      task.completed ? "italic" : "normal",
+              }}
+            >
+              {task.text}
+            </p>
+            <span className="inline-flex mt-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-md" style={{ color: (task.category ?? "personal") === "work" ? "#60a5fa" : "var(--text4)", background: (task.category ?? "personal") === "work" ? "rgba(96,165,250,0.10)" : "var(--surface2)" }}>
+              {(task.category ?? "personal") === "work" ? "Work" : "Personal"}
+            </span>
+          </>
         )}
 
         {task.completedAt && task.completed && (
