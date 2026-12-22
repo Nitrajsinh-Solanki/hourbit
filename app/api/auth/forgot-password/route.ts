@@ -15,7 +15,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { randomInt } from "node:crypto";
 import { connectDB }         from "@/app/lib/mongodb";
 import User                  from "@/app/models/User";
-import { hashOtp, verifyOtp } from "@/app/lib/otp";
+import { hashOtp } from "@/app/lib/otp";
 import { sendOTPEmail }      from "@/app/lib/mailer";
 import { limitForgotPassword } from "@/app/lib/rateLimiter";
 
