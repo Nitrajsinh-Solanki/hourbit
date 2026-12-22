@@ -5,6 +5,24 @@ import Wallet from "@/app/models/Wallet";
 import Transaction from "@/app/models/Transaction";
 import { requireAuth } from "@/app/lib/authGuard";
 
+function parseTransactionDate(date: unknown, timezoneOffsetMinutes: unknown) {
+  if (typeof date !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) return null;
+  const [year, month, day] = date.split("-").map(Number);
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+  if (parsed.getUTCFullYear() !== year || parsed.getUTCMonth() !== month - 1 || parsed.getUTCDate() !== day) return null;
+
+  const offset = Number.isInteger(timezoneOffsetMinutes) && Math.abs(Number(timezoneOffsetMinutes)) <= 840
+    ? Number(timezoneOffsetMinutes)
+    : 0;
+  const localToday = new Date(Date.now() - offset * 60_000).toISOString().slice(0, 10);
+  const oldestAllowed = new Date(Date.parse(localToday + "T00:00:00.000Z") - 90 * 86_400_000)
+    .toISOString().slice(0, 10);
+  if (date > localToday) return { error: "FUTURE" as const };
+  if (date < oldestAllowed) return { error: "TOO_OLD" as const };
+  return { date: new Date(date + "T00:00:00.000Z") };
+}
+
+
 export async function POST(request: Request) {
   try {
     const authResult = await requireAuth();
@@ -40,36 +58,17 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!date) {
+    const parsedDate = parseTransactionDate(date, timezoneOffsetMinutes);
+    if (!parsedDate) {
+      return NextResponse.json({ error: "Date must be a valid YYYY-MM-DD value" }, { status: 400 });
+    }
+    if ("error" in parsedDate) {
       return NextResponse.json(
-        { error: "Date is required" },
+        { error: parsedDate.error === "FUTURE" ? "Cannot add expense for future dates" : "Cannot add expense for dates older than 90 days" },
         { status: 400 }
       );
     }
-
-    // Parse date string (YYYY-MM-DD) as local midnight to avoid timezone shift
-    // Compare only date parts — not time — to avoid "future date" false positives
-    const [year, month, day] = (date as string).split("-").map(Number);
-    const transactionDate = new Date(year, month - 1, day, 0, 0, 0, 0);
-
-    const today = new Date();
-    today.setHours(23, 59, 59, 999); // allow entire today
-    if (transactionDate > today) {
-      return NextResponse.json(
-        { error: "Cannot add expense for future dates" },
-        { status: 400 }
-      );
-    }
-
-    const ninetyDaysAgo = new Date();
-    ninetyDaysAgo.setDate(ninetyDaysAgo.getDate() - 90);
-    ninetyDaysAgo.setHours(0, 0, 0, 0);
-    if (transactionDate < ninetyDaysAgo) {
-      return NextResponse.json(
-        { error: "Cannot add expense for dates older than 90 days" },
-        { status: 400 }
-      );
-    }
+    const transactionDate = parsedDate.date;
 
     await connectDB();
 
