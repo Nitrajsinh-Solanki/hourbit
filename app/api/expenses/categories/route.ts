@@ -116,7 +116,7 @@ export async function DELETE(request: Request) {
         { upsert: true, new: true, runValidators: true }
       );
     } else {
-      await ExpenseCategory.deleteOne({ userId, name: { $regex: new RegExp("^" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$", "i") } });
+      await ExpenseCategory.deleteOne({ userId, name });
     }
 
     return NextResponse.json({ success: true, message: "Category removed" });

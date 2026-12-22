@@ -1,4 +1,5 @@
 // app/api/expenses/add-money/route.ts
+import mongoose from "mongoose";
 import { NextResponse } from "next/server";
 import { connectDB } from "@/app/lib/mongodb";
 import Wallet from "@/app/models/Wallet";
@@ -6,7 +7,7 @@ import Transaction from "@/app/models/Transaction";
 import { requireAuth } from "@/app/lib/authGuard";
 
 function parseTransactionDate(date: unknown, timezoneOffsetMinutes: unknown) {
-  if (typeof date !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) return null;
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
   const [year, month, day] = date.split("-").map(Number);
   const parsed = new Date(Date.UTC(year, month - 1, day));
   if (parsed.getUTCFullYear() !== year || parsed.getUTCMonth() !== month - 1 || parsed.getUTCDate() !== day) return null;
@@ -37,7 +38,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { amount, paymentMethod, note, date, timezoneOffsetMinutes } = body;
 
-    if (!amount || amount <= 0) {
+    if (typeof amount !== "number" || !Number.isFinite(amount) || amount <= 0) {
       return NextResponse.json(
         { error: "Amount must be a positive number" },
         { status: 400 }
@@ -65,26 +66,34 @@ export async function POST(request: Request) {
 
     await connectDB();
 
-    let wallet = await Wallet.findOne({ userId });
-    if (!wallet) {
-      wallet = await Wallet.create({ userId, cashBalance: 0, onlineBalance: 0 });
-    }
+    let wallet: any = null;
+    let transaction: any = null;
+    let session: mongoose.ClientSession | undefined;
+    try {
+      session = await mongoose.startSession();
+      await session.withTransaction(async () => {
+        wallet = await Wallet.findOneAndUpdate(
+          { userId },
+          { $setOnInsert: { cashBalance: 0, onlineBalance: 0 } },
+          { new: true, upsert: true, setDefaultsOnInsert: true, session }
+        );
+        if (paymentMethod === "cash") wallet.cashBalance += amount;
+        else wallet.onlineBalance += amount;
+        await wallet.save({ session });
 
-    if (paymentMethod === "cash") {
-      wallet.cashBalance += amount;
-    } else {
-      wallet.onlineBalance += amount;
+        const created = await Transaction.create([{
+          userId,
+          type: "add_money",
+          amount,
+          paymentMethod,
+          note: note || "",
+          date: transactionDate,
+        }], { session });
+        transaction = created[0];
+      });
+    } finally {
+      if (session) await session.endSession();
     }
-    await wallet.save();
-
-    const transaction = await Transaction.create({
-      userId,
-      type: "add_money",
-      amount,
-      paymentMethod,
-      note: note || "",
-      date: transactionDate,
-    });
 
     return NextResponse.json({
       success: true,

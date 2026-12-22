@@ -1,4 +1,5 @@
 // app/api/expenses/add-expense/route.ts
+import mongoose from "mongoose";
 import { NextResponse } from "next/server";
 import { connectDB } from "@/app/lib/mongodb";
 import Wallet from "@/app/models/Wallet";
@@ -6,7 +7,7 @@ import Transaction from "@/app/models/Transaction";
 import { requireAuth } from "@/app/lib/authGuard";
 
 function parseTransactionDate(date: unknown, timezoneOffsetMinutes: unknown) {
-  if (typeof date !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) return null;
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
   const [year, month, day] = date.split("-").map(Number);
   const parsed = new Date(Date.UTC(year, month - 1, day));
   if (parsed.getUTCFullYear() !== year || parsed.getUTCMonth() !== month - 1 || parsed.getUTCDate() !== day) return null;
@@ -35,9 +36,9 @@ export async function POST(request: Request) {
 
     const userId = authResult.payload.userId;
     const body = await request.json();
-    const { amount, paymentMethod, category, note, date } = body;
+    const { amount, paymentMethod, category, note, date, timezoneOffsetMinutes } = body;
 
-    if (!amount || amount <= 0) {
+    if (typeof amount !== "number" || !Number.isFinite(amount) || amount <= 0) {
       return NextResponse.json(
         { error: "Amount must be a positive number" },
         { status: 400 }
@@ -72,39 +73,50 @@ export async function POST(request: Request) {
 
     await connectDB();
 
-    let wallet = await Wallet.findOne({ userId });
-    if (!wallet) {
-      wallet = await Wallet.create({ userId, cashBalance: 0, onlineBalance: 0 });
+    let wallet: any = null;
+    let transaction: any = null;
+    let insufficientBalance: number | undefined;
+    let session: mongoose.ClientSession | undefined;
+    try {
+      session = await mongoose.startSession();
+      await session.withTransaction(async () => {
+        insufficientBalance = undefined;
+        wallet = await Wallet.findOneAndUpdate(
+          { userId },
+          { $setOnInsert: { cashBalance: 0, onlineBalance: 0 } },
+          { new: true, upsert: true, setDefaultsOnInsert: true, session }
+        );
+        const currentBalance = paymentMethod === "cash" ? wallet.cashBalance : wallet.onlineBalance;
+        if (currentBalance < amount) {
+          insufficientBalance = currentBalance;
+          return;
+        }
+
+        if (paymentMethod === "cash") wallet.cashBalance -= amount;
+        else wallet.onlineBalance -= amount;
+        await wallet.save({ session });
+
+        const created = await Transaction.create([{
+          userId,
+          type: "expense",
+          amount,
+          paymentMethod,
+          category,
+          note: note || "",
+          date: transactionDate,
+        }], { session });
+        transaction = created[0];
+      });
+    } finally {
+      if (session) await session.endSession();
     }
 
-    const currentBalance =
-      paymentMethod === "cash" ? wallet.cashBalance : wallet.onlineBalance;
-
-    if (currentBalance < amount) {
+    if (insufficientBalance !== undefined) {
       return NextResponse.json(
-        {
-          error: `Insufficient ${paymentMethod} balance. Available: ₹${currentBalance}`,
-        },
+        { error: `Insufficient ${paymentMethod} balance. Available: ₹${insufficientBalance}` },
         { status: 400 }
       );
     }
-
-    if (paymentMethod === "cash") {
-      wallet.cashBalance -= amount;
-    } else {
-      wallet.onlineBalance -= amount;
-    }
-    await wallet.save();
-
-    const transaction = await Transaction.create({
-      userId,
-      type: "expense",
-      amount,
-      paymentMethod,
-      category,
-      note: note || "",
-      date: transactionDate,
-    });
 
     return NextResponse.json({
       success: true,

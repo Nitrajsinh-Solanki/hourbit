@@ -649,6 +649,12 @@ function DashFooter({ sidebarCollapsed }: { sidebarCollapsed: boolean }) {
             left: ${leftOffset}px !important;
           }
         }
+        @media (max-width: 767px) {
+          .dash-footer { height: 50px !important; padding-left: 12px !important; padding-right: 12px !important; gap: 8px; }
+          .dash-footer > p { max-width: 48vw; overflow: hidden; text-overflow: ellipsis; font-size: 10px !important; }
+          .dash-footer-links { gap: 12px !important; flex-shrink: 0; }
+          .hb-main-shell { padding-bottom: 72px !important; }
+        }
       `}</style>
 
       <p className="text-[12px] whitespace-nowrap" style={{ color: "var(--text3)" }}>
@@ -656,7 +662,7 @@ function DashFooter({ sidebarCollapsed }: { sidebarCollapsed: boolean }) {
         <span style={{ color: "var(--text2)" }}>Nikulsinh Solanki</span>
       </p>
 
-      <div className="flex items-center gap-4 sm:gap-5">
+      <div className="dash-footer-links flex items-center gap-4 sm:gap-5">
         {[
           {
             href: "https://www.linkedin.com/in/nitrajsinh-solanki-647b11293",

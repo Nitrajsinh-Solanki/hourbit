@@ -897,6 +897,7 @@ function AddExpenseModal({
       });
       const data = await res.json();
       if (!res.ok) return setError(data.error || "Failed to add expense.");
+      window.dispatchEvent(new Event("expenses:changed"));
       onSuccess(data.wallet);
       handleClose();
     } catch {
