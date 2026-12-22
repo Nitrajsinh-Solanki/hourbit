@@ -7,6 +7,7 @@ import {
   forwardRef, useRef, useState,
 } from "react";
 import toast from "react-hot-toast";
+import { differenceInDateKeys, formatDateKey, getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 import {
   Palmtree, ChevronLeft, ChevronRight, RefreshCw,
   Trash2, CalendarDays, Info, X, Lock, AlertTriangle,
@@ -27,29 +28,23 @@ const ENTRY_WINDOW = 90;
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
 function localToday(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  return getDateKeyInTimeZone(new Date());
 }
 
 function daysAgo(ymd: string): number {
-  const today = localToday();
-  const [ty, tm, td] = today.split("-").map(Number);
-  const [fy, fm, fd] = ymd.split("-").map(Number);
-  return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / 86400000);
+  return differenceInDateKeys(localToday(), ymd);
 }
 
 function prettyDate(ymd: string): string {
   if (!ymd) return "";
-  const [y, m, d] = ymd.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-IN", {
+  return formatDateKey(ymd, "en-IN", {
     weekday: "long", day: "2-digit", month: "long", year: "numeric",
   });
 }
 
 function shortMonthDay(ymd: string): string {
   if (!ymd) return "";
-  const [y, m, d] = ymd.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-IN", {
+  return formatDateKey(ymd, "en-IN", {
     weekday: "short", day: "2-digit", month: "short",
   });
 }
@@ -90,8 +85,8 @@ const HolidayCalendar = forwardRef<HolidayCalHandle, {
     onMonthChange(ny, nm);
   }
 
-  const firstWeekday = new Date(viewY, viewM, 1).getDay();
-  const daysInMonth  = new Date(viewY, viewM + 1, 0).getDate();
+  const firstWeekday = new Date(Date.UTC(viewY, viewM, 1)).getUTCDay();
+  const daysInMonth  = new Date(Date.UTC(viewY, viewM + 1, 0)).getUTCDate();
   const cells: (number | null)[] = [
     ...Array(firstWeekday).fill(null),
     ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
@@ -165,7 +160,7 @@ const HolidayCalendar = forwardRef<HolidayCalHandle, {
           const isFuture  = ymd > today;
           const isHol     = !isFuture && holidaySet.has(day);
           const isLogged  = !isFuture && loggedSet.has(day) && !isHol;
-          const dow       = new Date(viewY, viewM, day).getDay();
+          const dow       = new Date(Date.UTC(viewY, viewM, day)).getUTCDay();
           const isWeekend = dow === 0 || dow === 6;
           const isMissing = !isFuture && !isToday && !isLogged && !isWeekend && !isHol;
 
@@ -421,7 +416,7 @@ export default function MarkHoliday() {
 
   // ── Derived state for selected date ──────────────────────────
   const [sy, sm, sd] = selected.split("-").map(Number);
-  const selDow       = new Date(sy, sm - 1, sd).getDay();
+  const selDow       = new Date(Date.UTC(sy, sm - 1, sd)).getUTCDay();
   const isWeekend    = selDow === 0 || selDow === 6;
   const selAge       = daysAgo(selected);
 
@@ -434,7 +429,7 @@ export default function MarkHoliday() {
   const daysInMonth = new Date(viewY, viewM + 1, 0).getDate();
   let weekendsCount = 0;
   for (let i = 1; i <= daysInMonth; i++) {
-    const w = new Date(viewY, viewM, i).getDay();
+    const w = new Date(Date.UTC(viewY, viewM, i)).getUTCDay();
     if (w === 0 || w === 6) weekendsCount++;
   }
   const workdays      = daysInMonth - weekendsCount;
