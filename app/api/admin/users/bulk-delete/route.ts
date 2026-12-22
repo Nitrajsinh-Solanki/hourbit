@@ -35,6 +35,9 @@ export async function DELETE(req: NextRequest) {
   if (!Array.isArray(userIds) || userIds.length === 0) {
     return NextResponse.json({ success: false, message: "userIds array is required" }, { status: 400 });
   }
+  if (userIds.length > 100) {
+    return NextResponse.json({ success: false, message: "Cannot delete more than 100 users at once" }, { status: 400 });
+  }
 
   // Validate all IDs are valid ObjectIds
   const validIds = userIds.filter(id => mongoose.Types.ObjectId.isValid(id));
