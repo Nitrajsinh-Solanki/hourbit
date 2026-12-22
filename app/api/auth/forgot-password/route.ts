@@ -12,6 +12,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { NextRequest, NextResponse } from "next/server";
+import { randomInt } from "node:crypto";
 import { connectDB }         from "@/app/lib/mongodb";
 import User                  from "@/app/models/User";
 import { sendOTPEmail }      from "@/app/lib/mailer";
@@ -98,7 +99,7 @@ export async function POST(req: NextRequest) {
     // ── 5. Generate OTP and CLEAR any previous verification state ────────────
     // Clearing resetOtpVerified here ensures an old verify session can't
     // be reused after the user requests a new OTP.
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    const otp = randomInt(100000, 1000000).toString();
 
     user.otp                 = otp;
     user.otpExpiry           = new Date(Date.now() + 10 * 60 * 1000);
