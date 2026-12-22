@@ -13,6 +13,9 @@ import { Todo } from "@/app/models/Todo";
 import { v4 as uuidv4 } from "uuid";
 import { resolveTodoDate } from "@/app/lib/todo-utils.mjs";
 
+// Extend the embedded task schema so category persists while old tasks remain valid.
+Todo.schema.path("tasks").schema.add({ category: { type: String, enum: ["personal", "work"], default: "personal" } });
+
 const MAX_TASKS = 20;
 const MAX_CHAR  = 150;
 
@@ -73,7 +76,7 @@ export async function POST(req: NextRequest) {
   if (!user)
     return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
 
-  let body: { text?: unknown; date?: unknown };
+  let body: { text?: unknown; category?: unknown; date?: unknown };
   try { body = await req.json(); } catch {
     return NextResponse.json({ success: false, message: "Invalid body" }, { status: 400 });
   }
@@ -86,6 +89,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: false, message: "Task text is required" }, { status: 400 });
   if (text.length > MAX_CHAR)
     return NextResponse.json({ success: false, message: `Max ${MAX_CHAR} characters` }, { status: 400 });
+
+  const category = body.category === undefined ? "personal" : body.category;
+  if (category !== "personal" && category !== "work")
+    return NextResponse.json({ success: false, message: "Category must be personal or work." }, { status: 400 });
 
   const date = resolveTodoDate(body.date, todayISO());
   if (!date)
@@ -104,6 +111,7 @@ export async function POST(req: NextRequest) {
   const newTask = {
     id:          uuidv4(),
     text,
+    category,
     completed:   false,
     createdAt:   new Date(),
     completedAt: null,
