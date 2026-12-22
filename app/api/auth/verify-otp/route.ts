@@ -116,7 +116,7 @@ export async function POST(req: NextRequest) {
     }
 
     // ── 6. OTP match check ────────────────────────────────────────────────────
-    if (user.otp !== otp) {
+    if (!verifyOtp(otp, user.otp)) {
       // Record failure — increments the per-email counter
       const failure = await recordOtpFailure(email, ENDPOINT, MAX_OTP_FAILS, OTP_WINDOW_SEC);
 
