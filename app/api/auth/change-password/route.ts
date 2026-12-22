@@ -23,6 +23,7 @@ import { randomInt } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { connectDB } from "@/app/lib/mongodb";
 import User from "@/app/models/User";
+import { hashOtp, verifyOtp } from "@/app/lib/otp";
 import { sendOTPEmail } from "@/app/lib/mailer";
 
 async function getAuthedUser() {
@@ -112,7 +113,7 @@ export async function POST(req: NextRequest) {
 
     const otp = randomInt(100000, 1000000).toString();
 
-    user.otp = otp;
+    user.otp = hashOtp(otp);
     user.otpExpiry = new Date(Date.now() + 10 * 60 * 1000);
     await user.save();
 
@@ -138,7 +139,7 @@ export async function POST(req: NextRequest) {
       return fail("No OTP found. Please request a new one.");
     }
 
-    if (user.otp !== otp) {
+    if (!verifyOtp(otp, user.otp)) {
       return fail("Invalid OTP. Please check and try again.");
     }
 
@@ -177,7 +178,7 @@ export async function POST(req: NextRequest) {
       return fail("No OTP found. Please request a new one.");
     }
 
-    if (user.otp !== otp) {
+    if (!verifyOtp(otp, user.otp)) {
       return fail("Invalid OTP.");
     }
 
