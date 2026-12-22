@@ -31,7 +31,10 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
 
   const { searchParams } = new URL(req.url);
-  const limit = Math.min(90, Math.max(1, parseInt(searchParams.get("limit") || "30")));
+  const requestedLimit = Number(searchParams.get("limit") || "30");
+  const limit = Number.isFinite(requestedLimit)
+    ? Math.min(90, Math.max(1, Math.trunc(requestedLimit)))
+    : 30;
 
   await connectDB();
 

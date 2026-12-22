@@ -11,6 +11,7 @@ import jwt from "jsonwebtoken";
 import { connectDB } from "@/app/lib/mongodb";
 import { Todo } from "@/app/models/Todo";
 import { v4 as uuidv4 } from "uuid";
+import { resolveTodoDate } from "@/app/lib/todo-utils.mjs";
 
 const MAX_TASKS = 20;
 const MAX_CHAR  = 150;
@@ -51,7 +52,9 @@ export async function GET(req: NextRequest) {
   await connectDB();
 
   const { searchParams } = new URL(req.url);
-  const date = searchParams.get("date") || todayISO();
+  const date = resolveTodoDate(searchParams.get("date"), todayISO());
+  if (!date)
+    return NextResponse.json({ success: false, message: "Invalid date. Use YYYY-MM-DD." }, { status: 400 });
 
   const todo = await Todo.findOne({ userId: user.userId, date }).lean();
 
@@ -71,21 +74,25 @@ export async function POST(req: NextRequest) {
   if (!user)
     return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
 
-  let body: { text: string; date?: string };
+  let body: { text?: unknown; date?: unknown };
   try { body = await req.json(); } catch {
     return NextResponse.json({ success: false, message: "Invalid body" }, { status: 400 });
   }
 
-  const text = (body.text || "").trim();
+  if (!body || typeof body !== "object" || Array.isArray(body))
+    return NextResponse.json({ success: false, message: "Invalid body" }, { status: 400 });
+
+  const text = typeof body.text === "string" ? body.text.trim() : "";
   if (!text)
     return NextResponse.json({ success: false, message: "Task text is required" }, { status: 400 });
   if (text.length > MAX_CHAR)
     return NextResponse.json({ success: false, message: `Max ${MAX_CHAR} characters` }, { status: 400 });
 
-  await connectDB();
+  const date = resolveTodoDate(body.date, todayISO());
+  if (!date)
+    return NextResponse.json({ success: false, message: "Invalid date. Use YYYY-MM-DD." }, { status: 400 });
 
-  // Support custom date or default to today
-  const date = body.date || todayISO();
+  await connectDB();
   const existing = await Todo.findOne({ userId: user.userId, date });
 
   if (existing && existing.tasks.length >= MAX_TASKS) {
@@ -127,19 +134,31 @@ export async function PATCH(req: NextRequest) {
     return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
 
   let body: {
-    action: "toggle" | "edit" | "mark-all" | "toast-shown";
-    taskId?: string;
-    text?: string;
-    date?: string;
+    action?: unknown;
+    taskId?: unknown;
+    text?: unknown;
+    date?: unknown;
   };
   try { body = await req.json(); } catch {
     return NextResponse.json({ success: false, message: "Invalid body" }, { status: 400 });
   }
 
-  await connectDB();
+  if (!body || typeof body !== "object" || Array.isArray(body))
+    return NextResponse.json({ success: false, message: "Invalid body" }, { status: 400 });
 
-  // Support custom date or default to today
-  const date = body.date || todayISO();
+  const action = body.action;
+  if (typeof action !== "string" || !["toggle", "edit", "mark-all", "toast-shown"].includes(action))
+    return NextResponse.json({ success: false, message: "Unknown action" }, { status: 400 });
+
+  if ((action === "toggle" || action === "edit") &&
+      (typeof body.taskId !== "string" || !body.taskId.trim()))
+    return NextResponse.json({ success: false, message: "taskId required" }, { status: 400 });
+
+  const date = resolveTodoDate(body.date, todayISO());
+  if (!date)
+    return NextResponse.json({ success: false, message: "Invalid date. Use YYYY-MM-DD." }, { status: 400 });
+
+  await connectDB();
   const todo = await Todo.findOne({ userId: user.userId, date });
 
   if (!todo)
@@ -159,7 +178,7 @@ export async function PATCH(req: NextRequest) {
     //    The toast is a one-time-per-day event — the user earned it already.
 
   } else if (body.action === "edit") {
-    const text = (body.text || "").trim();
+    const text = typeof body.text === "string" ? body.text.trim() : "";
     if (!text)
       return NextResponse.json({ success: false, message: "Text required" }, { status: 400 });
     if (text.length > MAX_CHAR)
@@ -204,21 +223,24 @@ export async function DELETE(req: NextRequest) {
 
   const { searchParams } = new URL(req.url);
   const taskId = searchParams.get("taskId");
-  const date   = searchParams.get("date") || todayISO();
+  const date = resolveTodoDate(searchParams.get("date"), todayISO());
 
   if (!taskId)
     return NextResponse.json({ success: false, message: "taskId required" }, { status: 400 });
 
+  if (!date)
+    return NextResponse.json({ success: false, message: "Invalid date. Use YYYY-MM-DD." }, { status: 400 });
+
   await connectDB();
 
   const todo = await Todo.findOneAndUpdate(
-    { userId: user.userId, date },
+    { userId: user.userId, date, "tasks.id": taskId },
     { $pull: { tasks: { id: taskId } } },
     { new: true }
   );
 
   if (!todo)
-    return NextResponse.json({ success: false, message: "Todo not found" }, { status: 404 });
+    return NextResponse.json({ success: false, message: "Task not found" }, { status: 404 });
 
   return NextResponse.json({ success: true, tasks: todo.tasks });
 }

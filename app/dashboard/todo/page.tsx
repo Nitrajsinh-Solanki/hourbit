@@ -22,6 +22,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import toast from "react-hot-toast";
+import { buildTodoDeleteUrl } from "@/app/lib/todo-utils.mjs";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -211,7 +212,7 @@ function TaskItem({
 }: {
   task:     Task;
   onToggle: (id: string) => void;
-  onDelete: (id: string) => void;
+  onDelete: (id: string) => Promise<void>;
   onEdit:   (id: string, text: string) => Promise<void>;
   readOnly?: boolean;
 }) {
@@ -250,7 +251,7 @@ function TaskItem({
 
     setDeleting(true);
     try {
-      onDelete(task.id);
+      await onDelete(task.id);
     } finally {
       setDeleting(false);
     }
@@ -457,7 +458,7 @@ function HistoryDayCard({ day }: { day: HistoryDay }) {
                   task={task}
                   readOnly
                   onToggle={() => {}}
-                  onDelete={() => {}}
+                  onDelete={async () => {}}
                   onEdit={async () => {}}
                 />
               ))
@@ -584,8 +585,7 @@ function TodayTab({ userName }: { userName: string }) {
     setTasks((prev) => prev.filter((t) => t.id !== taskId));
 
     try {
-      const url = `/api/todo?taskId=${encodeURIComponent(taskId)}&date=${todayISO()}`;
-      const res = await fetch(url, { method: "DELETE" });
+      const res = await fetch(buildTodoDeleteUrl(taskId), { method: "DELETE" });
       const data = await res.json();
       if (!data.success) {
         toast.error(data.message || "Failed to delete task");
@@ -988,8 +988,7 @@ function TomorrowTab({ userName }: { userName: string }) {
     setTasks((prev) => prev.filter((t) => t.id !== taskId));
 
     try {
-      const url = `/api/todo?taskId=${encodeURIComponent(taskId)}&date=${tomorrow}`;
-      const res = await fetch(url, { method: "DELETE" });
+      const res = await fetch(buildTodoDeleteUrl(taskId, tomorrow), { method: "DELETE" });
       const data = await res.json();
       if (!data.success) {
         toast.error(data.message || "Failed to delete task");
