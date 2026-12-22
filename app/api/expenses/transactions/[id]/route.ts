@@ -187,56 +187,95 @@ export async function PUT(
   return PATCH(request, context);
 }
 
-// ─── DELETE: delete a transaction (no rate limit) ─────────────────────────────
+// ─── DELETE: delete a transaction atomically ─────────────────────────────────
 export async function DELETE(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const authResult = await requireAuth();
+  if (!authResult.ok) {
+    return NextResponse.json({ error: authResult.message }, { status: authResult.status });
+  }
+
+  const { id } = await params;
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return NextResponse.json({ error: "Invalid transaction ID" }, { status: 400 });
+  }
+
+  await connectDB();
+  const userId = authResult.payload.userId;
+  const session = await mongoose.startSession();
+  let response: { status: number; body: any } = {
+    status: 500,
+    body: { error: "Failed to delete transaction" },
+  };
+
   try {
-    const authResult = await requireAuth();
-    if (!authResult.ok) {
-      return NextResponse.json({ error: authResult.message }, { status: authResult.status });
-    }
-
-    const { id } = await params;
-    const userId = authResult.payload.userId;
-
-    await connectDB();
-
-    const transaction = await Transaction.findOne({ _id: id, userId });
-    if (!transaction) {
-      return NextResponse.json({ error: "Transaction not found" }, { status: 404 });
-    }
-
-    const wallet = await Wallet.findOne({ userId });
-    if (wallet) {
-      if (transaction.type === "add_money") {
-        if (transaction.paymentMethod === "cash") wallet.cashBalance -= transaction.amount;
-        else wallet.onlineBalance -= transaction.amount;
-      } else {
-        if (transaction.paymentMethod === "cash") wallet.cashBalance += transaction.amount;
-        else wallet.onlineBalance += transaction.amount;
+    await session.withTransaction(async () => {
+      const transaction = await Transaction.findOne({ _id: id, userId }).session(session);
+      if (!transaction) {
+        response = { status: 404, body: { error: "Transaction not found" } };
+        return;
       }
-      wallet.cashBalance   = Math.max(0, wallet.cashBalance);
-      wallet.onlineBalance = Math.max(0, wallet.onlineBalance);
-      await wallet.save();
-    }
 
-    await transaction.deleteOne();
+      const wallet = await Wallet.findOne({ userId }).session(session);
+      if (!wallet) {
+        response = { status: 404, body: { error: "Wallet not found" } };
+        return;
+      }
 
-    return NextResponse.json({
-      success: true,
-      message: "Transaction deleted",
-      wallet: wallet
-        ? {
-            cashBalance:   wallet.cashBalance,
+      let nextCash = wallet.cashBalance;
+      let nextOnline = wallet.onlineBalance;
+      if (transaction.type === "add_money") {
+        if (transaction.paymentMethod === "cash") nextCash -= transaction.amount;
+        else if (transaction.paymentMethod === "online") nextOnline -= transaction.amount;
+        else {
+          response = { status: 409, body: { error: "Unsupported payment method" } };
+          return;
+        }
+      } else if (transaction.type === "expense") {
+        if (transaction.paymentMethod === "cash") nextCash += transaction.amount;
+        else if (transaction.paymentMethod === "online") nextOnline += transaction.amount;
+        else {
+          response = { status: 409, body: { error: "Unsupported payment method" } };
+          return;
+        }
+      } else {
+        response = { status: 409, body: { error: "Unsupported transaction type" } };
+        return;
+      }
+
+      if (nextCash < 0 || nextOnline < 0) {
+        response = {
+          status: 409,
+          body: { error: "This transaction cannot be deleted because its funds have already been spent." },
+        };
+        return;
+      }
+
+      wallet.cashBalance = nextCash;
+      wallet.onlineBalance = nextOnline;
+      await wallet.save({ session });
+      await transaction.deleteOne({ session });
+
+      response = {
+        status: 200,
+        body: {
+          success: true,
+          message: "Transaction deleted",
+          wallet: {
+            cashBalance: wallet.cashBalance,
             onlineBalance: wallet.onlineBalance,
-            totalBalance:  wallet.cashBalance + wallet.onlineBalance,
-          }
-        : null,
+            totalBalance: wallet.cashBalance + wallet.onlineBalance,
+          },
+        },
+      };
     });
   } catch (error) {
     console.error("Error deleting transaction:", error);
-    return NextResponse.json({ error: "Failed to delete transaction" }, { status: 500 });
+  } finally {
+    await session.endSession();
   }
+
+  return NextResponse.json(response.body, { status: response.status });
 }
