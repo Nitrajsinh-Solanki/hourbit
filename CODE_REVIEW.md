@@ -31,7 +31,7 @@ No remaining P0 finding is being declared resolved solely from source inspection
 | ID | Area | Finding / impact | Status |
 |---|---|---|---|
 | M-01 | Typing results | The result endpoint verified the JWT directly, bypassing the shared account suspension and device-ban checks; numeric fields were insufficiently constrained. | **Fixed in this branch:** uses `requireAuth` and validates timer, mode, WPM, accuracy, errors and character counts. |
-| M-02 | Protected API consistency | Some legacy routes still verify JWTs directly rather than consistently using `requireAuth`. This can leave stale tokens usable after an account/device restriction. | **Open — follow-up required:** normalize every protected route to the shared guard; this needs a full route-by-route audit and compatibility testing. |
+| M-02 | Protected API consistency | Several feature routes previously verified JWTs directly, bypassing current account/device status checks. | **Mostly fixed in this branch:** admin, diary, todo, typing, work, current-user and session endpoints now use the shared guard. Auth profile and password-change handlers retain their own equivalent checks and should be consolidated in a follow-up pass. |
 | M-03 | OTP storage | OTP values are stored as plaintext in the user document. A database read compromise could expose currently valid OTPs. | **Open — follow-up required:** store a keyed/hash representation and compare safely, with a coordinated migration and updates to all OTP flows. |
 | M-04 | Financial workflow coverage | The single-transaction and batch-delete paths were hardened, but add-money/add-expense, clear-history, imports/exports and all UI workflows still need end-to-end concurrency and reconciliation tests. | **Partially addressed / verification required.** |
 | M-05 | Quiz lifecycle | Submission has stronger validation, but the full start/hint/submit/retry/unlock lifecycle still needs concurrency tests to prove attempt counts and XP can never be awarded twice across racing requests. | **Open — test and lifecycle audit required.** |
@@ -56,6 +56,12 @@ No remaining P0 finding is being declared resolved solely from source inspection
 - `app/api/expenses/transactions/[id]/route.ts`
 - `app/api/expenses/transactions/batch-delete/route.ts`
 - `app/api/typing/result/route.ts`
+- `app/api/typing/{analysis,history,stats,timers}/route.ts`
+- `app/api/diary/**/route.ts`
+- `app/api/todo/**/route.ts`
+- `app/api/work/**/route.ts`
+- `app/api/auth/me/route.ts`
+- `app/api/auth/profile/sessions/route.ts`
 
 ## Verification status
 
