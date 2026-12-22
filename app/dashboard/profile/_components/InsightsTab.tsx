@@ -210,7 +210,8 @@ export default function InsightsTab() {
     setError(false);
     try {
       const { year, month } = getDateKeyParts(getDateKeyInTimeZone(new Date()));
-      const monthStr = `${year}-${String(month).padStart(2, "0")}`;
+      const localNow = new Date();
+      const expenseMonth = `${localNow.getFullYear()}-${String(localNow.getMonth() + 1).padStart(2, "0")}`;
 
       const [typingRes, workRes, diaryRes, todoHistRes, expenseRes, walletRes] =
         await Promise.all([
@@ -218,7 +219,7 @@ export default function InsightsTab() {
           fetch(`/api/work/analysis?year=${year}&month=${month}`).then((r) => r.json()),
           fetch("/api/diary/meta").then((r) => r.json()),
           fetch("/api/todo/history?limit=90").then((r) => r.json()),
-          fetch(`/api/expenses/analysis?month=${monthStr}`).then((r) => r.json()),
+          fetch(`/api/expenses/analysis?month=${expenseMonth}`).then((r) => r.json()),
           fetch("/api/expenses/wallet").then((r) => r.json()),
         ]);
 
@@ -333,6 +334,9 @@ export default function InsightsTab() {
   const { year: currentYear } = getDateKeyParts(todayKey);
   const thisMonthPfx = todayKey.slice(0, 7);
   const currentMonthLabel = formatDateKey(`${thisMonthPfx}-01`, "en-IN", { month: "long" });
+  const localNow = new Date();
+  const expenseMonthLabel = localNow.toLocaleString("default", { month: "long" });
+  const expenseYear = localNow.getFullYear();
   const diaryThisMonth = diary?.dates.filter((d) => d.startsWith(thisMonthPfx)).length ?? 0;
 
   const consistencyColor =
@@ -629,7 +633,7 @@ export default function InsightsTab() {
       <section>
         <SectionHeader
           icon={Wallet}
-          title={`Expenses — ${currentMonthLabel} ${currentYear}`}
+          title={`Expenses — ${expenseMonthLabel} ${expenseYear}`}
           color="var(--accent)"
         />
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
