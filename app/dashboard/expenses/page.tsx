@@ -749,10 +749,11 @@ function AddMoneyModal({
       const res = await fetch("/api/expenses/add-money", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount: amt, paymentMethod: method, note, date }),
+        body: JSON.stringify({ amount: amt, paymentMethod: method, note, date, timezoneOffsetMinutes: new Date().getTimezoneOffset() }),
       });
       const data = await res.json();
       if (!res.ok) return setError(data.error || "Failed to add money.");
+      window.dispatchEvent(new Event("expenses:changed"));
       onSuccess(data.wallet);
       handleClose();
     } catch {
@@ -891,6 +892,7 @@ function AddExpenseModal({
           category,
           note,
           date,
+          timezoneOffsetMinutes: new Date().getTimezoneOffset(),
         }),
       });
       const data = await res.json();
@@ -1533,6 +1535,11 @@ function TransactionsTab({
   }, [page, filterType, filterMethod, filterCategory, filterMonth, search]);
 
   useEffect(() => { fetchTxns(); }, [fetchTxns]);
+  useEffect(() => {
+    const refreshTransactions = () => { void fetchTxns(); };
+    window.addEventListener("expenses:changed", refreshTransactions);
+    return () => window.removeEventListener("expenses:changed", refreshTransactions);
+  }, [fetchTxns]);
   useEffect(() => { setSelected(new Set()); }, [filterType, filterMethod, filterCategory, filterMonth, search, page]);
 
   const toggleSelect = (id: string) => {
