@@ -53,7 +53,7 @@ export default function ProfilePage() {
           </div>
           <div className="text-center">
             <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>Loading profile</p>
-            <p className="text-xs mt-1" style={{ color: "var(--text3)" }}>Fetching your account data…</p>
+            
           </div>
         </div>
       </div>
@@ -112,9 +112,7 @@ export default function ProfilePage() {
         <h1 className="text-2xl font-bold" style={{ color: "var(--text)" }}>
           Profile
         </h1>
-        <p className="text-sm mt-1" style={{ color: "var(--text3)" }}>
-          Manage your personal details, security preferences, and account insights.
-        </p>
+        
       </div>
 
       {/* header card */}
