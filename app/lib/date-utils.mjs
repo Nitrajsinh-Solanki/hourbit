@@ -46,7 +46,7 @@ export function getDateKeyParts(value) {
 }
 
 export function dateTimeKeyToUTCDate(dateKey, timeKey, timeZone = APP_TIME_ZONE) {
-  if (!isValidDateKey(dateKey) || typeof timeKey !== "string" || !/^([01]\\d|2[0-3]):[0-5]\\d$/.test(timeKey)) {
+  if (!isValidDateKey(dateKey) || typeof timeKey !== "string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(timeKey)) {
     throw new RangeError("Invalid date or time key");
   }
   const { year, month, day } = getDateKeyParts(dateKey);
