@@ -4,6 +4,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
+import { requireAuth } from "@/app/lib/authGuard";
 import { connectDB } from "@/app/lib/mongodb";
 import User from "@/app/models/User";
 
@@ -33,6 +34,14 @@ function normalizeWorkHours(value: unknown): number | null {
 // ─────────────────────────────────────────────
 export async function GET() {
   try {
+    const auth = await requireAuth();
+    if (!auth.ok) {
+      return NextResponse.json(
+        { success: false, message: auth.message },
+        { status: auth.status }
+      );
+    }
+
     const cookieStore = await cookies();
     const token = cookieStore.get("token")?.value;
 
@@ -139,6 +148,14 @@ export async function GET() {
 // ─────────────────────────────────────────────
 export async function PATCH(req: NextRequest) {
   try {
+    const auth = await requireAuth();
+    if (!auth.ok) {
+      return NextResponse.json(
+        { success: false, message: auth.message },
+        { status: auth.status }
+      );
+    }
+
     const cookieStore = await cookies();
     const token = cookieStore.get("token")?.value;
 
