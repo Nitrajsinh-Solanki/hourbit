@@ -23,6 +23,7 @@ import {
   ChevronRight,
   Wallet,
   ListChecks,
+  Sparkles,
 } from "lucide-react";
 
 import Logo from "../components/Logo";
@@ -41,6 +42,7 @@ const NAV_ITEMS = [
   { label: "Diary", href: "/dashboard/diary", icon: BookOpen },
   { label: "Typing Test", href: "/dashboard/typing", icon: Keyboard },
   { label: "Expenses", href: "/dashboard/expenses", icon: Wallet },
+  { label: "Hourbit AI", href: "/dashboard/ai", icon: Sparkles },
   { label: "Profile", href: "/dashboard/profile", icon: User },
 ];
 
