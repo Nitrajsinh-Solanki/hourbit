@@ -45,6 +45,7 @@ async function enforceIpRateLimit(request: NextRequest) {
   const ipHash = createHash("sha256").update(ip).digest("hex");
   const bucketId = `${ipHash}:${windowStart}`;
   // This collection uses a deterministic string _id (IP hash + window), not ObjectId.
+  // Keep this schema aligned with bucketId below so MongoDB's string _id is type-safe.
   const collection = db.collection<{ _id: string; count: number; expiresAt: Date } & Record<string, any>>(RATE_COLLECTION);
 
   globalForRateLimit.aiRateLimitIndexPromise ??= collection.createIndex(
