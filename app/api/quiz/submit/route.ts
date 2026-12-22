@@ -105,10 +105,18 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const body = await req.json();
-  const { sessionId, answers } = body;
+  let body: any;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json(
+      { success: false, message: "Invalid request body." },
+      { status: 400 }
+    );
+  }
+  const { sessionId, answers } = body ?? {};
 
-  if (!sessionId) {
+  if (typeof sessionId !== "string" || !mongoose.Types.ObjectId.isValid(sessionId)) {
     return NextResponse.json(
       { success: false, message: "sessionId required" },
       { status: 400 }
@@ -119,6 +127,18 @@ export async function POST(req: NextRequest) {
 
   const userId    = auth.payload.userId;
   const userObjId = new mongoose.Types.ObjectId(userId);
+
+  if (answers !== undefined && (
+    answers === null ||
+    typeof answers !== "object" ||
+    Array.isArray(answers) ||
+    Object.keys(answers).length > 500
+  )) {
+    return NextResponse.json(
+      { success: false, message: "Answers must be a valid object with at most 500 entries." },
+      { status: 400 }
+    );
+  }
 
   // Verify session
   const session = await UserLevelSession.findOne({
@@ -164,18 +184,27 @@ export async function POST(req: NextRequest) {
 
   const answerDetails = questions.map((q, idx) => {
     const submitted     = answers?.[String(q._id)] || {};
-    const userAnswer    = (submitted.userAnswer ?? "").toString().trim();
-    const timeTakenSecs = Number(submitted.timeTakenSecs ?? 0);
+    const rawAnswer = submitted && typeof submitted === "object"
+      ? submitted.userAnswer
+      : "";
+    const userAnswer = typeof rawAnswer === "string" ? rawAnswer.trim() : "";
+    const rawTimeTaken = submitted?.timeTakenSecs ?? 0;
+    const timeTakenSecs = Number(rawTimeTaken);
+    if (
+      userAnswer.length > 1000 ||
+      !Number.isFinite(timeTakenSecs) ||
+      timeTakenSecs < 0 ||
+      timeTakenSecs > 24 * 60 * 60
+    ) {
+      throw new Error("Invalid answer payload");
+    }
 
-    // Server-stored hint record wins (survives browser close)
+    // Hint use and XP deduction are authoritative only when recorded by
+    // the server-side hint endpoint. Never trust a client hintUsed flag.
     const serverHintKey = `hint:${String(q._id)}`;
-    const serverHint    = session.answers.get(serverHintKey);
-    const hintUsed      = serverHint !== undefined || Boolean(submitted.hintUsed);
-    const hintPenalty   = serverHint !== undefined
-      ? Number(serverHint)
-      : hintUsed
-      ? (q.hintXpPenalty ?? 0)
-      : 0;
+    const serverHint = session.answers.get(serverHintKey);
+    const hintUsed = serverHint !== undefined;
+    const hintPenalty = hintUsed ? Math.max(0, Number(serverHint) || 0) : 0;
 
     // Grade
     let isCorrect = false;
@@ -201,6 +230,13 @@ export async function POST(req: NextRequest) {
       timeTakenSecs,
     };
   });
+
+  if (questions.length === 0) {
+    return NextResponse.json(
+      { success: false, message: "This level has no published questions." },
+      { status: 409 }
+    );
+  }
 
   const totalQuestions = questions.length;
   const wrongCount     = totalQuestions - correctCount;
