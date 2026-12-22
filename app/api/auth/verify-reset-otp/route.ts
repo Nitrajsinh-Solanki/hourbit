@@ -107,7 +107,7 @@ export async function POST(req: NextRequest) {
     }
 
     // ── 6. OTP match check ────────────────────────────────────────────────────
-    if (!user.otp || user.otp !== otp) {
+    if (!user.otp || !verifyOtp(otp, user.otp)) {
       const failure = await recordOtpFailure(email, ENDPOINT, MAX_OTP_FAILS, OTP_WINDOW_SEC);
 
       const baseMsg  = "Invalid OTP.";
