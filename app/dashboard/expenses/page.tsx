@@ -1,8 +1,8 @@
 "use client";
+import { formatDateKey } from "@/app/lib/date-utils.mjs";
 // app/dashboard/expenses/page.tsx
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { formatDateKey } from "@/app/lib/date-utils.mjs";
 import {
   Wallet,
   PlusCircle,
@@ -1456,7 +1456,7 @@ function OverviewTab({
           <div className="empty-state" style={{ padding: "40px 20px" }}>
             <Tag size={28} />
             <p>No transactions for this month yet.</p>
-            <p style={{ fontSize: 12, color: "var(--tx4)" }}>Add money to your wallet or log an expense.</p>
+            
           </div>
         ) : (
           <div>
@@ -1728,7 +1728,7 @@ function TransactionsTab({
           <div className="empty-state">
             <Tag size={26} />
             <p>No transactions found</p>
-            <p style={{ fontSize: 12 }}>Try adjusting your filters.</p>
+            
           </div>
         ) : (
           <div style={{ overflowX: "auto" }}>
@@ -2172,7 +2172,7 @@ export default function ExpensesPage() {
           <div className="page-header">
             <div>
               <h1 className="page-title">Expense Tracker</h1>
-              <p className="page-sub">Manage your wallet and track spending</p>
+              
             </div>
             <div className="page-header-actions">
               <button className="btn btn-green" onClick={() => setAddMoneyOpen(true)}>
