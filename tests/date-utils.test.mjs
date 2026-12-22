@@ -5,6 +5,7 @@ import {
   APP_TIME_ZONE,
   addDaysToDateKey,
   dateKeyToUTCDate,
+  dateTimeKeyToUTCDate,
   differenceInDateKeys,
   formatDateKey,
   getDateKeyInTimeZone,
@@ -33,6 +34,11 @@ test("validates real Gregorian date keys, including leap days", () => {
   }
 });
 
+test("converts India wall-clock times to instants without host timezone dependence", () => {
+  assert.equal(dateTimeKeyToUTCDate("2026-12-23", "09:00").toISOString(), "2026-12-23T03:30:00.000Z");
+  assert.equal(dateTimeKeyToUTCDate("2026-12-23", "23:59").toISOString(), "2026-12-23T18:29:00.000Z");
+  assert.throws(() => dateTimeKeyToUTCDate("2026-12-23", "24:00"), RangeError);
+});
 test("converts date keys to UTC midnight without local-time interpretation", () => {
   assert.equal(dateKeyToUTCDate("2026-12-23").toISOString(), "2026-12-23T00:00:00.000Z");
   assert.deepEqual(getDateKeyParts("2024-02-29"), { year: 2024, month: 2, day: 29 });
