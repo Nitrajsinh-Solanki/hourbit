@@ -10,6 +10,7 @@ import { DiaryEntry } from "@/app/models/DiaryEntry";
 import { DiaryExportLog } from "@/app/models/DiaryEntry";
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
+import { dateKeyToUTCDate, isValidDateKey } from "@/app/lib/date-utils.mjs";
 
 const MAX_EXPORTS = 3;
 
@@ -24,7 +25,7 @@ async function getUserId(): Promise<string | null> {
 }
 
 function toMidnightUTC(s: string): Date {
-  return new Date(s + "T00:00:00.000Z");
+  return dateKeyToUTCDate(s);
 }
 
 // GET — check how many exports are left for a date (no increment)
@@ -33,7 +34,7 @@ export async function GET(req: NextRequest) {
   if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const date = new URL(req.url).searchParams.get("date");
-  if (!date) return NextResponse.json({ error: "date required" }, { status: 400 });
+  if (typeof date !== "string" || !isValidDateKey(date)) return NextResponse.json({ error: "date must be a valid YYYY-MM-DD value" }, { status: 400 });
 
   await connectDB();
 
@@ -57,7 +58,7 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json();
   const { date } = body;
-  if (!date) return NextResponse.json({ error: "date required" }, { status: 400 });
+  if (typeof date !== "string" || !isValidDateKey(date)) return NextResponse.json({ error: "date must be a valid YYYY-MM-DD value" }, { status: 400 });
 
   await connectDB();
 

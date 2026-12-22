@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useDiaryReminder } from "@/app/hooks/useDiaryReminder";
+import { dateTimeKeyToUTCDate, formatDateKey, getDateKeyInTimeZone, getTimeKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 
 // ─────────────────────────────────────────────────────────────────
 // CONSTANTS
@@ -100,19 +101,17 @@ function isoToHHMM(iso: string | null): string {
 }
 
 function nowHHMM(): string {
-  const d = new Date();
-  return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  return getTimeKeyInTimeZone(new Date());
 }
 
 function todayLabel(): string {
-  return new Date().toLocaleDateString("en-IN", {
+  return formatDateKey(todayDateStr(), "en-IN", {
     weekday: "long", day: "2-digit", month: "long", year: "numeric",
   });
 }
 
 function todayDateStr(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  return getDateKeyInTimeZone(new Date());
 }
 
 function addMinsToTime(hhmm: string, mins: number): string {
@@ -580,10 +579,7 @@ function LiveTimer({
     function tick() {
       if (!entryHHMM) { setElapsed(0); return; }
       const [h, m] = entryHHMM.split(":").map(Number);
-      const now    = new Date();
-      const entryMs = new Date(
-        now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0, 0
-      ).getTime();
+      const entryMs = dateTimeKeyToUTCDate(todayDateStr(), `${pad2(h)}:${pad2(m)}`).getTime();
       const diffSecs = Math.max(0, Math.floor((Date.now() - entryMs) / 1000));
       setElapsed(Math.max(0, diffSecs - breakMinutes * 60));
     }
@@ -783,13 +779,13 @@ export default function TodayTrackPage() {
 
   // Live now-minutes — ticks every minute so stats update when no exit set
   const [nowMins, setNowMins] = useState(() => {
-    const d = new Date();
-    return d.getHours() * 60 + d.getMinutes();
+    const [hour, minute] = getTimeKeyInTimeZone(new Date()).split(":").map(Number);
+    return hour * 60 + minute;
   });
   useEffect(() => {
     const id = setInterval(() => {
-      const d = new Date();
-      setNowMins(d.getHours() * 60 + d.getMinutes());
+      const [hour, minute] = getTimeKeyInTimeZone(new Date()).split(":").map(Number);
+      setNowMins(hour * 60 + minute);
     }, 30000); // every 30s is fine for display
     return () => clearInterval(id);
   }, []);
@@ -1093,8 +1089,7 @@ export default function TodayTrackPage() {
 
       if (data.success) {
         toast.success("Work log saved! 🎉");
-    const today = new Date().toISOString().split("T")[0]; // "YYYY-MM-DD"
-    await triggerDiaryReminder(entryTime, exitTime, today);
+    await triggerDiaryReminder(entryTime, exitTime, todayDateStr());
         const savedHours: number = data.data?.requiredWorkHours ?? requiredWorkHours;
         setSavedSnapshot({
           entryTime, exitTime,
@@ -1412,9 +1407,7 @@ export default function TodayTrackPage() {
                           onRemove={() => setBreaksAndSave(p => p.filter(b => b.id !== br.id))} />
                       ))}
                     </div>
-                  ) : (
-                    
-                  )}
+                  ) : null}
                 </Card>
 
                 {/* NOTES */}

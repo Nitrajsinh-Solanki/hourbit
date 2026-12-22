@@ -6,6 +6,7 @@ import jwt              from "jsonwebtoken";
 import { connectDB }    from "@/app/lib/mongodb";
 import WorkLog          from "@/app/models/WorkLog";
 import User             from "@/app/models/User";
+import { dateKeyToUTCDate, differenceInDateKeys, getDateKeyInTimeZone, isValidDateKey } from "@/app/lib/date-utils.mjs";
 
 // ─────────────────────────────────────────────────────────────────
 // Server-side access rules (mirror UI constants exactly)
@@ -29,9 +30,7 @@ function timeStrToUTC(timeStr: string, midnightUTC: Date): Date {
 }
 
 function daysDiff(dateStr: string, todayStr: string): number {
-  const [ty, tm, td] = todayStr.split("-").map(Number);
-  const [fy, fm, fd] = dateStr.split("-").map(Number);
-  return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / 86400000);
+  return differenceInDateKeys(todayStr, dateStr);
 }
 
 // POST /api/work/save-date
@@ -70,11 +69,11 @@ export async function POST(req: Request) {
     } = body;
 
     // ── Validate date format ───────────────────────────────────
-    if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    if (!isValidDateKey(date)) {
       return NextResponse.json({ success: false, message: "Invalid date. Use YYYY-MM-DD" }, { status: 400 });
     }
 
-    const todayStr = new Date().toISOString().slice(0, 10);
+    const todayStr = getDateKeyInTimeZone(new Date());
 
     if (date > todayStr) {
       return NextResponse.json({ success: false, message: "Cannot log work for a future date" }, { status: 400 });
@@ -91,8 +90,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const [y, mo, d] = date.split("-").map(Number);
-    const midnight   = new Date(Date.UTC(y, mo - 1, d));
+    const midnight = dateKeyToUTCDate(date);
 
     // ── Fetch existing record ──────────────────────────────────
     const existing = await WorkLog.findOne({

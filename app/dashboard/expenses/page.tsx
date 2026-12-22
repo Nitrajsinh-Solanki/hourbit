@@ -1,4 +1,5 @@
 "use client";
+import { formatDateKey } from "@/app/lib/date-utils.mjs";
 // app/dashboard/expenses/page.tsx
 
 import { useState, useEffect, useCallback, useRef } from "react";
@@ -97,10 +98,8 @@ const minDateStr = () => {
 };
 
 const formatDisplayDate = (dateString: string) => {
-  // Transaction dates are stored as UTC date-only anchors; render their calendar parts locally.
-  const [year, month, day] = dateString.slice(0, 10).split("-").map(Number);
-  const date = new Date(year, month - 1, day);
-  return date.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+  // Transaction dates are UTC date-only anchors; format in UTC to preserve the selected calendar day.
+  return formatDateKey(dateString.slice(0, 10), "en-IN", { day: "2-digit", month: "short", year: "numeric" });
 };
 
 const DEFAULT_CATEGORIES = [
@@ -1029,9 +1028,9 @@ function EditModal({
       setCategory(txn.category || "");
       setNote(txn.note || "");
       const d = new Date(txn.date);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
+      const y = d.getUTCFullYear();
+      const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+      const day = String(d.getUTCDate()).padStart(2, "0");
       setDate(`${y}-${m}-${day}`);
       setError("");
     }
@@ -1054,6 +1053,7 @@ function EditModal({
           category: category || undefined,
           note,
           date,
+          timezoneOffsetMinutes: new Date().getTimezoneOffset(),
         }),
       });
       const data = await res.json();

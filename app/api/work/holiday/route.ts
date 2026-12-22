@@ -5,6 +5,7 @@ import { cookies }      from "next/headers";
 import jwt              from "jsonwebtoken";
 import { connectDB }    from "@/app/lib/mongodb";
 import WorkLog          from "@/app/models/WorkLog";
+import { dateKeyToUTCDate, getDateKeyInTimeZone, isValidDateKey } from "@/app/lib/date-utils.mjs";
 
 // POST /api/work/holiday
 // Body: { date: "YYYY-MM-DD", isHoliday: boolean, reason?: string }
@@ -27,7 +28,7 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { date, isHoliday, reason } = body;
 
-    if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    if (!isValidDateKey(date)) {
       return NextResponse.json(
         { success: false, message: "Invalid date. Use YYYY-MM-DD" },
         { status: 400 }
@@ -35,7 +36,7 @@ export async function POST(req: Request) {
     }
 
     // Block future dates
-    const todayStr = new Date().toISOString().slice(0, 10);
+    const todayStr = getDateKeyInTimeZone(new Date());
     if (date > todayStr) {
       return NextResponse.json(
         { success: false, message: "Cannot mark a future date as holiday" },
@@ -43,8 +44,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const [y, m, d] = date.split("-").map(Number);
-    const midnight  = new Date(Date.UTC(y, m - 1, d));
+    const midnight = dateKeyToUTCDate(date);
 
     await connectDB();
 

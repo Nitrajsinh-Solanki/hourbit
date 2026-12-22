@@ -22,6 +22,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import toast from "react-hot-toast";
+import { addDaysToDateKey, formatDateKey, getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 import { buildTodoDeleteUrl } from "@/app/lib/todo-utils.mjs";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -95,20 +96,15 @@ function getMotivationalToast(name: string): string {
 // ─── Date helpers ─────────────────────────────────────────────────────────────
 
 function todayISO(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  return getDateKeyInTimeZone(new Date());
 }
 
 function tomorrowISO(): string {
-  const d = new Date();
-  d.setDate(d.getDate() + 1);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  return addDaysToDateKey(todayISO(), 1);
 }
 
 function fmtDate(iso: string): string {
-  const [y, m, d] = iso.split("-").map(Number);
-  const date = new Date(y, m - 1, d);
-  return date.toLocaleDateString("en-IN", {
+  return formatDateKey(iso, "en-IN", {
     weekday: "long",
     year:    "numeric",
     month:   "long",
@@ -117,10 +113,7 @@ function fmtDate(iso: string): string {
 }
 
 function isYesterday(iso: string): boolean {
-  const d = new Date();
-  d.setDate(d.getDate() - 1);
-  const y = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  return iso === y;
+  return iso === addDaysToDateKey(todayISO(), -1);
 }
 
 // ─── Motivational Toast Component ─────────────────────────────────────────────
@@ -1407,7 +1400,7 @@ export default function TodoPage() {
               To-Do List
             </h1>
             <p className="text-[11px]" style={{ color: "var(--text4)" }}>
-              {new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "short" })}
+              {formatDateKey(todayISO(), "en-IN", { weekday: "long", day: "numeric", month: "short" })}
             </p>
           </div>
         </div>

@@ -5,6 +5,7 @@ import {
   useEffect, useMemo, useState, useCallback, useRef, useImperativeHandle, forwardRef,
 } from "react";
 import toast from "react-hot-toast";
+import { differenceInDateKeys, formatDateKey, getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 import Link from "next/link";
 import {
   Clock, LogIn, LogOut, Coffee, Zap,
@@ -105,37 +106,30 @@ function toMins(hhmm: string): number {
 }
 
 function localToday(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  return getDateKeyInTimeZone(new Date());
 }
 
 function daysAgo(ymd: string): number {
-  const today = localToday();
-  const [ty, tm, td] = today.split("-").map(Number);
-  const [fy, fm, fd] = ymd.split("-").map(Number);
-  return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / 86400000);
+  return differenceInDateKeys(localToday(), ymd);
 }
 
 function prettyDate(ymd: string): string {
   if (!ymd) return "";
-  const [y, m, d] = ymd.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-IN", {
+  return formatDateKey(ymd, "en-IN", {
     weekday: "long", day: "2-digit", month: "long", year: "numeric",
   });
 }
 
 function prettyDateShort(ymd: string): string {
   if (!ymd) return "";
-  const [y, m, d] = ymd.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-IN", {
+  return formatDateKey(ymd, "en-IN", {
     weekday: "short", day: "2-digit", month: "short", year: "numeric",
   });
 }
 
 function shortDate(ymd: string): string {
   if (!ymd) return "";
-  const [y, m, d] = ymd.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-IN", {
+  return formatDateKey(ymd, "en-IN", {
     day: "2-digit", month: "short", year: "numeric",
   });
 }
@@ -297,8 +291,8 @@ const CalendarPicker = forwardRef<CalendarHandle, {
     setViewM(nm); setViewY(ny);
   }
 
-  const firstWeekday = new Date(viewY, viewM, 1).getDay();
-  const daysInMonth  = new Date(viewY, viewM + 1, 0).getDate();
+  const firstWeekday = new Date(Date.UTC(viewY, viewM, 1)).getUTCDay();
+  const daysInMonth  = new Date(Date.UTC(viewY, viewM + 1, 0)).getUTCDate();
   const cells: (number | null)[] = [
     ...Array(firstWeekday).fill(null),
     ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
@@ -374,7 +368,7 @@ const CalendarPicker = forwardRef<CalendarHandle, {
           const age       = daysAgo(ymd);
           const isHol     = !isFuture && holidayDays.has(day);
           const isLogged  = !isFuture && loggedDays.has(day) && !isHol;
-          const dow       = new Date(viewY, viewM, day).getDay();
+          const dow       = new Date(Date.UTC(viewY, viewM, day)).getUTCDay();
           const isWeekend = dow === 0 || dow === 6;
           const isMissing = !isFuture && !isToday && !isLogged && !isWeekend && !isHol;
           const isDeepPast = age > ENTRY_WINDOW && !isLogged;
@@ -1213,9 +1207,7 @@ function LogForm({
               />
             ))}
           </div>
-        ) : (
-          
-        )}
+        ) : null}
       </Card>
 
       {/* Summary stats */}

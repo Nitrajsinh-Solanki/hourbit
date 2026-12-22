@@ -7,6 +7,7 @@ import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
 import { connectDB } from "@/app/lib/mongodb";
 import { Todo } from "@/app/models/Todo";
+import { getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 
 async function getUser(): Promise<{ userId: string } | null> {
   try {
@@ -21,8 +22,7 @@ async function getUser(): Promise<{ userId: string } | null> {
 }
 
 function todayISO(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  return getDateKeyInTimeZone(new Date());
 }
 
 export async function GET(req: NextRequest) {

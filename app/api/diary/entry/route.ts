@@ -7,6 +7,7 @@ import { connectDB } from "@/app/lib/mongodb";
 import { DiaryEntry } from "@/app/models/DiaryEntry";
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
+import { addDaysToDateKey, dateKeyToUTCDate, getDateKeyInTimeZone, isValidDateKey } from "@/app/lib/date-utils.mjs";
 
 async function getUserId(): Promise<string | null> {
   try {
@@ -20,14 +21,13 @@ async function getUserId(): Promise<string | null> {
   } catch { return null; }
 }
 
-function toMidnightUTC(s: string): Date { return new Date(s + "T00:00:00.000Z"); }
+function toMidnightUTC(s: string): Date { return dateKeyToUTCDate(s); }
 function isFutureDate(s: string): boolean {
-  const t = new Date(); t.setUTCHours(0,0,0,0); return toMidnightUTC(s) > t;
+  return s > getDateKeyInTimeZone(new Date());
 }
 function isWithin90Days(s: string): boolean {
-  const t = new Date(); t.setUTCHours(0,0,0,0);
-  const l = new Date(t); l.setDate(l.getDate()-90);
-  return toMidnightUTC(s) >= l;
+  const today = getDateKeyInTimeZone(new Date());
+  return s >= addDaysToDateKey(today, -90) && s <= today;
 }
 
 // GET - View any entry (no 90-day restriction)
@@ -35,7 +35,7 @@ export async function GET(req: NextRequest) {
   const userId = await getUserId();
   if (!userId) return NextResponse.json({ error:"Unauthorized" }, { status:401 });
   const date = new URL(req.url).searchParams.get("date");
-  if (!date) return NextResponse.json({ error:"date required" }, { status:400 });
+  if (typeof date !== "string" || !isValidDateKey(date)) return NextResponse.json({ error:"date must be a valid YYYY-MM-DD value" }, { status:400 });
   
   // FIX: Removed isWithin90Days check - users can view any date
   // Only check if date is not in the future
@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
   if (!userId) return NextResponse.json({ error:"Unauthorized" }, { status:401 });
   const body = await req.json();
   const { date, content="", heading="", textColor="black", mood=null } = body;
-  if (!date) return NextResponse.json({ error:"date required" }, { status:400 });
+  if (typeof date !== "string" || !isValidDateKey(date)) return NextResponse.json({ error:"date must be a valid YYYY-MM-DD value" }, { status:400 });
   if (isFutureDate(date)) return NextResponse.json({ error:"Future not allowed" }, { status:403 });
   
   // Keep 90-day restriction for CREATING entries
@@ -88,7 +88,7 @@ export async function PATCH(req: NextRequest) {
   if (!userId) return NextResponse.json({ error:"Unauthorized" }, { status:401 });
   const body = await req.json();
   const { date, content, heading, textColor, mood, incrementEdit } = body;
-  if (!date) return NextResponse.json({ error:"date required" }, { status:400 });
+  if (typeof date !== "string" || !isValidDateKey(date)) return NextResponse.json({ error:"date must be a valid YYYY-MM-DD value" }, { status:400 });
   if (isFutureDate(date)) return NextResponse.json({ error:"Future not allowed" }, { status:403 });
   
   // Keep 90-day restriction for EDITING entries
@@ -128,7 +128,7 @@ export async function DELETE(req: NextRequest) {
 
   const body = await req.json();
   const { date } = body;
-  if (!date) return NextResponse.json({ error:"date required" }, { status:400 });
+  if (typeof date !== "string" || !isValidDateKey(date)) return NextResponse.json({ error:"date must be a valid YYYY-MM-DD value" }, { status:400 });
   if (isFutureDate(date)) return NextResponse.json({ error:"Future not allowed" }, { status:403 });
   
   // Keep 90-day restriction for DELETING entries

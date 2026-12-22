@@ -7,6 +7,7 @@ import React, {
   useState, useEffect, useRef, useCallback, useMemo,
 } from "react";
 import DiaryExportButton from "@/app/components/DiaryExportButton";
+import { addDaysToDateKey, dateKeyToUTCDate, formatDateKey, getDateKeyInTimeZone, getDateKeyParts } from "@/app/lib/date-utils.mjs";
 
 // ─────────────────────────────────────────────────────────────
 // TYPES
@@ -56,45 +57,30 @@ const NAV_COOLDOWN_MS = 4000;
 // DATE UTILS  —  all in UTC to avoid timezone drift
 // ─────────────────────────────────────────────────────────────
 function todayStr(): string {
-  const d = new Date();
-  return (
-    d.getFullYear() +
-    "-" + String(d.getMonth() + 1).padStart(2, "0") +
-    "-" + String(d.getDate()).padStart(2, "0")
-  );
+  return getDateKeyInTimeZone(new Date());
 }
 function strToUTC(s: string): Date {
-  const [y, m, d] = s.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d));
-}
-function dateToStr(d: Date): string {
-  return (
-    d.getUTCFullYear() +
-    "-" + String(d.getUTCMonth() + 1).padStart(2, "0") +
-    "-" + String(d.getUTCDate()).padStart(2, "0")
-  );
+  return dateKeyToUTCDate(s);
 }
 function isFuture(s: string): boolean {
-  return strToUTC(s) > strToUTC(todayStr());
+  return s > todayStr();
 }
 function addDays(s: string, n: number): string {
-  const d = strToUTC(s);
-  d.setUTCDate(d.getUTCDate() + n);
-  return dateToStr(d);
+  return addDaysToDateKey(s, n);
 }
 function fmtFull(s: string): string {
-  return strToUTC(s).toLocaleDateString("en-IN", {
-    weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+  return formatDateKey(s, "en-IN", {
+    weekday: "long", day: "numeric", month: "long", year: "numeric",
   });
 }
 function fmtMed(s: string): string {
-  return strToUTC(s).toLocaleDateString("en-IN", {
-    weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+  return formatDateKey(s, "en-IN", {
+    weekday: "short", day: "numeric", month: "short", year: "numeric",
   });
 }
 function fmtShort(s: string): string {
-  return strToUTC(s).toLocaleDateString("en-IN", {
-    day: "2-digit", month: "short", year: "numeric", timeZone: "UTC",
+  return formatDateKey(s, "en-IN", {
+    day: "2-digit", month: "short", year: "numeric",
   });
 }
 
@@ -202,8 +188,8 @@ export default function DiaryPage() {
 
   // ── Calendar ─────────────────────────────────────────────────
   const [showCal,  setShowCal]  = useState(false);
-  const [calYear,  setCalYear]  = useState(() => new Date().getFullYear());
-  const [calMonth, setCalMonth] = useState(() => new Date().getMonth());
+  const [calYear,  setCalYear]  = useState(() => getDateKeyParts(todayStr()).year);
+  const [calMonth, setCalMonth] = useState(() => getDateKeyParts(todayStr()).month - 1);
 
   // ── Headings ─────────────────────────────────────────────────
   const [headings,      setHeadings]     = useState<DiaryHeading[]>([]);
@@ -547,8 +533,8 @@ export default function DiaryPage() {
   function renderCal(): React.ReactElement[] {
     const today  = todayStr();
     // FIX: Removed ninety variable - no longer needed for calendar rendering
-    const firstDOW    = new Date(calYear, calMonth, 1).getDay();
-    const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+    const firstDOW    = new Date(Date.UTC(calYear, calMonth, 1)).getUTCDay();
+    const daysInMonth = new Date(Date.UTC(calYear, calMonth + 1, 0)).getUTCDate();
 
     const cells: React.ReactElement[] = [];
     for (let i = 0; i < firstDOW; i++) cells.push(<div key={`_${i}`} />);
@@ -1048,7 +1034,7 @@ export default function DiaryPage() {
                       className="w-7 h-7 flex items-center justify-center rounded-full transition-opacity hover:opacity-60 text-lg"
                       style={{ color: "var(--d-accent)" }}>‹</button>
                     <span className="text-xs font-bold" style={{ color: "var(--d-text)" }}>
-                      {new Date(calYear, calMonth).toLocaleDateString("en-IN", { month: "long", year: "numeric" })}
+                      {formatDateKey(`${calYear}-${String(calMonth + 1).padStart(2, "0")}-01`, "en-IN", { month: "long", year: "numeric" })}
                     </span>
                     <button onClick={calNextMonth}
                       className="w-7 h-7 flex items-center justify-center rounded-full transition-opacity hover:opacity-60 text-lg"
@@ -1126,9 +1112,6 @@ export default function DiaryPage() {
                         <button onClick={() => { setHeading(""); setShowHPicker(false); }}
                           className="w-full text-left px-4 py-2 text-xs italic transition-opacity hover:opacity-70"
                           style={{ color: "var(--d-muted)" }}>— No heading —</button>
-                        {headings.length === 0 && (
-                          
-                        )}
                         {headings.map((h, i) => (
                           <button key={i}
                             onClick={() => { setHeading(h.text); setShowHPicker(false); triggerAutoSave(); }}

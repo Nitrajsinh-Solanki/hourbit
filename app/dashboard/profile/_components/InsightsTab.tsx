@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { addDaysToDateKey, formatDateKey, getDateKeyInTimeZone, getDateKeyParts } from "@/app/lib/date-utils.mjs";
 import {
   Keyboard,
   Clock,
@@ -208,10 +209,9 @@ export default function InsightsTab() {
     setLoading(true);
     setError(false);
     try {
-      const now   = new Date();
-      const year  = now.getFullYear();
-      const month = now.getMonth() + 1;
-      const monthStr = `${year}-${String(month).padStart(2, "0")}`;
+      const { year, month } = getDateKeyParts(getDateKeyInTimeZone(new Date()));
+      const localNow = new Date();
+      const expenseMonth = `${localNow.getFullYear()}-${String(localNow.getMonth() + 1).padStart(2, "0")}`;
 
       const [typingRes, workRes, diaryRes, todoHistRes, expenseRes, walletRes] =
         await Promise.all([
@@ -219,7 +219,7 @@ export default function InsightsTab() {
           fetch(`/api/work/analysis?year=${year}&month=${month}`).then((r) => r.json()),
           fetch("/api/diary/meta").then((r) => r.json()),
           fetch("/api/todo/history?limit=90").then((r) => r.json()),
-          fetch(`/api/expenses/analysis?month=${monthStr}`).then((r) => r.json()),
+          fetch(`/api/expenses/analysis?month=${expenseMonth}`).then((r) => r.json()),
           fetch("/api/expenses/wallet").then((r) => r.json()),
         ]);
 
@@ -330,8 +330,13 @@ export default function InsightsTab() {
   }
 
   // ── derived values ────────────────────────────────────────────────────────
-  const now          = new Date();
-  const thisMonthPfx = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+  const todayKey = getDateKeyInTimeZone(new Date());
+  const { year: currentYear } = getDateKeyParts(todayKey);
+  const thisMonthPfx = todayKey.slice(0, 7);
+  const currentMonthLabel = formatDateKey(`${thisMonthPfx}-01`, "en-IN", { month: "long" });
+  const localNow = new Date();
+  const expenseMonthLabel = localNow.toLocaleString("default", { month: "long" });
+  const expenseYear = localNow.getFullYear();
   const diaryThisMonth = diary?.dates.filter((d) => d.startsWith(thisMonthPfx)).length ?? 0;
 
   const consistencyColor =
@@ -360,7 +365,7 @@ export default function InsightsTab() {
       <section>
         <SectionHeader
           icon={Clock}
-          title={`Work Logs — ${now.toLocaleString("default", { month: "long" })} ${now.getFullYear()}`}
+          title={`Work Logs — ${currentMonthLabel} ${currentYear}`}
           color="var(--green)"
         />
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
@@ -461,7 +466,7 @@ export default function InsightsTab() {
             icon={Calendar}
             label="This Month"
             value={diaryThisMonth}
-            sub={`entries in ${now.toLocaleString("default", { month: "long" })}`}
+            sub={`entries in ${currentMonthLabel}`}
             iconColor="var(--accent)"
             iconBg="rgba(124,110,243,0.12)"
             badge={
@@ -477,12 +482,11 @@ export default function InsightsTab() {
               if (!diary || diary.dates.length === 0) return "0d";
               const sorted = [...diary.dates].sort().reverse();
               let streak = 0;
-              const d = new Date();
+              let expected = todayKey;
               for (const date of sorted) {
-                const expected = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
                 if (date === expected) {
                   streak++;
-                  d.setDate(d.getDate() - 1);
+                  expected = addDaysToDateKey(expected, -1);
                 } else break;
               }
               return `${streak}d`;
@@ -629,7 +633,7 @@ export default function InsightsTab() {
       <section>
         <SectionHeader
           icon={Wallet}
-          title={`Expenses — ${now.toLocaleString("default", { month: "long" })} ${now.getFullYear()}`}
+          title={`Expenses — ${expenseMonthLabel} ${expenseYear}`}
           color="var(--accent)"
         />
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
