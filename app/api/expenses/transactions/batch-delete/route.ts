@@ -24,16 +24,21 @@ export async function POST(request: Request) {
     if (ids.length > 100) {
       return NextResponse.json({ error: "Cannot delete more than 100 transactions at once" }, { status: 400 });
     }
+    if (!ids.every((id: unknown) => typeof id === "string" && mongoose.Types.ObjectId.isValid(id))) {
+      return NextResponse.json({ error: "Every transaction ID must be valid" }, { status: 400 });
+    }
+    const uniqueIds = [...new Set(ids)];
 
     await connectDB();
     session = await mongoose.startSession();
     let deletedCount = 0;
     let insufficientBalance = false;
     let missingWallet = false;
+    let invalidTransaction = false;
     let walletResult: { cashBalance: number; onlineBalance: number; totalBalance: number } | null = null;
 
     await session.withTransaction(async () => {
-      const transactions = await Transaction.find({ _id: { $in: ids }, userId }).session(session!);
+      const transactions = await Transaction.find({ _id: { $in: uniqueIds }, userId }).session(session!);
       if (transactions.length === 0) return;
 
       const wallet = await Wallet.findOne({ userId }).session(session!);
@@ -43,6 +48,15 @@ export async function POST(request: Request) {
       }
       if (wallet) {
         for (const txn of transactions) {
+          if (
+            !["add_money", "expense"].includes(txn.type) ||
+            !["cash", "online"].includes(txn.paymentMethod) ||
+            !Number.isFinite(txn.amount) ||
+            txn.amount <= 0
+          ) {
+            invalidTransaction = true;
+            return;
+          }
           if (txn.type === "add_money") {
             if (txn.paymentMethod === "cash") wallet.cashBalance -= txn.amount;
             else wallet.onlineBalance -= txn.amount;
@@ -64,11 +78,15 @@ export async function POST(request: Request) {
         };
       }
 
-      if (insufficientBalance || missingWallet) return;
+      if (insufficientBalance || missingWallet || invalidTransaction) return;
 
-      const deletion = await Transaction.deleteMany({ _id: { $in: ids }, userId }).session(session!);
+      const deletion = await Transaction.deleteMany({ _id: { $in: uniqueIds }, userId }).session(session!);
       deletedCount = deletion.deletedCount || 0;
     });
+
+    if (invalidTransaction) {
+      return NextResponse.json({ error: "A selected transaction has invalid stored values; no transactions were deleted." }, { status: 409 });
+    }
 
     if (missingWallet) {
       return NextResponse.json({ error: "Wallet not found; no transactions were deleted." }, { status: 404 });
