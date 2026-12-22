@@ -11,8 +11,7 @@
 // PATCH { deviceId, ban: true|false } → toggle ban on a specific device
 
 import { NextRequest, NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import jwt from "jsonwebtoken";
+import { requireAdmin as requireSharedAdmin } from "@/app/lib/authGuard";
 import { connectDB } from "@/app/lib/mongodb";
 import User from "@/app/models/User";
 
@@ -26,21 +25,12 @@ type DecodedToken = {
 async function requireAdmin(): Promise<
   { adminId: string; currentDeviceId: string } | { error: string; status: number }
 > {
-  try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("token")?.value;
-    if (!token) return { error: "Not authenticated", status: 401 };
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as DecodedToken;
-    if (decoded.role !== "admin") return { error: "Forbidden", status: 403 };
-
-    return {
-      adminId:         decoded.userId,
-      currentDeviceId: decoded.deviceId ?? "",
-    };
-  } catch {
-    return { error: "Invalid or expired token", status: 401 };
-  }
+  const auth = await requireSharedAdmin();
+  if (!auth.ok) return { error: auth.message, status: auth.status };
+  return {
+    adminId: auth.payload.userId,
+    currentDeviceId: auth.payload.deviceId ?? "",
+  };
 }
 
 // ── GET — list all OTHER sessions ────────────────────────────────────────────
