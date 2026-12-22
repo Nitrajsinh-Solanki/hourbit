@@ -96,12 +96,12 @@ const minDateStr = () => {
   return `${y}-${m}-${day}`;
 };
 
-const formatDisplayDate = (dateString: string) =>
-  new Date(dateString).toLocaleDateString("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
+const formatDisplayDate = (dateString: string) => {
+  // Transaction dates are stored as UTC date-only anchors; render their calendar parts locally.
+  const [year, month, day] = dateString.slice(0, 10).split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+  return date.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+};
 
 const DEFAULT_CATEGORIES = [
   "Food", "Travel", "Petrol", "Shopping", "Bills",
@@ -1406,6 +1406,11 @@ function OverviewTab({
   }, [filterMonth]);
 
   useEffect(() => { fetchRecent(); }, [fetchRecent]);
+  useEffect(() => {
+    const refreshRecent = () => { void fetchRecent(); };
+    window.addEventListener("expenses:changed", refreshRecent);
+    return () => window.removeEventListener("expenses:changed", refreshRecent);
+  }, [fetchRecent]);
 
   const monthExpenses = recentTxns.filter((t) => t.type === "expense").reduce((s, t) => s + t.amount, 0);
   const monthIncome = recentTxns.filter((t) => t.type === "add_money").reduce((s, t) => s + t.amount, 0);
@@ -2132,6 +2137,11 @@ export default function ExpensesPage() {
     fetchWallet();
     fetchCategories();
   }, [fetchWallet, fetchCategories]);
+  useEffect(() => {
+    const refreshWallet = () => { void fetchWallet(); };
+    window.addEventListener("expenses:history-cleared", refreshWallet);
+    return () => window.removeEventListener("expenses:history-cleared", refreshWallet);
+  }, [fetchWallet]);
 
   const TABS = [
     { key: "overview" as const, label: "Overview", icon: Wallet },
