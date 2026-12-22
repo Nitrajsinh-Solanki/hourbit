@@ -583,7 +583,6 @@ function LiveTimer({
     function tick() {
       if (!entryHHMM) { setElapsed(0); return; }
       const [h, m] = entryHHMM.split(":").map(Number);
-      const now    = new Date();
       const entryMs = dateTimeKeyToUTCDate(todayDateStr(), `${pad2(h)}:${pad2(m)}`).getTime();
       const diffSecs = Math.max(0, Math.floor((Date.now() - entryMs) / 1000));
       setElapsed(Math.max(0, diffSecs - breakMinutes * 60));
