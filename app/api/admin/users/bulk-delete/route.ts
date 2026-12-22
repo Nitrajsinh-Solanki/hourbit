@@ -13,7 +13,7 @@ import { requireAdmin } from "@/app/lib/authGuard";
 import mongoose        from "mongoose";
 import WorkLog from "@/app/models/WorkLog";
 import Todo from "@/app/models/Todo";
-import { TypingStats, TypingCustomTimer } from "@/app/models/TypingModels";
+import { TypingResult, TypingStats, TypingCustomTimer } from "@/app/models/TypingModels";
 import { UserLevelProgress, UserLevelSession, QuizAttemptResult } from "@/app/models/brain";
 import { UserXp } from "@/app/models/brain/UserXp";
 
