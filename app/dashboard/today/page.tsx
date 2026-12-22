@@ -1407,9 +1407,7 @@ export default function TodayTrackPage() {
                           onRemove={() => setBreaksAndSave(p => p.filter(b => b.id !== br.id))} />
                       ))}
                     </div>
-                  ) : (
-                    
-                  )}
+                  ) : null}
                 </Card>
 
                 {/* NOTES */}
