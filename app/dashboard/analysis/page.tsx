@@ -360,9 +360,7 @@ function WeekBanner({ week }: { week: WeekSummary }) {
           <p className="font-mono font-black text-[13px]" style={{ color: "var(--text)" }}>
             Week {week.weekNum} — {week.label}
           </p>
-          <p className="font-mono text-[10px]" style={{ color: "var(--text4)" }}>
-            Showing data for this week only
-          </p>
+          
         </div>
       </div>
       <div className="flex items-center gap-3 ml-auto flex-wrap">
@@ -911,9 +909,7 @@ export default function AnalysisPage() {
           <div>
             <h1 className="font-mono font-black text-[22px] sm:text-[25px] tracking-tight"
               style={{ color:"var(--text)", letterSpacing:"-0.02em" }}>Work Analytics</h1>
-            <p className="font-mono text-[11px]" style={{ color:"var(--text4)" }}>
-              {MONTHS[month-1]} {year} · deep productivity insight
-            </p>
+            
           </div>
         </div>
         <div className="flex flex-col gap-2 items-end">
@@ -960,7 +956,7 @@ export default function AnalysisPage() {
         <div className="rounded-2xl py-24 text-center" style={{ background:"var(--surface)", border:"1px solid var(--border)" }}>
           <BarChart2 size={40} style={{ color:"var(--text4)", margin:"0 auto 16px" }} />
           <p className="font-mono font-bold text-[17px]" style={{ color:"var(--text)" }}>No logs for {MONTHS[month-1]} {year}</p>
-          <p className="font-mono text-[12px] mt-2" style={{ color:"var(--text3)" }}>Start tracking your work days to see analytics here.</p>
+          
         </div>
       )}
 
