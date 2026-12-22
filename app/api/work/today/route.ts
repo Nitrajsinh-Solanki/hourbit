@@ -84,6 +84,8 @@ export async function GET() {
         requiredWorkHoursOverride: l.requiredWorkHoursOverride ?? null,
         // Effective value the UI uses for all calculations
         requiredWorkHours:         effectiveRequiredHours,
+        includeWeeklyOvertime:     l.includeWeeklyOvertime ?? false,
+        weeklyOvertimeUsedMinutes:  l.weeklyOvertimeUsedMinutes ?? 0,
       },
       // Profile default always returned so UI can show "reset to X"
       defaults: { requiredWorkHours: userDefaultHours },

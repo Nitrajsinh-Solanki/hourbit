@@ -32,6 +32,8 @@ export interface IWorkLog extends Document {
   //   = requiredWorkHoursOverride ?? user.defaultWorkHours
   //   Kept for backwards-compat with existing analytics queries.
   requiredWorkHours: number;
+  includeWeeklyOvertime: boolean;
+  weeklyOvertimeUsedMinutes: number;
 
   isHoliday: boolean;
   notes:     string;
@@ -84,6 +86,8 @@ const WorkLogSchema = new Schema<IWorkLog>(
     // Effective required hours for this day (override ?? profile default)
     // Always written on save so analytics can read it directly.
     requiredWorkHours: { type: Number, default: 8.5 },
+    includeWeeklyOvertime: { type: Boolean, default: false },
+    weeklyOvertimeUsedMinutes: { type: Number, default: 0, min: 0 },
 
     isHoliday: { type: Boolean, default: false },
     notes:     { type: String,  default: "", trim: true },

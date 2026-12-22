@@ -31,11 +31,13 @@ interface BreakEntry {
 }
 
 interface SavedSnapshot {
-  entryTime:         string;
-  exitTime:          string;
-  notes:             string;
-  breaksKey:         string;
-  requiredWorkHours: number;
+  entryTime:                 string;
+  exitTime:                  string;
+  notes:                     string;
+  breaksKey:                 string;
+  requiredWorkHours:         number;
+  includeWeeklyOvertime:     boolean;
+  weeklyOvertimeUsedMinutes: number;
 }
 
 interface DraftState {
@@ -62,6 +64,8 @@ function breaksToKey(breaks: BreakEntry[]): string {
 const EMPTY_SNAPSHOT: SavedSnapshot = {
   entryTime: "", exitTime: "", notes: "", breaksKey: "",
   requiredWorkHours: DEFAULT_WORK_HOURS,
+  includeWeeklyOvertime: false,
+  weeklyOvertimeUsedMinutes: 0,
 };
 
 function fmtDuration(mins: number): string {
@@ -748,6 +752,24 @@ export default function TodayTrackPage() {
   const [requiredWorkHours,         setRequiredWorkHours]         = useState<number>(DEFAULT_WORK_HOURS);
   const [requiredWorkHoursOverride, setRequiredWorkHoursOverride] = useState<number | null>(null);
   const [userDefaultHours,          setUserDefaultHours]          = useState<number>(DEFAULT_WORK_HOURS);
+  const [includeWeeklyOvertime,     setIncludeWeeklyOvertime]     = useState(false);
+  const [weeklyOvertimeEarnedMinutes, setWeeklyOvertimeEarnedMinutes] = useState(0);
+  const [weeklyOvertimeUsedBeforeTodayMinutes, setWeeklyOvertimeUsedBeforeTodayMinutes] = useState(0);
+  const [weeklyOvertimeUsedMinutes, setWeeklyOvertimeUsedMinutes] = useState(0);
+
+  const weeklyOvertimeAvailableMinutes = Math.max(
+    0, weeklyOvertimeEarnedMinutes - weeklyOvertimeUsedBeforeTodayMinutes
+  );
+  const weeklyOvertimeAppliedMinutes = includeWeeklyOvertime
+    ? Math.min(weeklyOvertimeUsedMinutes, Math.round(requiredWorkHours * 60))
+    : 0;
+
+  function toggleWeeklyOvertime(enabled: boolean) {
+    setIncludeWeeklyOvertime(enabled);
+    setWeeklyOvertimeUsedMinutes(
+      enabled ? Math.min(weeklyOvertimeAvailableMinutes, Math.round(requiredWorkHours * 60)) : 0
+    );
+  }
 
   // Custom break UI
   const [showCustom,  setShowCustom]  = useState(false);
@@ -833,16 +855,19 @@ export default function TodayTrackPage() {
   const isDirty = useMemo(() => {
     if (!everSaved) {
       return !!(entryTime || exitTime || breaks.length || notes.trim() ||
-        Math.abs(requiredWorkHours - userDefaultHours) > 0.01);
+        Math.abs(requiredWorkHours - userDefaultHours) > 0.01 ||
+      includeWeeklyOvertime || weeklyOvertimeUsedMinutes > 0);
     }
     return (
       entryTime           !== savedSnapshot.entryTime          ||
       exitTime            !== savedSnapshot.exitTime           ||
       notes.trim()        !== savedSnapshot.notes              ||
       breaksToKey(breaks) !== savedSnapshot.breaksKey          ||
-      Math.abs(requiredWorkHours - savedSnapshot.requiredWorkHours) > 0.01
+      Math.abs(requiredWorkHours - savedSnapshot.requiredWorkHours) > 0.01 ||
+      includeWeeklyOvertime !== savedSnapshot.includeWeeklyOvertime ||
+      weeklyOvertimeUsedMinutes !== savedSnapshot.weeklyOvertimeUsedMinutes
     );
-  }, [entryTime, exitTime, breaks, notes, savedSnapshot, everSaved, requiredWorkHours, userDefaultHours]);
+  }, [entryTime, exitTime, breaks, notes, savedSnapshot, everSaved, requiredWorkHours, userDefaultHours, includeWeeklyOvertime, weeklyOvertimeUsedMinutes]);
 
   // ── CALCULATIONS FIX ─────────────────────────────────────────
   // When no exit time is set but we have an entry, use current time (nowMins)
@@ -853,7 +878,7 @@ export default function TodayTrackPage() {
 
     if (entryMins < 0) {
       // No entry time at all — everything is zero
-      const required = requiredWorkHours * 60;
+      const required = Math.max(0, requiredWorkHours * 60 - weeklyOvertimeAppliedMinutes);
       return {
         totalBreak, officeMins: 0, productive: 0,
         remaining: required, pct: 0, overtime: 0, predictedLeave: "",
@@ -871,18 +896,20 @@ export default function TodayTrackPage() {
     // productive = office time minus break time (can't go negative)
     const productive = Math.max(0, officeMins - totalBreak);
 
-    const required  = requiredWorkHours * 60;
+    // Weekly overtime reduces today's target, but daily overtime remains measured
+    // against the original required hours so the same minutes are never earned twice.
+    const baseRequired = requiredWorkHours * 60;
+    const required = Math.max(0, baseRequired - weeklyOvertimeAppliedMinutes);
     const remaining = Math.max(0, required - productive);
-    const pct       = required > 0 ? Math.min(100, (productive / required) * 100) : 0;
-    const overtime  = Math.max(0, productive - required);
+    const pct = required > 0 ? Math.min(100, (productive / required) * 100) : 0;
+    const overtime = Math.max(0, productive - baseRequired);
 
-    // predictedLeave: only when live (not clocked out) and entry is set
     const predictedLeave = isLive && entryMins >= 0
       ? addMinsToTime(entryTime, required + totalBreak)
       : "";
 
     return { totalBreak, officeMins, productive, remaining, pct, overtime, predictedLeave, isLive };
-  }, [entryTime, exitTime, breaks, requiredWorkHours, nowMins]);
+  }, [entryTime, exitTime, breaks, requiredWorkHours, nowMins, weeklyOvertimeAppliedMinutes]);
 
   // ── Apply draft helper ────────────────────────────────────────
   function applyDraft(draft: DraftState, serverDefault: number) {
@@ -907,10 +934,22 @@ export default function TodayTrackPage() {
   const loadTodayLog = useCallback(async () => {
     setLoading(true);
     try {
-      const res  = await fetch("/api/work/today");
+      const [res, overtimeRes] = await Promise.all([
+        fetch("/api/work/today"),
+        fetch("/api/work/overtime-week"),
+      ]);
       const data = await res.json();
+      const overtimeData = await overtimeRes.json();
+      setWeeklyOvertimeEarnedMinutes(
+        overtimeData.success ? Number(overtimeData.data?.earnedMinutes ?? 0) : 0
+      );
+      setWeeklyOvertimeUsedBeforeTodayMinutes(
+        overtimeData.success ? Number(overtimeData.data?.usedBeforeTodayMinutes ?? 0) : 0
+      );
 
       if (!data.success) {
+        setIncludeWeeklyOvertime(false);
+        setWeeklyOvertimeUsedMinutes(0);
         setIsHoliday(false);
         const draft = loadDraft();
         if (draft) applyDraft(draft, DEFAULT_WORK_HOURS);
@@ -925,6 +964,8 @@ export default function TodayTrackPage() {
       const d = data.data;
 
       if (!d) {
+        setIncludeWeeklyOvertime(false);
+        setWeeklyOvertimeUsedMinutes(0);
         setIsHoliday(false);
         const draft = loadDraft();
         if (draft) {
@@ -947,6 +988,8 @@ export default function TodayTrackPage() {
       }
 
       setIsHoliday(false);
+      setIncludeWeeklyOvertime(!!d.includeWeeklyOvertime);
+      setWeeklyOvertimeUsedMinutes(Number(d.weeklyOvertimeUsedMinutes ?? 0));
 
       const effectiveHours: number     = d.requiredWorkHours ?? serverDefault;
       const overrideVal: number | null = d.requiredWorkHoursOverride ?? null;
@@ -996,6 +1039,8 @@ export default function TodayTrackPage() {
         entryTime: loadedEntry, exitTime: loadedExit,
         notes:     loadedNotes.trim(), breaksKey: breaksToKey(loadedBreaks),
         requiredWorkHours: effectiveHours,
+        includeWeeklyOvertime: !!d.includeWeeklyOvertime,
+        weeklyOvertimeUsedMinutes: Number(d.weeklyOvertimeUsedMinutes ?? 0),
       });
       setEverSaved(true);
 
@@ -1044,6 +1089,8 @@ export default function TodayTrackPage() {
           breaks:   apiBreaks,
           notes,
           requiredWorkHours: requiredWorkHoursOverride,
+          includeWeeklyOvertime,
+          weeklyOvertimeUsedMinutes: includeWeeklyOvertime ? weeklyOvertimeAppliedMinutes : 0,
         }),
       });
       const data = await res.json();
@@ -1058,7 +1105,10 @@ export default function TodayTrackPage() {
           notes:     notes.trim(),
           breaksKey: breaksToKey(breaks),
           requiredWorkHours: savedHours,
+          includeWeeklyOvertime,
+          weeklyOvertimeUsedMinutes: includeWeeklyOvertime ? weeklyOvertimeAppliedMinutes : 0,
         });
+        setWeeklyOvertimeUsedMinutes(includeWeeklyOvertime ? weeklyOvertimeAppliedMinutes : 0);
         setEverSaved(true);
         clearDraft();
       } else {
@@ -1139,6 +1189,35 @@ export default function TodayTrackPage() {
         {/* ── NORMAL WORK LOG ─────────────────────────────── */}
         {!isHoliday && (
           <>
+            {/* Weekly overtime toggle */}
+            <div className="flex flex-col gap-3 rounded-2xl px-4 py-4 sm:flex-row sm:items-center sm:justify-between"
+              style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
+              <div className="min-w-0">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-widest" style={{ color: "var(--text2)" }}>
+                  Include overtime
+                </p>
+                <p className="mt-1 font-mono text-[11px]" style={{ color: "var(--text3)" }}>
+                  Earned this week: <span style={{ color: "var(--green)", fontWeight: 700 }}>{fmtDuration(weeklyOvertimeEarnedMinutes)}</span>
+                  {" · "}Available to use: <span style={{ color: "var(--text2)", fontWeight: 700 }}>{fmtDuration(weeklyOvertimeAvailableMinutes)}</span>
+                </p>
+              </div>
+              <button type="button" role="switch" aria-checked={includeWeeklyOvertime}
+                onClick={() => toggleWeeklyOvertime(!includeWeeklyOvertime)}
+                className="inline-flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 font-mono text-[12px] font-semibold transition-all"
+                style={{
+                  background: includeWeeklyOvertime ? "rgba(34,211,160,0.14)" : "var(--surface2)",
+                  border: `1px solid ${includeWeeklyOvertime ? "rgba(34,211,160,0.45)" : "var(--border2)"}`,
+                  color: includeWeeklyOvertime ? "var(--green)" : "var(--text3)",
+                }}>
+                <span className="relative inline-flex h-5 w-9 items-center rounded-full"
+                  style={{ background: includeWeeklyOvertime ? "var(--green)" : "var(--border2)" }}>
+                  <span className="inline-block h-4 w-4 rounded-full bg-white transition-transform"
+                    style={{ transform: includeWeeklyOvertime ? "translateX(18px)" : "translateX(2px)" }} />
+                </span>
+                {includeWeeklyOvertime ? "ON" : "OFF"}
+              </button>
+            </div>
+
             {/* Predicted leave banner */}
             {calc.predictedLeave && (
               <div
@@ -1370,7 +1449,7 @@ export default function TodayTrackPage() {
                   <LiveTimer
                     entryHHMM={entryTime}
                     breakMinutes={calc.totalBreak}
-                    requiredHours={requiredWorkHours}
+                    requiredHours={Math.max(0, requiredWorkHours - weeklyOvertimeAppliedMinutes / 60)}
                   />
                 )}
 
@@ -1450,7 +1529,7 @@ export default function TodayTrackPage() {
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-[11px]" style={{ color: "var(--text3)" }}>Productive</span>
                         <span className="font-mono text-[11px]" style={{ color: "var(--text2)" }}>
-                          {fmtDuration(calc.productive)} / {fmtHoursLabel(requiredWorkHours)}
+                          {fmtDuration(calc.productive)} / {fmtHoursLabel(Math.max(0, requiredWorkHours - weeklyOvertimeAppliedMinutes / 60))}
                         </span>
                       </div>
                       {calc.remaining > 0 && (
@@ -1486,7 +1565,10 @@ export default function TodayTrackPage() {
                     )}
 
                     <p className="font-mono text-[10px]" style={{ color: "var(--text4)" }}>
-                      Target: {fmtHoursLabel(requiredWorkHours)}
+                      Target: {fmtHoursLabel(Math.max(0, requiredWorkHours - weeklyOvertimeAppliedMinutes / 60))}
+                      {weeklyOvertimeAppliedMinutes > 0 && (
+                        <span style={{ color: "var(--green)" }}> · {fmtDuration(weeklyOvertimeAppliedMinutes)} weekly overtime applied</span>
+                      )}
                       {requiredWorkHoursOverride !== null && (
                         <span style={{ color: "var(--accent)" }}> · today only override</span>
                       )}

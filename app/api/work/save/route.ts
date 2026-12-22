@@ -71,6 +71,8 @@ export async function POST(req: Request) {
       //   null    → clear override (use profile default)
       //   undefined → don't change the existing override
       requiredWorkHours: requiredWorkHoursFromBody,
+      includeWeeklyOvertime: includeWeeklyOvertimeFromBody,
+      weeklyOvertimeUsedMinutes: weeklyOvertimeUsedMinutesFromBody,
     } = body;
 
     const now           = new Date();
@@ -80,7 +82,7 @@ export async function POST(req: Request) {
     const existing = await WorkLog.findOne({
       userId: decoded.userId,
       date:   todayMidnight,
-    }).select("isHoliday requiredWorkHoursOverride").lean();
+    }).select("isHoliday requiredWorkHoursOverride includeWeeklyOvertime weeklyOvertimeUsedMinutes").lean();
 
     if ((existing as any)?.isHoliday) {
       return NextResponse.json(
@@ -106,6 +108,16 @@ export async function POST(req: Request) {
       // Caller set a specific override value
       resolvedOverride = Number(requiredWorkHoursFromBody);
     }
+
+    const resolvedIncludeWeeklyOvertime = includeWeeklyOvertimeFromBody === undefined
+      ? !!(existing as any)?.includeWeeklyOvertime
+      : !!includeWeeklyOvertimeFromBody;
+    const requestedWeeklyOvertimeUsed = weeklyOvertimeUsedMinutesFromBody === undefined
+      ? Number((existing as any)?.weeklyOvertimeUsedMinutes ?? 0)
+      : Number(weeklyOvertimeUsedMinutesFromBody);
+    const resolvedWeeklyOvertimeUsed = resolvedIncludeWeeklyOvertime && Number.isFinite(requestedWeeklyOvertimeUsed)
+      ? Math.max(0, Math.min(24 * 60, Math.round(requestedWeeklyOvertimeUsed)))
+      : 0;
 
     // Effective hours used for calculation and stored in requiredWorkHours
     const effectiveHours: number =
@@ -148,6 +160,8 @@ export async function POST(req: Request) {
           productiveTime,
           requiredWorkHoursOverride: resolvedOverride,
           requiredWorkHours:         effectiveHours,
+          includeWeeklyOvertime:     resolvedIncludeWeeklyOvertime,
+          weeklyOvertimeUsedMinutes:  resolvedWeeklyOvertimeUsed,
           notes:                     notes || "",
         },
       },
@@ -160,6 +174,8 @@ export async function POST(req: Request) {
       data: {
         requiredWorkHoursOverride: workLog.requiredWorkHoursOverride,
         requiredWorkHours:         workLog.requiredWorkHours,
+        includeWeeklyOvertime:     workLog.includeWeeklyOvertime,
+        weeklyOvertimeUsedMinutes:  workLog.weeklyOvertimeUsedMinutes,
         productiveTime:            workLog.productiveTime,
         totalOfficeTime:           workLog.totalOfficeTime,
         totalBreakTime:            workLog.totalBreakTime,
