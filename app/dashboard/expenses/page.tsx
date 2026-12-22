@@ -365,8 +365,45 @@ const GLOBAL_CSS = `
   .badge-method { background: var(--sf3); color: var(--tx3); border: 1px solid var(--b1); }
 
   /* Wallet cards */
-  .wallet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  @media (max-width: 640px) { .wallet-grid { grid-template-columns: 1fr; } }
+  .wallet-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 640px) {
+    .wallet-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px !important;
+    }
+    .wallet-card {
+      min-width: 0;
+      padding: 13px 14px;
+      gap: 8px;
+      border-radius: 13px;
+    }
+    .wallet-card-total { grid-column: 1 / -1; }
+    .wallet-card-label { font-size: 12px !important; line-height: 1.25; }
+    .wallet-card-icon { width: 27px !important; height: 27px !important; }
+    .wallet-card-icon svg { width: 13px; height: 13px; }
+    .wallet-card-value { font-size: clamp(17px, 5vw, 21px) !important; line-height: 1.2; overflow-wrap: anywhere; }
+    .wallet-card-sub { font-size: 10px !important; line-height: 1.35; margin-top: 2px !important; }
+    .wallet-card:not(.wallet-card-total) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "label icon" "value value" "sub sub";
+      align-content: start;
+      gap: 7px 4px;
+    }
+    .wallet-card:not(.wallet-card-total) > div:first-child { display: contents !important; }
+    .wallet-card:not(.wallet-card-total) .wallet-card-label { grid-area: label; align-self: center; }
+    .wallet-card:not(.wallet-card-total) .wallet-card-icon { grid-area: icon; }
+    .wallet-card:not(.wallet-card-total) .wallet-card-details { display: contents; }
+    .wallet-card:not(.wallet-card-total) .wallet-card-value { grid-area: value; }
+    .wallet-card:not(.wallet-card-total) .wallet-card-sub { grid-area: sub; }
+    .wallet-card-total .wallet-card-value { font-size: 25px !important; }
+  }
+  @media (max-width: 360px) {
+    .wallet-grid { gap: 8px; }
+    .wallet-card { padding: 12px 11px; }
+    .wallet-card-label { font-size: 11px !important; }
+  }
 
   /* Progress bar */
   .progress-bar {
@@ -1313,8 +1350,9 @@ function WalletCards({ wallet, loading }: { wallet: WalletData | null; loading: 
       {cards.map(({ label, value, sub, icon: Icon, color, accent }) => (
         <div key={label} className={`wallet-card${accent ? " wallet-card-total" : ""}`}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <span style={{ fontSize: 12, color: "var(--tx3)" }}>{label}</span>
+            <span className="wallet-card-label" style={{ fontSize: 12, color: "var(--tx3)" }}>{label}</span>
             <span
+              className="wallet-card-icon"
               style={{
                 width: 30,
                 height: 30,
@@ -1324,16 +1362,17 @@ function WalletCards({ wallet, loading }: { wallet: WalletData | null; loading: 
                 justifyContent: "center",
                 background: `${color}18`,
                 color,
+                flexShrink: 0,
               }}
             >
               <Icon size={14} />
             </span>
           </div>
-          <div>
-            <p style={{ fontSize: 22, fontWeight: 700, color: "var(--tx)", letterSpacing: "-0.5px" }}>
+          <div className="wallet-card-details">
+            <p className="wallet-card-value" style={{ fontSize: 22, fontWeight: 700, color: "var(--tx)", letterSpacing: "-0.5px" }}>
               ₹{fmt(value)}
             </p>
-            <p style={{ fontSize: 11, color: "var(--tx4)", marginTop: 3 }}>{sub}</p>
+            <p className="wallet-card-sub" style={{ fontSize: 11, color: "var(--tx4)", marginTop: 3 }}>{sub}</p>
           </div>
         </div>
       ))}
