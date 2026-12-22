@@ -1207,9 +1207,7 @@ function LogForm({
               />
             ))}
           </div>
-        ) : (
-          
-        )}
+        ) : null}
       </Card>
 
       {/* Summary stats */}
