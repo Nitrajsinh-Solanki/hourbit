@@ -3,21 +3,13 @@
 // ?limit=30   (default: 30)
 
 import { NextRequest, NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import jwt from "jsonwebtoken";
+import { requireAuth } from "@/app/lib/authGuard";
 import { connectDB } from "@/app/lib/mongodb";
 import { Todo } from "@/app/models/Todo";
 
 async function getUser(): Promise<{ userId: string } | null> {
-  try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("token")?.value;
-    if (!token) return null;
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as { userId: string };
-    return { userId: decoded.userId };
-  } catch {
-    return null;
-  }
+  const auth = await requireAuth();
+  return auth.ok ? { userId: auth.payload.userId } : null;
 }
 
 function todayISO(): string {
