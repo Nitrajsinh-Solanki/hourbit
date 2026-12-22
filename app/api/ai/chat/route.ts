@@ -44,7 +44,8 @@ async function enforceIpRateLimit(request: NextRequest) {
   const windowEnd = windowStart + WINDOW_MS;
   const ipHash = createHash("sha256").update(ip).digest("hex");
   const bucketId = `${ipHash}:${windowStart}`;
-  const collection = db.collection(RATE_COLLECTION);
+  // This collection uses a deterministic string _id (IP hash + window), not ObjectId.
+  const collection = db.collection<{ _id: string; count: number; expiresAt: Date } & Record<string, any>>(RATE_COLLECTION);
 
   globalForRateLimit.aiRateLimitIndexPromise ??= collection.createIndex(
     { expiresAt: 1 },
