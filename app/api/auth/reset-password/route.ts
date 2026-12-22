@@ -173,6 +173,7 @@ export async function POST(req: NextRequest) {
           resetOtpVerifiedAt: 1,
           blockedUntil: 1,
         },
+        $inc: { tokenVersion: 1 },
       }
     );
 
