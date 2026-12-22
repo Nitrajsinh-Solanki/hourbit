@@ -19,8 +19,8 @@ No remaining P0 finding is being declared resolved solely from source inspection
 
 | ID | Area | Finding / impact | Status |
 |---|---|---|---|
-| H-01 | Password reset | A previously verified reset proof could be replayed by concurrent reset requests; expired proof handling also needed a strict time bound. | **Fixed in this branch:** conditional atomic update consumes the proof once, checks OTP expiry and rejects future/expired verification timestamps. |
-| H-02 | OTP generation | OTPs were generated with `Math.random()`, which is not a cryptographically secure random source. | **Fixed in this branch:** OTP generation uses Node's cryptographic `randomInt` for registration and password recovery OTPs. |
+| H-01 | Password reset | A previously verified reset proof could be replayed by concurrent reset requests; expired proof handling also needed a strict time bound. | **Fixed in this branch:** conditional atomic update consumes the proof once, checks OTP expiry, rejects future/expired verification timestamps, and increments a token version so previously issued sessions are revoked after password reset or password change. |
+| H-02 | OTP generation | OTPs were generated with `Math.random()`, which is not a cryptographically secure random source. | **Fixed in this branch:** OTP generation uses Node's cryptographic `randomInt` for registration verification, password recovery and authenticated password-change OTPs. |
 | H-03 | Rate limiting | First-window creation used an upsert that could overwrite a concurrent request's counter with `count: 1`, allowing bursts to bypass limits. | **Fixed in this branch:** expired-window reset and unique-key first creation are handled separately; duplicate-key races retry against the active counter. |
 | H-04 | Admin authorization | Several admin routes duplicated JWT-role-only guards, which did not consistently re-check current account status, device bans or role changes made after token issuance. | **Fixed in this branch:** admin route guards use the shared `requireAdmin` authorization path, including bulk deletion and admin session management; the shared guard now refreshes the role from the database so stale JWT role claims cannot preserve admin access after demotion. |
 | H-05 | Quiz submissions | The submit endpoint accepted loosely shaped payloads and trusted the client `hintUsed` flag, allowing hint/review state to be spoofed. | **Fixed in this branch:** request shape, question IDs, answer types/lengths and time values are validated; hint usage and penalty are derived only from server-stored session state. |
@@ -48,10 +48,14 @@ No remaining P0 finding is being declared resolved solely from source inspection
 ## Files changed on the fix branch
 
 - `app/api/auth/forgot-password/route.ts`
+- `app/api/auth/change-password/route.ts`
+- `app/api/auth/login/route.ts`
+- `app/api/auth/profile/route.ts`
 - `app/api/auth/send-otp/route.ts`
 - `app/api/auth/reset-password/route.ts`
 - `app/lib/rateLimiter.ts`
 - `app/lib/authGuard.ts`
+- `app/models/User.ts`
 - `app/api/admin/**/route.ts` (routes with duplicated local admin guards)
 - `app/api/quiz/submit/route.ts`
 - `app/api/expenses/transactions/[id]/route.ts`
