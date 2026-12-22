@@ -1,8 +1,7 @@
 // app/api/work/holiday/route.ts
 
 import { NextResponse } from "next/server";
-import { cookies }      from "next/headers";
-import jwt              from "jsonwebtoken";
+import { requireAuth } from "@/app/lib/authGuard";
 import { connectDB }    from "@/app/lib/mongodb";
 import WorkLog          from "@/app/models/WorkLog";
 
@@ -13,16 +12,14 @@ import WorkLog          from "@/app/models/WorkLog";
 // the day is excluded from every average/analytics query.
 export async function POST(req: Request) {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("token")?.value;
-    if (!token) {
+    const auth = await requireAuth();
+    if (!auth.ok) {
       return NextResponse.json(
-        { success: false, message: "Not authenticated" },
-        { status: 401 }
+        { success: false, message: auth.message },
+        { status: auth.status }
       );
     }
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as { userId: string };
+    const decoded = auth.payload;
 
     const body = await req.json();
     const { date, isHoliday, reason } = body;
