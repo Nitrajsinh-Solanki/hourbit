@@ -12,6 +12,10 @@ import { Wallet }      from "@/app/models/Wallet";
 import { requireAdmin } from "@/app/lib/authGuard";
 import mongoose        from "mongoose";
 import WorkLog from "@/app/models/WorkLog";
+import Todo from "@/app/models/Todo";
+import { TypingStats, TypingCustomTimer } from "@/app/models/TypingModels";
+import { UserLevelProgress, UserLevelSession, QuizAttemptResult } from "@/app/models/brain";
+import { UserXp } from "@/app/models/brain/UserXp";
 
 export async function DELETE(req: NextRequest) {
   const auth = await requireAdmin();
@@ -61,37 +65,28 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ success: false, message: "Cannot delete your own admin account" }, { status: 400 });
   }
 
-  // Delete all related data in parallel
-  await Promise.all([
-    User.deleteMany({ _id: { $in: filteredIds } }),
-    // Try to delete related data — these models may not all exist but we catch errors gracefully
-    (async () => {
-      try { await WorkLog.deleteMany({ userId: { $in: filteredIds } }); } catch {}
-    })(),
-    (async () => {
-      try { await DiaryEntry.deleteMany({ userId: { $in: filteredIds } }); } catch {}
-    })(),
-    (async () => {
-      try { await Transaction.deleteMany({ userId: { $in: filteredIds } }); } catch {}
-    })(),
-    (async () => {
-      try { await Wallet.deleteMany({ userId: { $in: filteredIds } }); } catch {}
-    })(),
-    // Delete typing results
-    (async () => {
-      try {
-        const TypingResult = (await import("@/app/models/TypingModels")).TypingResult;
-        await TypingResult.deleteMany({ userId: { $in: filteredIds } });
-      } catch {}
-    })(),
-    // Delete quiz data
-    (async () => {
-      try {
-        const { UserXp } = await import("@/app/models/brain/UserXp");
-        await UserXp.deleteMany({ userId: { $in: filteredIds } });
-      } catch {}
-    })(),
-  ]);
+  // Delete the user and every dependent record in one transaction. Do not
+  // swallow cleanup errors: a partial cascade would leave private orphan data.
+  const session = await mongoose.startSession();
+  try {
+    await session.withTransaction(async () => {
+      await WorkLog.deleteMany({ userId: { $in: filteredIds } }, { session });
+      await DiaryEntry.deleteMany({ userId: { $in: filteredIds } }, { session });
+      await Transaction.deleteMany({ userId: { $in: filteredIds } }, { session });
+      await Wallet.deleteMany({ userId: { $in: filteredIds } }, { session });
+      await TypingResult.deleteMany({ userId: { $in: filteredIds } }, { session });
+      await TypingStats.deleteMany({ userId: { $in: filteredIds } }, { session });
+      await TypingCustomTimer.deleteMany({ userId: { $in: filteredIds } }, { session });
+      await Todo.deleteMany({ userId: { $in: filteredIds } }, { session });
+      await UserXp.deleteMany({ userId: { $in: filteredIds } }, { session });
+      await QuizAttemptResult.deleteMany({ userId: { $in: filteredIds } }, { session });
+      await UserLevelProgress.deleteMany({ userId: { $in: filteredIds } }, { session });
+      await UserLevelSession.deleteMany({ userId: { $in: filteredIds } }, { session });
+      await User.deleteMany({ _id: { $in: filteredIds } }, { session });
+    });
+  } finally {
+    await session.endSession();
+  }
 
   return NextResponse.json({
     success: true,
