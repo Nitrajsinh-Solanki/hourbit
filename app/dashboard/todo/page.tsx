@@ -752,7 +752,6 @@ function TodayTab({ userName }: { userName: string }) {
               onKeyDown={(e) => { if (e.key === "Enter") handleAdd(); }}
               placeholder="e.g. Finish the report"
               aria-label="Task to add for today"
-              aria-describedby="todo-add-hint"
               autoComplete="off"
               enterKeyHint="done"
               disabled={tasks.length >= MAX_TASKS || adding}
@@ -1156,7 +1155,6 @@ function TomorrowTab({ userName }: { userName: string }) {
               onKeyDown={(e) => { if (e.key === "Enter") handleAdd(); }}
               placeholder="e.g. Prepare for your meeting"
               aria-label="Task to add for tomorrow"
-              aria-describedby="todo-tomorrow-hint"
               autoComplete="off"
               enterKeyHint="done"
               disabled={tasks.length >= MAX_TASKS || adding}
