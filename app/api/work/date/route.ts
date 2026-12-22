@@ -5,13 +5,12 @@ import { cookies }      from "next/headers";
 import jwt              from "jsonwebtoken";
 import { connectDB }    from "@/app/lib/mongodb";
 import WorkLog          from "@/app/models/WorkLog";
+import { dateKeyToUTCDate, differenceInDateKeys, getDateKeyInTimeZone, isValidDateKey } from "@/app/lib/date-utils.mjs";
 
 const DELETE_WINDOW = 90; // days
 
 function parseMidnight(dateStr: string): Date | null {
-  if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
-  const [y, m, d] = dateStr.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d));
+  return isValidDateKey(dateStr) ? dateKeyToUTCDate(dateStr) : null;
 }
 
 // GET /api/work/date?date=YYYY-MM-DD
@@ -102,8 +101,8 @@ export async function DELETE(req: Request) {
     }
 
     // ── Date range guard ──────────────────────────────────────
-    const nowUTC   = new Date();
-    const todayUTC = new Date(Date.UTC(nowUTC.getUTCFullYear(), nowUTC.getUTCMonth(), nowUTC.getUTCDate()));
+    const todayKey = getDateKeyInTimeZone(new Date());
+    const todayUTC = dateKeyToUTCDate(todayKey);
 
     // Block future dates
     if (midnight > todayUTC) {
@@ -114,7 +113,7 @@ export async function DELETE(req: Request) {
     }
 
     // Block entries older than DELETE_WINDOW days
-    const diffDays = Math.round((todayUTC.getTime() - midnight.getTime()) / 86_400_000);
+    const diffDays = differenceInDateKeys(todayKey, dateStr!);
     if (diffDays > DELETE_WINDOW) {
       return NextResponse.json(
         { success: false, message: `Entries older than ${DELETE_WINDOW} days cannot be deleted` },
