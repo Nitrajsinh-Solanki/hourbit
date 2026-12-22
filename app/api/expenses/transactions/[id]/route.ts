@@ -4,6 +4,7 @@ import { connectDB } from "@/app/lib/mongodb";
 import Transaction from "@/app/models/Transaction";
 import Wallet from "@/app/models/Wallet";
 import { requireAuth } from "@/app/lib/authGuard";
+import { addDaysToDateKey, dateKeyToUTCDate, getDateKeyInTimeZone, isValidDateKey } from "@/app/lib/date-utils.mjs";
 
 // ─── GET: fetch single transaction ────────────────────────────────────────────
 export async function GET(
@@ -45,7 +46,7 @@ export async function PATCH(
     const { id }   = await params;
     const userId   = authResult.payload.userId;
     const body     = await request.json();
-    const { amount, paymentMethod, category, note, date } = body;
+    const { amount, paymentMethod, category, note, date, timezoneOffsetMinutes } = body;
 
     await connectDB();
 
@@ -70,24 +71,29 @@ export async function PATCH(
 
     const newAmount = amount !== undefined ? parseFloat(amount) : transaction.amount;
     const newMethod = paymentMethod || transaction.paymentMethod;
-    const newDate   = date ? new Date(date) : transaction.date;
+    let newDate = transaction.date;
+    if (date !== undefined) {
+      if (!isValidDateKey(date)) {
+        return NextResponse.json({ error: "Date must be a valid YYYY-MM-DD value" }, { status: 400 });
+      }
+      const hasClientOffset = Number.isInteger(timezoneOffsetMinutes) && Math.abs(Number(timezoneOffsetMinutes)) <= 840;
+      const localToday = hasClientOffset
+        ? new Date(Date.now() - Number(timezoneOffsetMinutes) * 60_000).toISOString().slice(0, 10)
+        : getDateKeyInTimeZone(new Date());
+      const oldestAllowed = addDaysToDateKey(localToday, -90);
+      if (date > localToday) {
+        return NextResponse.json({ error: "Cannot set future date" }, { status: 400 });
+      }
+      if (date < oldestAllowed) {
+        return NextResponse.json({ error: "Date cannot be older than 90 days" }, { status: 400 });
+      }
+      newDate = dateKeyToUTCDate(date);
+    }
 
     if (newAmount <= 0) {
       return NextResponse.json({ error: "Amount must be positive" }, { status: 400 });
     }
 
-    const now = new Date();
-    now.setHours(23, 59, 59, 999);
-    if (newDate > now) {
-      return NextResponse.json({ error: "Cannot set future date" }, { status: 400 });
-    }
-
-    const ninetyDaysAgo = new Date();
-    ninetyDaysAgo.setDate(ninetyDaysAgo.getDate() - 90);
-    ninetyDaysAgo.setHours(0, 0, 0, 0);
-    if (newDate < ninetyDaysAgo) {
-      return NextResponse.json({ error: "Date cannot be older than 90 days" }, { status: 400 });
-    }
 
     // Apply new wallet effect
     if (transaction.type === "add_money") {
