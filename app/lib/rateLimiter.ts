@@ -38,7 +38,7 @@ export function getClientIP(req: Request | NextRequest): string {
   const fwdIp  = (req as NextRequest).headers?.get("x-forwarded-for");
   const realIp = (req as NextRequest).headers?.get("x-real-ip");
 
-  const raw = cfIp ?? fwdIp ?? realIp ?? "unknown";
+  // Prefer the single-hop proxy headers; x-forwarded-for can contain\n  // client-supplied values ahead of the proxy-appended address.\n  const raw = cfIp ?? realIp ?? fwdIp ?? "unknown";
   return raw.split(",")[0].trim();
 }
 
