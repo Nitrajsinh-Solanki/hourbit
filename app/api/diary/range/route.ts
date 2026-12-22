@@ -5,6 +5,7 @@ import { connectDB } from "@/app/lib/mongodb";
 import { DiaryEntry } from "@/app/models/DiaryEntry";
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
+import { dateKeyToUTCDate, isValidDateKey } from "@/app/lib/date-utils.mjs";
 
 async function getUserId(): Promise<string | null> {
   try {
@@ -21,7 +22,7 @@ async function getUserId(): Promise<string | null> {
 }
 
 function toMidnightUTC(dateStr: string): Date {
-  return new Date(dateStr + "T00:00:00.000Z");
+  return dateKeyToUTCDate(dateStr);
 }
 
 export async function GET(req: NextRequest) {
@@ -32,8 +33,8 @@ export async function GET(req: NextRequest) {
   const startDate = searchParams.get("startDate");
   const endDate   = searchParams.get("endDate");
 
-  if (!startDate || !endDate)
-    return NextResponse.json({ error: "startDate and endDate required" }, { status: 400 });
+  if (!isValidDateKey(startDate) || !isValidDateKey(endDate) || startDate > endDate)
+    return NextResponse.json({ error: "Provide a valid date range using YYYY-MM-DD" }, { status: 400 });
 
   await connectDB();
 
