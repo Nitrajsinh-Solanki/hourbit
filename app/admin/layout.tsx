@@ -16,8 +16,6 @@ import {
   ShieldCheck,
   User,
   LogOut,
-  Sun,
-  Moon,
   Menu,
   X,
   ChevronLeft,
@@ -27,7 +25,8 @@ import {
   Globe,
 } from "lucide-react";
 import Logo from "../components/Logo";
-import { useHourbitTheme } from "../components/ThemeToggle";
+import Button from "../components/ui/Button";
+import ThemeToggle from "../components/ThemeToggle";
 import LogoutConfirmDialog from "../components/LogoutConfirmDialog";
 
 // ── Nav items ─────────────────────────────────────────────────
@@ -312,7 +311,7 @@ function Sidebar({
 // ── Root layout ───────────────────────────────────────────────
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const router         = useRouter();
-  const { dark, toggle } = useHourbitTheme();
+
 
   const [fullName,   setFullName]   = useState("");
   const [loading,    setLoading]    = useState(true);
@@ -405,22 +404,7 @@ useEffect(() => {
 
         {/* Right: theme toggle */}
         <div className="flex items-center gap-3">
-          <button
-            onClick={toggle}
-            title={dark ? "Switch to Light mode" : "Switch to Dark mode"}
-            className="w-9 h-9 rounded-xl flex items-center justify-center border-none cursor-pointer transition-all"
-            style={{ background: "var(--surface2)", color: dark ? "var(--warning-text)" : "var(--primary)" }}
-            onMouseEnter={e => {
-              (e.currentTarget as HTMLElement).style.background = dark
-                ? "color-mix(in srgb, var(--warning-text) 15%, transparent)"
-                : "color-mix(in srgb, var(--primary) 15%, transparent)";
-            }}
-            onMouseLeave={e => {
-              (e.currentTarget as HTMLElement).style.background = "var(--surface2)";
-            }}
-          >
-            {dark ? <Sun size={17} /> : <Moon size={17} />}
-          </button>
+          <ThemeToggle />
         </div>
       </header>
 

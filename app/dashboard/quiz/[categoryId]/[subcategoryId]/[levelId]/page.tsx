@@ -53,6 +53,7 @@
 
 import { useEffect, useState, useRef, useCallback } from "react";
 import { useRouter, useParams }                      from "next/navigation";
+import { ConfirmDialog } from "@/app/components/ui/Dialog";
 import {
   Clock, ChevronRight, ChevronLeft,
   AlertTriangle, CheckCircle, XCircle,
@@ -975,42 +976,16 @@ export default function QuizPage() {
           )}
         </div>
 
-        {/* Submit confirmation modal */}
-        {showSubmitConfirm && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
-            style={{ background: "color-mix(in srgb, var(--overlay) 60%, transparent)", backdropFilter: "blur(4px)" }}>
-            <div className="rounded-2xl p-6 w-full max-w-[360px] flex flex-col gap-4"
-              style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                  style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)" }}>
-                  <AlertTriangle size={18} style={{ color: "var(--amber)" }} />
-                </div>
-                <div>
-                  <p className="font-bold text-[15px]" style={{ color: "var(--text)" }}>
-                    Submit with skipped questions?
-                  </p>
-                  <p className="text-[12px] mt-0.5" style={{ color: "var(--text3)" }}>
-                    {unansweredCount} question{unansweredCount !== 1 ? "s" : ""} unanswered.
-                    Unanswered questions count as wrong.
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <button onClick={() => setShowSubmitConfirm(false)}
-                  className="flex-1 py-2.5 rounded-xl text-[13px] font-semibold border-none cursor-pointer"
-                  style={{ background: "var(--surface2)", color: "var(--text2)" }}>
-                  Keep Answering
-                </button>
-                <button onClick={() => handleSubmit(false)}
-                  className="flex-1 py-2.5 rounded-xl text-[13px] font-semibold border-none cursor-pointer"
-                  style={{ background: "var(--amber)", color: "var(--on-primary)" }}>
-                  Submit Anyway
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
+        <ConfirmDialog
+          open={showSubmitConfirm}
+          title="Submit with skipped questions?"
+          description={`${unansweredCount} question${unansweredCount !== 1 ? "s" : ""} unanswered. Unanswered questions count as wrong.`}
+          confirmLabel="Submit Anyway"
+          cancelLabel="Keep Answering"
+          onClose={() => setShowSubmitConfirm(false)}
+          onConfirm={() => void handleSubmit(false)}
+          loading={isSubmitting}
+        />
       </div>
     );
   }

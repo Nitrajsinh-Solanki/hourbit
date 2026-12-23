@@ -96,10 +96,10 @@ const labelStyle: React.CSSProperties = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 const DIFF_MAP: Record<Difficulty, { color: string; bg: string; label: string }> = {
-  easy:   { color: "var(--green)",  bg: "rgba(34,211,160,0.10)",  label: "Easy"   },
-  medium: { color: "var(--amber)",  bg: "rgba(245,158,11,0.10)",  label: "Medium" },
-  hard:   { color: "var(--primary)",       bg: "rgba(244,114,182,0.10)", label: "Hard"   },
-  expert: { color: "var(--danger)", bg: "rgba(248,113,113,0.10)", label: "Expert" },
+  easy:   { color: "var(--green)",  bg: "color-mix(in srgb, var(--success) 10%, transparent)",  label: "Easy"   },
+  medium: { color: "var(--amber)",  bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)",  label: "Medium" },
+  hard:   { color: "var(--primary)",       bg: "color-mix(in srgb, var(--danger) 10%, transparent)", label: "Hard"   },
+  expert: { color: "var(--danger)", bg: "color-mix(in srgb, var(--danger) 10%, transparent)", label: "Expert" },
 };
 
 function DifficultyBadge({ difficulty }: { difficulty: Difficulty }) {
@@ -132,9 +132,9 @@ function DifficultyBadge({ difficulty }: { difficulty: Difficulty }) {
 
 function StatusBadge({ status }: { status: Level["status"] }) {
   const map = {
-    active:   { color: "var(--green)",  bg: "rgba(34,211,160,0.10)",  label: "Active"   },
-    archived: { color: "var(--amber)",  bg: "rgba(245,158,11,0.10)",  label: "Archived" },
-    deleted:  { color: "var(--danger)", bg: "rgba(248,113,113,0.10)", label: "Deleted"  },
+    active:   { color: "var(--green)",  bg: "color-mix(in srgb, var(--success) 10%, transparent)",  label: "Active"   },
+    archived: { color: "var(--amber)",  bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)",  label: "Archived" },
+    deleted:  { color: "var(--danger)", bg: "color-mix(in srgb, var(--danger) 10%, transparent)", label: "Deleted"  },
   };
   const s = map[status] ?? map.active;
   return (
@@ -173,8 +173,8 @@ function XpBadge({ xp }: { xp: number }) {
         fontSize:     "12px",
         fontWeight:   700,
         color:        "var(--primary)",
-        background:   "rgba(167,139,250,0.12)",
-        border:       "1px solid rgba(167,139,250,0.25)",
+        background:   "color-mix(in srgb, var(--primary) 12%, transparent)",
+        border:       "1px solid color-mix(in srgb, var(--primary) 25%, transparent)",
         whiteSpace:   "nowrap",
       }}
     >
@@ -202,7 +202,7 @@ function DeleteModal({
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.70)", backdropFilter: "blur(4px)" }}
+      style={{ background: "color-mix(in srgb, var(--overlay) 70%, transparent)", backdropFilter: "blur(4px)" }}
       onClick={e => { if (e.target === e.currentTarget) onCancel(); }}
     >
       <div
@@ -212,7 +212,7 @@ function DeleteModal({
         <div className="flex items-start gap-4">
           <div
             className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-            style={{ background: "rgba(248,113,113,0.13)" }}
+            style={{ background: "color-mix(in srgb, var(--danger) 13%, transparent)" }}
           >
             <AlertTriangle size={22} style={{ color: "var(--danger)" }} />
           </div>
@@ -233,8 +233,8 @@ function DeleteModal({
         <div
           className="rounded-xl p-4 text-[13px] leading-relaxed"
           style={{
-            background: "rgba(248,113,113,0.07)",
-            border:     "1px solid rgba(248,113,113,0.22)",
+            background: "color-mix(in srgb, var(--danger) 7%, transparent)",
+            border:     "1px solid color-mix(in srgb, var(--danger) 22%, transparent)",
             color:      "var(--danger)",
           }}
         >
@@ -317,7 +317,7 @@ function EditModal({
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.70)", backdropFilter: "blur(4px)" }}
+      style={{ background: "color-mix(in srgb, var(--overlay) 70%, transparent)", backdropFilter: "blur(4px)" }}
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div
@@ -337,7 +337,7 @@ function EditModal({
           <div className="flex items-center gap-3">
             <div
               className="w-8 h-8 rounded-lg flex items-center justify-center"
-              style={{ background: "rgba(232,67,147,0.13)" }}
+              style={{ background: "color-mix(in srgb, var(--danger) 13%, transparent)" }}
             >
               <Pencil size={15} style={{ color: "var(--accent)" }} />
             </div>
@@ -662,7 +662,7 @@ function LevelCard({
           onClick={() => onQuickStatusToggle(level)}
           className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
           style={{
-            background: level.status === "active" ? "rgba(245,158,11,0.10)" : "rgba(34,211,160,0.10)",
+            background: level.status === "active" ? "color-mix(in srgb, var(--warning-text) 10%, transparent)" : "color-mix(in srgb, var(--success) 10%, transparent)",
             color:      level.status === "active" ? "var(--amber)"          : "var(--green)",
           }}
         >
@@ -673,14 +673,14 @@ function LevelCard({
         <button
           onClick={() => onEdit(level)}
           className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
-          style={{ background: "rgba(232,67,147,0.10)", color: "var(--accent)" }}
+          style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--accent)" }}
         >
           <Pencil size={13} /> Edit
         </button>
         <button
           onClick={() => onDelete(level)}
           className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
-          style={{ background: "rgba(248,113,113,0.10)", color: "var(--danger)" }}
+          style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--danger)" }}
         >
           <Trash2 size={13} /> Delete
         </button>
@@ -1025,7 +1025,7 @@ export default function LevelsPage() {
             <div className="flex items-center gap-2 mb-1">
               <div
                 className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                style={{ background: "rgba(232,67,147,0.13)" }}
+                style={{ background: "color-mix(in srgb, var(--danger) 13%, transparent)" }}
               >
                 <BarChart3 size={16} style={{ color: "var(--accent)" }} />
               </div>
@@ -1151,8 +1151,8 @@ export default function LevelsPage() {
                 <span
                   className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold"
                   style={{
-                    background: "rgba(232,67,147,0.10)",
-                    border:     "1px solid rgba(232,67,147,0.25)",
+                    background: "color-mix(in srgb, var(--danger) 10%, transparent)",
+                    border:     "1px solid color-mix(in srgb, var(--danger) 25%, transparent)",
                     color:      "var(--accent)",
                   }}
                 >
@@ -1166,8 +1166,8 @@ export default function LevelsPage() {
                 <span
                   className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold"
                   style={{
-                    background: "rgba(167,139,250,0.10)",
-                    border:     "1px solid rgba(167,139,250,0.25)",
+                    background: "color-mix(in srgb, var(--primary) 10%, transparent)",
+                    border:     "1px solid color-mix(in srgb, var(--primary) 25%, transparent)",
                     color:      "var(--primary)",
                   }}
                 >
@@ -1625,7 +1625,7 @@ export default function LevelsPage() {
                     title={level.status === "active" ? "Archive" : "Activate"}
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
                     style={{
-                      background: level.status === "active" ? "rgba(245,158,11,0.10)" : "rgba(34,211,160,0.10)",
+                      background: level.status === "active" ? "color-mix(in srgb, var(--warning-text) 10%, transparent)" : "color-mix(in srgb, var(--success) 10%, transparent)",
                       color:      level.status === "active" ? "var(--amber)"          : "var(--green)",
                     }}
                   >
@@ -1635,7 +1635,7 @@ export default function LevelsPage() {
                     onClick={() => setEditTarget(level)}
                     title="Edit"
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-                    style={{ background: "rgba(232,67,147,0.10)", color: "var(--accent)" }}
+                    style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--accent)" }}
                   >
                     <Pencil size={14} />
                   </button>
@@ -1643,7 +1643,7 @@ export default function LevelsPage() {
                     onClick={() => setDeleteTarget(level)}
                     title="Delete"
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-                    style={{ background: "rgba(248,113,113,0.10)", color: "var(--danger)" }}
+                    style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--danger)" }}
                   >
                     <Trash2 size={14} />
                   </button>

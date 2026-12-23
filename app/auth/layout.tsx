@@ -17,6 +17,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ReactNode } from "react";
 import Logo from "../components/Logo";
+import ThemeToggle from "../components/ThemeToggle";
 import {
   Menu,
   X,
@@ -90,16 +91,21 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
               >
                 Register
               </Link>
+              <ThemeToggle />
             </div>
 
             {/* Mobile hamburger — identical pattern to public Navbar */}
-            <button
-              className="md:hidden text-muted hover:text-foreground focus:outline-none bg-transparent border-none cursor-pointer p-1"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-            >
-              {menuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+            <div className="flex items-center gap-2 md:hidden">
+              <ThemeToggle />
+              <button
+                className="text-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring bg-transparent border-none cursor-pointer p-1"
+                onClick={() => setMenuOpen(!menuOpen)}
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={menuOpen}
+              >
+                {menuOpen ? <X size={24} /> : <Menu size={24} />}
+              </button>
+            </div>
 
           </div>
         </div>

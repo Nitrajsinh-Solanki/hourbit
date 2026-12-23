@@ -75,5 +75,5 @@ test("wallet and transaction mutations use one database transaction", async () =
   }
   assert.match(money, /Transaction\.create\(\[\{/);
   assert.match(expense, /Transaction\.create\(\[\{/);
-  assert.match(batchDelete, /Transaction\.deleteMany\(\{ _id: \{ \$in: ids \}, userId \}\)/);
+  assert.match(batchDelete, /Transaction\.deleteMany\(\{ _id: \{ \$in: uniqueIds \}, userId \}\)/);
 });

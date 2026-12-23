@@ -88,8 +88,8 @@ function QTypeBadge({ type }: { type: "option" | "text" }) {
       display: "inline-flex", alignItems: "center", gap: 4,
       padding: "3px 9px", borderRadius: "999px", fontSize: "11.5px", fontWeight: 600,
       color:      isOption ? "var(--primary)"              : "var(--primary)",
-      background: isOption ? "rgba(96,165,250,0.10)" : "rgba(167,139,250,0.10)",
-      border:     isOption ? "1px solid rgba(96,165,250,0.25)" : "1px solid rgba(167,139,250,0.25)",
+      background: isOption ? "color-mix(in srgb, var(--primary) 10%, transparent)" : "color-mix(in srgb, var(--primary) 10%, transparent)",
+      border:     isOption ? "1px solid color-mix(in srgb, var(--primary) 25%, transparent)" : "1px solid color-mix(in srgb, var(--primary) 25%, transparent)",
       whiteSpace: "nowrap",
     }}>
       {isOption ? <List size={11} /> : <Type size={11} />}
@@ -105,8 +105,8 @@ function QStatusBadge({ status }: { status: "draft" | "published" }) {
       display: "inline-flex", alignItems: "center", gap: 4,
       padding: "3px 9px", borderRadius: "999px", fontSize: "11.5px", fontWeight: 600,
       color:      isDraft ? "var(--amber)"          : "var(--green)",
-      background: isDraft ? "rgba(245,158,11,0.10)" : "rgba(34,211,160,0.10)",
-      border:     isDraft ? "1px solid rgba(245,158,11,0.25)" : "1px solid rgba(34,211,160,0.25)",
+      background: isDraft ? "color-mix(in srgb, var(--warning-text) 10%, transparent)" : "color-mix(in srgb, var(--success) 10%, transparent)",
+      border:     isDraft ? "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)" : "1px solid color-mix(in srgb, var(--success) 25%, transparent)",
       whiteSpace: "nowrap",
     }}>
       <span style={{ width: 5, height: 5, borderRadius: "50%", background: isDraft ? "var(--amber)" : "var(--green)" }} />
@@ -209,7 +209,7 @@ function AcceptedAnswersEditor({
             <span
               key={i}
               className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-[12.5px] font-mono"
-              style={{ background: "rgba(167,139,250,0.12)", color: "var(--primary)", border: "1px solid rgba(167,139,250,0.25)" }}
+              style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", color: "var(--primary)", border: "1px solid color-mix(in srgb, var(--primary) 25%, transparent)" }}
             >
               {ans}
               <button
@@ -450,7 +450,7 @@ function DeleteModal({
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.70)", backdropFilter: "blur(4px)" }}
+      style={{ background: "color-mix(in srgb, var(--overlay) 70%, transparent)", backdropFilter: "blur(4px)" }}
       onClick={e => { if (e.target === e.currentTarget) onCancel(); }}
     >
       <div
@@ -460,7 +460,7 @@ function DeleteModal({
         <div className="flex items-start gap-4">
           <div
             className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-            style={{ background: "rgba(248,113,113,0.13)" }}
+            style={{ background: "color-mix(in srgb, var(--danger) 13%, transparent)" }}
           >
             <AlertTriangle size={22} style={{ color: "var(--danger)" }} />
           </div>
@@ -483,7 +483,7 @@ function DeleteModal({
         </div>
         <div
           className="rounded-xl p-3 text-[13px]"
-          style={{ background: "rgba(248,113,113,0.07)", border: "1px solid rgba(248,113,113,0.22)", color: "var(--danger)" }}
+          style={{ background: "color-mix(in srgb, var(--danger) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 22%, transparent)", color: "var(--danger)" }}
         >
           ⚠️ <strong>This cannot be undone.</strong> The question will be permanently deleted.
         </div>
@@ -569,7 +569,7 @@ function EditModal({
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.72)", backdropFilter: "blur(4px)" }}
+      style={{ background: "color-mix(in srgb, var(--overlay) 72%, transparent)", backdropFilter: "blur(4px)" }}
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div
@@ -582,7 +582,7 @@ function EditModal({
           style={{ borderBottom: "1px solid var(--border)", background: "var(--surface)", zIndex: 1 }}
         >
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "rgba(232,67,147,0.13)" }}>
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "color-mix(in srgb, var(--danger) 13%, transparent)" }}>
               <Pencil size={15} style={{ color: "var(--accent)" }} />
             </div>
             <div>
@@ -625,7 +625,7 @@ function PreviewModal({ question, onClose }: { question: Question; onClose: () =
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.70)", backdropFilter: "blur(4px)" }}
+      style={{ background: "color-mix(in srgb, var(--overlay) 70%, transparent)", backdropFilter: "blur(4px)" }}
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div
@@ -638,7 +638,7 @@ function PreviewModal({ question, onClose }: { question: Question; onClose: () =
           style={{ borderBottom: "1px solid var(--border)", background: "var(--surface)", zIndex: 1 }}
         >
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "rgba(96,165,250,0.12)" }}>
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)" }}>
               <Eye size={15} style={{ color: "var(--primary)" }} />
             </div>
             <h2 className="text-[15px] font-bold" style={{ color: "var(--text)" }}>Question Preview</h2>
@@ -710,7 +710,7 @@ function PreviewModal({ question, onClose }: { question: Question; onClose: () =
                   <span
                     key={i}
                     className="px-3 py-1 rounded-lg text-[12.5px] font-mono"
-                    style={{ background: "rgba(167,139,250,0.12)", color: "var(--primary)", border: "1px solid rgba(167,139,250,0.25)" }}
+                    style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", color: "var(--primary)", border: "1px solid color-mix(in srgb, var(--primary) 25%, transparent)" }}
                   >
                     {ans}
                   </span>
@@ -723,7 +723,7 @@ function PreviewModal({ question, onClose }: { question: Question; onClose: () =
           {question.hintText && (
             <div
               className="rounded-xl p-4"
-              style={{ background: "rgba(245,158,11,0.07)", border: "1px solid rgba(245,158,11,0.22)" }}
+              style={{ background: "color-mix(in srgb, var(--warning-text) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 22%, transparent)" }}
             >
               <p className="text-[11px] font-bold uppercase tracking-widest mb-1.5" style={{ color: "var(--amber)" }}>
                 <Lightbulb size={11} className="inline mr-1" /> Hint
@@ -739,7 +739,7 @@ function PreviewModal({ question, onClose }: { question: Question; onClose: () =
           {question.explanation && (
             <div
               className="rounded-xl p-4"
-              style={{ background: "rgba(34,211,160,0.07)", border: "1px solid rgba(34,211,160,0.22)" }}
+              style={{ background: "color-mix(in srgb, var(--success) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 22%, transparent)" }}
             >
               <p className="text-[11px] font-bold uppercase tracking-widest mb-1.5" style={{ color: "var(--green)" }}>
                 <BookOpen size={11} className="inline mr-1" /> Explanation
@@ -788,7 +788,7 @@ function QuestionCard({
         <QTypeBadge type={q.questionType} />
         <QStatusBadge status={q.status} />
         {q.hintText && (
-          <span className="flex items-center gap-1 text-[11.5px] px-2 py-0.5 rounded-full" style={{ background: "rgba(245,158,11,0.10)", color: "var(--amber)", border: "1px solid rgba(245,158,11,0.25)" }}>
+          <span className="flex items-center gap-1 text-[11.5px] px-2 py-0.5 rounded-full" style={{ background: "color-mix(in srgb, var(--warning-text) 10%, transparent)", color: "var(--amber)", border: "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)" }}>
             <Lightbulb size={10} /> Hint
           </span>
         )}
@@ -819,7 +819,7 @@ function QuestionCard({
         <button
           onClick={() => onPreview(q)}
           className="flex items-center justify-center gap-1 py-2 rounded-xl text-[12px] font-medium border-none cursor-pointer"
-          style={{ background: "rgba(96,165,250,0.10)", color: "var(--primary)" }}
+          style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", color: "var(--primary)" }}
         >
           <Eye size={12} /> View
         </button>
@@ -827,7 +827,7 @@ function QuestionCard({
           onClick={() => onQuickStatusToggle(q)}
           className="flex items-center justify-center gap-1 py-2 rounded-xl text-[12px] font-medium border-none cursor-pointer"
           style={{
-            background: q.status === "draft" ? "rgba(34,211,160,0.10)" : "rgba(245,158,11,0.10)",
+            background: q.status === "draft" ? "color-mix(in srgb, var(--success) 10%, transparent)" : "color-mix(in srgb, var(--warning-text) 10%, transparent)",
             color:      q.status === "draft" ? "var(--green)"           : "var(--amber)",
           }}
         >
@@ -836,14 +836,14 @@ function QuestionCard({
         <button
           onClick={() => onEdit(q)}
           className="flex items-center justify-center gap-1 py-2 rounded-xl text-[12px] font-medium border-none cursor-pointer"
-          style={{ background: "rgba(232,67,147,0.10)", color: "var(--accent)" }}
+          style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--accent)" }}
         >
           <Pencil size={12} /> Edit
         </button>
         <button
           onClick={() => onDelete(q)}
           className="flex items-center justify-center gap-1 py-2 rounded-xl text-[12px] font-medium border-none cursor-pointer"
-          style={{ background: "rgba(248,113,113,0.10)", color: "var(--danger)" }}
+          style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--danger)" }}
         >
           <Trash2 size={12} /> Del
         </button>
@@ -1183,7 +1183,7 @@ export default function QuestionsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: "rgba(232,67,147,0.13)" }}>
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: "color-mix(in srgb, var(--danger) 13%, transparent)" }}>
                 <HelpCircle size={16} style={{ color: "var(--accent)" }} />
               </div>
               <h1 className="text-[20px] sm:text-[22px] font-bold" style={{ color: "var(--text)" }}>
@@ -1310,19 +1310,19 @@ export default function QuestionsPage() {
           {(selectedCat || selectedSub || selectedLvl) && (
             <div className="flex items-center gap-2 flex-wrap">
               {selectedCat && (
-                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold" style={{ background: "rgba(232,67,147,0.10)", border: "1px solid rgba(232,67,147,0.25)", color: "var(--accent)" }}>
+                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", color: "var(--accent)" }}>
                   <Tag size={10} /> {selectedCat.name}
                 </span>
               )}
               {selectedSub && <ChevronUp size={12} className="rotate-90" style={{ color: "var(--text4)" }} />}
               {selectedSub && (
-                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold" style={{ background: "rgba(167,139,250,0.10)", border: "1px solid rgba(167,139,250,0.25)", color: "var(--primary)" }}>
+                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold" style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 25%, transparent)", color: "var(--primary)" }}>
                   <Layers size={10} /> {selectedSub.name}
                 </span>
               )}
               {selectedLvl && <ChevronUp size={12} className="rotate-90" style={{ color: "var(--text4)" }} />}
               {selectedLvl && (
-                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold" style={{ background: "rgba(34,211,160,0.10)", border: "1px solid rgba(34,211,160,0.25)", color: "var(--green)" }}>
+                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold" style={{ background: "color-mix(in srgb, var(--success) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 25%, transparent)", color: "var(--green)" }}>
                   <BarChart3 size={10} /> Level {selectedLvl.levelNumber}{selectedLvl.name ? ` — ${selectedLvl.name}` : ""}
                 </span>
               )}
@@ -1592,23 +1592,23 @@ export default function QuestionsPage() {
                 <div className="flex items-center gap-1.5">
                   <button onClick={() => setPreviewTarget(q)} title="Preview"
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-                    style={{ background: "rgba(96,165,250,0.10)", color: "var(--primary)" }}>
+                    style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", color: "var(--primary)" }}>
                     <Eye size={13} />
                   </button>
                   <button onClick={() => handleQuickStatusToggle(q)}
                     title={q.status === "draft" ? "Publish" : "Revert to Draft"}
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-                    style={{ background: q.status === "draft" ? "rgba(34,211,160,0.10)" : "rgba(245,158,11,0.10)", color: q.status === "draft" ? "var(--green)" : "var(--amber)" }}>
+                    style={{ background: q.status === "draft" ? "color-mix(in srgb, var(--success) 10%, transparent)" : "color-mix(in srgb, var(--warning-text) 10%, transparent)", color: q.status === "draft" ? "var(--green)" : "var(--amber)" }}>
                     {q.status === "draft" ? <CheckCircle size={13} /> : <FileText size={13} />}
                   </button>
                   <button onClick={() => setEditTarget(q)} title="Edit"
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-                    style={{ background: "rgba(232,67,147,0.10)", color: "var(--accent)" }}>
+                    style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--accent)" }}>
                     <Pencil size={13} />
                   </button>
                   <button onClick={() => setDeleteTarget(q)} title="Delete"
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-                    style={{ background: "rgba(248,113,113,0.10)", color: "var(--danger)" }}>
+                    style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--danger)" }}>
                     <Trash2 size={13} />
                   </button>
                 </div>

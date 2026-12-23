@@ -36,10 +36,10 @@ type Difficulty = "easy" | "medium" | "hard" | "expert";
 
 // XP rules matrix (penalty multiplier display)
 const DIFF_META: Record<Difficulty, { color: string; bg: string; label: string; defaultXP: number }> = {
-  easy:   { color: "var(--green)",  bg: "rgba(34,211,160,0.10)",  label: "Easy",   defaultXP: 50  },
-  medium: { color: "var(--amber)",  bg: "rgba(245,158,11,0.10)",  label: "Medium", defaultXP: 100 },
-  hard:   { color: "var(--primary)",       bg: "rgba(244,114,182,0.10)", label: "Hard",   defaultXP: 200 },
-  expert: { color: "var(--danger)", bg: "rgba(248,113,113,0.10)", label: "Expert", defaultXP: 400 },
+  easy:   { color: "var(--green)",  bg: "color-mix(in srgb, var(--success) 10%, transparent)",  label: "Easy",   defaultXP: 50  },
+  medium: { color: "var(--amber)",  bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)",  label: "Medium", defaultXP: 100 },
+  hard:   { color: "var(--primary)",       bg: "color-mix(in srgb, var(--danger) 10%, transparent)", label: "Hard",   defaultXP: 200 },
+  expert: { color: "var(--danger)", bg: "color-mix(in srgb, var(--danger) 10%, transparent)", label: "Expert", defaultXP: 400 },
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -160,7 +160,7 @@ function EditLevelXPModal({
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.70)", backdropFilter: "blur(4px)" }}
+      style={{ background: "color-mix(in srgb, var(--overlay) 70%, transparent)", backdropFilter: "blur(4px)" }}
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div
@@ -173,7 +173,7 @@ function EditLevelXPModal({
           style={{ borderBottom: "1px solid var(--border)" }}
         >
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "rgba(245,158,11,0.13)" }}>
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "color-mix(in srgb, var(--warning-text) 13%, transparent)" }}>
               <Zap size={15} style={{ color: "var(--amber)" }} />
             </div>
             <div>
@@ -234,7 +234,7 @@ function EditLevelXPModal({
             />
             <div
               className="mt-2 rounded-xl px-4 py-3 flex items-center justify-between"
-              style={{ background: "rgba(245,158,11,0.07)", border: "1px solid rgba(245,158,11,0.20)" }}
+              style={{ background: "color-mix(in srgb, var(--warning-text) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 20%, transparent)" }}
             >
               <div>
                 <p className="text-[12px] font-semibold" style={{ color: "var(--amber)" }}>
@@ -475,8 +475,8 @@ export default function XPRewardsPage() {
         <div
           className="rounded-2xl px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           style={{
-            background: "linear-gradient(135deg, rgba(245,158,11,0.12) 0%, rgba(244,114,182,0.10) 100%)",
-            border:     "1px solid rgba(245,158,11,0.25)",
+            background: "linear-gradient(135deg, color-mix(in srgb, var(--warning-text) 12%, transparent) 0%, color-mix(in srgb, var(--danger) 10%, transparent) 100%)",
+            border:     "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)",
           }}
         >
           <div>
@@ -497,7 +497,7 @@ export default function XPRewardsPage() {
             onClick={fetchAllLevels}
             disabled={levelsLoading}
             className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-semibold border-none cursor-pointer"
-            style={{ background: "rgba(245,158,11,0.15)", color: "var(--amber)", border: "1px solid rgba(245,158,11,0.30)" }}
+            style={{ background: "color-mix(in srgb, var(--warning-text) 15%, transparent)", color: "var(--amber)", border: "1px solid color-mix(in srgb, var(--warning-text) 30%, transparent)" }}
           >
             <RefreshCw size={14} className={levelsLoading ? "animate-spin" : ""} />
             Refresh
@@ -507,11 +507,11 @@ export default function XPRewardsPage() {
         {/* ── Stats Bar ── */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {[
-            { label: "Total Levels",    value: stats.totalLevels,        icon: BarChart3,  color: "var(--primary)", bg: "rgba(167,139,250,0.12)" },
-            { label: "Total XP Pool",   value: formatXP(stats.totalXP),  icon: Zap,        color: "var(--amber)",  bg: "rgba(245,158,11,0.12)"  },
-            { label: "Average XP",      value: formatXP(stats.avgXP),    icon: TrendingUp, color: "var(--primary)", bg: "rgba(96,165,250,0.12)"  },
-            { label: "Highest XP",      value: formatXP(stats.maxXP),    icon: Trophy,     color: "var(--green)",  bg: "rgba(34,211,160,0.12)"  },
-            { label: "Lowest XP",       value: formatXP(stats.minXP),    icon: Target,     color: "var(--primary)", bg: "rgba(244,114,182,0.12)" },
+            { label: "Total Levels",    value: stats.totalLevels,        icon: BarChart3,  color: "var(--primary)", bg: "color-mix(in srgb, var(--primary) 12%, transparent)" },
+            { label: "Total XP Pool",   value: formatXP(stats.totalXP),  icon: Zap,        color: "var(--amber)",  bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)"  },
+            { label: "Average XP",      value: formatXP(stats.avgXP),    icon: TrendingUp, color: "var(--primary)", bg: "color-mix(in srgb, var(--primary) 12%, transparent)"  },
+            { label: "Highest XP",      value: formatXP(stats.maxXP),    icon: Trophy,     color: "var(--green)",  bg: "color-mix(in srgb, var(--success) 12%, transparent)"  },
+            { label: "Lowest XP",       value: formatXP(stats.minXP),    icon: Target,     color: "var(--primary)", bg: "color-mix(in srgb, var(--danger) 12%, transparent)" },
           ].map(({ label, value, icon: Icon, color, bg }) => (
             <div
               key={label}
@@ -538,7 +538,7 @@ export default function XPRewardsPage() {
         {/* ── HOW XP WORKS info banner ── */}
         <div
           className="rounded-2xl p-5 flex flex-col gap-4"
-          style={{ background: "rgba(96,165,250,0.07)", border: "1px solid rgba(96,165,250,0.20)" }}
+          style={{ background: "color-mix(in srgb, var(--primary) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 20%, transparent)" }}
         >
           <div className="flex items-center gap-2">
             <Info size={16} style={{ color: "var(--primary)" }} />
@@ -551,21 +551,21 @@ export default function XPRewardsPage() {
               {
                 icon: CheckCircle,
                 color: "var(--green)",
-                bg:    "rgba(34,211,160,0.10)",
+                bg:    "color-mix(in srgb, var(--success) 10%, transparent)",
                 title: "Clean Completion",
                 desc:  "User completes a level successfully within max attempts → earns full XP Reward configured for that level.",
               },
               {
                 icon: AlertTriangle,
                 color: "var(--amber)",
-                bg:    "rgba(245,158,11,0.10)",
+                bg:    "color-mix(in srgb, var(--warning-text) 10%, transparent)",
                 title: "Exhaustion Penalty",
                 desc:  "User unlocks next level by exhausting max attempts (not by completing) → earns only Penalty % × XP Reward on that next level's completion.",
               },
               {
                 icon: Lock,
                 color: "var(--danger)",
-                bg:    "rgba(248,113,113,0.10)",
+                bg:    "color-mix(in srgb, var(--danger) 10%, transparent)",
                 title: "Anti-Cheat",
                 desc:  "If a user starts a level and abandons/refreshes, the attempt is still counted automatically via session tracking.",
               },
@@ -597,7 +597,7 @@ export default function XPRewardsPage() {
           <SectionHeader
             icon={Zap}
             color="var(--amber)"
-            bg="rgba(245,158,11,0.13)"
+            bg="color-mix(in srgb, var(--warning-text) 13%, transparent)"
             title="Level XP Configuration"
             subtitle="View and edit XP reward, penalty multiplier, and max attempts for every level across all categories."
           />
@@ -721,7 +721,7 @@ export default function XPRewardsPage() {
                   <button
                     onClick={() => setEditTarget(level)}
                     className="w-full flex items-center justify-center gap-2 py-2 rounded-xl text-[13px] font-semibold border-none cursor-pointer"
-                    style={{ background: "rgba(245,158,11,0.12)", color: "var(--amber)", border: "1px solid rgba(245,158,11,0.25)" }}
+                    style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", color: "var(--amber)", border: "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)" }}
                   >
                     <Pencil size={13} /> Edit XP
                   </button>
@@ -766,7 +766,7 @@ export default function XPRewardsPage() {
                         <div
                           className="flex items-center gap-3 px-5 py-2"
                           style={{
-                            background:   "rgba(232,67,147,0.05)",
+                            background:   "color-mix(in srgb, var(--danger) 5%, transparent)",
                             borderTop:    "1px solid var(--border)",
                             borderBottom: "1px solid var(--border)",
                           }}
@@ -862,7 +862,7 @@ export default function XPRewardsPage() {
                           <button
                             onClick={() => setEditTarget(level)}
                             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12.5px] font-semibold border-none cursor-pointer"
-                            style={{ background: "rgba(245,158,11,0.12)", color: "var(--amber)", border: "1px solid rgba(245,158,11,0.25)" }}
+                            style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", color: "var(--amber)", border: "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)" }}
                           >
                             <Pencil size={12} /> Edit XP
                           </button>
@@ -894,7 +894,7 @@ export default function XPRewardsPage() {
           <SectionHeader
             icon={Shield}
             color="var(--primary)"
-            bg="rgba(96,165,250,0.13)"
+            bg="color-mix(in srgb, var(--primary) 13%, transparent)"
             title="XP Rules Reference"
             subtitle="Quick-reference for how XP is calculated, applied, and deducted across all scenarios."
           />
@@ -904,7 +904,7 @@ export default function XPRewardsPage() {
               {
                 icon:  CheckCircle,
                 color: "var(--green)",
-                bg:    "rgba(34,211,160,0.10)",
+                bg:    "color-mix(in srgb, var(--success) 10%, transparent)",
                 title: "Full Completion",
                 rule:  "User answers all questions correctly within attempt limit",
                 calc:  "Earns = Level xpReward (100%)",
@@ -913,7 +913,7 @@ export default function XPRewardsPage() {
               {
                 icon:  AlertTriangle,
                 color: "var(--amber)",
-                bg:    "rgba(245,158,11,0.10)",
+                bg:    "color-mix(in srgb, var(--warning-text) 10%, transparent)",
                 title: "Exhaustion Unlock",
                 rule:  "User failed previous level but hit max attempts, auto-unlocked next",
                 calc:  "Earns = Level xpReward × penaltyXpMultiplier (default 30%)",
@@ -922,7 +922,7 @@ export default function XPRewardsPage() {
               {
                 icon:  Zap,
                 color: "var(--primary)",
-                bg:    "rgba(167,139,250,0.10)",
+                bg:    "color-mix(in srgb, var(--primary) 10%, transparent)",
                 title: "Hint Used",
                 rule:  "User reveals the hint for a question",
                 calc:  "Level total XP − hintXpPenalty per hint used",
@@ -931,7 +931,7 @@ export default function XPRewardsPage() {
               {
                 icon:  Lock,
                 color: "var(--danger)",
-                bg:    "rgba(248,113,113,0.10)",
+                bg:    "color-mix(in srgb, var(--danger) 10%, transparent)",
                 title: "Abandoned Session",
                 rule:  "User starts level, closes or refreshes without submitting",
                 calc:  "Attempt counted, no XP earned for that session",
@@ -940,7 +940,7 @@ export default function XPRewardsPage() {
               {
                 icon:  Target,
                 color: "var(--primary)",
-                bg:    "rgba(244,114,182,0.10)",
+                bg:    "color-mix(in srgb, var(--danger) 10%, transparent)",
                 title: "Max Attempts Reached",
                 rule:  "User exhausts all attempts without completing",
                 calc:  "Next level unlocks but XP penalty flag is set on progress doc",
@@ -949,7 +949,7 @@ export default function XPRewardsPage() {
               {
                 icon:  TrendingUp,
                 color: "var(--green)",
-                bg:    "rgba(34,211,160,0.10)",
+                bg:    "color-mix(in srgb, var(--success) 10%, transparent)",
                 title: "Cumulative XP",
                 rule:  "Total XP = sum of all levels completed (with or without penalty)",
                 calc:  "Total XP determines the user's tier from the tier ladder above",

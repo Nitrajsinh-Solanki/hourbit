@@ -54,9 +54,9 @@ type ModalType =
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 const STATUS_COLORS: Record<string, { text: string; bg: string }> = {
-  active:    { text: "var(--success)", bg: "rgba(34,211,160,0.12)"  },
-  suspended: { text: "var(--warning-text)", bg: "rgba(251,191,36,0.12)"  },
-  banned:    { text: "var(--danger-text)", bg: "rgba(248,113,113,0.12)" },
+  active:    { text: "var(--success)", bg: "color-mix(in srgb, var(--success) 12%, transparent)"  },
+  suspended: { text: "var(--warning-text)", bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)"  },
+  banned:    { text: "var(--danger-text)", bg: "color-mix(in srgb, var(--danger) 12%, transparent)" },
 };
 
 function fmtDate(iso: string | null | undefined): string {
@@ -116,14 +116,14 @@ function Modal({ title, onClose, children, danger = false }: {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.6)", backdropFilter: "blur(4px)" }}
+      style={{ background: "color-mix(in srgb, var(--overlay) 60%, transparent)", backdropFilter: "blur(4px)" }}
       onClick={onClose}
     >
       <div
         className="w-full max-w-md rounded-2xl p-6 flex flex-col gap-4 max-h-[80vh] overflow-y-auto"
         style={{
           background: "var(--surface)",
-          border: `1px solid ${danger ? "rgba(248,113,113,0.3)" : "var(--border2)"}`,
+          border: `1px solid ${danger ? "color-mix(in srgb, var(--danger) 30%, transparent)" : "var(--border2)"}`,
         }}
         onClick={e => e.stopPropagation()}
       >
@@ -168,7 +168,7 @@ function DeleteModal({ userIds, onClose, onSuccess }: {
     <Modal title="⚠️ Confirm Bulk Delete" onClose={onClose} danger>
       <div className="flex flex-col gap-4">
         <div className="rounded-xl p-4 flex items-start gap-3"
-          style={{ background: "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.2)" }}>
+          style={{ background: "color-mix(in srgb, var(--danger) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)" }}>
           <div className="shrink-0 mt-0.5"><AlertTriangle size={18} style={{ color: "var(--danger-text)" }} /></div>
           <div>
             <p className="text-[14px] font-semibold" style={{ color: "var(--danger-text)" }}>
@@ -185,7 +185,7 @@ function DeleteModal({ userIds, onClose, onSuccess }: {
         </div>
         {error && (
           <p className="text-[13px] px-3 py-2 rounded-lg"
-            style={{ background: "rgba(248,113,113,0.08)", color: "var(--danger-text)" }}>{error}</p>
+            style={{ background: "color-mix(in srgb, var(--danger) 8%, transparent)", color: "var(--danger-text)" }}>{error}</p>
         )}
         <div className="flex gap-3 justify-end">
           <button onClick={onClose} disabled={loading}
@@ -250,7 +250,7 @@ function BanModal({ userId, device, banType, onClose, onSuccess }: {
 
         {/* Clear explanation of what global ban does */}
         <div className="rounded-xl p-3"
-          style={{ background: "rgba(248,113,113,0.06)", border: "1px solid rgba(248,113,113,0.15)" }}>
+          style={{ background: "color-mix(in srgb, var(--danger) 6%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 15%, transparent)" }}>
           <p className="text-[12px] font-semibold mb-1" style={{ color: "var(--danger-text)" }}>
             🌐 What does a Global Ban do?
           </p>
@@ -276,7 +276,7 @@ function BanModal({ userId, device, banType, onClose, onSuccess }: {
         </div>
         {error && (
           <p className="text-[13px] px-3 py-2 rounded-lg"
-            style={{ background: "rgba(248,113,113,0.08)", color: "var(--danger-text)" }}>{error}</p>
+            style={{ background: "color-mix(in srgb, var(--danger) 8%, transparent)", color: "var(--danger-text)" }}>{error}</p>
         )}
         <div className="flex gap-3 justify-end">
           <button onClick={onClose} disabled={loading}
@@ -381,7 +381,7 @@ function BulkBanModal({ devices, onClose, onSuccess }: {
         </div>
         {error && (
           <p className="text-[13px] px-3 py-2 rounded-lg"
-            style={{ background: "rgba(248,113,113,0.08)", color: "var(--danger-text)" }}>{error}</p>
+            style={{ background: "color-mix(in srgb, var(--danger) 8%, transparent)", color: "var(--danger-text)" }}>{error}</p>
         )}
         <div className="flex gap-3 justify-end">
           <button onClick={onClose} disabled={loading}
@@ -436,7 +436,7 @@ function GlobalBansModal({ onClose }: { onClose: () => void }) {
       <div className="flex flex-col gap-3">
         {/* How-it-works banner */}
         <div className="rounded-xl p-3"
-          style={{ background: "rgba(167,139,250,0.08)", border: "1px solid rgba(167,139,250,0.2)" }}>
+          style={{ background: "color-mix(in srgb, var(--primary) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 20%, transparent)" }}>
           <p className="text-[12px] font-semibold mb-1" style={{ color: "var(--primary)" }}>
             🌐 How Global Bans Work
           </p>
@@ -459,9 +459,9 @@ function GlobalBansModal({ onClose }: { onClose: () => void }) {
             <button key={f} onClick={() => setFilter(f)}
               className="px-3 py-1.5 rounded-xl text-[12px] font-semibold border-none cursor-pointer"
               style={{
-                background: filter === f ? "rgba(232,67,147,0.15)" : "var(--surface2)",
+                background: filter === f ? "color-mix(in srgb, var(--danger) 15%, transparent)" : "var(--surface2)",
                 color: filter === f ? "var(--accent)" : "var(--text3)",
-                border: filter === f ? "1px solid rgba(232,67,147,0.3)" : "1px solid transparent",
+                border: filter === f ? "1px solid color-mix(in srgb, var(--danger) 30%, transparent)" : "1px solid transparent",
               }}>
               {f === "all" ? "All" : f === "device" ? "Devices" : "IPs"}
             </button>
@@ -500,7 +500,7 @@ function GlobalBansModal({ onClose }: { onClose: () => void }) {
                 </div>
                 <button onClick={() => unban(ban.value)} disabled={removing === ban.value}
                   className="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold border-none cursor-pointer flex items-center gap-1"
-                  style={{ background: "rgba(248,113,113,0.12)", color: "var(--danger-text)" }}>
+                  style={{ background: "color-mix(in srgb, var(--danger) 12%, transparent)", color: "var(--danger-text)" }}>
                   {removing === ban.value ? <Spinner size={10} /> : <ShieldOff size={10} />}
                   Unban
                 </button>
@@ -526,8 +526,8 @@ function DeviceRow({ device, userId, onBanDevice, onBanIp }: {
   return (
     <div className="rounded-xl px-3 py-2.5 flex flex-wrap items-center gap-3 justify-between"
       style={{
-        background: device.isBanned ? "rgba(248,113,113,0.06)" : "var(--surface)",
-        border: `1px solid ${device.isBanned ? "rgba(248,113,113,0.2)" : "var(--border)"}`,
+        background: device.isBanned ? "color-mix(in srgb, var(--danger) 6%, transparent)" : "var(--surface)",
+        border: `1px solid ${device.isBanned ? "color-mix(in srgb, var(--danger) 20%, transparent)" : "var(--border)"}`,
       }}>
       <div className="flex items-center gap-2 min-w-0">
         <div className="shrink-0">
@@ -541,7 +541,7 @@ function DeviceRow({ device, userId, onBanDevice, onBanIp }: {
             </span>
             {device.isBanned && (
               <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold"
-                style={{ background: "rgba(248,113,113,0.15)", color: "var(--danger-text)" }}>
+                style={{ background: "color-mix(in srgb, var(--danger) 15%, transparent)", color: "var(--danger-text)" }}>
                 BANNED
               </span>
             )}
@@ -565,14 +565,14 @@ function DeviceRow({ device, userId, onBanDevice, onBanIp }: {
         <div className="flex gap-2 shrink-0">
           <button onClick={() => onBanDevice(userId, device)}
             className="px-2.5 py-1 rounded-lg text-[11px] font-semibold border-none cursor-pointer flex items-center gap-1"
-            style={{ background: "rgba(167,139,250,0.12)", color: "var(--primary)" }}>
+            style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", color: "var(--primary)" }}>
             <Smartphone size={10} />
             Ban Device
           </button>
           {device.ip && (
             <button onClick={() => onBanIp(userId, device)}
               className="px-2.5 py-1 rounded-lg text-[11px] font-semibold border-none cursor-pointer flex items-center gap-1"
-              style={{ background: "rgba(96,165,250,0.12)", color: "var(--primary)" }}>
+              style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", color: "var(--primary)" }}>
               <Globe size={10} />
               Ban IP
             </button>
@@ -597,8 +597,8 @@ function UserRow({ user, selected, onSelect, onView, onBanDevice, onBanIp }: {
   return (
     <div className="rounded-xl overflow-hidden transition-all"
       style={{
-        border: `1px solid ${selected ? "rgba(232,67,147,0.35)" : "var(--border2)"}`,
-        background: selected ? "rgba(232,67,147,0.04)" : "var(--surface)",
+        border: `1px solid ${selected ? "color-mix(in srgb, var(--danger) 35%, transparent)" : "var(--border2)"}`,
+        background: selected ? "color-mix(in srgb, var(--danger) 4%, transparent)" : "var(--surface)",
       }}>
       <div className="flex items-center gap-3 px-4 py-3">
         {user.role !== "admin"
@@ -606,7 +606,7 @@ function UserRow({ user, selected, onSelect, onView, onBanDevice, onBanIp }: {
           : <div className="w-5 h-5 shrink-0" />}
 
         <div className="w-9 h-9 rounded-xl shrink-0 flex items-center justify-center font-bold text-[14px]"
-          style={{ background: "rgba(232,67,147,0.12)", color: "var(--accent)" }}>
+          style={{ background: "color-mix(in srgb, var(--danger) 12%, transparent)", color: "var(--accent)" }}>
           {user.fullName?.charAt(0)?.toUpperCase() || "?"}
         </div>
 
@@ -617,7 +617,7 @@ function UserRow({ user, selected, onSelect, onView, onBanDevice, onBanIp }: {
             </span>
             {user.role === "admin" && (
               <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold"
-                style={{ background: "rgba(245,158,11,0.12)", color: "var(--warning-text)" }}>
+                style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", color: "var(--warning-text)" }}>
                 ADMIN
               </span>
             )}
@@ -827,7 +827,7 @@ export default function UsersManagementPage() {
             )}
             {viewAll && (
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold"
-                style={{ background: "rgba(34,211,160,0.15)", color: "var(--success)" }}>
+                style={{ background: "color-mix(in srgb, var(--success) 15%, transparent)", color: "var(--success)" }}>
                 ALL USERS
               </span>
             )}
@@ -838,8 +838,8 @@ export default function UsersManagementPage() {
           <button onClick={() => setModal({ kind: "globalBans" })}
             className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-semibold border-none cursor-pointer"
             style={{
-              background: "rgba(167,139,250,0.12)", color: "var(--primary)",
-              border: "1px solid rgba(167,139,250,0.25)",
+              background: "color-mix(in srgb, var(--primary) 12%, transparent)", color: "var(--primary)",
+              border: "1px solid color-mix(in srgb, var(--primary) 25%, transparent)",
             }}>
             <ShieldOff size={14} />
             Global Bans
@@ -886,15 +886,15 @@ export default function UsersManagementPage() {
           onClick={() => { setNoDevice(d => !d); setPage(1); }}
           className="flex items-center gap-2 px-3 py-2 rounded-xl text-[12px] font-semibold border-none cursor-pointer transition-all"
           style={{
-            background: noDevice ? "rgba(248,113,113,0.15)" : "var(--surface2)",
+            background: noDevice ? "color-mix(in srgb, var(--danger) 15%, transparent)" : "var(--surface2)",
             color:      noDevice ? "var(--danger-text)" : "var(--text3)",
-            border:     noDevice ? "1px solid rgba(248,113,113,0.35)" : "1px solid var(--border2)",
+            border:     noDevice ? "1px solid color-mix(in srgb, var(--danger) 35%, transparent)" : "1px solid var(--border2)",
           }}>
           <WifiOff size={13} />
           No Device Only
           {noDevice && (
             <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold"
-              style={{ background: "rgba(248,113,113,0.2)", color: "var(--danger-text)" }}>
+              style={{ background: "color-mix(in srgb, var(--danger) 20%, transparent)", color: "var(--danger-text)" }}>
               ON
             </span>
           )}
@@ -905,15 +905,15 @@ export default function UsersManagementPage() {
           onClick={() => { setViewAll(v => !v); setPage(1); }}
           className="flex items-center gap-2 px-3 py-2 rounded-xl text-[12px] font-semibold border-none cursor-pointer transition-all"
           style={{
-            background: viewAll ? "rgba(34,211,160,0.15)" : "var(--surface2)",
+            background: viewAll ? "color-mix(in srgb, var(--success) 15%, transparent)" : "var(--surface2)",
             color:      viewAll ? "var(--success)" : "var(--text3)",
-            border:     viewAll ? "1px solid rgba(34,211,160,0.35)" : "1px solid var(--border2)",
+            border:     viewAll ? "1px solid color-mix(in srgb, var(--success) 35%, transparent)" : "1px solid var(--border2)",
           }}>
           <List size={13} />
           View All
           {viewAll && (
             <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold"
-              style={{ background: "rgba(34,211,160,0.2)", color: "var(--success)" }}>
+              style={{ background: "color-mix(in srgb, var(--success) 20%, transparent)", color: "var(--success)" }}>
               ON
             </span>
           )}
@@ -926,8 +926,8 @@ export default function UsersManagementPage() {
           {noDevice && (
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12px]"
               style={{
-                background: "rgba(248,113,113,0.10)",
-                border: "1px solid rgba(248,113,113,0.25)",
+                background: "color-mix(in srgb, var(--danger) 10%, transparent)",
+                border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)",
                 color: "var(--danger-text)",
               }}>
               <WifiOff size={11} />
@@ -942,8 +942,8 @@ export default function UsersManagementPage() {
           {viewAll && (
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12px]"
               style={{
-                background: "rgba(34,211,160,0.10)",
-                border: "1px solid rgba(34,211,160,0.25)",
+                background: "color-mix(in srgb, var(--success) 10%, transparent)",
+                border: "1px solid color-mix(in srgb, var(--success) 25%, transparent)",
                 color: "var(--success)",
               }}>
               <List size={11} />
@@ -961,7 +961,7 @@ export default function UsersManagementPage() {
       {/* ── Bulk actions bar ── */}
       {selected.size > 0 && (
         <div className="flex items-center gap-3 flex-wrap px-4 py-3 rounded-xl"
-          style={{ background: "rgba(232,67,147,0.08)", border: "1px solid rgba(232,67,147,0.2)" }}>
+          style={{ background: "color-mix(in srgb, var(--danger) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)" }}>
           <span className="text-[13px] font-semibold" style={{ color: "var(--accent)" }}>
             {selected.size} selected
           </span>
@@ -969,14 +969,14 @@ export default function UsersManagementPage() {
           {selectedDevices.length > 0 && (
             <button onClick={() => setModal({ kind: "bulkBanDevices", devices: selectedDevices })}
               className="flex items-center gap-2 px-4 py-1.5 rounded-xl text-[12px] font-semibold border-none cursor-pointer"
-              style={{ background: "rgba(167,139,250,0.15)", color: "var(--primary)", border: "1px solid rgba(167,139,250,0.3)" }}>
+              style={{ background: "color-mix(in srgb, var(--primary) 15%, transparent)", color: "var(--primary)", border: "1px solid color-mix(in srgb, var(--primary) 30%, transparent)" }}>
               <Ban size={13} />
               Ban All Devices ({selectedDevices.length})
             </button>
           )}
           <button onClick={() => setModal({ kind: "confirmDelete", userIds: Array.from(selected) })}
             className="flex items-center gap-2 px-4 py-1.5 rounded-xl text-[12px] font-semibold border-none cursor-pointer"
-            style={{ background: "rgba(248,113,113,0.15)", color: "var(--danger-text)", border: "1px solid rgba(248,113,113,0.3)" }}>
+            style={{ background: "color-mix(in srgb, var(--danger) 15%, transparent)", color: "var(--danger-text)", border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)" }}>
             <Trash2 size={13} />
             Delete Selected ({selected.size})
           </button>

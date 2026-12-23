@@ -10,8 +10,6 @@ import {
   BarChart2,
   User,
   LogOut,
-  Sun,
-  Moon,
   Menu,
   Github,
   Linkedin,
@@ -30,7 +28,8 @@ import {
 } from "lucide-react";
 
 import Logo from "../components/Logo";
-import { useHourbitTheme } from "../components/ThemeToggle";
+import Button from "../components/ui/Button";
+import ThemeToggle, { useHourbitTheme } from "../components/ThemeToggle";
 import MotivationalQuoteBanner from "../components/MotivationalQuoteBanner";
 import LogoutConfirmDialog from "../components/LogoutConfirmDialog";
 
@@ -429,13 +428,11 @@ function SidebarContent({
 // ─────────────────────────────────────────────────────────────
 function DashNavbar({
   dark,
-  onThemeToggle,
   onMobileMenuToggle,
   mobileOpen,
   fullName,
 }: {
   dark: boolean;
-  onThemeToggle: () => void;
   onMobileMenuToggle: () => void;
   mobileOpen: boolean;
   fullName: string;
@@ -493,27 +490,7 @@ function DashNavbar({
             </span>
           </a>
 
-          <button
-            onClick={onThemeToggle}
-            aria-label="Toggle theme"
-            className="w-10 h-10 rounded-2xl flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0"
-            style={{
-              background: "var(--surface)",
-              border: "1px solid var(--border2)",
-              color: "var(--text2)",
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.borderColor =
-                "color-mix(in srgb, var(--primary) 50%, transparent)";
-              (e.currentTarget as HTMLElement).style.color = "var(--accent)";
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.borderColor = "var(--border2)";
-              (e.currentTarget as HTMLElement).style.color = "var(--text2)";
-            }}
-          >
-            {dark ? <Sun size={17} /> : <Moon size={17} />}
-          </button>
+          <ThemeToggle />
         </div>
       </div>
     </header>
@@ -601,7 +578,7 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { dark, toggle } = useHourbitTheme();
+  const { dark } = useHourbitTheme();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -664,8 +641,7 @@ export default function DashboardLayout({
       }}
     >
       <DashNavbar
-        dark={dark}
-        onThemeToggle={toggle}
+        dark={dark === true}
         onMobileMenuToggle={() => setMobileOpen((prev) => !prev)}
         mobileOpen={mobileOpen}
         fullName={fullName}

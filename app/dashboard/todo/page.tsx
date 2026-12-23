@@ -261,6 +261,7 @@ function TaskItem({
   };
 
   return (
+    <>
     <div
       className="group flex items-start gap-3 rounded-xl px-4 py-3 transition-all duration-200"
       style={{

@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useDiaryReminder } from "@/app/hooks/useDiaryReminder";
+import Button from "@/app/components/ui/Button";
+import { ConfirmDialog } from "@/app/components/ui/Dialog";
 
 // ─────────────────────────────────────────────────────────────────
 // CONSTANTS
@@ -730,6 +732,7 @@ export default function TodayTrackPage() {
   const [breaks,       setBreaks]        = useState<BreakEntry[]>([]);
   const [notes,        setNotes]         = useState("");
   const [saving,       setSaving]        = useState(false);
+  const [showClockOutConfirm, setShowClockOutConfirm] = useState(false);
   const [loading,      setLoading]       = useState(true);
   const [activePicker, setActivePicker]  = useState<"entry" | "exit" | null>(null);
 
@@ -982,7 +985,7 @@ export default function TodayTrackPage() {
       const loadedEntry = isoToHHMM(d.entryTime);
       const loadedExit  = isoToHHMM(d.exitTime);
       const loadedNotes = d.notes || "";
-      const loadedBreaks: BreakEntry[] = (d.breaks || []).map((b: any) => ({
+      const loadedBreaks: BreakEntry[] = (d.breaks || []).map((b: { duration: number; type?: string; label?: string }) => ({
         id:      uid(),
         label:   b.label || (b.type === "tea" ? "Tea Break" : b.type === "lunch" ? "Lunch Break" : "Custom Break"),
         minutes: Math.round(b.duration / 60),
@@ -1048,6 +1051,13 @@ export default function TodayTrackPage() {
     setShowCustom(false);
     setCustomMins("10");
     setCustomLabel("");
+  }
+
+  function confirmClockOutNow() {
+    const t = nowHHMM();
+    setExitTime(t);
+    setExitAmpmAndSave(parseInt(t.split(":")[0]) >= 12 ? "PM" : "AM");
+    setShowClockOutConfirm(false);
   }
 
   // ── Save ─────────────────────────────────────────────────────
@@ -1282,30 +1292,32 @@ export default function TodayTrackPage() {
                   </div>
 
                   {!entryTime && (
-                    <button onClick={() => {
-                      const t = nowHHMM();
-                      setEntryTime(t);
-                      setEntryAmpmAndSave(parseInt(t.split(":")[0]) >= 12 ? "PM" : "AM");
-                    }}
-                      className="w-full py-2.5 rounded-xl border border-dashed font-mono text-[12px] cursor-pointer mt-3"
-                      style={{ borderColor: "color-mix(in srgb, var(--primary) 40%, transparent)", color: "var(--accent)", background: "transparent" }}
-                      onMouseEnter={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--primary) 6%, transparent)")}
-                      onMouseLeave={e => (e.currentTarget.style.background = "transparent")}>
+                    <Button
+                      type="button"
+                      variant="primary"
+                      size="md"
+                      fullWidth
+                      onClick={() => {
+                        const t = nowHHMM();
+                        setEntryTime(t);
+                        setEntryAmpmAndSave(parseInt(t.split(":")[0]) >= 12 ? "PM" : "AM");
+                      }}
+                      className="mt-3 h-auto rounded-xl py-2.5 font-mono text-[12px]"
+                    >
                       ⚡ Clock in now — {to12h(nowHHMM())}
-                    </button>
+                    </Button>
                   )}
                   {entryTime && !exitTime && (
-                    <button onClick={() => {
-                      const t = nowHHMM();
-                      setExitTime(t);
-                      setExitAmpmAndSave(parseInt(t.split(":")[0]) >= 12 ? "PM" : "AM");
-                    }}
-                      className="w-full py-2.5 rounded-xl border border-dashed font-mono text-[12px] cursor-pointer mt-3"
-                      style={{ borderColor: "color-mix(in srgb, var(--success) 40%, transparent)", color: "var(--green)", background: "transparent" }}
-                      onMouseEnter={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--success) 6%, transparent)")}
-                      onMouseLeave={e => (e.currentTarget.style.background = "transparent")}>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="md"
+                      fullWidth
+                      onClick={() => setShowClockOutConfirm(true)}
+                      className="mt-3 h-auto rounded-xl py-2.5 font-mono text-[12px]"
+                    >
                       ⚡ Clock out now — {to12h(nowHHMM())}
-                    </button>
+                    </Button>
                   )}
                 </Card>
 
@@ -1600,6 +1612,15 @@ export default function TodayTrackPage() {
           </>
         )}
       </div>
+      <ConfirmDialog
+        open={showClockOutConfirm}
+        title="Clock out now?"
+        description={`Record your exit time as ${to12h(nowHHMM())}? You can still edit your log before saving.`}
+        confirmLabel="Clock out"
+        cancelLabel="Cancel"
+        onConfirm={confirmClockOutNow}
+        onClose={() => setShowClockOutConfirm(false)}
+      />
     </>
   );
 }

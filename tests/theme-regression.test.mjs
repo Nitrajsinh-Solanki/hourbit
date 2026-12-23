@@ -41,6 +41,18 @@ test("the initial theme is applied before first paint and shares one storage key
   assert.match(layout, /localStorage\.getItem\("hourbit-theme"\)/);
   assert.match(toggle, /localStorage\.setItem\("hourbit-theme"/);
   assert.match(toggle, /classList\.toggle\("dark"/);
+  assert.match(toggle, /useSyncExternalStore/);
+
+  const shells = [
+    "components/Navbar.tsx",
+    "auth/layout.tsx",
+    "dashboard/layout.tsx",
+    "admin/layout.tsx",
+  ];
+  for (const shell of shells) {
+    const source = readFileSync(join(appDir, shell), "utf8");
+    assert.match(source, /ThemeToggle/);
+  }
 });
 
 test("shared UI primitives exist and use semantic theme classes", () => {
@@ -61,12 +73,18 @@ test("application pages do not use native browser confirmation or palette utilit
   const files = collectTsx(appDir);
   const allowRawInk = new Set([
     "dashboard/diary/page.tsx",
+    "(public)/[slug]/opengraph-image.tsx",
     "layout.tsx",
     "components/DiaryExportButton.tsx",
     "opengraph-image.tsx",
   ]);
+  const allowRawColorFunctions = new Set([
+    "(public)/[slug]/opengraph-image.tsx",
+    "components/DiaryExportButton.tsx",
+  ]);
   const palette = /(?:bg|text|border|ring|from|to|via|divide|placeholder|fill|stroke)-(?:white|black|gray|slate|zinc|neutral|stone|red|green|blue|indigo|purple|violet|yellow|amber|orange|emerald|teal|sky|cyan|pink|rose)(?:-\d+)?(?:\/\d+)?/g;
   const rawHex = /#[0-9a-fA-F]{3,8}\b/g;
+  const rawColorFunctions = /\b(?:rgba?|hsla?)\s*\(/gi;
   const nativeDialogs = /window\.(?:alert|confirm|prompt)\s*\(/g;
   const violations = [];
 
@@ -81,12 +99,12 @@ test("application pages do not use native browser confirmation or palette utilit
       .filter((value) => value !== "bg-black/50" && value !== "bg-black/60");
     if (paletteMatches.length) violations.push(relativePath + ": " + [...new Set(paletteMatches)].join(", "));
 
-    const arbitraryThemeUtilities = [...source.matchAll(/(?:bg|text|border|ring|placeholder|from|to|via|divide|fill|stroke)-\\[[^\\]]*var\\(--/g)];
+    const arbitraryThemeUtilities = [...source.matchAll(/(?:bg|text|border|ring|placeholder|from|to|via|divide|fill|stroke)-\[[^\]]*var\(--/g)];
     if (arbitraryThemeUtilities.length) {
       violations.push(relativePath + ": arbitrary CSS-variable utility classes");
     }
 
-    const darkPaletteVariants = [...source.matchAll(/dark:(?:[a-z]+:)*(?:bg|text|border|ring|shadow|fill|stroke)-[^\\s"'`]+/g)]
+    const darkPaletteVariants = [...source.matchAll(/dark:(?:[a-z]+:)*(?:bg|text|border|ring|shadow|fill|stroke)-[^\s"']+/g)]
       .map((match) => match[0])
       .filter((value) => value !== "dark:backdrop:bg-black/60");
     if (darkPaletteVariants.length) {
@@ -97,6 +115,11 @@ test("application pages do not use native browser confirmation or palette utilit
       violations.push(relativePath + ": raw hex color");
     }
     rawHex.lastIndex = 0;
+
+    if (!allowRawColorFunctions.has(relativePath) && rawColorFunctions.test(source)) {
+      violations.push(relativePath + ": raw rgb/hsl color function");
+    }
+    rawColorFunctions.lastIndex = 0;
   }
 
   assert.deepEqual(violations, []);

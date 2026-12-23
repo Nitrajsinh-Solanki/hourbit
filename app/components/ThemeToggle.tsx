@@ -1,15 +1,32 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 import { Moon, Sun, SunMoon } from "lucide-react";
 import Button from "./ui/Button";
 
-export function useHourbitTheme() {
-  const [dark, setDark] = useState<boolean | null>(null);
+type ThemeSnapshot = boolean | null;
 
-  useEffect(() => {
-    setDark(document.documentElement.classList.contains("dark"));
-  }, []);
+const listeners = new Set<() => void>();
+
+function subscribe(onStoreChange: () => void) {
+  listeners.add(onStoreChange);
+  return () => listeners.delete(onStoreChange);
+}
+
+function getSnapshot(): ThemeSnapshot {
+  return document.documentElement.classList.contains("dark");
+}
+
+function getServerSnapshot(): ThemeSnapshot {
+  return null;
+}
+
+function notifyThemeSubscribers() {
+  for (const listener of listeners) listener();
+}
+
+export function useHourbitTheme() {
+  const dark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const toggle = useCallback(() => {
     const nextDark = !document.documentElement.classList.contains("dark");
@@ -19,7 +36,7 @@ export function useHourbitTheme() {
     } catch {
       // The current page theme still changes when storage is unavailable.
     }
-    setDark(nextDark);
+    notifyThemeSubscribers();
   }, []);
 
   return { dark, toggle };

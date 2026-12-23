@@ -12,7 +12,7 @@
   --success:#15803D; --success-soft:#E3F6E9;
   --danger:#DC2626; --danger-hover:#B91C1C; --danger-soft:#FDECEC; --danger-text:#B91C1C; --on-danger:#FFFFFF;
   --warning-soft:#FEF3C7; --warning-text:#92400E;
-  --ring:#4F46E5;
+  --ring:#4F46E5; --overlay:#0E1020;
 
   /* Compatibility aliases for legacy app components; each resolves to a semantic token. */
   --bg:var(--background); --surface2:var(--soft); --surface3:var(--soft);
@@ -30,7 +30,7 @@
   --success:#4ADE80; --success-soft:#12301F;
   --danger:#F87171; --danger-hover:#FCA5A5; --danger-soft:#3A1618; --danger-text:#FCA5A5; --on-danger:#2A0A0A;
   --warning-soft:#3A2D0C; --warning-text:#FBBF24;
-  --ring:#818CF8;
+  --ring:#818CF8; --overlay:#000000;
   --danger:var(--danger-text);
 }
 @theme inline {
@@ -60,7 +60,7 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family:var(--font-manrope), Arial, Helvetica, sans-serif !important;
 }
-.font-mono:not(.text-xs):not(.text-\\[8px\\]):not(.text-\\[9px\\]):not(.text-\\[10px\\]):not(.text-\\[11px\\]):not(.text-\\[12px\\]):not(button):not(input):not(textarea):not(select) {
+.font-mono:not(.text-xs):not(button):not(input):not(textarea):not(select) {
   font-family:var(--font-manrope), Arial, Helvetica, sans-serif !important;
 }
 button, input, textarea, select { font-family:inherit; }

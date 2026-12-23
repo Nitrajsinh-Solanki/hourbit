@@ -3,6 +3,7 @@
 "use client";
 
 import { Suspense } from "react";
+import Button from "@/app/components/ui/Button";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import toast from "react-hot-toast";
@@ -164,13 +165,13 @@ function VerifyContent() {
           </div>
 
           {/* verify button */}
-          <button
+          <Button variant="primary" fullWidth
             type="submit"
             disabled={loading || otp.join("").length !== 6}
             className="w-full font-mono font-medium text-[14px] text-on-primary py-3.5 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-40 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_color-mix(in srgb, var(--primary) 35%, transparent)] hover:shadow-[0_0_36px_color-mix(in srgb, var(--primary) 50%, transparent)] transition-all"
           >
             {loading ? "Verifying..." : "Verify Account →"}
-          </button>
+          </Button>
         </form>
 
         {/* resend */}
@@ -178,7 +179,7 @@ function VerifyContent() {
           <p className="font-mono text-[13px] text-muted mb-2">
             Didn&apos;t receive the code?
           </p>
-          <button
+          <Button variant="ghost"
             onClick={resendOTP}
             disabled={timer > 0}
             className={`font-mono text-[13px] font-medium transition-colors bg-transparent border-none cursor-pointer ${
@@ -188,7 +189,7 @@ function VerifyContent() {
             }`}
           >
             {timer > 0 ? `Resend OTP in ${timer}s` : "Resend OTP"}
-          </button>
+          </Button>
         </div>
 
         {/* divider */}

@@ -3,6 +3,7 @@
 "use client";
 
 import { useState } from "react";
+import Button from "@/app/components/ui/Button";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { Eye, EyeOff } from "lucide-react";
@@ -236,14 +237,14 @@ export default function RegisterPage() {
                 className="w-full bg-background border border-border-strong rounded-xl px-4 py-3 pr-11 font-mono text-[14px] text-foreground placeholder:text-muted focus:outline-none focus:border-primary transition-colors"
               />
 
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted hover:text-muted bg-transparent border-none cursor-pointer p-0 transition-colors"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-              </button>
+              </Button>
             </div>
 
             <p className="font-mono text-[11px] text-muted">
@@ -280,14 +281,14 @@ export default function RegisterPage() {
                 }`}
               />
 
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                 className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted hover:text-muted bg-transparent border-none cursor-pointer p-0 transition-colors"
                 aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
               >
                 {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-              </button>
+              </Button>
             </div>
 
             {form.confirmPassword && form.password !== form.confirmPassword && (
@@ -306,13 +307,13 @@ export default function RegisterPage() {
           </div>
 
           {/* submit */}
-          <button
+          <Button variant="primary" fullWidth
             type="submit"
             disabled={loading}
             className="w-full font-mono font-medium text-[14px] text-on-primary py-3.5 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_color-mix(in srgb, var(--primary) 35%, transparent)] hover:shadow-[0_0_36px_color-mix(in srgb, var(--primary) 50%, transparent)] transition-all mt-1"
           >
             {loading ? "Creating account..." : "Create Account →"}
-          </button>
+          </Button>
         </form>
 
         {/* divider */}

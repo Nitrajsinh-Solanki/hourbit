@@ -157,9 +157,9 @@ function fmtCurrency(n: number): string {
 }
 
 const STATUS_COLORS: Record<string, { text: string; bg: string; border: string }> = {
-  active:    { text: "var(--success)", bg: "rgba(34,211,160,0.12)",  border: "rgba(34,211,160,0.30)"  },
-  suspended: { text: "var(--warning-text)", bg: "rgba(251,191,36,0.12)",  border: "rgba(251,191,36,0.30)"  },
-  banned:    { text: "var(--danger-text)", bg: "rgba(248,113,113,0.12)", border: "rgba(248,113,113,0.30)" },
+  active:    { text: "var(--success)", bg: "color-mix(in srgb, var(--success) 12%, transparent)",  border: "color-mix(in srgb, var(--success) 30%, transparent)"  },
+  suspended: { text: "var(--warning-text)", bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)",  border: "color-mix(in srgb, var(--warning-text) 30%, transparent)"  },
+  banned:    { text: "var(--danger-text)", bg: "color-mix(in srgb, var(--danger) 12%, transparent)", border: "color-mix(in srgb, var(--danger) 30%, transparent)" },
 };
 
 const MOOD_EMOJI: Record<string, string> = {
@@ -224,9 +224,9 @@ function TabBtn({ label, active, onClick }: { label: string; active: boolean; on
     <button onClick={onClick}
       className="px-4 py-2 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all"
       style={{
-        background: active ? "rgba(232,67,147,0.15)" : "var(--surface2)",
+        background: active ? "color-mix(in srgb, var(--danger) 15%, transparent)" : "var(--surface2)",
         color:      active ? "var(--accent)" : "var(--text3)",
-        border:     active ? "1px solid rgba(232,67,147,0.30)" : "1px solid transparent",
+        border:     active ? "1px solid color-mix(in srgb, var(--danger) 30%, transparent)" : "1px solid transparent",
       }}>
       {label}
     </button>
@@ -302,7 +302,7 @@ function WorkLogsTab({ userId }: { userId: string }) {
         {(from || to) && (
           <button onClick={() => { setFrom(""); setTo(""); setPage(1); }}
             className="px-3 py-1 rounded-lg text-[12px] border-none cursor-pointer"
-            style={{ background: "rgba(248,113,113,0.12)", color: "var(--danger)" }}>
+            style={{ background: "color-mix(in srgb, var(--danger) 12%, transparent)", color: "var(--danger)" }}>
             Clear
           </button>
         )}
@@ -324,7 +324,7 @@ function WorkLogsTab({ userId }: { userId: string }) {
                     </span>
                     {log.isHoliday && (
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-bold"
-                        style={{ background: "rgba(96,165,250,0.15)", color: "var(--primary)", border: "1px solid rgba(96,165,250,0.25)" }}>
+                        style={{ background: "color-mix(in srgb, var(--primary) 15%, transparent)", color: "var(--primary)", border: "1px solid color-mix(in srgb, var(--primary) 25%, transparent)" }}>
                         HOLIDAY
                       </span>
                     )}
@@ -358,8 +358,8 @@ function WorkLogsTab({ userId }: { userId: string }) {
                     {log.breaks.map((b, i) => (
                       <span key={i} className="px-2 py-0.5 rounded-full text-[11px] font-mono"
                         style={{
-                          background: b.type === "lunch" ? "rgba(245,158,11,0.12)"
-                            : b.type === "tea" ? "rgba(34,211,160,0.10)" : "rgba(167,139,250,0.10)",
+                          background: b.type === "lunch" ? "color-mix(in srgb, var(--warning-text) 12%, transparent)"
+                            : b.type === "tea" ? "color-mix(in srgb, var(--success) 10%, transparent)" : "color-mix(in srgb, var(--primary) 10%, transparent)",
                           color: b.type === "lunch" ? "var(--amber)" : b.type === "tea" ? "var(--green)" : "var(--primary)",
                         }}>
                         {b.type === "lunch" ? "🥗" : b.type === "tea" ? "☕" : "⏸"}{" "}
@@ -372,7 +372,7 @@ function WorkLogsTab({ userId }: { userId: string }) {
 
                 {log.notes && (
                   <div className="mt-2 text-[12px] px-3 py-2 rounded-lg"
-                    style={{ background: "rgba(232,67,147,0.06)", color: "var(--text3)", border: "1px solid rgba(232,67,147,0.10)" }}>
+                    style={{ background: "color-mix(in srgb, var(--danger) 6%, transparent)", color: "var(--text3)", border: "1px solid color-mix(in srgb, var(--danger) 10%, transparent)" }}>
                     📝 {log.notes}
                   </div>
                 )}
@@ -437,7 +437,7 @@ function DiaryTab({ userId }: { userId: string }) {
                   )}
                   {entry.isLocked && (
                     <span className="text-[10px] px-1.5 py-0.5 rounded"
-                      style={{ background: "rgba(248,113,113,0.12)", color: "var(--danger-text)" }}>
+                      style={{ background: "color-mix(in srgb, var(--danger) 12%, transparent)", color: "var(--danger-text)" }}>
                       🔒 Locked
                     </span>
                   )}
@@ -634,9 +634,9 @@ function ExpensesTab({ userId }: { userId: string }) {
       {wallet && (
         <div className="grid grid-cols-3 gap-3">
           {[
-            { label: "Cash Balance",   value: wallet.cashBalance,   color: "var(--success)",      bg: "rgba(34,211,160,0.10)" },
-            { label: "Online Balance", value: wallet.onlineBalance, color: "var(--primary)",      bg: "rgba(96,165,250,0.10)" },
-            { label: "Total Balance",  value: wallet.totalBalance,  color: "var(--accent)", bg: "rgba(232,67,147,0.10)" },
+            { label: "Cash Balance",   value: wallet.cashBalance,   color: "var(--success)",      bg: "color-mix(in srgb, var(--success) 10%, transparent)" },
+            { label: "Online Balance", value: wallet.onlineBalance, color: "var(--primary)",      bg: "color-mix(in srgb, var(--primary) 10%, transparent)" },
+            { label: "Total Balance",  value: wallet.totalBalance,  color: "var(--accent)", bg: "color-mix(in srgb, var(--danger) 10%, transparent)" },
           ].map(({ label, value, color, bg }) => (
             <div key={label} className="rounded-xl p-4"
               style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
@@ -772,7 +772,7 @@ function ExpensesTab({ userId }: { userId: string }) {
                       <td className="px-4 py-2.5">
                         <span className="px-2 py-0.5 rounded-full text-[11px] font-bold"
                           style={{
-                            background: t.type === "expense" ? "rgba(248,113,113,0.12)" : "rgba(34,211,160,0.12)",
+                            background: t.type === "expense" ? "color-mix(in srgb, var(--danger) 12%, transparent)" : "color-mix(in srgb, var(--success) 12%, transparent)",
                             color:      t.type === "expense" ? "var(--danger-text)" : "var(--success)",
                           }}>
                           {t.type === "expense" ? "Expense" : "Added"}
@@ -872,13 +872,13 @@ export default function UserDetailPage() {
       <div
         className="rounded-2xl px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center gap-5"
         style={{
-          background: "linear-gradient(135deg, rgba(232,67,147,0.10) 0%, rgba(96,165,250,0.07) 100%)",
+          background: "linear-gradient(135deg, color-mix(in srgb, var(--danger) 10%, transparent) 0%, color-mix(in srgb, var(--primary) 7%, transparent) 100%)",
           border:     "1px solid var(--border2)",
         }}
       >
         <div
           className="w-16 h-16 rounded-2xl flex items-center justify-center font-bold text-2xl shrink-0"
-          style={{ background: "rgba(232,67,147,0.15)", color: "var(--accent)" }}
+          style={{ background: "color-mix(in srgb, var(--danger) 15%, transparent)", color: "var(--accent)" }}
         >
           {user.fullName?.charAt(0)?.toUpperCase() || "?"}
         </div>
@@ -908,12 +908,12 @@ export default function UserDetailPage() {
       {overview && (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {[
-            { label: "Work Days",     value: overview.totalWorkLogs,              icon: Calendar,   color: "var(--primary)",      bg: "rgba(96,165,250,0.12)"   },
-            { label: "Prod. Hours",   value: `${overview.totalProductiveHours}h`, icon: TrendingUp, color: "var(--green)", bg: "rgba(34,211,160,0.12)"   },
-            { label: "Break Hours",   value: `${overview.totalBreakHours}h`,      icon: Coffee,     color: "var(--amber)", bg: "rgba(245,158,11,0.12)"   },
-            { label: "Diary Entries", value: overview.totalDiaryEntries,          icon: BookOpen,   color: "var(--primary)",      bg: "rgba(244,114,182,0.12)"  },
-            { label: "Best WPM",      value: overview.typingHighestWpm,           icon: Keyboard,   color: "var(--primary)",      bg: "rgba(167,139,250,0.12)"  },
-            { label: "Typing Tests",  value: overview.typingTotalTests,           icon: Target,     color: "var(--accent)", bg: "rgba(232,67,147,0.12)" },
+            { label: "Work Days",     value: overview.totalWorkLogs,              icon: Calendar,   color: "var(--primary)",      bg: "color-mix(in srgb, var(--primary) 12%, transparent)"   },
+            { label: "Prod. Hours",   value: `${overview.totalProductiveHours}h`, icon: TrendingUp, color: "var(--green)", bg: "color-mix(in srgb, var(--success) 12%, transparent)"   },
+            { label: "Break Hours",   value: `${overview.totalBreakHours}h`,      icon: Coffee,     color: "var(--amber)", bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)"   },
+            { label: "Diary Entries", value: overview.totalDiaryEntries,          icon: BookOpen,   color: "var(--primary)",      bg: "color-mix(in srgb, var(--danger) 12%, transparent)"  },
+            { label: "Best WPM",      value: overview.typingHighestWpm,           icon: Keyboard,   color: "var(--primary)",      bg: "color-mix(in srgb, var(--primary) 12%, transparent)"  },
+            { label: "Typing Tests",  value: overview.typingTotalTests,           icon: Target,     color: "var(--accent)", bg: "color-mix(in srgb, var(--danger) 12%, transparent)" },
           ].map(({ label, value, icon: Icon, color, bg }) => (
             <div key={label} className="rounded-xl p-3 flex flex-col gap-1.5"
               style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>

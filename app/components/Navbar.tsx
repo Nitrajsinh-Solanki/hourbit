@@ -6,6 +6,7 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
+import Button from "./ui/Button";
 
 const NAV_LINKS = [
   { href: "/#tools", label: "Tools" },
@@ -64,15 +65,18 @@ export default function Navbar() {
 
           <div className="flex items-center gap-2 md:hidden">
             <ThemeToggle />
-            <button
+            <Button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border-strong bg-surface text-foreground transition-colors hover:bg-soft"
+              variant="outline"
+              size="md"
+              iconOnly
+              className="h-10 w-10 rounded-xl"
               onClick={() => setMenuOpen((previous) => !previous)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
             >
-              {menuOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
+              {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+            </Button>
           </div>
         </div>
       </div>

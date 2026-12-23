@@ -7,6 +7,7 @@ import React, {
   useState, useEffect, useRef, useCallback, useMemo,
 } from "react";
 import DiaryExportButton from "@/app/components/DiaryExportButton";
+import { DestructiveDialog } from "@/app/components/ui/Dialog";
 
 // ─────────────────────────────────────────────────────────────
 // TYPES
@@ -869,38 +870,17 @@ export default function DiaryPage() {
             </div>
           )}
 
-          {/* ───────── DELETE CONFIRM MODAL ───────── */}
-          {showDelConfirm && (
-            <div className="d-overlay" onClick={() => setShowDelConfirm(false)}>
-              <div className="d-modal" onClick={e => e.stopPropagation()}>
-                <div className="text-center mb-5">
-                  <div className="text-4xl mb-3">🗑️</div>
-                  <h2 className="text-base font-bold mb-2 d-serif" style={{ color: "var(--d-text)" }}>Delete Page Content?</h2>
-                  <p className="text-sm leading-relaxed" style={{ color: "var(--d-text2)" }}>
-                    This will <strong>permanently erase</strong> all text, heading &amp; mood on this page.
-                  </p>
-                  <div className="mt-3 px-3 py-2 rounded-xl"
-                    style={{ background: "var(--d-stamp)", border: "1px solid var(--d-border2)" }}>
-                    <p className="text-xs font-bold" style={{ color: "var(--d-accent)" }}>
-                      ⚠️ {deleteCount}/{MAX_DELETES} deletes used — {fmtShort(currentDate)}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex gap-3">
-                  <button onClick={() => setShowDelConfirm(false)}
-                    className="flex-1 py-2.5 rounded-xl text-sm font-semibold transition-colors"
-                    style={{ background: "var(--d-hover)", color: "var(--d-text2)", border: "1px solid var(--d-border2)" }}>
-                    Cancel
-                  </button>
-                  <button onClick={handleDeleteContent} disabled={isDeleting}
-                    className="flex-1 py-2.5 rounded-xl text-sm font-bold text-on-danger disabled:opacity-50 transition-colors"
-                    style={{ background: "var(--danger-text)" }}>
-                    {isDeleting ? "Deleting…" : `Delete (${deletesLeft} left)`}
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
+          {/* ───────── DELETE CONFIRM DIALOG ───────── */}
+          <DestructiveDialog
+            open={showDelConfirm}
+            title="Delete Page Content?"
+            description={`This will permanently erase all text, heading and mood on this page. ${deleteCount}/${MAX_DELETES} deletes have been used for ${fmtShort(currentDate)}.`}
+            confirmLabel={`Delete (${deletesLeft} left)`}
+            keepLabel="Cancel"
+            onClose={() => { if (!isDeleting) setShowDelConfirm(false); }}
+            onConfirm={() => void handleDeleteContent()}
+            loading={isDeleting}
+          />
 
           {/* ───────── TOP BAR ───────── */}
           <div className="flex items-center gap-2">

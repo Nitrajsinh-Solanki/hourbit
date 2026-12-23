@@ -9,6 +9,7 @@ import React, {
 } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
+import { DestructiveDialog } from "@/app/components/ui/Dialog";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -1765,35 +1766,16 @@ export default function TypingPage() {
         </div>
       )}
 
-      {/* ── Delete timer confirm ── */}
-      {confirmDel && (
-        <div className="fixed inset-0 flex items-end sm:items-center justify-center z-50"
-          style={{ background: "color-mix(in srgb, var(--overlay) 72%, transparent)", backdropFilter: "blur(6px)" }}>
-          <div className="w-full sm:max-w-sm sm:mx-4 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6"
-            style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
-            <h3 className="text-base font-semibold mb-2" style={{ color: "var(--text)" }}>
-              Delete Custom Timer
-            </h3>
-            <p className="text-sm mb-5" style={{ color: "var(--text2)" }}>
-              All history for the{" "}
-              <span className="font-mono" style={{ color: "var(--text)" }}>{fmtDur(confirmDel.duration)}</span>{" "}
-              timer will be <span style={{ color: "var(--danger)" }}>permanently deleted</span>.
-            </p>
-            <div className="flex gap-3">
-              <button onClick={() => setConfirmDel(null)}
-                className="flex-1 px-4 py-2.5 rounded-xl text-sm font-medium"
-                style={{ background: "var(--surface2)", color: "var(--text2)", border: "1px solid var(--border2)" }}>
-                Cancel
-              </button>
-              <button onClick={handleDeleteTimer} disabled={deletingTimer}
-                className="flex-1 px-4 py-2.5 rounded-xl text-sm font-medium disabled:opacity-50"
-                style={{ background: "color-mix(in srgb, var(--danger-text) 12%, transparent)", color: "var(--danger)", border: "1px solid color-mix(in srgb, var(--danger-text) 30%, transparent)" }}>
-                {deletingTimer ? "Deleting…" : "Delete"}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <DestructiveDialog
+        open={confirmDel !== null}
+        title="Delete custom timer?"
+        description={confirmDel ? `All history for the ${fmtDur(confirmDel.duration)} timer will be permanently deleted.` : undefined}
+        confirmLabel="Delete timer"
+        keepLabel="Cancel"
+        onClose={() => { if (!deletingTimer) setConfirmDel(null); }}
+        onConfirm={() => void handleDeleteTimer()}
+        loading={deletingTimer}
+      />
     </div>
   );
 }

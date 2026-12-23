@@ -78,9 +78,9 @@ const labelStyle: React.CSSProperties = {
 
 function StatusBadge({ status }: { status: Subcategory["status"] }) {
   const map = {
-    active:   { color: "var(--green)",  bg: "rgba(34,211,160,0.10)",  label: "Active"   },
-    archived: { color: "var(--amber)",  bg: "rgba(245,158,11,0.10)",  label: "Archived" },
-    deleted:  { color: "var(--danger)", bg: "rgba(248,113,113,0.10)", label: "Deleted"  },
+    active:   { color: "var(--green)",  bg: "color-mix(in srgb, var(--success) 10%, transparent)",  label: "Active"   },
+    archived: { color: "var(--amber)",  bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)",  label: "Archived" },
+    deleted:  { color: "var(--danger)", bg: "color-mix(in srgb, var(--danger) 10%, transparent)", label: "Deleted"  },
   };
   const s = map[status] ?? map.active;
   return (
@@ -128,7 +128,7 @@ function DeleteModal({
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.70)", backdropFilter: "blur(4px)" }}
+      style={{ background: "color-mix(in srgb, var(--overlay) 70%, transparent)", backdropFilter: "blur(4px)" }}
       onClick={e => { if (e.target === e.currentTarget) onCancel(); }}
     >
       <div
@@ -139,7 +139,7 @@ function DeleteModal({
         <div className="flex items-start gap-4">
           <div
             className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-            style={{ background: "rgba(248,113,113,0.13)" }}
+            style={{ background: "color-mix(in srgb, var(--danger) 13%, transparent)" }}
           >
             <AlertTriangle size={22} style={{ color: "var(--danger)" }} />
           </div>
@@ -160,8 +160,8 @@ function DeleteModal({
         <div
           className="rounded-xl p-4 text-[13px] leading-relaxed"
           style={{
-            background: "rgba(248,113,113,0.07)",
-            border:     "1px solid rgba(248,113,113,0.22)",
+            background: "color-mix(in srgb, var(--danger) 7%, transparent)",
+            border:     "1px solid color-mix(in srgb, var(--danger) 22%, transparent)",
             color:      "var(--danger)",
           }}
         >
@@ -233,7 +233,7 @@ function EditModal({
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.70)", backdropFilter: "blur(4px)" }}
+      style={{ background: "color-mix(in srgb, var(--overlay) 70%, transparent)", backdropFilter: "blur(4px)" }}
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div
@@ -253,7 +253,7 @@ function EditModal({
           <div className="flex items-center gap-3">
             <div
               className="w-8 h-8 rounded-lg flex items-center justify-center"
-              style={{ background: "rgba(232,67,147,0.13)" }}
+              style={{ background: "color-mix(in srgb, var(--danger) 13%, transparent)" }}
             >
               <Pencil size={15} style={{ color: "var(--accent)" }} />
             </div>
@@ -458,7 +458,7 @@ function SubcategoryCard({
           onClick={() => onQuickStatusToggle(sub)}
           className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
           style={{
-            background: sub.status === "active" ? "rgba(245,158,11,0.10)" : "rgba(34,211,160,0.10)",
+            background: sub.status === "active" ? "color-mix(in srgb, var(--warning-text) 10%, transparent)" : "color-mix(in srgb, var(--success) 10%, transparent)",
             color:      sub.status === "active" ? "var(--amber)"          : "var(--green)",
           }}
         >
@@ -469,14 +469,14 @@ function SubcategoryCard({
         <button
           onClick={() => onEdit(sub)}
           className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
-          style={{ background: "rgba(232,67,147,0.10)", color: "var(--accent)" }}
+          style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--accent)" }}
         >
           <Pencil size={13} /> Edit
         </button>
         <button
           onClick={() => onDelete(sub)}
           className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
-          style={{ background: "rgba(248,113,113,0.10)", color: "var(--danger)" }}
+          style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--danger)" }}
         >
           <Trash2 size={13} /> Delete
         </button>
@@ -826,7 +826,7 @@ export default function SubcategoriesPage() {
             <div className="flex items-center gap-2 mb-1">
               <div
                 className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                style={{ background: "rgba(232,67,147,0.13)" }}
+                style={{ background: "color-mix(in srgb, var(--danger) 13%, transparent)" }}
               >
                 <Layers size={16} style={{ color: "var(--accent)" }} />
               </div>
@@ -907,8 +907,8 @@ export default function SubcategoriesPage() {
             <div
               className="flex items-center gap-2 px-3 py-1.5 rounded-full text-[12.5px] font-semibold shrink-0"
               style={{
-                background: "rgba(232,67,147,0.10)",
-                border:     "1px solid rgba(232,67,147,0.25)",
+                background: "color-mix(in srgb, var(--danger) 10%, transparent)",
+                border:     "1px solid color-mix(in srgb, var(--danger) 25%, transparent)",
                 color:      "var(--accent)",
               }}
             >
@@ -1299,8 +1299,8 @@ export default function SubcategoriesPage() {
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
                     style={{
                       background: sub.status === "active"
-                        ? "rgba(245,158,11,0.10)"
-                        : "rgba(34,211,160,0.10)",
+                        ? "color-mix(in srgb, var(--warning-text) 10%, transparent)"
+                        : "color-mix(in srgb, var(--success) 10%, transparent)",
                       color: sub.status === "active"
                         ? "var(--amber)"
                         : "var(--green)",
@@ -1316,7 +1316,7 @@ export default function SubcategoriesPage() {
                     onClick={() => setEditTarget(sub)}
                     title="Edit"
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-                    style={{ background: "rgba(232,67,147,0.10)", color: "var(--accent)" }}
+                    style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--accent)" }}
                   >
                     <Pencil size={14} />
                   </button>
@@ -1326,7 +1326,7 @@ export default function SubcategoriesPage() {
                     onClick={() => setDeleteTarget(sub)}
                     title="Delete"
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-                    style={{ background: "rgba(248,113,113,0.10)", color: "var(--danger)" }}
+                    style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--danger)" }}
                   >
                     <Trash2 size={14} />
                   </button>

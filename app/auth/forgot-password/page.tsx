@@ -3,6 +3,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Button from "@/app/components/ui/Button";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import Link from "next/link";
@@ -189,13 +190,13 @@ export default function ForgotPasswordPage() {
         </div>
 
         {!otpSent ? (
-          <button
+          <Button variant="primary" fullWidth
             onClick={sendOTP}
             disabled={loading}
             className="w-full font-mono font-medium text-[14px] text-on-primary py-3.5 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_color-mix(in srgb, var(--primary) 35%, transparent)] hover:shadow-[0_0_36px_color-mix(in srgb, var(--primary) 50%, transparent)] transition-all"
           >
             {loading ? "Sending..." : "Send Reset OTP →"}
-          </button>
+          </Button>
         ) : (
           <div className="flex flex-col gap-5">
 
@@ -227,17 +228,17 @@ export default function ForgotPasswordPage() {
             </div>
 
             {/* verify */}
-            <button
+            <Button variant="primary" fullWidth
               onClick={verifyOTP}
               disabled={loading || otp.join("").length !== 6}
               className="w-full font-mono font-medium text-[14px] text-on-primary py-3.5 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-40 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_color-mix(in srgb, var(--primary) 35%, transparent)] transition-all"
             >
               {loading ? "Verifying..." : "Verify OTP →"}
-            </button>
+            </Button>
 
             {/* resend */}
             <div className="text-center">
-              <button
+              <Button variant="ghost"
                 onClick={sendOTP}
                 disabled={timer > 0 || loading}
                 className={`font-mono text-[13px] font-medium bg-transparent border-none cursor-pointer transition-colors ${
@@ -245,7 +246,7 @@ export default function ForgotPasswordPage() {
                 }`}
               >
                 {timer > 0 ? `Resend OTP in ${timer}s` : "Resend OTP"}
-              </button>
+              </Button>
             </div>
           </div>
         )}

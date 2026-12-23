@@ -65,13 +65,13 @@ const cellTextarea: React.CSSProperties = {
 const errInput: React.CSSProperties = {
   ...cellInput,
   border:     "1px solid var(--danger)",
-  background: "rgba(248,113,113,0.06)",
+  background: "color-mix(in srgb, var(--danger) 6%, transparent)",
 };
 
 const errTextarea: React.CSSProperties = {
   ...cellTextarea,
   border:     "1px solid var(--danger)",
-  background: "rgba(248,113,113,0.06)",
+  background: "color-mix(in srgb, var(--danger) 6%, transparent)",
 };
 
 const globalInput: React.CSSProperties = {
@@ -468,7 +468,7 @@ function QuestionReviewCard({
     <div
       className="rounded-2xl overflow-hidden"
       style={{
-        border:     `1.5px solid ${draft.isValid ? "var(--border2)" : "rgba(248,113,113,0.45)"}`,
+        border:     `1.5px solid ${draft.isValid ? "var(--border2)" : "color-mix(in srgb, var(--danger) 45%, transparent)"}`,
         background: "var(--surface)",
       }}
     >
@@ -476,15 +476,15 @@ function QuestionReviewCard({
       <div
         className="flex items-center justify-between px-5 py-3"
         style={{
-          background:   draft.isValid ? "var(--surface2)" : "rgba(248,113,113,0.08)",
-          borderBottom: `1px solid ${draft.isValid ? "var(--border)" : "rgba(248,113,113,0.30)"}`,
+          background:   draft.isValid ? "var(--surface2)" : "color-mix(in srgb, var(--danger) 8%, transparent)",
+          borderBottom: `1px solid ${draft.isValid ? "var(--border)" : "color-mix(in srgb, var(--danger) 30%, transparent)"}`,
         }}
       >
         <div className="flex items-center gap-3">
           <span
             className="w-7 h-7 rounded-full flex items-center justify-center text-[13px] font-bold"
             style={{
-              background: draft.isValid ? "rgba(34,211,160,0.12)" : "rgba(248,113,113,0.12)",
+              background: draft.isValid ? "color-mix(in srgb, var(--success) 12%, transparent)" : "color-mix(in srgb, var(--danger) 12%, transparent)",
               color:      draft.isValid ? "var(--green)"           : "var(--danger)",
             }}
           >
@@ -528,7 +528,7 @@ function QuestionReviewCard({
             type="button"
             onClick={() => onRemove(draft.id)}
             className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-            style={{ background: "rgba(248,113,113,0.10)", color: "var(--danger)" }}
+            style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--danger)" }}
             title="Remove this question"
           >
             <Trash2 size={14} />
@@ -595,7 +595,7 @@ function QuestionReviewCard({
         {draft.errors.correctOption && (
           <div
             className="rounded-xl px-4 py-2.5 flex items-center gap-2 text-[13px]"
-            style={{ background: "rgba(248,113,113,0.07)", border: "1px solid rgba(248,113,113,0.25)", color: "var(--danger)" }}
+            style={{ background: "color-mix(in srgb, var(--danger) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", color: "var(--danger)" }}
           >
             <AlertTriangle size={14} />
             <strong>Correct Option:</strong> {draft.errors.correctOption}
@@ -936,7 +936,7 @@ export default function BulkUploadPage() {
           </Link>
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: "rgba(232,67,147,0.13)" }}>
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: "color-mix(in srgb, var(--danger) 13%, transparent)" }}>
                 <Upload size={16} style={{ color: "var(--accent)" }} />
               </div>
               <h1 className="text-[22px] font-bold" style={{ color: "var(--text)" }}>
@@ -986,7 +986,7 @@ export default function BulkUploadPage() {
       {/* ── Column format guide ── */}
       <div
         className="rounded-2xl p-4 flex flex-col gap-3"
-        style={{ background: "rgba(96,165,250,0.07)", border: "1px solid rgba(96,165,250,0.22)" }}
+        style={{ background: "color-mix(in srgb, var(--primary) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 22%, transparent)" }}
       >
         <div className="flex items-center gap-2">
           <Info size={15} style={{ color: "var(--primary)", flexShrink: 0 }} />
@@ -1011,7 +1011,7 @@ export default function BulkUploadPage() {
                 <div key={col} className="flex items-start gap-2">
                   <code
                     className="text-[11px] px-1.5 py-0.5 rounded shrink-0 font-mono"
-                    style={{ background: "rgba(96,165,250,0.14)", color: "var(--primary)", border: "1px solid rgba(96,165,250,0.25)" }}
+                    style={{ background: "color-mix(in srgb, var(--primary) 14%, transparent)", color: "var(--primary)", border: "1px solid color-mix(in srgb, var(--primary) 25%, transparent)" }}
                   >
                     {col}
                   </code>
@@ -1035,7 +1035,7 @@ export default function BulkUploadPage() {
                 <div key={col} className="flex items-start gap-2">
                   <code
                     className="text-[11px] px-1.5 py-0.5 rounded shrink-0 font-mono"
-                    style={{ background: "rgba(167,139,250,0.12)", color: "var(--primary)", border: "1px solid rgba(167,139,250,0.22)" }}
+                    style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", color: "var(--primary)", border: "1px solid color-mix(in srgb, var(--primary) 22%, transparent)" }}
                   >
                     {col}
                   </code>
@@ -1130,14 +1130,14 @@ export default function BulkUploadPage() {
             {/* Breadcrumb chips */}
             <div className="flex items-center gap-2 flex-wrap">
               {selectedCat && (
-                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold" style={{ background: "rgba(232,67,147,0.10)", border: "1px solid rgba(232,67,147,0.25)", color: "var(--accent)" }}>
+                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", color: "var(--accent)" }}>
                   <Tag size={10} />{selectedCat.name}
                 </span>
               )}
               {selectedSub && (
                 <>
                   <ChevronRight size={13} style={{ color: "var(--text4)" }} />
-                  <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold" style={{ background: "rgba(167,139,250,0.10)", border: "1px solid rgba(167,139,250,0.25)", color: "var(--primary)" }}>
+                  <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold" style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 25%, transparent)", color: "var(--primary)" }}>
                     <Layers size={10} />{selectedSub.name}
                   </span>
                 </>
@@ -1145,7 +1145,7 @@ export default function BulkUploadPage() {
               {selectedLevel && (
                 <>
                   <ChevronRight size={13} style={{ color: "var(--text4)" }} />
-                  <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold" style={{ background: "rgba(34,211,160,0.10)", border: "1px solid rgba(34,211,160,0.25)", color: "var(--green)" }}>
+                  <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold" style={{ background: "color-mix(in srgb, var(--success) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 25%, transparent)", color: "var(--green)" }}>
                     <BarChart3 size={10} />Level {selectedLevel.levelNumber}
                   </span>
                 </>
@@ -1195,9 +1195,9 @@ export default function BulkUploadPage() {
                 <span
                   className="ml-auto text-[12.5px] font-semibold px-3 py-1 rounded-full"
                   style={{
-                    background: slotsLeft === 0 ? "rgba(248,113,113,0.12)" : "rgba(34,211,160,0.12)",
+                    background: slotsLeft === 0 ? "color-mix(in srgb, var(--danger) 12%, transparent)" : "color-mix(in srgb, var(--success) 12%, transparent)",
                     color:      slotsLeft === 0 ? "var(--danger)"           : "var(--green)",
-                    border:     `1px solid ${slotsLeft === 0 ? "rgba(248,113,113,0.25)" : "rgba(34,211,160,0.25)"}`,
+                    border:     `1px solid ${slotsLeft === 0 ? "color-mix(in srgb, var(--danger) 25%, transparent)" : "color-mix(in srgb, var(--success) 25%, transparent)"}`,
                   }}
                 >
                   {slotsLeft === 0 ? "⛔ Level is Full" : `${slotsLeft} slot(s) available`}
@@ -1216,7 +1216,7 @@ export default function BulkUploadPage() {
             minHeight:  "200px",
             padding:    "40px 32px",
             border:     `2px dashed ${dragOver ? "var(--accent)" : "var(--border2)"}`,
-            background: dragOver ? "rgba(232,67,147,0.05)" : "var(--surface)",
+            background: dragOver ? "color-mix(in srgb, var(--danger) 5%, transparent)" : "var(--surface)",
           }}
           onDragOver={e => { e.preventDefault(); setDragOver(true);  }}
           onDragLeave={() => setDragOver(false)}
@@ -1240,7 +1240,7 @@ export default function BulkUploadPage() {
             <>
               <div
                 className="w-16 h-16 rounded-2xl flex items-center justify-center transition-all"
-                style={{ background: dragOver ? "rgba(232,67,147,0.13)" : "var(--surface2)" }}
+                style={{ background: dragOver ? "color-mix(in srgb, var(--danger) 13%, transparent)" : "var(--surface2)" }}
               >
                 <Upload size={28} style={{ color: dragOver ? "var(--accent)" : "var(--text4)" }} />
               </div>
@@ -1270,7 +1270,7 @@ export default function BulkUploadPage() {
 
       {/* ── Level full ── */}
       {selectedLvlId && slotsLeft === 0 && drafts.length === 0 && (
-        <div className="rounded-2xl p-6 flex flex-col items-center gap-3" style={{ background: "rgba(248,113,113,0.07)", border: "1px solid rgba(248,113,113,0.22)" }}>
+        <div className="rounded-2xl p-6 flex flex-col items-center gap-3" style={{ background: "color-mix(in srgb, var(--danger) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 22%, transparent)" }}>
           <AlertTriangle size={28} style={{ color: "var(--danger)" }} />
           <p className="text-[14px] font-semibold" style={{ color: "var(--danger)" }}>
             This level is full ({existingCount}/{selectedLevel?.questionCount})
@@ -1283,7 +1283,7 @@ export default function BulkUploadPage() {
 
       {/* ── Save success ── */}
       {saveResult && (
-        <div className="rounded-2xl p-5 flex items-center gap-4" style={{ background: "rgba(34,211,160,0.08)", border: "1px solid rgba(34,211,160,0.25)" }}>
+        <div className="rounded-2xl p-5 flex items-center gap-4" style={{ background: "color-mix(in srgb, var(--success) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 25%, transparent)" }}>
           <CheckCircle size={24} style={{ color: "var(--green)", flexShrink: 0 }} />
           <div className="flex-1">
             <p className="text-[15px] font-bold" style={{ color: "var(--green)" }}>
@@ -1310,7 +1310,7 @@ export default function BulkUploadPage() {
           {/* Review toolbar */}
           <div
             className="rounded-2xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-[64px] z-20"
-            style={{ background: "var(--surface)", border: "1px solid var(--border2)", boxShadow: "0 4px 24px rgba(0,0,0,0.15)" }}
+            style={{ background: "var(--surface)", border: "1px solid var(--border2)", boxShadow: "0 4px 24px color-mix(in srgb, var(--overlay) 15%, transparent)" }}
           >
             <div className="flex flex-col gap-1">
               <h2 className="text-[17px] font-bold" style={{ color: "var(--text)" }}>
@@ -1346,7 +1346,7 @@ export default function BulkUploadPage() {
               <button
                 onClick={clearAll}
                 className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
-                style={{ background: "rgba(248,113,113,0.10)", color: "var(--danger)", border: "1px solid rgba(248,113,113,0.25)" }}
+                style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--danger)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)" }}
               >
                 <X size={13} /> Clear All
               </button>
@@ -1371,7 +1371,7 @@ export default function BulkUploadPage() {
           {drafts.length > slotsLeft && slotsLeft > 0 && (
             <div
               className="rounded-xl px-5 py-3 text-[13px]"
-              style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.28)", color: "var(--amber)" }}
+              style={{ background: "color-mix(in srgb, var(--warning-text) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 28%, transparent)", color: "var(--amber)" }}
             >
               ⚠️ You have <strong>{drafts.length}</strong> question(s) queued but only <strong>{slotsLeft}</strong> slot(s) remain.
               Remove <strong>{drafts.length - slotsLeft}</strong> question(s) using the trash icon on each card.

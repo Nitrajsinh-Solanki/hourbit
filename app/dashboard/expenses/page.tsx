@@ -109,18 +109,14 @@ const DEFAULT_CATEGORIES = [
   "Health", "Entertainment", "Rent", "Recharge", "Groceries", "Miscellaneous",
 ];
 
-const CAT_COLORS = [
-  "var(--primary)", "var(--success)", "var(--warning-text)", "var(--primary)",
-  "var(--primary)", "var(--primary)", "var(--primary)", "var(--warning-text)",
-  "var(--danger-text)", "var(--success)", "var(--primary)", "var(--primary)",
-];
+const CAT_COLORS = ["var(--primary)"];
 
 // ─── Global CSS ───────────────────────────────────────────────────────────────
 //
 // KEY FIX: We no longer define our own hardcoded dark/light colour blocks.
 // Instead, .exp-root aliases its local shorthand vars (--sf, --tx, etc.)
-// to the layout's shared CSS variables (--surface, --text, etc.) that are
-// injected onto :root by the dashboard layout's useTheme() hook.
+// to the shared CSS variables in app/globals.css. The .dark class changes
+// those tokens once, and these aliases inherit the selected color scheme.
 // When the user toggles dark ↔ light, the layout updates :root, and every
 // alias here automatically reflects the new values — no extra work needed.
 
@@ -1811,7 +1807,6 @@ function AnalysisTab() {
   const maxTrend = Math.max(...monthlyTrend.map((m) => m.amount), 1);
 
   return (
-    <>
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
         <input className="filter-select" type="month" value={month} onChange={(e) => setMonth(e.target.value)} />
@@ -1827,8 +1822,8 @@ function AnalysisTab() {
         {[
           { label: "Total Spent", value: fmt(summary.totalSpent), color: "var(--red)", icon: TrendingDown },
           { label: "Total Added", value: fmt(summary.totalAdded), color: "var(--green)", icon: TrendingUp },
-          { label: "Cash Spent", value: fmt(summary.cashSpent), color: "var(--amber)", icon: Banknote },
-          { label: "Online Spent", value: fmt(summary.onlineSpent), color: "var(--blue)", icon: CreditCard },
+          { label: "Cash Spent", value: fmt(summary.cashSpent), color: "var(--primary)", icon: Banknote },
+          { label: "Online Spent", value: fmt(summary.onlineSpent), color: "var(--muted)", icon: CreditCard },
         ].map(({ label, value, color, icon: Icon }) => (
           <div key={label} className="surface" style={{ padding: "14px 16px" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
@@ -1915,7 +1910,7 @@ function AnalysisTab() {
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {paymentMethodBreakdown.map(({ method, amount }) => {
               const pct = Math.round((amount / summary.totalSpent) * 100);
-              const color = method === "Cash" ? "var(--amber)" : "var(--blue)";
+              const color = method === "Cash" ? "var(--primary)" : "var(--muted)";
               return (
                 <div key={method}>
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 6, alignItems: "center" }}>

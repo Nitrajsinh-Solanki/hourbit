@@ -1,6 +1,7 @@
 "use client";
 import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
 import { Bot, Send, Sparkles, UserRound, LoaderCircle, RotateCcw, ShieldCheck } from "lucide-react";
+import Button from "@/app/components/ui/Button";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 const STARTERS = ["How many hours did I work in the last 30 days?","Summarize my expenses from the last 90 days.","How many of my tasks are still incomplete?","How has my typing speed changed?"];
@@ -37,21 +38,21 @@ export default function HourbitAIPage() {
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl" style={{ background: "linear-gradient(135deg, color-mix(in srgb, var(--primary) 22%, transparent), color-mix(in srgb, var(--success) 16%, transparent))", border: "1px solid color-mix(in srgb, var(--primary) 28%, transparent)" }}><Sparkles size={20} style={{ color: "var(--accent)" }} /></div>
-          <div className="min-w-0"><h1 className="text-lg font-bold sm:text-xl" className="text-foreground">Hourbit AI</h1></div>
+          <div className="min-w-0"><h1 className="text-lg font-bold text-foreground sm:text-xl">Hourbit AI</h1></div>
         </div>
-        <button type="button" onClick={() => { setMessages([]); setError(""); setInput(""); }} disabled={messages.length === 0 || loading} className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-40" style={{ color: "var(--text2)", background: "var(--surface)", border: "1px solid var(--border2)" }}><RotateCcw size={13} /> New chat</button>
+        <Button type="button" variant="ghost" size="sm" onClick={() => { setMessages([]); setError(""); setInput(""); }} disabled={messages.length === 0 || loading} className="rounded-xl" style={{ color: "var(--text2)", background: "var(--surface)", border: "1px solid var(--border2)" }}><RotateCcw size={13} aria-hidden="true" /> New chat</Button>
       </header>
 
       <div className="flex min-h-[58vh] flex-col overflow-hidden rounded-2xl sm:min-h-[620px]" style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
-        <div className="flex items-center gap-2 border-b px-4 py-3 sm:px-5" style={{ borderColor: "var(--border2)" }}><span className="h-2 w-2 rounded-full" style={{ background: "var(--success)" }} /><span className="text-xs font-semibold" className="text-foreground">Connected to your Hourbit workspace</span><span className="ml-auto text-[10px]" style={{ color: "var(--text4)" }}>AI assistant</span></div>
+        <div className="flex items-center gap-2 border-b px-4 py-3 sm:px-5" style={{ borderColor: "var(--border2)" }}><span className="h-2 w-2 rounded-full" style={{ background: "var(--success)" }} /><span className="text-xs font-semibold text-foreground">Connected to your Hourbit workspace</span><span className="ml-auto text-[10px]" style={{ color: "var(--text4)" }}>AI assistant</span></div>
         <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-3 sm:gap-5 sm:p-5">
           {messages.length === 0 ? (
             <div className="mx-auto my-auto flex w-full max-w-2xl flex-col items-center py-8 text-center">
               <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl" style={{ background: "var(--surface2)", color: "var(--accent)" }}><Bot size={28} /></div>
-              <h2 className="text-lg font-bold sm:text-xl" className="text-foreground">What would you like to know?</h2>
+              <h2 className="text-lg font-bold text-foreground sm:text-xl">What would you like to know?</h2>
               
               <div className="mt-6 grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
-                {STARTERS.map((starter) => <button key={starter} type="button" onClick={() => void sendMessage(undefined, starter)} className="rounded-xl p-3 text-left text-xs font-medium transition sm:text-sm" style={{ background: "var(--surface2)", border: "1px solid var(--border2)", color: "var(--text2)" }}><span className="mb-1 block" style={{ color: "var(--accent)" }}><Sparkles size={13} /></span>{starter}</button>)}
+                {STARTERS.map((starter) => <Button key={starter} type="button" variant="outline" size="sm" onClick={() => void sendMessage(undefined, starter)} className="h-auto rounded-xl p-3 text-left text-xs font-medium sm:text-sm" style={{ background: "var(--surface2)", border: "1px solid var(--border2)", color: "var(--text2)" }}><span className="mb-1 block" style={{ color: "var(--accent)" }}><Sparkles size={13} aria-hidden="true" /></span>{starter}</Button>)}
               </div>
             </div>
           ) : messages.map((message, index) => (
@@ -67,8 +68,8 @@ export default function HourbitAIPage() {
         </div>
         <form onSubmit={(event) => void sendMessage(event)} className="border-t p-3 sm:p-4" style={{ borderColor: "var(--border2)" }}>
           <div className="flex items-end gap-2 rounded-2xl p-2" style={{ background: "var(--surface2)", border: "1px solid var(--border2)" }}>
-            <textarea ref={inputRef} rows={1} maxLength={2000} value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={handleKeyDown} placeholder="Ask Hourbit AI anything…" aria-label="Message Hourbit AI" disabled={loading} className="max-h-32 min-h-10 min-w-0 flex-1 resize-y bg-transparent px-2 py-2 text-sm outline-none disabled:opacity-60" className="text-foreground" />
-            <button type="submit" disabled={!input.trim() || loading} aria-label="Send message" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition disabled:cursor-not-allowed disabled:opacity-40" style={{ background: "var(--accent)", color: "var(--on-primary)" }}>{loading ? <LoaderCircle size={17} className="animate-spin" /> : <Send size={17} />}</button>
+            <textarea ref={inputRef} rows={1} maxLength={2000} value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={handleKeyDown} placeholder="Ask Hourbit AI anything…" aria-label="Message Hourbit AI" disabled={loading} className="max-h-32 min-h-10 min-w-0 flex-1 resize-y bg-transparent px-2 py-2 text-sm text-foreground outline-none disabled:opacity-60" />
+            <Button type="submit" variant="primary" size="md" iconOnly disabled={!input.trim() || loading} aria-label="Send message" className="h-10 w-10 shrink-0 rounded-xl" style={{ background: "var(--accent)", color: "var(--on-primary)" }}>{loading ? <LoaderCircle size={17} className="animate-spin" /> : <Send size={17} />}</Button>
           </div>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-1"><span className="text-[10px]" style={{ color: "var(--text4)" }}>Enter to send · Shift + Enter for a new line</span><span className="inline-flex items-center gap-1 text-[10px]" style={{ color: "var(--text4)" }}><ShieldCheck size={12} /> Your account data stays scoped to your login</span></div>
         </form>

@@ -47,7 +47,7 @@ export default function ProfilePage() {
         <div className="flex flex-col items-center gap-4">
           <div
             className="w-14 h-14 rounded-2xl flex items-center justify-center"
-            style={{ background: "rgba(124,110,243,0.12)", border: "1px solid rgba(124,110,243,0.22)" }}
+            style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 22%, transparent)" }}
           >
             <Loader2 className="h-6 w-6 animate-spin" style={{ color: "var(--accent)" }} />
           </div>
@@ -66,12 +66,12 @@ export default function ProfilePage() {
       <div className="max-w-2xl">
         <div
           className="rounded-2xl p-6 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between"
-          style={{ background: "var(--surface)", border: "1px solid rgba(248,113,113,0.22)" }}
+          style={{ background: "var(--surface)", border: "1px solid color-mix(in srgb, var(--danger) 22%, transparent)" }}
         >
           <div className="flex items-start gap-4">
             <div
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"
-              style={{ background: "rgba(248,113,113,0.10)", border: "1px solid rgba(248,113,113,0.20)" }}
+              style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)" }}
             >
               <ShieldAlert className="h-5 w-5" style={{ color: "var(--danger)" }} />
             </div>
