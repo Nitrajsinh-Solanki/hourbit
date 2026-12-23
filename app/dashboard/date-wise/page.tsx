@@ -1,6 +1,7 @@
 // app/dashboard/date-wise/page.tsx
 "use client";
 
+import { DestructiveDialog } from "@/app/components/ui/Dialog";
 import {
   useEffect, useMemo, useState, useCallback, useRef, useImperativeHandle, forwardRef,
 } from "react";
@@ -148,106 +149,20 @@ const MONTHS = [
 // ─────────────────────────────────────────────────────────────────
 // DELETE CONFIRM MODAL
 // ─────────────────────────────────────────────────────────────────
-function DeleteConfirmModal({
-  date,
-  onConfirm,
-  onCancel,
-  deleting,
-}: {
-  date:      string;
-  onConfirm: () => void;
-  onCancel:  () => void;
-  deleting:  boolean;
-}) {
+function DeleteConfirmModal({ date, onConfirm, onCancel, deleting }: { date: string; onConfirm: () => void; onCancel: () => void; deleting: boolean }) {
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "color-mix(in srgb, var(--overlay) 70%, transparent)", backdropFilter: "blur(4px)" }}
-    >
-      <div
-        className="rounded-3xl p-6 w-full"
-        style={{
-          maxWidth:   "380px",
-          background: "var(--surface)",
-          border:     "1px solid color-mix(in srgb, var(--danger-text) 35%, transparent)",
-          boxShadow:  "0 0 60px color-mix(in srgb, var(--danger-text) 15%, transparent)",
-        }}
-      >
-        {/* Icon */}
-        <div className="flex justify-center mb-4">
-          <div
-            className="w-14 h-14 rounded-2xl flex items-center justify-center"
-            style={{ background: "color-mix(in srgb, var(--danger-text) 12%, transparent)" }}
-          >
-            <Trash2 size={24} style={{ color: "var(--danger-text)" }} />
-          </div>
-        </div>
-
-        {/* Heading */}
-        <p
-          className="font-syne font-bold text-[17px] text-center mb-1"
-          style={{ color: "var(--text)" }}
-        >
-          Delete This Entry?
-        </p>
-        <p
-          className="font-mono text-[12px] text-center mb-2"
-          style={{ color: "var(--text3)" }}
-        >
-          {prettyDate(date)}
-        </p>
-
-        {/* Warning */}
-        <div
-          className="rounded-xl px-4 py-3 mb-5"
-          style={{ background: "color-mix(in srgb, var(--danger-text) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--danger-text) 22%, transparent)" }}
-        >
-          <p className="font-mono text-[11px] text-center" style={{ color: "var(--danger-text)" }}>
-            This will permanently remove the work log for this day from the database.
-            This action <strong>cannot be undone</strong>.
-          </p>
-        </div>
-
-        {/* Buttons */}
-        <div className="flex gap-2">
-          <button
-            onClick={onCancel}
-            disabled={deleting}
-            className="flex-1 py-2.5 rounded-xl font-mono text-[13px] cursor-pointer border-none transition-all"
-            style={{
-              background: "var(--surface2)",
-              border:     "1px solid var(--border2)",
-              color:      "var(--text2)",
-              opacity:    deleting ? 0.5 : 1,
-            }}
-            onMouseEnter={e => { if (!deleting) (e.currentTarget as HTMLElement).style.borderColor = "var(--border)"; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "var(--border2)"; }}
-          >
-            Cancel
-          </button>
-          <button
-            onClick={onConfirm}
-            disabled={deleting}
-            className="flex-1 py-2.5 rounded-xl font-mono font-medium text-[13px] text-on-primary border-none transition-all"
-            style={{
-              background: deleting ? "color-mix(in srgb, var(--danger-text) 50%, transparent)" : "var(--danger-text)",
-              boxShadow:  deleting ? "none" : "0 0 18px color-mix(in srgb, var(--danger-text) 35%, transparent)",
-              cursor:     deleting ? "not-allowed" : "pointer",
-            }}
-            onMouseEnter={e => { if (!deleting) (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)"; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = "none"; }}
-          >
-            {deleting
-              ? <span className="flex items-center justify-center gap-2"><RefreshCw size={13} className="animate-spin" /> Deleting…</span>
-              : "Yes, Delete Entry"
-            }
-          </button>
-        </div>
-      </div>
-    </div>
+    <DestructiveDialog
+      open={true}
+      title="Delete this work log?"
+      description={"This will permanently remove the work log for " + prettyDate(date) + " from the database. This action cannot be undone."}
+      confirmLabel="Delete entry"
+      keepLabel="Cancel"
+      onConfirm={onConfirm}
+      onClose={onCancel}
+      loading={deleting}
+    />
   );
 }
-
 // ─────────────────────────────────────────────────────────────────
 // CALENDAR
 // ─────────────────────────────────────────────────────────────────
