@@ -3,6 +3,7 @@ name: Indigo Focus checks
 on:
   push:
     branches:
+      - master
       - feat/indigo-focus-theme
   pull_request:
     branches:
