@@ -10,6 +10,9 @@ import {
   Minus, Eye, Wifi, WifiOff, ChevronDown, ChevronUp,
   MonitorSmartphone, Loader2, List,
 } from "lucide-react";
+import { Dialog } from "@/app/components/ui/Dialog";
+import Button from "@/app/components/ui/Button";
+import { Alert } from "@/app/components/ui/Alert";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -114,33 +117,16 @@ function Modal({ title, onClose, children, danger = false }: {
   title: string; onClose: () => void; children: React.ReactNode; danger?: boolean;
 }) {
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "color-mix(in srgb, var(--overlay) 60%, transparent)", backdropFilter: "blur(4px)" }}
-      onClick={onClose}
+    <Dialog
+      open={true}
+      title={title}
+      onClose={onClose}
+      iconVariant={danger ? "danger" : "neutral"}
     >
-      <div
-        className="w-full max-w-md rounded-2xl p-6 flex flex-col gap-4 max-h-[80vh] overflow-y-auto"
-        style={{
-          background: "var(--surface)",
-          border: `1px solid ${danger ? "color-mix(in srgb, var(--danger) 30%, transparent)" : "var(--border2)"}`,
-        }}
-        onClick={e => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between">
-          <h2 className="text-[16px] font-bold" style={{ color: "var(--text)" }}>{title}</h2>
-          <button onClick={onClose}
-            className="w-7 h-7 rounded-lg flex items-center justify-center border-none cursor-pointer"
-            style={{ background: "var(--surface2)", color: "var(--text3)" }}>
-            <X size={13} />
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>
+      {children}
+    </Dialog>
   );
 }
-
 // ─── Delete Confirm Modal ─────────────────────────────────────────────────────
 
 function DeleteModal({ userIds, onClose, onSuccess }: {
@@ -183,22 +169,12 @@ function DeleteModal({ userIds, onClose, onSuccess }: {
             </p>
           </div>
         </div>
-        {error && (
-          <p className="text-[13px] px-3 py-2 rounded-lg"
-            style={{ background: "color-mix(in srgb, var(--danger) 8%, transparent)", color: "var(--danger-text)" }}>{error}</p>
-        )}
+        {error && <Alert variant="danger">{error}</Alert>}
         <div className="flex gap-3 justify-end">
-          <button onClick={onClose} disabled={loading}
-            className="px-4 py-2 rounded-xl text-[13px] font-semibold border-none cursor-pointer"
-            style={{ background: "var(--surface2)", color: "var(--text3)" }}>
-            Cancel
-          </button>
-          <button onClick={handleDelete} disabled={loading}
-            className="px-5 py-2 rounded-xl text-[13px] font-semibold border-none cursor-pointer flex items-center gap-2"
-            style={{ background: "var(--danger-text)", color: "var(--on-primary)", opacity: loading ? 0.7 : 1 }}>
-            {loading ? <Spinner size={13} /> : <Trash2 size={13} />}
+          <Button variant="outline" onClick={onClose} disabled={loading}>Cancel</Button>
+          <Button variant="danger" onClick={handleDelete} loading={loading}>
             Delete {userIds.length} User{userIds.length !== 1 ? "s" : ""}
-          </button>
+          </Button>
         </div>
       </div>
     </Modal>
