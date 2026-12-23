@@ -47,7 +47,7 @@ export default function ProfileHeader({ user }: { user: ProfileUser }) {
               style={{
                 background:
                   "linear-gradient(135deg, var(--accent) 0%, rgba(124,110,243,0.5) 100%)",
-                color: "#fff",
+                color: "var(--on-primary)",
                 border: "2px solid rgba(124,110,243,0.3)",
                 boxShadow: "0 8px 32px rgba(124,110,243,0.25)",
               }}
@@ -108,7 +108,7 @@ export default function ProfileHeader({ user }: { user: ProfileUser }) {
                 icon={<Building2 className="w-3.5 h-3.5" />}
                 label="Company"
                 value={user.companyName || "Not set"}
-                color="#60a5fa"
+                color="var(--primary)"
                 bg="rgba(96,165,250,0.10)"
               />
               <InfoChip

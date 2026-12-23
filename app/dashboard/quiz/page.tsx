@@ -15,7 +15,7 @@
 //   completedLevels:  number;
 // };
 
-// const DIFF_COLORS = ["#7c6ef3", "#22d3a0", "#f59e0b", "#f87171"];
+// const DIFF_COLORS = ["var(--primary)", "var(--success)", "var(--warning-text)", "var(--danger-text)"];
 
 // export default function QuizPage() {
 //   const router = useRouter();
@@ -340,7 +340,7 @@ export default function QuizPage() {
                     border: "2px solid var(--surface)",
                   }}
                 >
-                  <Wrench size={11} style={{ color: "#fff" }} />
+                  <Wrench size={11} style={{ color: "var(--on-primary)" }} />
                 </div>
               </div>
             </div>

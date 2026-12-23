@@ -377,7 +377,7 @@ export default function InsightsTab() {
             label="Days Logged"
             value={work?.totalLoggedDays ?? 0}
             sub="this month"
-            iconColor="#60a5fa"
+            iconColor="var(--primary)"
             iconBg="rgba(96,165,250,0.12)"
           />
           <StatCard
@@ -447,14 +447,14 @@ export default function InsightsTab() {
           DIARY ENTRIES
       ════════════════════════════════════════════ */}
       <section>
-        <SectionHeader icon={BookOpen} title="Diary Entries" color="#f472b6" />
+        <SectionHeader icon={BookOpen} title="Diary Entries" color="var(--primary)" />
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <StatCard
             icon={BookOpen}
             label="Total Entries"
             value={diary?.totalEntries ?? 0}
             sub="all time"
-            iconColor="#f472b6"
+            iconColor="var(--primary)"
             iconBg="rgba(244,114,182,0.12)"
           />
           <StatCard
@@ -466,7 +466,7 @@ export default function InsightsTab() {
             iconBg="rgba(124,110,243,0.12)"
             badge={
               diaryThisMonth >= 10
-                ? { text: "Active", color: "#f472b6", bg: "rgba(244,114,182,0.10)" }
+                ? { text: "Active", color: "var(--primary)", bg: "rgba(244,114,182,0.10)" }
                 : undefined
             }
           />
@@ -498,7 +498,7 @@ export default function InsightsTab() {
           TO-DO LISTS
       ════════════════════════════════════════════ */}
       <section>
-        <SectionHeader icon={ListChecks} title="To-Do Lists" color="#22d3a0" />
+        <SectionHeader icon={ListChecks} title="To-Do Lists" color="var(--success)" />
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
           <StatCard
             icon={ListChecks}
@@ -513,11 +513,11 @@ export default function InsightsTab() {
             label="Completed"
             value={todo?.completedTasks ?? 0}
             sub={`${todoCompletionPct}% completion rate`}
-            iconColor="#60a5fa"
+            iconColor="var(--primary)"
             iconBg="rgba(96,165,250,0.12)"
             badge={
               todoCompletionPct >= 80
-                ? { text: "🎯 Great", color: "#60a5fa", bg: "rgba(96,165,250,0.10)" }
+                ? { text: "🎯 Great", color: "var(--primary)", bg: "rgba(96,165,250,0.10)" }
                 : undefined
             }
           />
@@ -581,18 +581,18 @@ export default function InsightsTab() {
           TYPING TEST
       ════════════════════════════════════════════ */}
       <section>
-        <SectionHeader icon={Keyboard} title="Typing Test" color="#60a5fa" />
+        <SectionHeader icon={Keyboard} title="Typing Test" color="var(--primary)" />
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <StatCard
             icon={Zap}
             label="Best Speed"
             value={`${typing?.highestWpm ?? 0}`}
             sub="WPM — all-time high"
-            iconColor="#60a5fa"
+            iconColor="var(--primary)"
             iconBg="rgba(96,165,250,0.12)"
             badge={
               (typing?.highestWpm ?? 0) >= 60
-                ? { text: "Fast", color: "#60a5fa", bg: "rgba(96,165,250,0.10)" }
+                ? { text: "Fast", color: "var(--primary)", bg: "rgba(96,165,250,0.10)" }
                 : undefined
             }
           />
@@ -662,7 +662,7 @@ export default function InsightsTab() {
             label="Online Balance"
             value={fmtCurrency(expense?.onlineBalance ?? 0)}
             sub="available online"
-            iconColor="#60a5fa"
+            iconColor="var(--primary)"
             iconBg="rgba(96,165,250,0.12)"
           />
         </div>
@@ -702,13 +702,13 @@ export default function InsightsTab() {
               <div>
                 <div className="flex justify-between mb-1">
                   <span className="text-xs" style={{ color: "var(--text4)" }}>Online</span>
-                  <span className="text-xs font-mono" style={{ color: "#60a5fa" }}>
+                  <span className="text-xs font-mono" style={{ color: "var(--primary)" }}>
                     {Math.round(((expense?.onlineBalance ?? 0) / (expense?.totalBalance ?? 1)) * 100)}%
                   </span>
                 </div>
                 <ProgressBar
                   value={Math.round(((expense?.onlineBalance ?? 0) / (expense?.totalBalance ?? 1)) * 100)}
-                  color="#60a5fa"
+                  color="var(--primary)"
                 />
               </div>
             </div>
