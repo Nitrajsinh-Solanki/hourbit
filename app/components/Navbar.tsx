@@ -20,7 +20,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-surface">
       <nav aria-label="Main navigation" className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <Logo />
+        <Link href="/" aria-label="Hour Bit home" className="shrink-0 no-underline"><Logo /></Link>
         <div className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map(({ href, label }) => (
             <Link key={href} href={href} className="rounded-[10px] px-3 py-2 text-sm font-medium text-muted no-underline transition-colors duration-[120ms] hover:bg-soft hover:text-foreground">{label}</Link>

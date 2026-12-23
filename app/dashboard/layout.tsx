@@ -148,7 +148,7 @@ function Sidebar({
         <div
           className="fixed inset-0 z-30 lg:hidden"
           onClick={onMobileClose}
-          style={{ backdropFilter: "blur(3px)" }}
+          style={{ background: "var(--overlay)", backdropFilter: "blur(3px)" }}
         />
       )}
 
@@ -182,8 +182,8 @@ function Sidebar({
         className="hidden lg:flex fixed top-0 left-0 h-screen z-40 flex-col transition-all duration-300 ease-in-out"
         style={{
           width: `${sidebarWidth}px`,
-          background: "var(--background)",
-          borderRight: "1px solid var(--border-strong)",
+          background: "var(--surface)",
+          borderRight: "1px solid var(--border)",
           paddingTop: `${NAVBAR_HEIGHT}px`,
           paddingBottom: `${FOOTER_HEIGHT}px`,
           overflow: "hidden",
@@ -461,9 +461,10 @@ function DashNavbar({
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
 
-          <Link href="/dashboard/today" className="flex items-center shrink-0">
+          <Link href="/dashboard/today" className="flex items-center shrink-0 no-underline">
             <Logo />
           </Link>
+          <span className="ml-1 max-w-[38vw] truncate text-xs font-medium text-muted lg:hidden">{currentLabel}</span>
         </div>
 
         <div className="hidden lg:flex flex-1 items-center px-6">
