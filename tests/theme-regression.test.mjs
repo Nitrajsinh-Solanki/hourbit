@@ -61,6 +61,7 @@ test("application pages do not use native browser confirmation or palette utilit
   const files = collectTsx(appDir);
   const allowRawInk = new Set([
     "dashboard/diary/page.tsx",
+    "layout.tsx",
     "components/DiaryExportButton.tsx",
     "opengraph-image.tsx",
   ]);

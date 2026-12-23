@@ -118,7 +118,7 @@ function VerifyContent() {
       {/* header */}
       <div className="relative z-10 text-center mb-8">
         <div className="inline-flex items-center gap-2 bg-surface border border-border-strong rounded-full px-4 py-1.5 mb-5">
-          <span className="w-2 h-2 rounded-full bg-[var(--warning-text)] block" />
+          <span className="w-2 h-2 rounded-full bg-warning-soft block" />
           <span className="font-mono text-[12px] text-muted">OTP expires in 10 minutes</span>
         </div>
         <h1 className="font-syne font-extrabold text-[32px] text-foreground tracking-tight mb-2">
