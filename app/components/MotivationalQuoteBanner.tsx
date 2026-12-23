@@ -461,102 +461,102 @@ const TAG_COLORS: Record<
   { bg: string; text: string; darkBg: string; darkText: string; glow: string }
 > = {
   inspiration: {
-    bg: "rgba(251,191,36,0.12)",
-    text: "#d97706",
-    darkBg: "rgba(254,243,199,0.15)",
-    darkText: "#fde68a",
-    glow: "rgba(251,191,36,0.4)",
+    bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)",
+    text: "var(--warning-text)",
+    darkBg: "color-mix(in srgb, var(--primary) 15%, transparent)",
+    darkText: "var(--warning-text)",
+    glow: "color-mix(in srgb, var(--warning-text) 40%, transparent)",
   },
   growth: {
-    bg: "rgba(5,150,105,0.12)",
-    text: "#059669",
-    darkBg: "rgba(167,243,208,0.15)",
-    darkText: "#6ee7b7",
-    glow: "rgba(52,211,153,0.4)",
+    bg: "color-mix(in srgb, var(--success) 12%, transparent)",
+    text: "var(--success)",
+    darkBg: "color-mix(in srgb, var(--success) 15%, transparent)",
+    darkText: "var(--success)",
+    glow: "color-mix(in srgb, var(--success) 40%, transparent)",
   },
   success: {
-    bg: "rgba(234,88,12,0.12)",
-    text: "#ea580c",
-    darkBg: "rgba(254,215,170,0.15)",
-    darkText: "#fdba74",
-    glow: "rgba(251,146,60,0.4)",
+    bg: "color-mix(in srgb, var(--danger-text) 12%, transparent)",
+    text: "var(--warning-text)",
+    darkBg: "color-mix(in srgb, var(--primary) 15%, transparent)",
+    darkText: "var(--warning-text)",
+    glow: "color-mix(in srgb, var(--danger-text) 40%, transparent)",
   },
   resilience: {
-    bg: "rgba(219,39,119,0.12)",
-    text: "#db2777",
-    darkBg: "rgba(251,207,232,0.15)",
-    darkText: "#f9a8d4",
-    glow: "rgba(236,72,153,0.4)",
+    bg: "color-mix(in srgb, var(--danger-text) 12%, transparent)",
+    text: "var(--primary)",
+    darkBg: "color-mix(in srgb, var(--primary) 15%, transparent)",
+    darkText: "var(--soft-foreground)",
+    glow: "color-mix(in srgb, var(--danger-text) 40%, transparent)",
   },
   mindset: {
-    bg: "rgba(20,184,166,0.12)",
-    text: "#14b8a6",
-    darkBg: "rgba(153,246,228,0.15)",
-    darkText: "#5eead4",
-    glow: "rgba(45,212,191,0.4)",
+    bg: "color-mix(in srgb, var(--success) 12%, transparent)",
+    text: "var(--success)",
+    darkBg: "color-mix(in srgb, var(--success) 15%, transparent)",
+    darkText: "var(--success)",
+    glow: "color-mix(in srgb, var(--success) 40%, transparent)",
   },
   action: {
-    bg: "rgba(99,102,241,0.12)",
-    text: "#6366f1",
-    darkBg: "rgba(199,210,254,0.15)",
-    darkText: "#a5b4fc",
-    glow: "rgba(129,140,248,0.4)",
+    bg: "color-mix(in srgb, var(--primary) 12%, transparent)",
+    text: "var(--primary)",
+    darkBg: "color-mix(in srgb, var(--primary) 15%, transparent)",
+    darkText: "var(--soft-foreground)",
+    glow: "color-mix(in srgb, var(--primary) 40%, transparent)",
   },
   focus: {
-    bg: "rgba(14,165,233,0.12)",
-    text: "#0ea5e9",
-    darkBg: "rgba(186,230,253,0.15)",
-    darkText: "#7dd3fc",
-    glow: "rgba(56,189,248,0.4)",
+    bg: "color-mix(in srgb, var(--primary) 12%, transparent)",
+    text: "var(--primary)",
+    darkBg: "color-mix(in srgb, var(--primary) 15%, transparent)",
+    darkText: "var(--soft-foreground)",
+    glow: "color-mix(in srgb, var(--primary) 40%, transparent)",
   },
   purpose: {
-    bg: "rgba(168,85,247,0.12)",
-    text: "#9333ea",
-    darkBg: "rgba(233,213,255,0.15)",
-    darkText: "#d8b4fe",
-    glow: "rgba(192,132,252,0.4)",
+    bg: "color-mix(in srgb, var(--primary) 12%, transparent)",
+    text: "var(--primary)",
+    darkBg: "color-mix(in srgb, var(--primary) 15%, transparent)",
+    darkText: "var(--soft-foreground)",
+    glow: "color-mix(in srgb, var(--primary) 40%, transparent)",
   },
   gratitude: {
-    bg: "rgba(244,63,94,0.12)",
-    text: "#e11d48",
-    darkBg: "rgba(254,205,211,0.15)",
-    darkText: "#fda4af",
-    glow: "rgba(251,113,133,0.4)",
+    bg: "color-mix(in srgb, var(--danger-text) 12%, transparent)",
+    text: "var(--danger-text)",
+    darkBg: "color-mix(in srgb, var(--primary) 15%, transparent)",
+    darkText: "var(--primary)",
+    glow: "color-mix(in srgb, var(--danger-text) 40%, transparent)",
   },
   courage: {
-    bg: "rgba(239,68,68,0.12)",
-    text: "#dc2626",
-    darkBg: "rgba(254,202,202,0.15)",
-    darkText: "#fca5a5",
-    glow: "rgba(239,68,68,0.4)",
+    bg: "color-mix(in srgb, var(--danger-text) 12%, transparent)",
+    text: "var(--danger-text)",
+    darkBg: "color-mix(in srgb, var(--primary) 15%, transparent)",
+    darkText: "var(--danger-text)",
+    glow: "color-mix(in srgb, var(--danger-text) 40%, transparent)",
   },
   legacy: {
-    bg: "rgba(217,119,6,0.12)",
-    text: "#d97706",
-    darkBg: "rgba(254,215,170,0.15)",
-    darkText: "#fcd34d",
-    glow: "rgba(251,191,36,0.4)",
+    bg: "color-mix(in srgb, var(--danger-text) 12%, transparent)",
+    text: "var(--warning-text)",
+    darkBg: "color-mix(in srgb, var(--primary) 15%, transparent)",
+    darkText: "var(--warning-text)",
+    glow: "color-mix(in srgb, var(--warning-text) 40%, transparent)",
   },
   professional: {
-    bg: "rgba(37,99,235,0.12)",
-    text: "#2563eb",
-    darkBg: "rgba(191,219,254,0.15)",
-    darkText: "#93c5fd",
-    glow: "rgba(59,130,246,0.4)",
+    bg: "color-mix(in srgb, var(--primary) 12%, transparent)",
+    text: "var(--primary)",
+    darkBg: "color-mix(in srgb, var(--primary) 15%, transparent)",
+    darkText: "var(--primary)",
+    glow: "color-mix(in srgb, var(--primary) 40%, transparent)",
   },
   discipline: {
-    bg: "rgba(15,118,110,0.12)",
-    text: "#0f766e",
-    darkBg: "rgba(153,246,228,0.15)",
-    darkText: "#99f6e4",
-    glow: "rgba(20,184,166,0.4)",
+    bg: "color-mix(in srgb, var(--success) 12%, transparent)",
+    text: "var(--success)",
+    darkBg: "color-mix(in srgb, var(--success) 15%, transparent)",
+    darkText: "var(--success)",
+    glow: "color-mix(in srgb, var(--success) 40%, transparent)",
   },
   creativity: {
-    bg: "rgba(124,58,237,0.12)",
-    text: "#7c3aed",
-    darkBg: "rgba(221,214,254,0.15)",
-    darkText: "#c4b5fd",
-    glow: "rgba(167,139,250,0.4)",
+    bg: "color-mix(in srgb, var(--primary) 12%, transparent)",
+    text: "var(--primary)",
+    darkBg: "color-mix(in srgb, var(--primary) 15%, transparent)",
+    darkText: "var(--soft-foreground)",
+    glow: "color-mix(in srgb, var(--primary) 40%, transparent)",
   },
 };
 
@@ -692,30 +692,30 @@ export default function MotivationalQuoteBanner({
         @keyframes mqGlowPulse {
           0%, 100% {
             box-shadow:
-              0 0 0 0 rgba(0,0,0,0),
-              0 4px 20px -2px rgba(0,0,0,0.08),
-              inset 0 1px 0 0 rgba(255,255,255,0.1);
+              0 0 0 0 color-mix(in srgb, var(--background) 0%, transparent),
+              0 4px 20px -2px color-mix(in srgb, var(--background) 8%, transparent),
+              inset 0 1px 0 0 color-mix(in srgb, var(--surface) 10%, transparent);
           }
           50% {
             box-shadow:
               0 0 18px 1px var(--glow-color),
-              0 8px 30px -2px rgba(0,0,0,0.12),
-              inset 0 1px 0 0 rgba(255,255,255,0.15);
+              0 8px 30px -2px color-mix(in srgb, var(--background) 12%, transparent),
+              inset 0 1px 0 0 color-mix(in srgb, var(--surface) 15%, transparent);
           }
         }
 
         @keyframes mqGlowPulseDark {
           0%, 100% {
             box-shadow:
-              0 0 0 0 rgba(0,0,0,0),
-              0 8px 32px -4px rgba(0,0,0,0.4),
-              inset 0 1px 0 0 rgba(255,255,255,0.08);
+              0 0 0 0 color-mix(in srgb, var(--background) 0%, transparent),
+              0 8px 32px -4px color-mix(in srgb, var(--background) 40%, transparent),
+              inset 0 1px 0 0 color-mix(in srgb, var(--surface) 8%, transparent);
           }
           50% {
             box-shadow:
               0 0 22px 1px var(--glow-color),
-              0 12px 40px -4px rgba(0,0,0,0.5),
-              inset 0 1px 0 0 rgba(255,255,255,0.12);
+              0 12px 40px -4px color-mix(in srgb, var(--background) 50%, transparent),
+              inset 0 1px 0 0 color-mix(in srgb, var(--surface) 12%, transparent);
           }
         }
 
@@ -836,8 +836,8 @@ export default function MotivationalQuoteBanner({
           background-size: 300% 300%;
           animation: mqBorderShine 16s linear infinite;
           -webkit-mask:
-            linear-gradient(#fff 0 0) content-box,
-            linear-gradient(#fff 0 0);
+            linear-gradient(var(--on-primary) 0 0) content-box,
+            linear-gradient(var(--on-primary) 0 0);
           -webkit-mask-composite: xor;
           mask-composite: exclude;
           pointer-events: none;
@@ -1028,7 +1028,7 @@ export default function MotivationalQuoteBanner({
           background: linear-gradient(
             90deg,
             transparent 0%,
-            rgba(255,255,255,0.4) 50%,
+            color-mix(in srgb, var(--surface) 40%, transparent) 50%,
             transparent 100%
           );
           background-size: 200% auto;
@@ -1043,20 +1043,20 @@ export default function MotivationalQuoteBanner({
         }`}
         style={{
           background: isDark
-            ? "linear-gradient(135deg, rgba(30,30,45,0.95), rgba(20,20,32,0.92))"
-            : "linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,250,252,0.92))",
+            ? "linear-gradient(135deg, color-mix(in srgb, var(--background) 95%, transparent), color-mix(in srgb, var(--background) 92%, transparent))"
+            : "linear-gradient(135deg, color-mix(in srgb, var(--surface) 95%, transparent), color-mix(in srgb, var(--surface) 92%, transparent))",
           border: `2px solid ${
-            isDark ? "rgba(255,255,255,0.06)" : "rgba(226,232,240,0.8)"
+            isDark ? "color-mix(in srgb, var(--surface) 6%, transparent)" : "color-mix(in srgb, var(--surface) 80%, transparent)"
           }`,
           backdropFilter: "blur(24px) saturate(180%)",
           WebkitBackdropFilter: "blur(24px) saturate(180%)",
           // @ts-ignore
           "--gradient-fade-start": isDark
-            ? "rgba(20,20,32,1)"
-            : "rgba(248,250,252,1)",
+            ? "color-mix(in srgb, var(--background) 100%, transparent)"
+            : "color-mix(in srgb, var(--surface) 100%, transparent)",
           "--accent-color-1": tagColor.glow.replace("0.4", "0.6"),
-          "--accent-color-2": isDark ? "rgba(139,92,246,0.5)" : "rgba(99,102,241,0.5)",
-          "--accent-color-3": isDark ? "rgba(59,130,246,0.5)" : "rgba(14,165,233,0.5)",
+          "--accent-color-2": isDark ? "color-mix(in srgb, var(--primary) 50%, transparent)" : "color-mix(in srgb, var(--primary) 50%, transparent)",
+          "--accent-color-3": isDark ? "color-mix(in srgb, var(--primary) 50%, transparent)" : "color-mix(in srgb, var(--primary) 50%, transparent)",
           "--glow-color": tagColor.glow,
         }}
         aria-label="Daily motivational quote"
@@ -1098,7 +1098,7 @@ export default function MotivationalQuoteBanner({
 
           <span
             className="mq-sep"
-            style={{ color: isDark ? "#64748b" : "#94a3b8" }}
+            style={{ color: isDark ? "var(--muted)" : "var(--muted)" }}
           >
             —
           </span>
@@ -1119,7 +1119,7 @@ export default function MotivationalQuoteBanner({
               <span
                 className="mq-quote"
                 style={{
-                  color: isDark ? "#e2e8f0" : "#1e293b",
+                  color: isDark ? "var(--foreground)" : "var(--surface)",
                 }}
               >
                 {quote.text}
@@ -1128,7 +1128,7 @@ export default function MotivationalQuoteBanner({
                 <span
                   className="mq-quote mq-duplicate"
                   style={{
-                    color: isDark ? "#e2e8f0" : "#1e293b",
+                    color: isDark ? "var(--foreground)" : "var(--surface)",
                   }}
                 >
                   {quote.text}
@@ -1147,7 +1147,7 @@ export default function MotivationalQuoteBanner({
             background: pillBg,
             color: pillText,
             borderColor: isDark ? `${pillText}35` : `${pillText}30`,
-            boxShadow: `0 0 20px ${tagColor.glow.replace("0.4", "0.2")}, inset 0 1px 0 rgba(255,255,255,0.1)`,
+            boxShadow: `0 0 20px ${tagColor.glow.replace("0.4", "0.2")}, inset 0 1px 0 color-mix(in srgb, var(--surface) 10%, transparent)`,
           }}
         >
           #{quote.tag}

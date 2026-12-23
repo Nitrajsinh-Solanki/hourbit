@@ -115,9 +115,9 @@ export default function BasicInfoTab({
             <div
               className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold"
               style={{
-                background: "rgba(124,110,243,0.10)",
+                background: "color-mix(in srgb, var(--primary) 10%, transparent)",
                 color: "var(--accent)",
-                border: "1px solid rgba(124,110,243,0.20)",
+                border: "1px solid color-mix(in srgb, var(--primary) 20%, transparent)",
               }}
             >
               <Sparkles className="w-3 h-3" />
@@ -141,8 +141,8 @@ export default function BasicInfoTab({
                   color: "var(--text)",
                 }}
                 onFocus={(e) => {
-                  e.currentTarget.style.borderColor = "rgba(124,110,243,0.5)";
-                  e.currentTarget.style.boxShadow = "0 0 0 3px rgba(124,110,243,0.08)";
+                  e.currentTarget.style.borderColor = "color-mix(in srgb, var(--primary) 50%, transparent)";
+                  e.currentTarget.style.boxShadow = "0 0 0 3px color-mix(in srgb, var(--primary) 8%, transparent)";
                 }}
                 onBlur={(e) => {
                   e.currentTarget.style.borderColor = "var(--border2)";
@@ -164,8 +164,8 @@ export default function BasicInfoTab({
                   color: "var(--text)",
                 }}
                 onFocus={(e) => {
-                  e.currentTarget.style.borderColor = "rgba(124,110,243,0.5)";
-                  e.currentTarget.style.boxShadow = "0 0 0 3px rgba(124,110,243,0.08)";
+                  e.currentTarget.style.borderColor = "color-mix(in srgb, var(--primary) 50%, transparent)";
+                  e.currentTarget.style.boxShadow = "0 0 0 3px color-mix(in srgb, var(--primary) 8%, transparent)";
                 }}
                 onBlur={(e) => {
                   e.currentTarget.style.borderColor = "var(--border2)";
@@ -214,7 +214,7 @@ export default function BasicInfoTab({
               >
                 <div
                   className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-                  style={{ background: "rgba(34,211,160,0.10)", color: "var(--green)" }}
+                  style={{ background: "color-mix(in srgb, var(--success) 10%, transparent)", color: "var(--green)" }}
                 >
                   <Clock3 className="w-4 h-4" />
                 </div>
@@ -241,7 +241,7 @@ export default function BasicInfoTab({
           className="rounded-2xl px-5 py-4 flex items-center justify-between gap-4"
           style={{
             background: "var(--surface)",
-            border: isDirty ? "1px solid rgba(124,110,243,0.30)" : "1px solid var(--border2)",
+            border: isDirty ? "1px solid color-mix(in srgb, var(--primary) 30%, transparent)" : "1px solid var(--border2)",
             transition: "border-color 0.2s",
           }}
         >
@@ -277,8 +277,8 @@ export default function BasicInfoTab({
               className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold cursor-pointer border-none transition-all disabled:opacity-40 disabled:cursor-not-allowed"
               style={{
                 background: isDirty ? "var(--accent)" : "var(--surface2)",
-                color: isDirty ? "#fff" : "var(--text3)",
-                boxShadow: isDirty ? "0 4px 16px rgba(124,110,243,0.30)" : "none",
+                color: isDirty ? "var(--on-primary)" : "var(--text3)",
+                boxShadow: isDirty ? "0 4px 16px color-mix(in srgb, var(--primary) 30%, transparent)" : "none",
                 transition: "all 0.2s",
               }}
             >

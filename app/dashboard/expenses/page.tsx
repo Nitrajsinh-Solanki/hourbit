@@ -110,7 +110,7 @@ const DEFAULT_CATEGORIES = [
 
 const CAT_COLORS = [
   "var(--primary)", "var(--success)", "var(--warning-text)", "var(--primary)",
-  "var(--primary)", "var(--primary)", "#2dd4bf", "var(--warning-text)",
+  "var(--primary)", "var(--primary)", "var(--primary)", "var(--warning-text)",
   "var(--danger-text)", "var(--success)", "var(--primary)", "var(--primary)",
 ];
 

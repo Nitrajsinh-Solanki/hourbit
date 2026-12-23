@@ -54,9 +54,9 @@ type ModalType =
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 const STATUS_COLORS: Record<string, { text: string; bg: string }> = {
-  active:    { text: "#22d3a0", bg: "rgba(34,211,160,0.12)"  },
-  suspended: { text: "#fbbf24", bg: "rgba(251,191,36,0.12)"  },
-  banned:    { text: "#f87171", bg: "rgba(248,113,113,0.12)" },
+  active:    { text: "var(--success)", bg: "rgba(34,211,160,0.12)"  },
+  suspended: { text: "var(--warning-text)", bg: "rgba(251,191,36,0.12)"  },
+  banned:    { text: "var(--danger-text)", bg: "rgba(248,113,113,0.12)" },
 };
 
 function fmtDate(iso: string | null | undefined): string {
@@ -103,7 +103,7 @@ function Checkbox({ checked, indeterminate, onChange }: {
         border: `1.5px solid ${checked || indeterminate ? "var(--accent)" : "var(--border2)"}`,
       }}
     >
-      {indeterminate ? <Minus size={10} color="#fff" /> : checked ? <Check size={10} color="#fff" /> : null}
+      {indeterminate ? <Minus size={10} color="var(--on-primary)" /> : checked ? <Check size={10} color="var(--on-primary)" /> : null}
     </button>
   );
 }
@@ -169,9 +169,9 @@ function DeleteModal({ userIds, onClose, onSuccess }: {
       <div className="flex flex-col gap-4">
         <div className="rounded-xl p-4 flex items-start gap-3"
           style={{ background: "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.2)" }}>
-          <div className="shrink-0 mt-0.5"><AlertTriangle size={18} style={{ color: "#f87171" }} /></div>
+          <div className="shrink-0 mt-0.5"><AlertTriangle size={18} style={{ color: "var(--danger-text)" }} /></div>
           <div>
-            <p className="text-[14px] font-semibold" style={{ color: "#f87171" }}>
+            <p className="text-[14px] font-semibold" style={{ color: "var(--danger-text)" }}>
               This action cannot be undone
             </p>
             <p className="text-[13px] mt-1" style={{ color: "var(--text3)" }}>
@@ -185,7 +185,7 @@ function DeleteModal({ userIds, onClose, onSuccess }: {
         </div>
         {error && (
           <p className="text-[13px] px-3 py-2 rounded-lg"
-            style={{ background: "rgba(248,113,113,0.08)", color: "#f87171" }}>{error}</p>
+            style={{ background: "rgba(248,113,113,0.08)", color: "var(--danger-text)" }}>{error}</p>
         )}
         <div className="flex gap-3 justify-end">
           <button onClick={onClose} disabled={loading}
@@ -195,7 +195,7 @@ function DeleteModal({ userIds, onClose, onSuccess }: {
           </button>
           <button onClick={handleDelete} disabled={loading}
             className="px-5 py-2 rounded-xl text-[13px] font-semibold border-none cursor-pointer flex items-center gap-2"
-            style={{ background: "#f87171", color: "#fff", opacity: loading ? 0.7 : 1 }}>
+            style={{ background: "var(--danger-text)", color: "var(--on-primary)", opacity: loading ? 0.7 : 1 }}>
             {loading ? <Spinner size={13} /> : <Trash2 size={13} />}
             Delete {userIds.length} User{userIds.length !== 1 ? "s" : ""}
           </button>
@@ -251,12 +251,12 @@ function BanModal({ userId, device, banType, onClose, onSuccess }: {
         {/* Clear explanation of what global ban does */}
         <div className="rounded-xl p-3"
           style={{ background: "rgba(248,113,113,0.06)", border: "1px solid rgba(248,113,113,0.15)" }}>
-          <p className="text-[12px] font-semibold mb-1" style={{ color: "#f87171" }}>
+          <p className="text-[12px] font-semibold mb-1" style={{ color: "var(--danger-text)" }}>
             🌐 What does a Global Ban do?
           </p>
           <p className="text-[12px]" style={{ color: "var(--text3)" }}>
             This {banType === "device" ? "device ID" : "IP address"} gets added to a global blocklist
-            checked in <code style={{ color: "#a78bfa" }}>authGuard.ts</code> on every request.
+            checked in <code style={{ color: "var(--primary)" }}>authGuard.ts</code> on every request.
             Even if this person creates a <strong>new account</strong>, they will be blocked
             the moment they try to log in from this {banType === "device" ? "device" : "IP"}.
           </p>
@@ -276,7 +276,7 @@ function BanModal({ userId, device, banType, onClose, onSuccess }: {
         </div>
         {error && (
           <p className="text-[13px] px-3 py-2 rounded-lg"
-            style={{ background: "rgba(248,113,113,0.08)", color: "#f87171" }}>{error}</p>
+            style={{ background: "rgba(248,113,113,0.08)", color: "var(--danger-text)" }}>{error}</p>
         )}
         <div className="flex gap-3 justify-end">
           <button onClick={onClose} disabled={loading}
@@ -286,7 +286,7 @@ function BanModal({ userId, device, banType, onClose, onSuccess }: {
           </button>
           <button onClick={handleBan} disabled={loading || !value}
             className="px-5 py-2 rounded-xl text-[13px] font-semibold border-none cursor-pointer flex items-center gap-2"
-            style={{ background: "#f87171", color: "#fff", opacity: (loading || !value) ? 0.7 : 1 }}>
+            style={{ background: "var(--danger-text)", color: "var(--on-primary)", opacity: (loading || !value) ? 0.7 : 1 }}>
             {loading ? <Spinner size={13} /> : <Ban size={13} />}
             Ban {label}
           </button>
@@ -346,7 +346,7 @@ function BulkBanModal({ devices, onClose, onSuccess }: {
               className="flex-1 py-2 text-[13px] font-semibold border-none cursor-pointer flex items-center justify-center gap-2"
               style={{
                 background: banType === t ? "var(--accent)" : "var(--surface2)",
-                color: banType === t ? "#fff" : "var(--text3)",
+                color: banType === t ? "var(--on-primary)" : "var(--text3)",
               }}>
               {t === "device" ? <Smartphone size={13} /> : <Globe size={13} />}
               Ban {t === "device" ? "Device ID" : "IP Address"}
@@ -381,7 +381,7 @@ function BulkBanModal({ devices, onClose, onSuccess }: {
         </div>
         {error && (
           <p className="text-[13px] px-3 py-2 rounded-lg"
-            style={{ background: "rgba(248,113,113,0.08)", color: "#f87171" }}>{error}</p>
+            style={{ background: "rgba(248,113,113,0.08)", color: "var(--danger-text)" }}>{error}</p>
         )}
         <div className="flex gap-3 justify-end">
           <button onClick={onClose} disabled={loading}
@@ -391,7 +391,7 @@ function BulkBanModal({ devices, onClose, onSuccess }: {
           </button>
           <button onClick={handleBulkBan} disabled={loading}
             className="px-5 py-2 rounded-xl text-[13px] font-semibold border-none cursor-pointer flex items-center gap-2"
-            style={{ background: "#f87171", color: "#fff", opacity: loading ? 0.7 : 1 }}>
+            style={{ background: "var(--danger-text)", color: "var(--on-primary)", opacity: loading ? 0.7 : 1 }}>
             {loading ? <Spinner size={13} /> : <Ban size={13} />}
             Ban {devices.length} {banType === "device" ? "Device" : "IP"}{devices.length !== 1 ? "s" : ""}
           </button>
@@ -437,12 +437,12 @@ function GlobalBansModal({ onClose }: { onClose: () => void }) {
         {/* How-it-works banner */}
         <div className="rounded-xl p-3"
           style={{ background: "rgba(167,139,250,0.08)", border: "1px solid rgba(167,139,250,0.2)" }}>
-          <p className="text-[12px] font-semibold mb-1" style={{ color: "#a78bfa" }}>
+          <p className="text-[12px] font-semibold mb-1" style={{ color: "var(--primary)" }}>
             🌐 How Global Bans Work
           </p>
           <p className="text-[12px]" style={{ color: "var(--text3)" }}>
             Every device ID and IP listed here is checked in{" "}
-            <code style={{ color: "#a78bfa" }}>authGuard.ts</code> on every incoming request.
+            <code style={{ color: "var(--primary)" }}>authGuard.ts</code> on every incoming request.
             To ban: expand any user row → click <strong>Ban Device</strong> or <strong>Ban IP</strong>
             next to their device. The ban will instantly appear here and block that
             device/IP system-wide, even across new accounts.
@@ -483,8 +483,8 @@ function GlobalBansModal({ onClose }: { onClose: () => void }) {
                 <div className="flex items-start gap-2 min-w-0">
                   <div className="mt-0.5 shrink-0">
                     {ban.type === "device"
-                      ? <Smartphone size={13} style={{ color: "#a78bfa" }} />
-                      : <Globe size={13} style={{ color: "#60a5fa" }} />}
+                      ? <Smartphone size={13} style={{ color: "var(--primary)" }} />
+                      : <Globe size={13} style={{ color: "var(--primary)" }} />}
                   </div>
                   <div className="min-w-0">
                     <p className="text-[12px] font-mono break-all" style={{ color: "var(--text)" }}>
@@ -500,7 +500,7 @@ function GlobalBansModal({ onClose }: { onClose: () => void }) {
                 </div>
                 <button onClick={() => unban(ban.value)} disabled={removing === ban.value}
                   className="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold border-none cursor-pointer flex items-center gap-1"
-                  style={{ background: "rgba(248,113,113,0.12)", color: "#f87171" }}>
+                  style={{ background: "rgba(248,113,113,0.12)", color: "var(--danger-text)" }}>
                   {removing === ban.value ? <Spinner size={10} /> : <ShieldOff size={10} />}
                   Unban
                 </button>
@@ -531,7 +531,7 @@ function DeviceRow({ device, userId, onBanDevice, onBanIp }: {
       }}>
       <div className="flex items-center gap-2 min-w-0">
         <div className="shrink-0">
-          <MonitorSmartphone size={13} style={{ color: device.isBanned ? "#f87171" : "var(--text4)" }} />
+          <MonitorSmartphone size={13} style={{ color: device.isBanned ? "var(--danger-text)" : "var(--text4)" }} />
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
@@ -541,7 +541,7 @@ function DeviceRow({ device, userId, onBanDevice, onBanIp }: {
             </span>
             {device.isBanned && (
               <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold"
-                style={{ background: "rgba(248,113,113,0.15)", color: "#f87171" }}>
+                style={{ background: "rgba(248,113,113,0.15)", color: "var(--danger-text)" }}>
                 BANNED
               </span>
             )}
@@ -555,7 +555,7 @@ function DeviceRow({ device, userId, onBanDevice, onBanIp }: {
             </span>
           </div>
           {device.banReason && (
-            <p className="text-[10px] mt-0.5" style={{ color: "#f87171" }}>
+            <p className="text-[10px] mt-0.5" style={{ color: "var(--danger-text)" }}>
               Reason: {device.banReason}
             </p>
           )}
@@ -565,14 +565,14 @@ function DeviceRow({ device, userId, onBanDevice, onBanIp }: {
         <div className="flex gap-2 shrink-0">
           <button onClick={() => onBanDevice(userId, device)}
             className="px-2.5 py-1 rounded-lg text-[11px] font-semibold border-none cursor-pointer flex items-center gap-1"
-            style={{ background: "rgba(167,139,250,0.12)", color: "#a78bfa" }}>
+            style={{ background: "rgba(167,139,250,0.12)", color: "var(--primary)" }}>
             <Smartphone size={10} />
             Ban Device
           </button>
           {device.ip && (
             <button onClick={() => onBanIp(userId, device)}
               className="px-2.5 py-1 rounded-lg text-[11px] font-semibold border-none cursor-pointer flex items-center gap-1"
-              style={{ background: "rgba(96,165,250,0.12)", color: "#60a5fa" }}>
+              style={{ background: "rgba(96,165,250,0.12)", color: "var(--primary)" }}>
               <Globe size={10} />
               Ban IP
             </button>
@@ -617,7 +617,7 @@ function UserRow({ user, selected, onSelect, onView, onBanDevice, onBanIp }: {
             </span>
             {user.role === "admin" && (
               <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold"
-                style={{ background: "rgba(245,158,11,0.12)", color: "#fbbf24" }}>
+                style={{ background: "rgba(245,158,11,0.12)", color: "var(--warning-text)" }}>
                 ADMIN
               </span>
             )}
@@ -636,8 +636,8 @@ function UserRow({ user, selected, onSelect, onView, onBanDevice, onBanIp }: {
           style={{ color: "var(--text4)" }}>
           <span className="flex items-center gap-1">
             {hasDevices
-              ? <><Wifi size={10} style={{ color: "#22d3a0" }} /> {user.devices.length} device{user.devices.length !== 1 ? "s" : ""}</>
-              : <><WifiOff size={10} style={{ color: "#f87171" }} /> No devices</>}
+              ? <><Wifi size={10} style={{ color: "var(--success)" }} /> {user.devices.length} device{user.devices.length !== 1 ? "s" : ""}</>
+              : <><WifiOff size={10} style={{ color: "var(--danger-text)" }} /> No devices</>}
           </span>
           <span>Last: {fmtRelative(user.lastLogin)}</span>
         </div>
@@ -790,7 +790,7 @@ export default function UsersManagementPage() {
             className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer text-[13px] font-mono"
             style={{
               background: p === page ? "var(--accent)" : "var(--surface2)",
-              color: p === page ? "#fff" : "var(--text3)",
+              color: p === page ? "var(--on-primary)" : "var(--text3)",
               fontWeight: p === page ? 700 : 400,
             }}>{p}</button>
         ))}
@@ -816,7 +816,7 @@ export default function UsersManagementPage() {
           </h1>
           <p className="text-[13px] mt-0.5 flex items-center gap-2 flex-wrap" style={{ color: "var(--text4)" }}>
             {noDevice ? (
-              <span style={{ color: "#f87171" }}>
+              <span style={{ color: "var(--danger-text)" }}>
                 {totalCount} user{totalCount !== 1 ? "s" : ""} with no devices
               </span>
             ) : (
@@ -827,7 +827,7 @@ export default function UsersManagementPage() {
             )}
             {viewAll && (
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold"
-                style={{ background: "rgba(34,211,160,0.15)", color: "#22d3a0" }}>
+                style={{ background: "rgba(34,211,160,0.15)", color: "var(--success)" }}>
                 ALL USERS
               </span>
             )}
@@ -838,7 +838,7 @@ export default function UsersManagementPage() {
           <button onClick={() => setModal({ kind: "globalBans" })}
             className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-semibold border-none cursor-pointer"
             style={{
-              background: "rgba(167,139,250,0.12)", color: "#a78bfa",
+              background: "rgba(167,139,250,0.12)", color: "var(--primary)",
               border: "1px solid rgba(167,139,250,0.25)",
             }}>
             <ShieldOff size={14} />
@@ -874,7 +874,7 @@ export default function UsersManagementPage() {
               className="px-3 py-2 text-[12px] font-semibold border-none cursor-pointer"
               style={{
                 background: status === s ? "var(--accent)" : "var(--surface2)",
-                color: status === s ? "#fff" : "var(--text3)",
+                color: status === s ? "var(--on-primary)" : "var(--text3)",
               }}>
               {s.charAt(0).toUpperCase() + s.slice(1)}
             </button>
@@ -887,14 +887,14 @@ export default function UsersManagementPage() {
           className="flex items-center gap-2 px-3 py-2 rounded-xl text-[12px] font-semibold border-none cursor-pointer transition-all"
           style={{
             background: noDevice ? "rgba(248,113,113,0.15)" : "var(--surface2)",
-            color:      noDevice ? "#f87171" : "var(--text3)",
+            color:      noDevice ? "var(--danger-text)" : "var(--text3)",
             border:     noDevice ? "1px solid rgba(248,113,113,0.35)" : "1px solid var(--border2)",
           }}>
           <WifiOff size={13} />
           No Device Only
           {noDevice && (
             <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold"
-              style={{ background: "rgba(248,113,113,0.2)", color: "#f87171" }}>
+              style={{ background: "rgba(248,113,113,0.2)", color: "var(--danger-text)" }}>
               ON
             </span>
           )}
@@ -906,14 +906,14 @@ export default function UsersManagementPage() {
           className="flex items-center gap-2 px-3 py-2 rounded-xl text-[12px] font-semibold border-none cursor-pointer transition-all"
           style={{
             background: viewAll ? "rgba(34,211,160,0.15)" : "var(--surface2)",
-            color:      viewAll ? "#22d3a0" : "var(--text3)",
+            color:      viewAll ? "var(--success)" : "var(--text3)",
             border:     viewAll ? "1px solid rgba(34,211,160,0.35)" : "1px solid var(--border2)",
           }}>
           <List size={13} />
           View All
           {viewAll && (
             <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold"
-              style={{ background: "rgba(34,211,160,0.2)", color: "#22d3a0" }}>
+              style={{ background: "rgba(34,211,160,0.2)", color: "var(--success)" }}>
               ON
             </span>
           )}
@@ -928,13 +928,13 @@ export default function UsersManagementPage() {
               style={{
                 background: "rgba(248,113,113,0.10)",
                 border: "1px solid rgba(248,113,113,0.25)",
-                color: "#f87171",
+                color: "var(--danger-text)",
               }}>
               <WifiOff size={11} />
               Showing users with <strong className="mx-1">no registered devices</strong>
               <button onClick={() => setNoDevice(false)}
                 className="ml-1 border-none bg-transparent cursor-pointer p-0 flex items-center"
-                style={{ color: "#f87171" }}>
+                style={{ color: "var(--danger-text)" }}>
                 <X size={11} />
               </button>
             </div>
@@ -944,13 +944,13 @@ export default function UsersManagementPage() {
               style={{
                 background: "rgba(34,211,160,0.10)",
                 border: "1px solid rgba(34,211,160,0.25)",
-                color: "#22d3a0",
+                color: "var(--success)",
               }}>
               <List size={11} />
               Pagination off — showing all <strong className="mx-1">{users.length}</strong> users
               <button onClick={() => setViewAll(false)}
                 className="ml-1 border-none bg-transparent cursor-pointer p-0 flex items-center"
-                style={{ color: "#22d3a0" }}>
+                style={{ color: "var(--success)" }}>
                 <X size={11} />
               </button>
             </div>
@@ -969,14 +969,14 @@ export default function UsersManagementPage() {
           {selectedDevices.length > 0 && (
             <button onClick={() => setModal({ kind: "bulkBanDevices", devices: selectedDevices })}
               className="flex items-center gap-2 px-4 py-1.5 rounded-xl text-[12px] font-semibold border-none cursor-pointer"
-              style={{ background: "rgba(167,139,250,0.15)", color: "#a78bfa", border: "1px solid rgba(167,139,250,0.3)" }}>
+              style={{ background: "rgba(167,139,250,0.15)", color: "var(--primary)", border: "1px solid rgba(167,139,250,0.3)" }}>
               <Ban size={13} />
               Ban All Devices ({selectedDevices.length})
             </button>
           )}
           <button onClick={() => setModal({ kind: "confirmDelete", userIds: Array.from(selected) })}
             className="flex items-center gap-2 px-4 py-1.5 rounded-xl text-[12px] font-semibold border-none cursor-pointer"
-            style={{ background: "rgba(248,113,113,0.15)", color: "#f87171", border: "1px solid rgba(248,113,113,0.3)" }}>
+            style={{ background: "rgba(248,113,113,0.15)", color: "var(--danger-text)", border: "1px solid rgba(248,113,113,0.3)" }}>
             <Trash2 size={13} />
             Delete Selected ({selected.size})
           </button>
@@ -1006,7 +1006,7 @@ export default function UsersManagementPage() {
       ) : users.length === 0 ? (
         <div className="flex flex-col items-center gap-3 py-16">
           {noDevice
-            ? <WifiOff size={36} style={{ color: "#f87171" }} />
+            ? <WifiOff size={36} style={{ color: "var(--danger-text)" }} />
             : <Users size={36} style={{ color: "var(--text4)" }} />}
           <p className="text-[14px]" style={{ color: "var(--text4)" }}>
             {noDevice ? "No users without devices found" : "No users found"}

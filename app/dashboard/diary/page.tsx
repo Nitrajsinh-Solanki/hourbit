@@ -36,10 +36,11 @@ const MOODS = [
   { key: "grateful",   emoji: "🙏", label: "Grateful"   },
 ];
 
-// TODO(theme): Keep these explicit colors as user-selectable diary ink/paper palettes; they are document styling, not app chrome.\nconst INK_COLORS = [
+// TODO(theme): Preserve these user-selectable diary ink/paper colors; they style document content, not the app chrome.
+const INK_COLORS = [
   { hex: "#1c1410", label: "Ink Black"  },
   { hex: "#1d4ed8", label: "Royal Blue" },
-  { hex: "#b91c1c", label: "Crimson"    },
+  { hex: "var(--danger-text)", label: "Crimson"    },
   { hex: "#166534", label: "Forest"     },
   { hex: "#6d28d9", label: "Violet"     },
   { hex: "#92400e", label: "Sepia"      },
@@ -1212,7 +1213,7 @@ export default function DiaryPage() {
                         title="Ink color" onClick={() => setShowInkPicker(v => !v)}>
                         <span style={{
                           display: "inline-block", width: 10, height: 10, borderRadius: "50%", flexShrink: 0,
-                          background: "linear-gradient(135deg,#b91c1c,#1d4ed8,#166534)",
+                          background: "linear-gradient(135deg,var(--danger-text),#1d4ed8,#166534)",
                           border: "1px solid var(--d-border2)",
                         }} />
                         <span className="hidden sm:inline">Ink</span>

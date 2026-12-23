@@ -171,7 +171,7 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
         <div className="flex flex-col items-center gap-4">
           <div
             className="w-14 h-14 rounded-2xl flex items-center justify-center"
-            style={{ background: "rgba(124,110,243,0.12)", border: "1px solid rgba(124,110,243,0.22)" }}
+            style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 22%, transparent)" }}
           >
             <Loader2 className="h-6 w-6 animate-spin" style={{ color: "var(--accent)" }} />
           </div>
@@ -198,8 +198,8 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
         <div
           className="rounded-2xl p-6 space-y-4"
           style={{
-            background: "linear-gradient(135deg, rgba(124,110,243,0.08), rgba(34,211,160,0.08))",
-            border: "1px solid rgba(124,110,243,0.22)",
+            background: "linear-gradient(135deg, color-mix(in srgb, var(--primary) 8%, transparent), color-mix(in srgb, var(--success) 8%, transparent))",
+            border: "1px solid color-mix(in srgb, var(--primary) 22%, transparent)",
           }}
         >
           <div className="flex items-start justify-between gap-4">
@@ -207,8 +207,8 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
               <div
                 className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
                 style={{
-                  background: "linear-gradient(135deg, rgba(124,110,243,0.15), rgba(34,211,160,0.15))",
-                  border: "1px solid rgba(124,110,243,0.3)",
+                  background: "linear-gradient(135deg, color-mix(in srgb, var(--primary) 15%, transparent), color-mix(in srgb, var(--success) 15%, transparent))",
+                  border: "1px solid color-mix(in srgb, var(--primary) 30%, transparent)",
                 }}
               >
                 {getDeviceIcon(currentSession.userAgent)}
@@ -221,9 +221,9 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
                   <span
                     className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider"
                     style={{
-                      background: "rgba(34,211,160,0.15)",
+                      background: "color-mix(in srgb, var(--success) 15%, transparent)",
                       color: "var(--success)",
-                      border: "1px solid rgba(34,211,160,0.3)",
+                      border: "1px solid color-mix(in srgb, var(--success) 30%, transparent)",
                     }}
                   >
                     <CheckCircle2 className="h-3 w-3 inline mr-1" />
@@ -261,9 +261,9 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
               disabled={actionLoading === "all"}
               className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               style={{
-                background: "rgba(248,113,113,0.10)",
+                background: "color-mix(in srgb, var(--danger-text) 10%, transparent)",
                 color: "var(--danger)",
-                border: "1px solid rgba(248,113,113,0.25)",
+                border: "1px solid color-mix(in srgb, var(--danger-text) 25%, transparent)",
               }}
             >
               {actionLoading === "all" ? (
@@ -287,10 +287,10 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
                 className="rounded-2xl p-5 transition-all"
                 style={{
                   background: session.isBanned 
-                    ? "rgba(248,113,113,0.05)" 
+                    ? "color-mix(in srgb, var(--danger-text) 5%, transparent)" 
                     : "var(--surface)",
                   border: session.isBanned
-                    ? "1px solid rgba(248,113,113,0.25)"
+                    ? "1px solid color-mix(in srgb, var(--danger-text) 25%, transparent)"
                     : "1px solid var(--border2)",
                 }}
               >
@@ -300,11 +300,11 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
                       className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
                       style={{
                         background: session.isBanned
-                          ? "rgba(248,113,113,0.12)"
-                          : "rgba(124,110,243,0.10)",
+                          ? "color-mix(in srgb, var(--danger-text) 12%, transparent)"
+                          : "color-mix(in srgb, var(--primary) 10%, transparent)",
                         border: session.isBanned
-                          ? "1px solid rgba(248,113,113,0.22)"
-                          : "1px solid rgba(124,110,243,0.22)",
+                          ? "1px solid color-mix(in srgb, var(--danger-text) 22%, transparent)"
+                          : "1px solid color-mix(in srgb, var(--primary) 22%, transparent)",
                       }}
                     >
                       {getDeviceIcon(session.userAgent)}
@@ -319,9 +319,9 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
                           <span
                             className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider flex items-center gap-1"
                             style={{
-                              background: "rgba(248,113,113,0.15)",
+                              background: "color-mix(in srgb, var(--danger-text) 15%, transparent)",
                               color: "var(--danger)",
-                              border: "1px solid rgba(248,113,113,0.3)",
+                              border: "1px solid color-mix(in srgb, var(--danger-text) 30%, transparent)",
                             }}
                           >
                             <XCircle className="h-3 w-3" />
@@ -358,12 +358,12 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
                       className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                       style={{
                         background: session.isBanned
-                          ? "rgba(34,211,160,0.10)"
-                          : "rgba(251,191,36,0.10)",
+                          ? "color-mix(in srgb, var(--success) 10%, transparent)"
+                          : "color-mix(in srgb, var(--warning-text) 10%, transparent)",
                         color: session.isBanned ? "var(--success)" : "var(--warning)",
                         border: session.isBanned
-                          ? "1px solid rgba(34,211,160,0.25)"
-                          : "1px solid rgba(251,191,36,0.25)",
+                          ? "1px solid color-mix(in srgb, var(--success) 25%, transparent)"
+                          : "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)",
                       }}
                     >
                       {actionLoading === session.deviceId ? (
@@ -386,9 +386,9 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
                       disabled={actionLoading === session.deviceId}
                       className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                       style={{
-                        background: "rgba(248,113,113,0.10)",
+                        background: "color-mix(in srgb, var(--danger-text) 10%, transparent)",
                         color: "var(--danger)",
-                        border: "1px solid rgba(248,113,113,0.25)",
+                        border: "1px solid color-mix(in srgb, var(--danger-text) 25%, transparent)",
                       }}
                     >
                       {actionLoading === session.deviceId ? (
@@ -414,8 +414,8 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
           <div
             className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4"
             style={{
-              background: "rgba(124,110,243,0.10)",
-              border: "1px solid rgba(124,110,243,0.22)",
+              background: "color-mix(in srgb, var(--primary) 10%, transparent)",
+              border: "1px solid color-mix(in srgb, var(--primary) 22%, transparent)",
             }}
           >
             <Monitor className="h-6 w-6" style={{ color: "var(--accent)" }} />
@@ -431,8 +431,8 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
           <div
             className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4"
             style={{
-              background: "rgba(34,211,160,0.10)",
-              border: "1px solid rgba(34,211,160,0.22)",
+              background: "color-mix(in srgb, var(--success) 10%, transparent)",
+              border: "1px solid color-mix(in srgb, var(--success) 22%, transparent)",
             }}
           >
             <CheckCircle2 className="h-6 w-6" style={{ color: "var(--success)" }} />
@@ -450,16 +450,16 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
       <div
         className="rounded-2xl p-5"
         style={{
-          background: "rgba(124,110,243,0.06)",
-          border: "1px solid rgba(124,110,243,0.18)",
+          background: "color-mix(in srgb, var(--primary) 6%, transparent)",
+          border: "1px solid color-mix(in srgb, var(--primary) 18%, transparent)",
         }}
       >
         <div className="flex items-start gap-3">
           <div
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
             style={{
-              background: "rgba(124,110,243,0.12)",
-              border: "1px solid rgba(124,110,243,0.22)",
+              background: "color-mix(in srgb, var(--primary) 12%, transparent)",
+              border: "1px solid color-mix(in srgb, var(--primary) 22%, transparent)",
             }}
           >
             <AlertTriangle className="h-4 w-4" style={{ color: "var(--accent)" }} />

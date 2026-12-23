@@ -38,7 +38,7 @@ type Difficulty = "easy" | "medium" | "hard" | "expert";
 const DIFF_META: Record<Difficulty, { color: string; bg: string; label: string; defaultXP: number }> = {
   easy:   { color: "var(--green)",  bg: "rgba(34,211,160,0.10)",  label: "Easy",   defaultXP: 50  },
   medium: { color: "var(--amber)",  bg: "rgba(245,158,11,0.10)",  label: "Medium", defaultXP: 100 },
-  hard:   { color: "#f472b6",       bg: "rgba(244,114,182,0.10)", label: "Hard",   defaultXP: 200 },
+  hard:   { color: "var(--primary)",       bg: "rgba(244,114,182,0.10)", label: "Hard",   defaultXP: 200 },
   expert: { color: "var(--danger)", bg: "rgba(248,113,113,0.10)", label: "Expert", defaultXP: 400 },
 };
 
@@ -204,7 +204,7 @@ function EditLevelXPModal({
               XP Reward (full completion) <span style={{ color: "var(--danger)" }}>*</span>
             </label>
             <div className="relative">
-              <Zap size={14} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "#a78bfa" }} />
+              <Zap size={14} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "var(--primary)" }} />
               <input
                 type="number"
                 style={{ ...inputSt, paddingLeft: "34px" }}
@@ -286,7 +286,7 @@ function EditLevelXPModal({
               type="submit"
               disabled={saving}
               className="px-5 py-2 rounded-xl text-[13.5px] font-semibold cursor-pointer border-none flex items-center gap-2"
-              style={{ background: "var(--amber)", color: "#0a0a0f", opacity: saving ? 0.7 : 1 }}
+              style={{ background: "var(--amber)", color: "var(--background)", opacity: saving ? 0.7 : 1 }}
             >
               {saving && <Loader2 size={14} className="animate-spin" />}
               {saving ? "Saving…" : <><Save size={14} /> Save XP</>}
@@ -507,11 +507,11 @@ export default function XPRewardsPage() {
         {/* ── Stats Bar ── */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {[
-            { label: "Total Levels",    value: stats.totalLevels,        icon: BarChart3,  color: "#a78bfa", bg: "rgba(167,139,250,0.12)" },
+            { label: "Total Levels",    value: stats.totalLevels,        icon: BarChart3,  color: "var(--primary)", bg: "rgba(167,139,250,0.12)" },
             { label: "Total XP Pool",   value: formatXP(stats.totalXP),  icon: Zap,        color: "var(--amber)",  bg: "rgba(245,158,11,0.12)"  },
-            { label: "Average XP",      value: formatXP(stats.avgXP),    icon: TrendingUp, color: "#60a5fa", bg: "rgba(96,165,250,0.12)"  },
+            { label: "Average XP",      value: formatXP(stats.avgXP),    icon: TrendingUp, color: "var(--primary)", bg: "rgba(96,165,250,0.12)"  },
             { label: "Highest XP",      value: formatXP(stats.maxXP),    icon: Trophy,     color: "var(--green)",  bg: "rgba(34,211,160,0.12)"  },
-            { label: "Lowest XP",       value: formatXP(stats.minXP),    icon: Target,     color: "#f472b6", bg: "rgba(244,114,182,0.12)" },
+            { label: "Lowest XP",       value: formatXP(stats.minXP),    icon: Target,     color: "var(--primary)", bg: "rgba(244,114,182,0.12)" },
           ].map(({ label, value, icon: Icon, color, bg }) => (
             <div
               key={label}
@@ -541,8 +541,8 @@ export default function XPRewardsPage() {
           style={{ background: "rgba(96,165,250,0.07)", border: "1px solid rgba(96,165,250,0.20)" }}
         >
           <div className="flex items-center gap-2">
-            <Info size={16} style={{ color: "#60a5fa" }} />
-            <span className="text-[13.5px] font-bold" style={{ color: "#60a5fa" }}>
+            <Info size={16} style={{ color: "var(--primary)" }} />
+            <span className="text-[13.5px] font-bold" style={{ color: "var(--primary)" }}>
               How the XP System Works
             </span>
           </div>
@@ -642,7 +642,7 @@ export default function XPRewardsPage() {
                   className="px-3 py-1.5 rounded-lg text-[12px] font-medium border-none cursor-pointer whitespace-nowrap"
                   style={{
                     background: diffFilter === d ? "var(--accent)" : "transparent",
-                    color:      diffFilter === d ? "#fff"           : "var(--text3)",
+                    color:      diffFilter === d ? "var(--on-primary)"           : "var(--text3)",
                   }}
                 >
                   {d === "all" ? "All" : d.charAt(0).toUpperCase() + d.slice(1)}
@@ -696,8 +696,8 @@ export default function XPRewardsPage() {
 
                   <div className="grid grid-cols-3 gap-2 rounded-xl p-3" style={{ background: "var(--surface2)" }}>
                     <div className="flex flex-col items-center gap-1">
-                      <Zap size={13} style={{ color: "#a78bfa" }} />
-                      <span className="text-[14px] font-bold font-mono" style={{ color: "#a78bfa" }}>
+                      <Zap size={13} style={{ color: "var(--primary)" }} />
+                      <span className="text-[14px] font-bold font-mono" style={{ color: "var(--primary)" }}>
                         {level.xpReward}
                       </span>
                       <span className="text-[10px]" style={{ color: "var(--text4)" }}>Full XP</span>
@@ -710,8 +710,8 @@ export default function XPRewardsPage() {
                       <span className="text-[10px]" style={{ color: "var(--text4)" }}>Penalty XP</span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
-                      <Target size={13} style={{ color: "#60a5fa" }} />
-                      <span className="text-[14px] font-bold font-mono" style={{ color: "#60a5fa" }}>
+                      <Target size={13} style={{ color: "var(--primary)" }} />
+                      <span className="text-[14px] font-bold font-mono" style={{ color: "var(--primary)" }}>
                         {level.maxAttempts}
                       </span>
                       <span className="text-[10px]" style={{ color: "var(--text4)" }}>Max Tries</span>
@@ -814,9 +814,9 @@ export default function XPRewardsPage() {
                         <div>
                           <span
                             className="flex items-center gap-1.5 text-[14px] font-bold font-mono"
-                            style={{ color: "#a78bfa" }}
+                            style={{ color: "var(--primary)" }}
                           >
-                            <Zap size={13} style={{ color: "#a78bfa" }} />
+                            <Zap size={13} style={{ color: "var(--primary)" }} />
                             {level.xpReward} XP
                           </span>
                         </div>
@@ -839,7 +839,7 @@ export default function XPRewardsPage() {
                         <div>
                           <span
                             className="flex items-center gap-1.5 text-[13.5px] font-semibold font-mono"
-                            style={{ color: "#60a5fa" }}
+                            style={{ color: "var(--primary)" }}
                           >
                             <Target size={13} />
                             {level.maxAttempts}
@@ -893,7 +893,7 @@ export default function XPRewardsPage() {
         >
           <SectionHeader
             icon={Shield}
-            color="#60a5fa"
+            color="var(--primary)"
             bg="rgba(96,165,250,0.13)"
             title="XP Rules Reference"
             subtitle="Quick-reference for how XP is calculated, applied, and deducted across all scenarios."
@@ -921,7 +921,7 @@ export default function XPRewardsPage() {
               },
               {
                 icon:  Zap,
-                color: "#a78bfa",
+                color: "var(--primary)",
                 bg:    "rgba(167,139,250,0.10)",
                 title: "Hint Used",
                 rule:  "User reveals the hint for a question",
@@ -939,7 +939,7 @@ export default function XPRewardsPage() {
               },
               {
                 icon:  Target,
-                color: "#f472b6",
+                color: "var(--primary)",
                 bg:    "rgba(244,114,182,0.10)",
                 title: "Max Attempts Reached",
                 rule:  "User exhausts all attempts without completing",

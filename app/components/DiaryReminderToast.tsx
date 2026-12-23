@@ -711,7 +711,7 @@ function FloatingOrbs() {
           height: "120px",
           borderRadius: "50%",
           background:
-            "radial-gradient(circle, rgba(124,110,243,0.35) 0%, transparent 70%)",
+            "radial-gradient(circle, color-mix(in srgb, var(--primary) 35%, transparent) 0%, transparent 70%)",
           animation: "hb-orb-pulse 4s ease-in-out infinite",
         }}
       />
@@ -724,7 +724,7 @@ function FloatingOrbs() {
           height: "80px",
           borderRadius: "50%",
           background:
-            "radial-gradient(circle, rgba(167,139,250,0.25) 0%, transparent 70%)",
+            "radial-gradient(circle, color-mix(in srgb, var(--primary) 25%, transparent) 0%, transparent 70%)",
           animation: "hb-orb-pulse 4s ease-in-out infinite 2s",
         }}
       />
@@ -737,7 +737,7 @@ function FloatingOrbs() {
           height: "50px",
           borderRadius: "50%",
           background:
-            "radial-gradient(circle, rgba(99,86,218,0.2) 0%, transparent 70%)",
+            "radial-gradient(circle, color-mix(in srgb, var(--primary) 20%, transparent) 0%, transparent 70%)",
           animation: "hb-orb-pulse 6s ease-in-out infinite 1s",
         }}
       />
@@ -774,9 +774,9 @@ function SparkleParticles() {
             width: `${p.size}px`,
             height: `${p.size}px`,
             borderRadius: "50%",
-            background: "rgba(200,190,255,0.85)",
+            background: "color-mix(in srgb, var(--primary) 85%, transparent)",
             animation: `hb-sparkle ${p.dur} ease-in-out ${p.delay} infinite`,
-            boxShadow: "0 0 4px 1px rgba(180,170,255,0.5)",
+            boxShadow: "0 0 4px 1px color-mix(in srgb, var(--primary) 50%, transparent)",
           }}
         />
       ))}
@@ -845,19 +845,19 @@ function DiaryToastRenderer({
         }
         .hb-btn-write:hover {
           transform: translateY(-2px) scale(1.02) !important;
-          box-shadow: 0 8px 24px rgba(124,110,243,0.65) !important;
+          box-shadow: 0 8px 24px color-mix(in srgb, var(--primary) 65%, transparent) !important;
         }
         .hb-btn-write:active {
           transform: translateY(0px) scale(0.98) !important;
         }
         .hb-btn-later:hover {
-          background: rgba(255,255,255,0.14) !important;
-          color: #fff !important;
-          border-color: rgba(255,255,255,0.25) !important;
+          background: color-mix(in srgb, var(--surface) 14%, transparent) !important;
+          color: var(--on-primary) !important;
+          border-color: color-mix(in srgb, var(--surface) 25%, transparent) !important;
         }
         .hb-dismiss:hover {
-          background: rgba(255,255,255,0.18) !important;
-          color: #fff !important;
+          background: color-mix(in srgb, var(--surface) 18%, transparent) !important;
+          color: var(--on-primary) !important;
           transform: rotate(90deg) scale(1.1) !important;
         }
       `}</style>
@@ -869,17 +869,17 @@ function DiaryToastRenderer({
           flexDirection: "column",
           gap: "12px",
           background:
-            "linear-gradient(145deg, #12102b 0%, #1a1535 40%, #0e1e45 100%)",
-          border: "1px solid rgba(140,124,255,0.38)",
+            "linear-gradient(145deg, var(--surface) 0%, var(--surface) 40%, var(--surface) 100%)",
+          border: "1px solid color-mix(in srgb, var(--primary) 38%, transparent)",
           borderRadius: "20px",
           padding: "18px 20px 14px",
           minWidth: "320px",
           maxWidth: "380px",
           boxShadow: [
-            "0 0 0 1px rgba(255,255,255,0.04)",
-            "0 12px 40px rgba(0,0,0,0.55)",
-            "0 4px 16px rgba(124,110,243,0.28)",
-            "inset 0 1px 0 rgba(255,255,255,0.07)",
+            "0 0 0 1px color-mix(in srgb, var(--surface) 4%, transparent)",
+            "0 12px 40px color-mix(in srgb, var(--background) 55%, transparent)",
+            "0 4px 16px color-mix(in srgb, var(--primary) 28%, transparent)",
+            "inset 0 1px 0 color-mix(in srgb, var(--surface) 7%, transparent)",
           ].join(", "),
           animation: "hb-slide-in 0.55s cubic-bezier(0.34,1.26,0.64,1) both",
           overflow: "hidden",
@@ -897,7 +897,7 @@ function DiaryToastRenderer({
             right: 0,
             height: "1px",
             background:
-              "linear-gradient(90deg, transparent, rgba(167,139,250,0.7) 40%, rgba(99,179,237,0.4) 70%, transparent)",
+              "linear-gradient(90deg, transparent, color-mix(in srgb, var(--primary) 70%, transparent) 40%, color-mix(in srgb, var(--primary) 40%, transparent) 70%, transparent)",
           }}
         />
 
@@ -908,8 +908,8 @@ function DiaryToastRenderer({
             position: "absolute",
             top: "12px",
             right: "12px",
-            background: "rgba(255,255,255,0.06)",
-            border: "1px solid rgba(255,255,255,0.1)",
+            background: "color-mix(in srgb, var(--surface) 6%, transparent)",
+            border: "1px solid color-mix(in srgb, var(--surface) 10%, transparent)",
             borderRadius: "8px",
             width: "26px",
             height: "26px",
@@ -917,7 +917,7 @@ function DiaryToastRenderer({
             alignItems: "center",
             justifyContent: "center",
             cursor: "pointer",
-            color: "rgba(200,190,255,0.55)",
+            color: "color-mix(in srgb, var(--primary) 55%, transparent)",
             transition: "all 0.22s ease",
             zIndex: 10,
             padding: 0,
@@ -944,17 +944,17 @@ function DiaryToastRenderer({
               height: "46px",
               borderRadius: "14px",
               background:
-                "linear-gradient(145deg, #7c6ef3 0%, #9b6de0 50%, #5e53c8 100%)",
+                "linear-gradient(145deg, var(--primary) 0%, var(--primary) 50%, var(--primary) 100%)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               boxShadow:
-                "0 6px 20px rgba(124,110,243,0.6), inset 0 1px 0 rgba(255,255,255,0.2)",
+                "0 6px 20px color-mix(in srgb, var(--primary) 60%, transparent), inset 0 1px 0 color-mix(in srgb, var(--surface) 20%, transparent)",
               animation: "hb-icon-float 3s ease-in-out infinite",
-              border: "1px solid rgba(180,160,255,0.3)",
+              border: "1px solid color-mix(in srgb, var(--primary) 30%, transparent)",
             }}
           >
-            <BookOpen size={21} color="#fff" strokeWidth={1.8} />
+            <BookOpen size={21} color="var(--on-primary)" strokeWidth={1.8} />
           </div>
 
           <div style={{ flex: 1 }}>
@@ -966,16 +966,16 @@ function DiaryToastRenderer({
                 marginBottom: "3px",
               }}
             >
-              <Sparkles size={10} color="rgba(200,180,255,0.8)" />
+              <Sparkles size={10} color="color-mix(in srgb, var(--primary) 80%, transparent)" />
               <span
                 style={{
                   fontSize: "10px",
                   fontWeight: 700,
-                  color: "rgba(190,170,255,0.85)",
+                  color: "color-mix(in srgb, var(--primary) 85%, transparent)",
                   letterSpacing: "0.1em",
                   textTransform: "uppercase",
                   background:
-                    "linear-gradient(90deg, rgba(190,170,255,0.85), rgba(140,180,255,0.8), rgba(190,170,255,0.85))",
+                    "linear-gradient(90deg, color-mix(in srgb, var(--primary) 85%, transparent), color-mix(in srgb, var(--primary) 80%, transparent), color-mix(in srgb, var(--primary) 85%, transparent))",
                   backgroundSize: "200% auto",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
@@ -990,7 +990,7 @@ function DiaryToastRenderer({
                 margin: 0,
                 fontSize: "15px",
                 fontWeight: 700,
-                color: "#edeaff",
+                color: "var(--soft-foreground)",
                 lineHeight: 1.25,
                 letterSpacing: "-0.01em",
               }}
@@ -1004,7 +1004,7 @@ function DiaryToastRenderer({
           style={{
             height: "1px",
             background:
-              "linear-gradient(90deg, rgba(124,110,243,0.5) 0%, rgba(99,179,237,0.2) 60%, transparent 100%)",
+              "linear-gradient(90deg, color-mix(in srgb, var(--primary) 50%, transparent) 0%, color-mix(in srgb, var(--primary) 20%, transparent) 60%, transparent 100%)",
             position: "relative",
             zIndex: 1,
           }}
@@ -1014,7 +1014,7 @@ function DiaryToastRenderer({
           style={{
             margin: 0,
             fontSize: "13px",
-            color: "rgba(210,205,235,0.88)",
+            color: "color-mix(in srgb, var(--primary) 88%, transparent)",
             lineHeight: 1.6,
             position: "relative",
             zIndex: 1,
@@ -1034,18 +1034,18 @@ function DiaryToastRenderer({
               justifyContent: "center",
               gap: "6px",
               background:
-                "linear-gradient(135deg, #7c6ef3 0%, #6152e8 60%, #8b6ef3 100%)",
-              border: "1px solid rgba(180,160,255,0.35)",
+                "linear-gradient(135deg, var(--primary) 0%, var(--primary) 60%, var(--primary) 100%)",
+              border: "1px solid color-mix(in srgb, var(--primary) 35%, transparent)",
               borderRadius: "12px",
               padding: "9px 16px",
-              color: "#fff",
+              color: "var(--on-primary)",
               fontSize: "13px",
               fontWeight: 700,
               cursor: "pointer",
               letterSpacing: "0.01em",
               transition: "all 0.22s cubic-bezier(0.34,1.4,0.64,1)",
               boxShadow:
-                "0 5px 16px rgba(124,110,243,0.5), inset 0 1px 0 rgba(255,255,255,0.18)",
+                "0 5px 16px color-mix(in srgb, var(--primary) 50%, transparent), inset 0 1px 0 color-mix(in srgb, var(--surface) 18%, transparent)",
             }}
           >
             <BookOpen size={14} strokeWidth={2} />
@@ -1057,11 +1057,11 @@ function DiaryToastRenderer({
             className="hb-btn-later"
             onClick={onDismiss}
             style={{
-              background: "rgba(255,255,255,0.06)",
-              border: "1px solid rgba(255,255,255,0.1)",
+              background: "color-mix(in srgb, var(--surface) 6%, transparent)",
+              border: "1px solid color-mix(in srgb, var(--surface) 10%, transparent)",
               borderRadius: "12px",
               padding: "9px 16px",
-              color: "rgba(210,200,240,0.75)",
+              color: "color-mix(in srgb, var(--primary) 75%, transparent)",
               fontSize: "13px",
               fontWeight: 500,
               cursor: "pointer",
@@ -1078,7 +1078,7 @@ function DiaryToastRenderer({
             position: "relative",
             height: "3px",
             borderRadius: "2px",
-            background: "rgba(255,255,255,0.07)",
+            background: "color-mix(in srgb, var(--surface) 7%, transparent)",
             overflow: "hidden",
             zIndex: 1,
           }}
@@ -1087,11 +1087,11 @@ function DiaryToastRenderer({
             style={{
               position: "absolute",
               inset: 0,
-              background: "linear-gradient(90deg, #7c6ef3, #a78bfa, #6ee7f7)",
+              background: "linear-gradient(90deg, var(--primary), var(--primary), var(--primary))",
               borderRadius: "2px",
               animation: "hb-progress-bar 11s linear forwards",
               transformOrigin: "left center",
-              boxShadow: "0 0 6px rgba(167,139,250,0.8)",
+              boxShadow: "0 0 6px color-mix(in srgb, var(--primary) 80%, transparent)",
             }}
           />
         </div>

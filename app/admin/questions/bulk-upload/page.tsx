@@ -411,7 +411,7 @@ async function downloadExcel() {
 // ─────────────────────────────────────────────────────────────────────────────
 
 const OPT_COLORS: Record<string, string> = {
-  A: "#60a5fa", B: "#34d399", C: "#f59e0b", D: "#f472b6",
+  A: "var(--primary)", B: "var(--success)", C: "var(--warning-text)", D: "var(--primary)",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -515,7 +515,7 @@ function QuestionReviewCard({
                   background: draft.status === s
                     ? s === "published" ? "var(--green)" : "var(--amber)"
                     : "transparent",
-                  color: draft.status === s ? "#fff" : "var(--text4)",
+                  color: draft.status === s ? "var(--on-primary)" : "var(--text4)",
                 }}
               >
                 {s.charAt(0).toUpperCase() + s.slice(1)}
@@ -563,7 +563,7 @@ function QuestionReviewCard({
                       border:      `2px solid ${isCorrect ? color : "var(--border2)"}`,
                     }}
                   >
-                    {isCorrect && <CheckCircle size={11} color="#fff" />}
+                    {isCorrect && <CheckCircle size={11} color="var(--on-primary)" />}
                   </button>
                   <span
                     className="w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-bold shrink-0"
@@ -960,7 +960,7 @@ export default function BulkUploadPage() {
               className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
               style={{ background: "var(--surface)", border: "1px solid var(--border2)", color: "var(--text2)" }}
             >
-              <Download size={13} style={{ color: "#34d399" }} />
+              <Download size={13} style={{ color: "var(--success)" }} />
               CSV Template
             </button>
             <button
@@ -968,7 +968,7 @@ export default function BulkUploadPage() {
               className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
               style={{ background: "var(--surface)", border: "1px solid var(--border2)", color: "var(--text2)" }}
             >
-              <Download size={13} style={{ color: "#60a5fa" }} />
+              <Download size={13} style={{ color: "var(--primary)" }} />
               JSON Template
             </button>
             <button
@@ -976,7 +976,7 @@ export default function BulkUploadPage() {
               className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
               style={{ background: "var(--surface)", border: "1px solid var(--border2)", color: "var(--text2)" }}
             >
-              <Download size={13} style={{ color: "#a78bfa" }} />
+              <Download size={13} style={{ color: "var(--primary)" }} />
               Excel Template
             </button>
           </div>
@@ -989,8 +989,8 @@ export default function BulkUploadPage() {
         style={{ background: "rgba(96,165,250,0.07)", border: "1px solid rgba(96,165,250,0.22)" }}
       >
         <div className="flex items-center gap-2">
-          <Info size={15} style={{ color: "#60a5fa", flexShrink: 0 }} />
-          <p className="text-[13px] font-semibold" style={{ color: "#60a5fa" }}>
+          <Info size={15} style={{ color: "var(--primary)", flexShrink: 0 }} />
+          <p className="text-[13px] font-semibold" style={{ color: "var(--primary)" }}>
             File Format — Required and Optional Columns
           </p>
         </div>
@@ -1011,7 +1011,7 @@ export default function BulkUploadPage() {
                 <div key={col} className="flex items-start gap-2">
                   <code
                     className="text-[11px] px-1.5 py-0.5 rounded shrink-0 font-mono"
-                    style={{ background: "rgba(96,165,250,0.14)", color: "#60a5fa", border: "1px solid rgba(96,165,250,0.25)" }}
+                    style={{ background: "rgba(96,165,250,0.14)", color: "var(--primary)", border: "1px solid rgba(96,165,250,0.25)" }}
                   >
                     {col}
                   </code>
@@ -1035,7 +1035,7 @@ export default function BulkUploadPage() {
                 <div key={col} className="flex items-start gap-2">
                   <code
                     className="text-[11px] px-1.5 py-0.5 rounded shrink-0 font-mono"
-                    style={{ background: "rgba(167,139,250,0.12)", color: "#a78bfa", border: "1px solid rgba(167,139,250,0.22)" }}
+                    style={{ background: "rgba(167,139,250,0.12)", color: "var(--primary)", border: "1px solid rgba(167,139,250,0.22)" }}
                   >
                     {col}
                   </code>
@@ -1137,7 +1137,7 @@ export default function BulkUploadPage() {
               {selectedSub && (
                 <>
                   <ChevronRight size={13} style={{ color: "var(--text4)" }} />
-                  <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold" style={{ background: "rgba(167,139,250,0.10)", border: "1px solid rgba(167,139,250,0.25)", color: "#a78bfa" }}>
+                  <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold" style={{ background: "rgba(167,139,250,0.10)", border: "1px solid rgba(167,139,250,0.25)", color: "var(--primary)" }}>
                     <Layers size={10} />{selectedSub.name}
                   </span>
                 </>
@@ -1296,7 +1296,7 @@ export default function BulkUploadPage() {
           <Link
             href="/admin/questions"
             className="px-4 py-2 rounded-xl text-[13px] font-semibold no-underline"
-            style={{ background: "var(--green)", color: "#fff" }}
+            style={{ background: "var(--green)", color: "var(--on-primary)" }}
           >
             View Questions →
           </Link>
@@ -1356,7 +1356,7 @@ export default function BulkUploadPage() {
                 className="flex items-center gap-2 px-5 py-2 rounded-xl text-[13.5px] font-bold border-none cursor-pointer"
                 style={{
                   background: canSave && !saving ? "var(--accent)" : "var(--surface2)",
-                  color:      canSave && !saving ? "#fff"           : "var(--text4)",
+                  color:      canSave && !saving ? "var(--on-primary)"           : "var(--text4)",
                   opacity:    saving ? 0.7 : 1,
                 }}
               >
@@ -1399,7 +1399,7 @@ export default function BulkUploadPage() {
               className="flex items-center gap-2 px-7 py-3 rounded-xl text-[15px] font-bold border-none cursor-pointer"
               style={{
                 background: canSave && !saving ? "var(--accent)" : "var(--surface2)",
-                color:      canSave && !saving ? "#fff"           : "var(--text4)",
+                color:      canSave && !saving ? "var(--on-primary)"           : "var(--text4)",
                 opacity:    saving ? 0.7 : 1,
               }}
             >

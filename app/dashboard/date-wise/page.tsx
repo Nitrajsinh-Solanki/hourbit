@@ -169,17 +169,17 @@ function DeleteConfirmModal({
         style={{
           maxWidth:   "380px",
           background: "var(--surface)",
-          border:     "1px solid rgba(248,113,113,0.35)",
-          boxShadow:  "0 0 60px rgba(248,113,113,0.15)",
+          border:     "1px solid color-mix(in srgb, var(--danger-text) 35%, transparent)",
+          boxShadow:  "0 0 60px color-mix(in srgb, var(--danger-text) 15%, transparent)",
         }}
       >
         {/* Icon */}
         <div className="flex justify-center mb-4">
           <div
             className="w-14 h-14 rounded-2xl flex items-center justify-center"
-            style={{ background: "rgba(248,113,113,0.12)" }}
+            style={{ background: "color-mix(in srgb, var(--danger-text) 12%, transparent)" }}
           >
-            <Trash2 size={24} style={{ color: "#f87171" }} />
+            <Trash2 size={24} style={{ color: "var(--danger-text)" }} />
           </div>
         </div>
 
@@ -200,9 +200,9 @@ function DeleteConfirmModal({
         {/* Warning */}
         <div
           className="rounded-xl px-4 py-3 mb-5"
-          style={{ background: "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.22)" }}
+          style={{ background: "color-mix(in srgb, var(--danger-text) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--danger-text) 22%, transparent)" }}
         >
-          <p className="font-mono text-[11px] text-center" style={{ color: "#f87171" }}>
+          <p className="font-mono text-[11px] text-center" style={{ color: "var(--danger-text)" }}>
             This will permanently remove the work log for this day from the database.
             This action <strong>cannot be undone</strong>.
           </p>
@@ -230,8 +230,8 @@ function DeleteConfirmModal({
             disabled={deleting}
             className="flex-1 py-2.5 rounded-xl font-mono font-medium text-[13px] text-white border-none transition-all"
             style={{
-              background: deleting ? "rgba(248,113,113,0.50)" : "#ef4444",
-              boxShadow:  deleting ? "none" : "0 0 18px rgba(248,113,113,0.35)",
+              background: deleting ? "color-mix(in srgb, var(--danger-text) 50%, transparent)" : "var(--danger-text)",
+              boxShadow:  deleting ? "none" : "0 0 18px color-mix(in srgb, var(--danger-text) 35%, transparent)",
               cursor:     deleting ? "not-allowed" : "pointer",
             }}
             onMouseEnter={e => { if (!deleting) (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)"; }}
@@ -312,9 +312,9 @@ const CalendarPicker = forwardRef<CalendarHandle, {
       {/* Legend */}
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-3 sm:mb-4">
         {[
-          { color: "#22d3a0", label: "Logged"  },
-          { color: "#f87171", label: "Missing" },
-          { color: "#f59e0b", label: "Holiday" },
+          { color: "var(--success)", label: "Logged"  },
+          { color: "var(--danger-text)", label: "Missing" },
+          { color: "var(--warning-text)", label: "Holiday" },
           { color: "var(--border2)", label: "Weekend" },
         ].map(({ color, label }) => (
           <div key={label} className="flex items-center gap-1">
@@ -379,9 +379,9 @@ const CalendarPicker = forwardRef<CalendarHandle, {
           const isMissing = !isFuture && !isToday && !isLogged && !isWeekend && !isHol;
           const isDeepPast = age > ENTRY_WINDOW && !isLogged;
 
-          const dotColor = isHol     ? "#f59e0b"
-                         : isLogged  ? "#22d3a0"
-                         : isMissing ? "#f87171"
+          const dotColor = isHol     ? "var(--warning-text)"
+                         : isLogged  ? "var(--success)"
+                         : isMissing ? "var(--danger-text)"
                          : isWeekend ? "var(--border2)"
                          : "transparent";
 
@@ -396,28 +396,28 @@ const CalendarPicker = forwardRef<CalendarHandle, {
                 fontSize:   "11px",
                 cursor:     isFuture ? "not-allowed" : "pointer",
                 opacity:    isFuture ? 0.22 : isDeepPast ? 0.35 : 1,
-                background: isSel    ? (isHol ? "#f59e0b" : "var(--accent)")
-                           : isToday ? "rgba(124,110,243,0.12)"
-                           : isHol   ? "rgba(245,158,11,0.10)"
+                background: isSel    ? (isHol ? "var(--warning-text)" : "var(--accent)")
+                           : isToday ? "color-mix(in srgb, var(--primary) 12%, transparent)"
+                           : isHol   ? "color-mix(in srgb, var(--warning-text) 10%, transparent)"
                            : "transparent",
-                color:      isSel       ? "#fff"
+                color:      isSel       ? "var(--on-primary)"
                            : isToday    ? "var(--accent)"
-                           : isHol      ? "#f59e0b"
+                           : isHol      ? "var(--warning-text)"
                            : isDeepPast ? "var(--text4)"
                            : "var(--text2)",
-                border: isToday && !isSel ? "1px solid rgba(124,110,243,0.35)" : "1px solid transparent",
+                border: isToday && !isSel ? "1px solid color-mix(in srgb, var(--primary) 35%, transparent)" : "1px solid transparent",
                 fontWeight: isSel || isToday ? 700 : 400,
                 padding: "3px 0",
               }}
               onMouseEnter={e => {
                 if (!isFuture && !isSel)
                   (e.currentTarget as HTMLElement).style.background =
-                    isHol ? "rgba(245,158,11,0.18)" : "rgba(124,110,243,0.08)";
+                    isHol ? "color-mix(in srgb, var(--warning-text) 18%, transparent)" : "color-mix(in srgb, var(--primary) 8%, transparent)";
               }}
               onMouseLeave={e => {
                 if (!isSel)
                   (e.currentTarget as HTMLElement).style.background =
-                    isToday ? "rgba(124,110,243,0.12)" : isHol ? "rgba(245,158,11,0.10)" : "transparent";
+                    isToday ? "color-mix(in srgb, var(--primary) 12%, transparent)" : isHol ? "color-mix(in srgb, var(--warning-text) 10%, transparent)" : "transparent";
               }}
             >
               <span style={{ lineHeight: 1 }}>{day}</span>
@@ -517,7 +517,7 @@ function ClockPicker({ value, onChange, onClose }: {
           maxWidth: "300px",
           background: "var(--surface)",
           border: "1px solid var(--border2)",
-          boxShadow: "0 0 60px rgba(124,110,243,0.20)",
+          boxShadow: "0 0 60px color-mix(in srgb, var(--primary) 20%, transparent)",
         }}
       >
         <div className="flex items-center justify-between mb-3 sm:mb-4">
@@ -553,7 +553,7 @@ function ClockPicker({ value, onChange, onClose }: {
                 onClick={() => toggleAP(ap)}
                 className="font-mono text-[11px] sm:text-[12px] font-medium px-2 sm:px-3 py-1 rounded-lg cursor-pointer border-none"
                 style={ampm === ap
-                  ? { background: "var(--accent)", color: "#fff" }
+                  ? { background: "var(--accent)", color: "var(--on-primary)" }
                   : { background: "transparent", border: "1px solid var(--border2)", color: "var(--text3)" }}
               >
                 {ap}
@@ -571,7 +571,7 @@ function ClockPicker({ value, onChange, onClose }: {
               transformOrigin: "bottom center",
               transform: `rotate(${handAngle + 90}deg)`,
               transition: "transform 0.2s ease",
-              background: "rgba(124,110,243,0.55)",
+              background: "color-mix(in srgb, var(--primary) 55%, transparent)",
             }}
           />
           <div
@@ -588,8 +588,8 @@ function ClockPicker({ value, onChange, onClose }: {
                 style={{
                   left: p.left, top: p.top,
                   background: sel ? "var(--accent)" : "transparent",
-                  color:      sel ? "#fff" : "var(--text2)",
-                  boxShadow:  sel ? "0 0 12px rgba(124,110,243,0.5)" : "none",
+                  color:      sel ? "var(--on-primary)" : "var(--text2)",
+                  boxShadow:  sel ? "0 0 12px color-mix(in srgb, var(--primary) 50%, transparent)" : "none",
                 }}
               >
                 {mode === "minute" ? pad2(num) : num}
@@ -611,7 +611,7 @@ function ClockPicker({ value, onChange, onClose }: {
           <button
             onClick={() => { onChange(`${pad2(hour)}:${pad2(minute)}`); onClose(); }}
             className="flex-1 py-2.5 rounded-xl font-mono font-medium text-[12px] sm:text-[13px] text-white cursor-pointer border-none transition-all"
-            style={{ background: "var(--accent)", boxShadow: "0 0 18px rgba(124,110,243,0.35)" }}
+            style={{ background: "var(--accent)", boxShadow: "0 0 18px color-mix(in srgb, var(--primary) 35%, transparent)" }}
           >
             Confirm {to12h(`${pad2(hour)}:${pad2(minute)}`)}
           </button>
@@ -721,7 +721,7 @@ function RequiredHoursEditor({
       className="rounded-2xl p-3 sm:p-5 space-y-3"
       style={{
         background: "var(--surface)",
-        border: `1px solid ${hasOverride ? "rgba(124,110,243,0.45)" : "var(--border)"}`,
+        border: `1px solid ${hasOverride ? "color-mix(in srgb, var(--primary) 45%, transparent)" : "var(--border)"}`,
       }}
     >
       <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -736,7 +736,7 @@ function RequiredHoursEditor({
           {hasOverride && (
             <span
               className="font-mono text-[9px] sm:text-[10px] px-2 py-0.5 rounded-md"
-              style={{ background: "rgba(124,110,243,0.15)", color: "var(--accent)", border: "1px solid rgba(124,110,243,0.3)" }}
+              style={{ background: "color-mix(in srgb, var(--primary) 15%, transparent)", color: "var(--accent)", border: "1px solid color-mix(in srgb, var(--primary) 30%, transparent)" }}
             >
               Custom
             </span>
@@ -746,9 +746,9 @@ function RequiredHoursEditor({
           <button
             onClick={onClear}
             className="font-mono text-[10px] sm:text-[11px] flex items-center gap-1 px-2 py-1 rounded-lg border-none cursor-pointer shrink-0"
-            style={{ background: "rgba(248,113,113,0.12)", color: "#ef4444" }}
-            onMouseEnter={e => (e.currentTarget.style.background = "rgba(248,113,113,0.25)")}
-            onMouseLeave={e => (e.currentTarget.style.background = "rgba(248,113,113,0.12)")}
+            style={{ background: "color-mix(in srgb, var(--danger-text) 12%, transparent)", color: "var(--danger-text)" }}
+            onMouseEnter={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--danger-text) 25%, transparent)")}
+            onMouseLeave={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--danger-text) 12%, transparent)")}
           >
             <X size={10} /> Reset to {fmtHLabel(defaultValue)}
           </button>
@@ -764,7 +764,7 @@ function RequiredHoursEditor({
                 onClick={() => { onChange(p); setEditing(false); }}
                 className="px-2 sm:px-2.5 py-1 rounded-lg font-mono text-[10px] sm:text-[11px] cursor-pointer border-none transition-all"
                 style={Math.abs(value - p) < 0.01
-                  ? { background: "var(--accent)", color: "#fff" }
+                  ? { background: "var(--accent)", color: "var(--on-primary)" }
                   : { background: "var(--surface2)", border: "1px solid var(--border2)", color: "var(--text2)" }}
               >
                 {fmtHLabel(p)}
@@ -807,9 +807,9 @@ function RequiredHoursEditor({
           <button
             onClick={() => { setInputVal(String(value)); setEditing(true); }}
             className="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl font-mono text-[11px] sm:text-[12px] cursor-pointer border-none transition-all shrink-0"
-            style={{ background: "rgba(124,110,243,0.12)", color: "var(--accent)", border: "1px solid rgba(124,110,243,0.25)" }}
-            onMouseEnter={e => (e.currentTarget.style.background = "rgba(124,110,243,0.22)")}
-            onMouseLeave={e => (e.currentTarget.style.background = "rgba(124,110,243,0.12)")}
+            style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", color: "var(--accent)", border: "1px solid color-mix(in srgb, var(--primary) 25%, transparent)" }}
+            onMouseEnter={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--primary) 22%, transparent)")}
+            onMouseLeave={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--primary) 12%, transparent)")}
           >
             <Settings2 size={12} /> Change
           </button>
@@ -826,9 +826,9 @@ function BreakChip({ br, onRemove, readOnly = false }: {
   br: BreakEntry; onRemove: () => void; readOnly?: boolean;
 }) {
   const c = {
-    tea:    { bg: "#fbbf2415", border: "#fbbf2445", text: "#d97706" },
-    lunch:  { bg: "#22d3a015", border: "#22d3a045", text: "#059669" },
-    custom: { bg: "#a78bfa15", border: "#a78bfa45", text: "#7c6ef3" },
+    tea:    { bg: "color-mix(in srgb, var(--warning-text) 8%, transparent)", border: "color-mix(in srgb, var(--warning-text) 27%, transparent)", text: "var(--warning-text)" },
+    lunch:  { bg: "color-mix(in srgb, var(--success) 8%, transparent)", border: "color-mix(in srgb, var(--success) 27%, transparent)", text: "var(--success)" },
+    custom: { bg: "color-mix(in srgb, var(--primary) 8%, transparent)", border: "color-mix(in srgb, var(--primary) 27%, transparent)", text: "var(--primary)" },
   }[br.type];
   return (
     <div
@@ -882,16 +882,16 @@ function ViewOnlyBanner({ date }: { date: string }) {
   return (
     <div
       className="flex items-start gap-3 sm:gap-4 px-4 sm:px-5 py-3 sm:py-4 rounded-2xl"
-      style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.28)" }}
+      style={{ background: "color-mix(in srgb, var(--warning-text) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 28%, transparent)" }}
     >
       <div
         className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
-        style={{ background: "rgba(245,158,11,0.15)" }}
+        style={{ background: "color-mix(in srgb, var(--warning-text) 15%, transparent)" }}
       >
-        <Lock size={16} style={{ color: "#f59e0b" }} />
+        <Lock size={16} style={{ color: "var(--warning-text)" }} />
       </div>
       <div className="min-w-0">
-        <p className="font-syne font-semibold text-[13px] sm:text-[15px]" style={{ color: "#d97706" }}>
+        <p className="font-syne font-semibold text-[13px] sm:text-[15px]" style={{ color: "var(--warning-text)" }}>
           Viewing Only — Editing Locked
         </p>
         <p className="font-mono text-[11px] sm:text-[12px] mt-1 break-words" style={{ color: "var(--text2)" }}>
@@ -910,7 +910,7 @@ function ViewEmptyBanner({ date }: { date: string }) {
     >
       <div
         className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center"
-        style={{ background: "rgba(124,110,243,0.10)" }}
+        style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)" }}
       >
         <Eye size={22} style={{ color: "var(--accent)" }} />
       </div>
@@ -934,16 +934,16 @@ function OneTimeWarningBanner({ date }: { date: string }) {
   return (
     <div
       className="flex items-start gap-3 sm:gap-4 px-4 sm:px-5 py-3 sm:py-4 rounded-2xl"
-      style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.28)" }}
+      style={{ background: "color-mix(in srgb, var(--warning-text) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 28%, transparent)" }}
     >
       <div
         className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
-        style={{ background: "rgba(245,158,11,0.15)" }}
+        style={{ background: "color-mix(in srgb, var(--warning-text) 15%, transparent)" }}
       >
-        <AlertTriangle size={16} style={{ color: "#f59e0b" }} />
+        <AlertTriangle size={16} style={{ color: "var(--warning-text)" }} />
       </div>
       <div className="min-w-0">
-        <p className="font-syne font-semibold text-[13px] sm:text-[15px]" style={{ color: "#d97706" }}>
+        <p className="font-syne font-semibold text-[13px] sm:text-[15px]" style={{ color: "var(--warning-text)" }}>
           One-Time Entry — Cannot Be Edited Later
         </p>
         <p className="font-mono text-[11px] sm:text-[12px] mt-1 break-words" style={{ color: "var(--text2)" }}>
@@ -962,21 +962,21 @@ function HolidayBanner({ date, notes }: { date: string; notes: string }) {
   return (
     <div
       className="flex flex-col items-center justify-center gap-4 sm:gap-5 py-12 sm:py-16 rounded-2xl px-4"
-      style={{ background: "var(--surface)", border: "1px solid rgba(245,158,11,0.30)" }}
+      style={{ background: "var(--surface)", border: "1px solid color-mix(in srgb, var(--warning-text) 30%, transparent)" }}
     >
       <div
         className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center"
-        style={{ background: "rgba(245,158,11,0.12)" }}
+        style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)" }}
       >
-        <Palmtree size={26} style={{ color: "#f59e0b" }} />
+        <Palmtree size={26} style={{ color: "var(--warning-text)" }} />
       </div>
       <div className="text-center space-y-2 w-full max-w-sm">
-        <h2 className="font-syne font-bold text-[18px] sm:text-[20px]" style={{ color: "#d97706" }}>Holiday 🌴</h2>
+        <h2 className="font-syne font-bold text-[18px] sm:text-[20px]" style={{ color: "var(--warning-text)" }}>Holiday 🌴</h2>
         <p className="font-mono text-[12px] sm:text-[13px]" style={{ color: "var(--text2)" }}>{prettyDate(date)}</p>
         {notes && (
           <p
             className="font-mono text-[11px] sm:text-[12px] px-4 py-2 rounded-xl break-words"
-            style={{ color: "var(--text2)", background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.18)" }}
+            style={{ color: "var(--text2)", background: "color-mix(in srgb, var(--warning-text) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 18%, transparent)" }}
           >
             {notes}
           </p>
@@ -988,7 +988,7 @@ function HolidayBanner({ date, notes }: { date: string; notes: string }) {
       <Link
         href="/dashboard/holiday"
         className="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl font-mono text-[12px] sm:text-[13px] font-medium no-underline"
-        style={{ background: "rgba(245,158,11,0.12)", border: "1px solid rgba(245,158,11,0.30)", color: "#d97706" }}
+        style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 30%, transparent)", color: "var(--warning-text)" }}
       >
         <Palmtree size={14} /> Manage Holidays
       </Link>
@@ -1071,9 +1071,9 @@ function LogForm({
       {calc.pct >= 100 && exitTime && (
         <div
           className="flex items-center gap-3 px-4 sm:px-5 py-3 sm:py-4 rounded-2xl"
-          style={{ background: "rgba(34,211,160,0.08)", border: "1px solid rgba(34,211,160,0.25)" }}
+          style={{ background: "color-mix(in srgb, var(--success) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 25%, transparent)" }}
         >
-          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center shrink-0" style={{ background: "rgba(34,211,160,0.15)" }}>
+          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center shrink-0" style={{ background: "color-mix(in srgb, var(--success) 15%, transparent)" }}>
             <Zap size={14} style={{ color: "var(--green)" }} />
           </div>
           <p className="font-syne font-bold text-[15px] sm:text-[18px]" style={{ color: "var(--green)" }}>
@@ -1090,18 +1090,18 @@ function LogForm({
             readOnly
               ? <div
                   className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-lg"
-                  style={{ background: "rgba(245,158,11,0.12)", border: "1px solid rgba(245,158,11,0.25)" }}
+                  style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)" }}
                 >
-                  <Lock size={10} style={{ color: "#d97706" }} />
-                  <span className="font-mono text-[9px] sm:text-[10px]" style={{ color: "#d97706" }}>View only</span>
+                  <Lock size={10} style={{ color: "var(--warning-text)" }} />
+                  <span className="font-mono text-[9px] sm:text-[10px]" style={{ color: "var(--warning-text)" }}>View only</span>
                 </div>
               : <span className="font-mono text-[9px] sm:text-[10px]" style={{ color: "var(--text4)" }}>tap to change time</span>
           }
         />
         <div className="grid grid-cols-2 gap-2 sm:gap-3">
-          <TimeButton label="Entry Time" icon={LogIn}  value={entryTime} accentColor="#7c6ef3"
+          <TimeButton label="Entry Time" icon={LogIn}  value={entryTime} accentColor="var(--primary)"
             onClick={() => setActivePicker("entry")} readOnly={readOnly} />
-          <TimeButton label="Exit Time"  icon={LogOut} value={exitTime}  accentColor="#22d3a0"
+          <TimeButton label="Exit Time"  icon={LogOut} value={exitTime}  accentColor="var(--success)"
             onClick={() => setActivePicker("exit")}  readOnly={readOnly} />
         </div>
       </Card>
@@ -1121,7 +1121,7 @@ function LogForm({
           right={calc.totalBreak > 0
             ? <span
                 className="font-mono text-[10px] sm:text-[11px] px-2 py-0.5 rounded-md"
-                style={{ color: "var(--amber)", background: "rgba(245,158,11,0.12)", border: "1px solid rgba(245,158,11,0.25)" }}
+                style={{ color: "var(--amber)", background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)" }}
               >
                 Total: {fmtDuration(calc.totalBreak)}
               </span>
@@ -1133,9 +1133,9 @@ function LogForm({
             <button
               onClick={() => addQuickBreak("tea", "Tea / Coffee", 15)}
               className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl font-mono text-[11px] sm:text-[12px] hover:-translate-y-0.5 transition-all cursor-pointer"
-              style={{ background: "rgba(245,158,11,0.10)", border: "1px solid rgba(245,158,11,0.28)", color: "var(--amber)" }}
-              onMouseEnter={e => (e.currentTarget.style.background = "rgba(245,158,11,0.20)")}
-              onMouseLeave={e => (e.currentTarget.style.background = "rgba(245,158,11,0.10)")}
+              style={{ background: "color-mix(in srgb, var(--warning-text) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 28%, transparent)", color: "var(--amber)" }}
+              onMouseEnter={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--warning-text) 20%, transparent)")}
+              onMouseLeave={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--warning-text) 10%, transparent)")}
             >
               <Coffee size={12} /> Tea
               <span style={{ color: "var(--text3)", fontSize: "9px" }}>15m</span>
@@ -1143,9 +1143,9 @@ function LogForm({
             <button
               onClick={() => addQuickBreak("lunch", "Lunch Break", 30)}
               className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl font-mono text-[11px] sm:text-[12px] hover:-translate-y-0.5 transition-all cursor-pointer"
-              style={{ background: "rgba(34,211,160,0.10)", border: "1px solid rgba(34,211,160,0.25)", color: "var(--green)" }}
-              onMouseEnter={e => (e.currentTarget.style.background = "rgba(34,211,160,0.20)")}
-              onMouseLeave={e => (e.currentTarget.style.background = "rgba(34,211,160,0.10)")}
+              style={{ background: "color-mix(in srgb, var(--success) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 25%, transparent)", color: "var(--green)" }}
+              onMouseEnter={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--success) 20%, transparent)")}
+              onMouseLeave={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--success) 10%, transparent)")}
             >
               <UtensilsCrossed size={12} /> Lunch
               <span style={{ color: "var(--text3)", fontSize: "9px" }}>30m</span>
@@ -1153,9 +1153,9 @@ function LogForm({
             <button
               onClick={() => setShowCustom(!showCustom)}
               className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl font-mono text-[11px] sm:text-[12px] hover:-translate-y-0.5 transition-all cursor-pointer"
-              style={{ background: "rgba(124,110,243,0.10)", border: "1px solid rgba(124,110,243,0.25)", color: "var(--accent2)" }}
-              onMouseEnter={e => (e.currentTarget.style.background = "rgba(124,110,243,0.20)")}
-              onMouseLeave={e => (e.currentTarget.style.background = "rgba(124,110,243,0.10)")}
+              style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 25%, transparent)", color: "var(--accent2)" }}
+              onMouseEnter={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--primary) 20%, transparent)")}
+              onMouseLeave={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--primary) 10%, transparent)")}
             >
               <Plus size={12} /> Custom
             </button>
@@ -1165,7 +1165,7 @@ function LogForm({
         {showCustom && !readOnly && (
           <div
             className="flex flex-col gap-2 p-3 sm:p-4 rounded-xl mb-3 sm:mb-4"
-            style={{ background: "var(--bg)", border: "1px solid rgba(124,110,243,0.25)" }}
+            style={{ background: "var(--bg)", border: "1px solid color-mix(in srgb, var(--primary) 25%, transparent)" }}
           >
             <input
               placeholder="Label (e.g. Prayer Break)" value={customLabel}
@@ -1220,14 +1220,14 @@ function LogForm({
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
         {[
           { label: "Office Time",  value: fmtDuration(calc.officeMins), color: "var(--text2)",  icon: CalendarDays, bg: "var(--surface2)"       },
-          { label: "Break Time",   value: fmtDuration(calc.totalBreak), color: "var(--amber)",  icon: Coffee,       bg: "rgba(245,158,11,0.12)"  },
-          { label: "Productive",   value: fmtDuration(calc.productive), color: "var(--accent)", icon: Zap,          bg: "rgba(124,110,243,0.12)" },
+          { label: "Break Time",   value: fmtDuration(calc.totalBreak), color: "var(--amber)",  icon: Coffee,       bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)"  },
+          { label: "Productive",   value: fmtDuration(calc.productive), color: "var(--accent)", icon: Zap,          bg: "color-mix(in srgb, var(--primary) 12%, transparent)" },
           {
             label: calc.pct >= 100 ? "Completed!" : "Remaining",
             value: calc.pct >= 100 ? "Done ✓" : fmtDuration(calc.remaining),
-            color: calc.pct >= 100 ? "var(--green)" : "#fbbf24",
+            color: calc.pct >= 100 ? "var(--green)" : "var(--warning-text)",
             icon:  calc.pct >= 100 ? Zap : Clock,
-            bg:    calc.pct >= 100 ? "rgba(34,211,160,0.12)" : "rgba(245,158,11,0.14)",
+            bg:    calc.pct >= 100 ? "color-mix(in srgb, var(--success) 12%, transparent)" : "color-mix(in srgb, var(--warning-text) 14%, transparent)",
           },
         ].map(({ label, value, color, icon: Icon, bg }) => (
           <div
@@ -1250,20 +1250,20 @@ function LogForm({
       {exitTime && calc.overtime > 0 && (
         <div
           className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 sm:py-4 rounded-2xl flex-wrap"
-          style={{ background: "rgba(34,211,160,0.08)", border: "1px solid rgba(34,211,160,0.25)" }}
+          style={{ background: "color-mix(in srgb, var(--success) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 25%, transparent)" }}
         >
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center shrink-0" style={{ background: "rgba(34,211,160,0.15)" }}>
-              <TrendingUp size={14} style={{ color: "#22d3a0" }} />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center shrink-0" style={{ background: "color-mix(in srgb, var(--success) 15%, transparent)" }}>
+              <TrendingUp size={14} style={{ color: "var(--success)" }} />
             </div>
             <div>
-              <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest" style={{ color: "#22d3a0" }}>Overtime</p>
+              <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest" style={{ color: "var(--success)" }}>Overtime</p>
               <p className="font-syne font-bold text-[15px] sm:text-[18px]" style={{ color: "var(--text)" }}>
                 Extra {fmtDuration(calc.overtime)} worked 🎉
               </p>
             </div>
           </div>
-          <p className="font-syne font-extrabold text-[18px] sm:text-[22px]" style={{ color: "#22d3a0" }}>
+          <p className="font-syne font-extrabold text-[18px] sm:text-[22px]" style={{ color: "var(--success)" }}>
             +{fmtDuration(calc.overtime)}
           </p>
         </div>
@@ -1272,20 +1272,20 @@ function LogForm({
       {exitTime && calc.pct < 100 && calc.productive > 0 && (
         <div
           className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 sm:py-4 rounded-2xl flex-wrap"
-          style={{ background: "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.25)" }}
+          style={{ background: "color-mix(in srgb, var(--danger-text) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--danger-text) 25%, transparent)" }}
         >
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center shrink-0" style={{ background: "rgba(248,113,113,0.15)" }}>
-              <Clock size={14} style={{ color: "#f87171" }} />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center shrink-0" style={{ background: "color-mix(in srgb, var(--danger-text) 15%, transparent)" }}>
+              <Clock size={14} style={{ color: "var(--danger-text)" }} />
             </div>
             <div>
-              <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest" style={{ color: "#f87171" }}>Short of Target</p>
+              <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest" style={{ color: "var(--danger-text)" }}>Short of Target</p>
               <p className="font-syne font-bold text-[15px] sm:text-[18px]" style={{ color: "var(--text)" }}>
                 {fmtDuration(calc.remaining)} below {fmtHLabel(requiredWorkHours)} target
               </p>
             </div>
           </div>
-          <p className="font-syne font-extrabold text-[18px] sm:text-[22px]" style={{ color: "#f87171" }}>
+          <p className="font-syne font-extrabold text-[18px] sm:text-[22px]" style={{ color: "var(--danger-text)" }}>
             -{fmtDuration(calc.remaining)}
           </p>
         </div>
@@ -1313,7 +1313,7 @@ function LogForm({
               className="h-full rounded-full transition-all duration-700"
               style={{
                 width:      `${Math.min(100, calc.pct)}%`,
-                background: calc.pct >= 100 ? "#22d3a0" : calc.pct >= 60 ? "#7c6ef3" : "#f59e0b",
+                background: calc.pct >= 100 ? "var(--success)" : calc.pct >= 60 ? "var(--primary)" : "var(--warning-text)",
               }}
             />
           </div>
@@ -1351,17 +1351,17 @@ function LogForm({
             onClick={onDeleteRequest}
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-[12px] sm:text-[13px] border-none transition-all cursor-pointer"
             style={{
-              background: "rgba(248,113,113,0.10)",
-              border:     "1px solid rgba(248,113,113,0.28)",
-              color:      "#f87171",
+              background: "color-mix(in srgb, var(--danger-text) 10%, transparent)",
+              border:     "1px solid color-mix(in srgb, var(--danger-text) 28%, transparent)",
+              color:      "var(--danger-text)",
             }}
             onMouseEnter={e => {
-              (e.currentTarget as HTMLElement).style.background = "rgba(248,113,113,0.20)";
-              (e.currentTarget as HTMLElement).style.borderColor = "rgba(248,113,113,0.50)";
+              (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--danger-text) 20%, transparent)";
+              (e.currentTarget as HTMLElement).style.borderColor = "color-mix(in srgb, var(--danger-text) 50%, transparent)";
             }}
             onMouseLeave={e => {
-              (e.currentTarget as HTMLElement).style.background = "rgba(248,113,113,0.10)";
-              (e.currentTarget as HTMLElement).style.borderColor = "rgba(248,113,113,0.28)";
+              (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--danger-text) 10%, transparent)";
+              (e.currentTarget as HTMLElement).style.borderColor = "color-mix(in srgb, var(--danger-text) 28%, transparent)";
             }}
           >
             <Trash2 size={13} /> Delete Entry
@@ -1387,11 +1387,11 @@ function LogForm({
               disabled={saving || !isDirty}
               className="flex items-center gap-2 px-5 sm:px-8 py-3 sm:py-3.5 rounded-xl font-mono font-medium text-[12px] sm:text-[14px] border-none transition-all"
               style={{
-                background: isDirty ? (isOneTime ? "#d97706" : "var(--accent)") : "var(--border2)",
-                boxShadow:  isDirty ? `0 0 24px ${isOneTime ? "rgba(217,119,6,0.35)" : "rgba(124,110,243,0.35)"}` : "none",
+                background: isDirty ? (isOneTime ? "var(--warning-text)" : "var(--accent)") : "var(--border2)",
+                boxShadow:  isDirty ? `0 0 24px ${isOneTime ? "rgba(217,119,6,0.35)" : "color-mix(in srgb, var(--primary) 35%, transparent)"}` : "none",
                 cursor:     isDirty ? "pointer" : "not-allowed",
                 opacity:    isDirty ? 1 : 0.55,
-                color:      isDirty ? "#fff" : "var(--text3)",
+                color:      isDirty ? "var(--on-primary)" : "var(--text3)",
               }}
               onMouseEnter={e => { if (isDirty) (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)"; }}
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = "none"; }}
@@ -1429,13 +1429,13 @@ function MobileDateHeader({
 
   const badgeInfo = useMemo(() => {
     if (fetching)    return null;
-    if (isHoliday)   return { icon: Palmtree,     color: "#f59e0b", bg: "rgba(245,158,11,0.12)",  border: "rgba(245,158,11,0.25)",  label: "Holiday"      };
+    if (isHoliday)   return { icon: Palmtree,     color: "var(--warning-text)", bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)",  border: "color-mix(in srgb, var(--warning-text) 25%, transparent)",  label: "Holiday"      };
     switch (dateMode) {
-      case "view-only":         return { icon: Lock,          color: "#d97706",       bg: "rgba(245,158,11,0.12)",  border: "rgba(245,158,11,0.25)",  label: "View only"    };
+      case "view-only":         return { icon: Lock,          color: "var(--warning-text)",       bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)",  border: "color-mix(in srgb, var(--warning-text) 25%, transparent)",  label: "View only"    };
       case "view-empty":        return { icon: Eye,           color: "var(--text3)",  bg: "var(--surface2)",        border: "var(--border)",           label: "No log"       };
-      case "one-time-add":      return { icon: AlertTriangle, color: "#d97706",       bg: "rgba(245,158,11,0.12)",  border: "rgba(245,158,11,0.25)",  label: "One-time add" };
-      case "editable-existing": return { icon: PencilLine,    color: "var(--accent)", bg: "rgba(124,110,243,0.10)", border: "rgba(124,110,243,0.25)", label: "Editing log"  };
-      case "editable-new":      return { icon: FilePlus2,     color: "var(--green)",  bg: "rgba(34,211,160,0.10)", border: "rgba(34,211,160,0.25)",  label: "New entry"    };
+      case "one-time-add":      return { icon: AlertTriangle, color: "var(--warning-text)",       bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)",  border: "color-mix(in srgb, var(--warning-text) 25%, transparent)",  label: "One-time add" };
+      case "editable-existing": return { icon: PencilLine,    color: "var(--accent)", bg: "color-mix(in srgb, var(--primary) 10%, transparent)", border: "color-mix(in srgb, var(--primary) 25%, transparent)", label: "Editing log"  };
+      case "editable-new":      return { icon: FilePlus2,     color: "var(--green)",  bg: "color-mix(in srgb, var(--success) 10%, transparent)", border: "color-mix(in srgb, var(--success) 25%, transparent)",  label: "New entry"    };
     }
   }, [fetching, isHoliday, dateMode]);
 
@@ -1477,7 +1477,7 @@ function MobileDateHeader({
         {selectedDate === today && (
           <span
             className="font-mono text-[10px] px-2 py-0.5 rounded-full"
-            style={{ background: "rgba(124,110,243,0.12)", border: "1px solid rgba(124,110,243,0.3)", color: "var(--accent)" }}
+            style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 30%, transparent)", color: "var(--accent)" }}
           >
             Today
           </span>
@@ -1696,13 +1696,13 @@ export default function DateWisePage() {
 
   const statusBadge = useMemo(() => {
     if (fetching)    return null;
-    if (isHoliday)   return { icon: Palmtree,     color: "#f59e0b",        bg: "rgba(245,158,11,0.12)",    border: "rgba(245,158,11,0.25)",    label: "Holiday"             };
+    if (isHoliday)   return { icon: Palmtree,     color: "var(--warning-text)",        bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)",    border: "color-mix(in srgb, var(--warning-text) 25%, transparent)",    label: "Holiday"             };
     switch (dateMode) {
-      case "view-only":         return { icon: Lock,          color: "#d97706",        bg: "rgba(245,158,11,0.12)",    border: "rgba(245,158,11,0.25)",    label: "View only"           };
+      case "view-only":         return { icon: Lock,          color: "var(--warning-text)",        bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)",    border: "color-mix(in srgb, var(--warning-text) 25%, transparent)",    label: "View only"           };
       case "view-empty":        return { icon: Eye,           color: "var(--text3)",   bg: "var(--surface2)",          border: "var(--border)",            label: "No log"              };
-      case "one-time-add":      return { icon: AlertTriangle, color: "#d97706",        bg: "rgba(245,158,11,0.12)",    border: "rgba(245,158,11,0.25)",    label: "One-time add"        };
-      case "editable-existing": return { icon: PencilLine,    color: "var(--accent)",  bg: "rgba(124,110,243,0.10)",   border: "rgba(124,110,243,0.25)",   label: "Editing log"         };
-      case "editable-new":      return { icon: FilePlus2,     color: "var(--green)",   bg: "rgba(34,211,160,0.10)",    border: "rgba(34,211,160,0.25)",    label: "New entry"           };
+      case "one-time-add":      return { icon: AlertTriangle, color: "var(--warning-text)",        bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)",    border: "color-mix(in srgb, var(--warning-text) 25%, transparent)",    label: "One-time add"        };
+      case "editable-existing": return { icon: PencilLine,    color: "var(--accent)",  bg: "color-mix(in srgb, var(--primary) 10%, transparent)",   border: "color-mix(in srgb, var(--primary) 25%, transparent)",   label: "Editing log"         };
+      case "editable-new":      return { icon: FilePlus2,     color: "var(--green)",   bg: "color-mix(in srgb, var(--success) 10%, transparent)",    border: "color-mix(in srgb, var(--success) 25%, transparent)",    label: "New entry"           };
     }
   }, [fetching, isHoliday, dateMode]);
 
@@ -1812,7 +1812,7 @@ export default function DateWisePage() {
               {selectedDate === today && (
                 <span
                   className="font-mono text-[10px] px-2 py-0.5 rounded-full"
-                  style={{ background: "rgba(124,110,243,0.12)", border: "1px solid rgba(124,110,243,0.3)", color: "var(--accent)" }}
+                  style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 30%, transparent)", color: "var(--accent)" }}
                 >
                   Today
                 </span>
@@ -1829,9 +1829,9 @@ export default function DateWisePage() {
             {[
               { label: "View any date",              detail: "All history",              icon: Eye,          color: "var(--text3)"  },
               { label: `Add new entry`,              detail: `Within ${ENTRY_WINDOW} days`, icon: FilePlus2,    color: "var(--green)"  },
-              { label: `30–${ENTRY_WINDOW} days ago`,detail: "One-time only",            icon: AlertTriangle,color: "#d97706"       },
+              { label: `30–${ENTRY_WINDOW} days ago`,detail: "One-time only",            icon: AlertTriangle,color: "var(--warning-text)"       },
               { label: `Edit existing`,              detail: `Within ${EDIT_WINDOW} days`,  icon: PencilLine,   color: "var(--accent)" },
-              { label: `Delete entry`,               detail: `Within ${DELETE_WINDOW} days`, icon: Trash2,      color: "#f87171"       },
+              { label: `Delete entry`,               detail: `Within ${DELETE_WINDOW} days`, icon: Trash2,      color: "var(--danger-text)"       },
             ].map(({ label, detail, icon: RuleIcon, color }) => (
               <div key={label} className="flex items-center gap-2">
                 <RuleIcon size={11} style={{ color }} />
@@ -1862,12 +1862,12 @@ export default function DateWisePage() {
                   </p>
                 )}
                 {age > EDIT_WINDOW && age <= ENTRY_WINDOW && !hasExisting && (
-                  <p className="font-mono text-[11px]" style={{ color: "#d97706" }}>
+                  <p className="font-mono text-[11px]" style={{ color: "var(--warning-text)" }}>
                     {age} days ago — one-time add only
                   </p>
                 )}
                 {age > EDIT_WINDOW && hasExisting && (
-                  <p className="font-mono text-[11px]" style={{ color: "#d97706" }}>
+                  <p className="font-mono text-[11px]" style={{ color: "var(--warning-text)" }}>
                     {age} days ago — view only
                   </p>
                 )}
@@ -1886,7 +1886,7 @@ export default function DateWisePage() {
             className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl font-mono text-[12px] cursor-pointer transition-all border-none"
             style={{ background: "var(--surface2)", border: "1px solid var(--border)", color: "var(--text2)" }}
             onMouseEnter={e => {
-              (e.currentTarget as HTMLElement).style.borderColor = "rgba(124,110,243,0.4)";
+              (e.currentTarget as HTMLElement).style.borderColor = "color-mix(in srgb, var(--primary) 40%, transparent)";
               (e.currentTarget as HTMLElement).style.color       = "var(--text)";
             }}
             onMouseLeave={e => {

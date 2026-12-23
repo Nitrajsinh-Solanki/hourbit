@@ -89,7 +89,7 @@ export default async function PublicInfoPage({ params }: PageProps) {
         <nav aria-label="Breadcrumb" className="mb-8 text-sm text-[var(--muted)]">
           <Link href="/" className="transition hover:text-white">Home</Link>
           <span aria-hidden="true" className="mx-2">/</span>
-          <span aria-current="page" className="text-[#c7c3dc]">{page.title}</span>
+          <span aria-current="page" className="text-muted">{page.title}</span>
         </nav>
         <header className="max-w-3xl">
           <p className="mb-3 font-mono text-xs uppercase tracking-[0.22em] text-[var(--primary)]">{page.eyebrow}</p>
@@ -122,7 +122,7 @@ export default async function PublicInfoPage({ params }: PageProps) {
                     <thead className="bg-[var(--surface)] text-[var(--foreground)]">
                       <tr>{section.table.headers.map((header) => <th key={header} scope="col" className="px-4 py-3 font-semibold">{header}</th>)}</tr>
                     </thead>
-                    <tbody className="divide-y divide-[var(--surface)] text-[#c7c3dc]">
+                    <tbody className="divide-y divide-border text-muted">
                       {section.table.rows.map((row, rowIndex) => (
                         <tr key={rowIndex}>
                           {row.map((cell, cellIndex) => cellIndex === 0
@@ -143,7 +143,7 @@ export default async function PublicInfoPage({ params }: PageProps) {
 
         {page.faqs && <section className="mt-14 border-t border-[var(--surface)] pt-9" aria-labelledby="faq-title">
           <h2 id="faq-title" className="text-2xl font-semibold text-white">Frequently asked questions</h2>
-          <div className="mt-6 divide-y divide-[var(--surface)]">
+          <div className="mt-6 divide-y divide-border">
             {page.faqs.map((faq) => <article key={faq.question} className="py-5"><h3 className="text-base font-semibold text-[var(--foreground)]">{faq.question}</h3><p className="mt-2 text-sm leading-7 text-[var(--muted)]">{faq.answer}</p></article>)}
           </div>
         </section>}
@@ -158,7 +158,7 @@ export default async function PublicInfoPage({ params }: PageProps) {
           </div>
         </nav>}
 
-        {page.kind !== "trust" && <section className="mt-12 rounded-2xl border border-[var(--soft)] bg-[#17152a] p-6 sm:p-8">
+        {page.kind !== "trust" && <section className="mt-12 rounded-2xl border border-border bg-surface p-6 sm:p-8">
           <h2 className="text-xl font-semibold text-white">{page.kind === "calculator" ? "Want to keep a daily work record?" : "Bring your daily tools together"}</h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--muted)]">
             {page.kind === "calculator"

@@ -184,14 +184,14 @@ const Logo = memo(() => {
         /* Light theme */
         @media (prefers-color-scheme: light) {
           .hb-label {
-            background: linear-gradient(135deg, var(--success) 0%, #0d9970 100%);
+            background: linear-gradient(135deg, var(--success) 0%, var(--success) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
           }
 
           .hb-accent {
-            background: linear-gradient(135deg, var(--primary-hover) 0%, #4a3fcf 100%);
+            background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary-hover) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -235,7 +235,7 @@ const Logo = memo(() => {
         .light .hb-label,
         html.light .hb-label,
         body.light .hb-label {
-          background: linear-gradient(135deg, var(--success) 0%, #0d9970 100%);
+          background: linear-gradient(135deg, var(--success) 0%, var(--success) 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
@@ -244,7 +244,7 @@ const Logo = memo(() => {
         .light .hb-accent,
         html.light .hb-accent,
         body.light .hb-accent {
-          background: linear-gradient(135deg, var(--primary-hover) 0%, #4a3fcf 100%);
+          background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary-hover) 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;

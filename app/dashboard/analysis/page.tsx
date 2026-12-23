@@ -62,11 +62,11 @@ const MONTHS    = ["January","February","March","April","May","June","July","Aug
 const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const DOW_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const ROWS_PER_PAGE = 8;
-const ACCENT = "#7c6ef3";
-const GREEN  = "#22d3a0";
-const AMBER  = "#f59e0b";
-const DANGER = "#f87171";
-const BLUE   = "#38bdf8";
+const ACCENT = "var(--primary)";
+const GREEN  = "var(--success)";
+const AMBER  = "var(--warning-text)";
+const DANGER = "var(--danger-text)";
+const BLUE   = "var(--primary)";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 const pad2 = (n: number) => String(n).padStart(2, "0");
@@ -268,7 +268,7 @@ function MonthNav({ year, month, onChange }: { year: number; month: number; onCh
       <button onClick={() => nav(-1)}
         className="w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer border-none transition-all"
         style={{ background: "transparent", color: "var(--text3)" }}
-        onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = ACCENT; (e.currentTarget as HTMLElement).style.background = "rgba(124,110,243,0.1)"; }}
+        onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = ACCENT; (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--primary) 10%, transparent)"; }}
         onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "var(--text3)"; (e.currentTarget as HTMLElement).style.background = "transparent"; }}>
         <ChevronLeft size={14} />
       </button>
@@ -279,7 +279,7 @@ function MonthNav({ year, month, onChange }: { year: number; month: number; onCh
       <button onClick={() => canNext && nav(1)} disabled={!canNext}
         className="w-8 h-8 rounded-lg flex items-center justify-center border-none transition-all"
         style={{ background: "transparent", color: canNext ? "var(--text3)" : "var(--text4)", cursor: canNext ? "pointer" : "not-allowed", opacity: canNext ? 1 : 0.3 }}
-        onMouseEnter={e => { if (canNext) { (e.currentTarget as HTMLElement).style.color = ACCENT; (e.currentTarget as HTMLElement).style.background = "rgba(124,110,243,0.1)"; } }}
+        onMouseEnter={e => { if (canNext) { (e.currentTarget as HTMLElement).style.color = ACCENT; (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--primary) 10%, transparent)"; } }}
         onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = canNext ? "var(--text3)" : "var(--text4)"; (e.currentTarget as HTMLElement).style.background = "transparent"; }}>
         <ChevronRight size={14} />
       </button>
@@ -305,7 +305,7 @@ function WeekSelector({
         className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono text-[11px] cursor-pointer border-none transition-all"
         style={
           selectedWeek === null
-            ? { background: ACCENT, color: "#fff", boxShadow: `0 0 12px ${ACCENT}55` }
+            ? { background: ACCENT, color: "var(--on-primary)", boxShadow: `0 0 12px color-mix(in srgb, ACCENT 33%, transparent)` }
             : { background: "var(--surface)", color: "var(--text3)", border: "1px solid var(--border)" }
         }
       >
@@ -324,7 +324,7 @@ function WeekSelector({
             className="flex flex-col items-center px-3 py-1 rounded-xl font-mono cursor-pointer border-none transition-all"
             style={
               isActive
-                ? { background: ACCENT, color: "#fff", boxShadow: `0 0 12px ${ACCENT}55` }
+                ? { background: ACCENT, color: "var(--on-primary)", boxShadow: `0 0 12px color-mix(in srgb, ACCENT 33%, transparent)` }
                 : { background: "var(--surface)", color: "var(--text3)", border: "1px solid var(--border)" }
             }
           >
@@ -347,13 +347,13 @@ function WeekBanner({ week }: { week: WeekSummary }) {
     <div
       className="flex flex-wrap items-center gap-4 px-4 py-3 rounded-2xl"
       style={{
-        background: `linear-gradient(135deg, ${ACCENT}12, ${BLUE}08)`,
-        border: `1px solid ${ACCENT}28`,
+        background: `linear-gradient(135deg, color-mix(in srgb, ACCENT 7%, transparent), color-mix(in srgb, BLUE 3%, transparent))`,
+        border: `1px solid color-mix(in srgb, ACCENT 16%, transparent)`,
       }}
     >
       <div className="flex items-center gap-2">
         <div className="w-7 h-7 rounded-xl flex items-center justify-center"
-          style={{ background: `${ACCENT}1a`, border: `1px solid ${ACCENT}28` }}>
+          style={{ background: `color-mix(in srgb, ACCENT 10%, transparent)`, border: `1px solid color-mix(in srgb, ACCENT 16%, transparent)` }}>
           <Calendar size={13} style={{ color: ACCENT }} />
         </div>
         <div>
@@ -497,15 +497,15 @@ function HeatmapCalendar({
   const [hov, setHov] = useState<number | null>(null);
   const firstDow = new Date(year, month - 1, 1).getDay();
   function cellBg(d: DayData): string {
-    if (d.isHoliday) return "rgba(245,158,11,0.55)";
+    if (d.isHoliday) return "color-mix(in srgb, var(--warning-text) 55%, transparent)";
     if (d.isWeekend) return "var(--surface2)";
     if (d.isFuture)  return "rgba(255,255,255,0.04)";
-    if (!d.hasEntry) return "rgba(248,113,113,0.25)";
+    if (!d.hasEntry) return "color-mix(in srgb, var(--danger-text) 25%, transparent)";
     const r = maxH > 0 ? d.productiveH / maxH : 0;
     if (r >= 0.9) return ACCENT;
-    if (r >= 0.7) return "rgba(124,110,243,0.70)";
-    if (r >= 0.4) return "rgba(124,110,243,0.40)";
-    return "rgba(124,110,243,0.20)";
+    if (r >= 0.7) return "color-mix(in srgb, var(--primary) 70%, transparent)";
+    if (r >= 0.4) return "color-mix(in srgb, var(--primary) 40%, transparent)";
+    return "color-mix(in srgb, var(--primary) 20%, transparent)";
   }
   return (
     <div>
@@ -529,16 +529,16 @@ function HeatmapCalendar({
               className="relative flex items-center justify-center rounded-lg select-none cursor-default"
               style={{
                 height: 28, background: cellBg(d),
-                border: isHov ? `1.5px solid ${ACCENT}` : inHighlight ? `1.5px solid ${ACCENT}88` : "1.5px solid transparent",
+                border: isHov ? `1.5px solid ${ACCENT}` : inHighlight ? `1.5px solid color-mix(in srgb, ACCENT 53%, transparent)` : "1.5px solid transparent",
                 transform: isHov ? "scale(1.18)" : "scale(1)",
                 transition: "transform 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease",
                 zIndex: isHov ? 10 : 1,
-                boxShadow: isHov ? `0 0 14px ${ACCENT}55` : inHighlight ? `0 0 6px ${ACCENT}22` : "none",
+                boxShadow: isHov ? `0 0 14px color-mix(in srgb, ACCENT 33%, transparent)` : inHighlight ? `0 0 6px color-mix(in srgb, ACCENT 13%, transparent)` : "none",
                 opacity: dimmed ? 0.35 : 1,
               }}
               onMouseEnter={() => setHov(d.day)} onMouseLeave={() => setHov(null)}>
               <span className="font-mono leading-none"
-                style={{ fontSize: "9px", fontWeight: 700, color: d.hasEntry && !d.isFuture ? "#fff" : "var(--text4)" }}>
+                style={{ fontSize: "9px", fontWeight: 700, color: d.hasEntry && !d.isFuture ? "var(--on-primary)" : "var(--text4)" }}>
                 {d.day}
               </span>
               {isHov && (
@@ -564,9 +564,9 @@ function HeatmapCalendar({
       <div className="flex items-center gap-3 mt-3 flex-wrap">
         {[
           { color: ACCENT, label: "Full" },
-          { color: "rgba(124,110,243,0.40)", label: "Partial" },
-          { color: "rgba(248,113,113,0.25)", label: "Missed" },
-          { color: "rgba(245,158,11,0.55)", label: "Holiday" },
+          { color: "color-mix(in srgb, var(--primary) 40%, transparent)", label: "Partial" },
+          { color: "color-mix(in srgb, var(--danger-text) 25%, transparent)", label: "Missed" },
+          { color: "color-mix(in srgb, var(--warning-text) 55%, transparent)", label: "Holiday" },
           { color: "var(--surface2)", label: "Weekend" },
         ].map(({ color, label }) => (
           <div key={label} className="flex items-center gap-1.5">
@@ -630,7 +630,7 @@ function DailyLogTable({ days, year, month }: { days: DayData[]; year: number; m
           <button key={o.k} onClick={() => { setFilter(o.k); setPage(1); }}
             className="px-3 py-1.5 rounded-full font-mono text-[11px] cursor-pointer border-none transition-all"
             style={filter === o.k
-              ? { background: ACCENT, color: "#fff", boxShadow: `0 0 12px ${ACCENT}55` }
+              ? { background: ACCENT, color: "var(--on-primary)", boxShadow: `0 0 12px color-mix(in srgb, ACCENT 33%, transparent)` }
               : { background: "var(--surface2)", color: "var(--text3)", border: "1px solid var(--border)" }}>
             {o.label}
           </button>
@@ -674,7 +674,7 @@ function DailyLogTable({ days, year, month }: { days: DayData[]; year: number; m
                 return (
                   <tr key={d.day}
                     style={{ borderBottom: "1px solid var(--border)", background: idx % 2 ? "rgba(255,255,255,0.015)" : "transparent" }}
-                    onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "rgba(124,110,243,0.06)"; }}
+                    onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--primary) 6%, transparent)"; }}
                     onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = idx % 2 ? "rgba(255,255,255,0.015)" : "transparent"; }}>
                     <td className="px-4 py-3">
                       <p className="font-mono text-[12px] font-semibold" style={{ color: "var(--text)" }}>{dateStr}</p>
@@ -704,19 +704,19 @@ function DailyLogTable({ days, year, month }: { days: DayData[]; year: number; m
                     <td className="px-4 py-3">
                       {!d.hasEntry && !d.isHoliday ? (
                         <span className="px-2.5 py-1 rounded-full font-mono text-[10px] font-semibold"
-                          style={{ background: "rgba(248,113,113,0.12)", color: DANGER }}>Missed</span>
+                          style={{ background: "color-mix(in srgb, var(--danger-text) 12%, transparent)", color: DANGER }}>Missed</span>
                       ) : d.isHoliday ? (
                         <span className="px-2.5 py-1 rounded-full font-mono text-[10px] font-semibold"
-                          style={{ background: "rgba(245,158,11,0.12)", color: AMBER }}>Holiday</span>
+                          style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", color: AMBER }}>Holiday</span>
                       ) : isOT ? (
                         <span className="px-2.5 py-1 rounded-full font-mono text-[10px] font-semibold"
-                          style={{ background: "rgba(34,211,160,0.12)", color: GREEN }}>+{fmtH(d.productiveH - d.requiredH)}</span>
+                          style={{ background: "color-mix(in srgb, var(--success) 12%, transparent)", color: GREEN }}>+{fmtH(d.productiveH - d.requiredH)}</span>
                       ) : isUW ? (
                         <span className="px-2.5 py-1 rounded-full font-mono text-[10px] font-semibold"
-                          style={{ background: "rgba(248,113,113,0.08)", color: DANGER }}>−{fmtH(d.requiredH - d.productiveH)}</span>
+                          style={{ background: "color-mix(in srgb, var(--danger-text) 8%, transparent)", color: DANGER }}>−{fmtH(d.requiredH - d.productiveH)}</span>
                       ) : (
                         <span className="px-2.5 py-1 rounded-full font-mono text-[10px] font-semibold"
-                          style={{ background: "rgba(34,211,160,0.10)", color: GREEN }}>On track</span>
+                          style={{ background: "color-mix(in srgb, var(--success) 10%, transparent)", color: GREEN }}>On track</span>
                       )}
                     </td>
                   </tr>
@@ -746,7 +746,7 @@ function DailyLogTable({ days, year, month }: { days: DayData[]; year: number; m
               return (
                 <button key={p} onClick={()=>setPage(p)}
                   className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer font-mono text-[11px] transition-all"
-                  style={{ background:page===p?ACCENT:"var(--surface2)", color:page===p?"#fff":"var(--text2)", boxShadow:page===p?`0 0 10px ${ACCENT}55`:"none" }}>
+                  style={{ background:page===p?ACCENT:"var(--surface2)", color:page===p?"var(--on-primary)":"var(--text2)", boxShadow:page===p?`0 0 10px color-mix(in srgb, ACCENT 33%, transparent)`:"none" }}>
                   {p}
                 </button>
               );
@@ -903,7 +903,7 @@ export default function AnalysisPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between ana-fade">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl flex items-center justify-center"
-            style={{ background:`${ACCENT}18`, border:`1px solid ${ACCENT}28` }}>
+            style={{ background:`color-mix(in srgb, ACCENT 9%, transparent)`, border:`1px solid color-mix(in srgb, ACCENT 16%, transparent)` }}>
             <Activity size={18} style={{ color: ACCENT }} />
           </div>
           <div>
@@ -937,7 +937,7 @@ export default function AnalysisPage() {
 
       {error && (
         <div className="flex items-center gap-3 p-4 rounded-2xl ana-fade"
-          style={{ background:"rgba(248,113,113,0.08)", border:"1px solid rgba(248,113,113,0.22)" }}>
+          style={{ background:"color-mix(in srgb, var(--danger-text) 8%, transparent)", border:"1px solid color-mix(in srgb, var(--danger-text) 22%, transparent)" }}>
           <AlertCircle size={15} style={{ color:DANGER, flexShrink:0 }} />
           <p className="font-mono text-[12px]" style={{ color:DANGER }}>{error}</p>
         </div>
@@ -1117,7 +1117,7 @@ export default function AnalysisPage() {
                           <Cell
                             key={i}
                             fill={entry.isActive
-                              ? "#fff"
+                              ? "var(--on-primary)"
                               : entry.pct>=100?GREEN:entry.pct>=75?ACCENT:DANGER
                             }
                             opacity={entry.isActive ? 1 : selectedWeek !== null ? 0.55 : 1}
@@ -1169,8 +1169,8 @@ export default function AnalysisPage() {
               {!activeWeek && (
                 <div className="flex items-center gap-2 mt-3 pt-3" style={{ borderTop:"1px solid var(--border)" }}>
                   {[
-                    { label:"Current Streak", val:data.currentStreak, color:DANGER, bg:"rgba(248,113,113,0.08)", bdr:"rgba(248,113,113,0.15)" },
-                    { label:"Best Streak",    val:data.longestStreak,  color:AMBER,  bg:"rgba(245,158,11,0.08)",  bdr:"rgba(245,158,11,0.15)"  },
+                    { label:"Current Streak", val:data.currentStreak, color:DANGER, bg:"color-mix(in srgb, var(--danger-text) 8%, transparent)", bdr:"color-mix(in srgb, var(--danger-text) 15%, transparent)" },
+                    { label:"Best Streak",    val:data.longestStreak,  color:AMBER,  bg:"color-mix(in srgb, var(--warning-text) 8%, transparent)",  bdr:"color-mix(in srgb, var(--warning-text) 15%, transparent)"  },
                   ].map(({label,val,color,bg,bdr})=>(
                     <div key={label} className="flex-1 rounded-xl px-3 py-2.5 text-center" style={{ background:bg, border:`1px solid ${bdr}` }}>
                       <p className="font-mono text-[9px] uppercase tracking-widest mb-0.5" style={{ color:"var(--text4)" }}>{label}</p>
@@ -1182,7 +1182,7 @@ export default function AnalysisPage() {
               )}
               {activeWeek && (
                 <div className="mt-3 pt-3 rounded-xl px-3 py-2.5 text-center"
-                  style={{ borderTop:"1px solid var(--border)", background:"rgba(124,110,243,0.06)", border:`1px solid ${ACCENT}22` }}>
+                  style={{ borderTop:"1px solid var(--border)", background:"color-mix(in srgb, var(--primary) 6%, transparent)", border:`1px solid color-mix(in srgb, ACCENT 13%, transparent)` }}>
                   <p className="font-mono text-[9px] uppercase tracking-widest mb-1" style={{ color:"var(--text4)" }}>Week Range</p>
                   <p className="font-mono font-bold text-[12px]" style={{ color:ACCENT }}>{activeWeek.label}</p>
                   <p className="font-mono text-[9px] mt-0.5" style={{ color:"var(--text4)" }}>
