@@ -75,3 +75,34 @@ dialog { color:var(--foreground); }
 .gradient-text-warm { color:var(--warning-text); background:none; -webkit-text-fill-color:currentColor; }
 .bg-brand-gradient { background:var(--primary); }
 .shimmer-card { position:relative; overflow:hidden; }
+
+
+/* Legacy motion hooks retained for existing screens, with quieter timing. */
+@keyframes hbFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-6px); } }
+@keyframes hbFloatSlow { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
+@keyframes hbPulse { 0%,100% { opacity:1; } 50% { opacity:.55; } }
+@keyframes hbShimmer { from { transform:translateX(-100%) skewX(-12deg); } to { transform:translateX(220%) skewX(-12deg); } }
+.animate-float { animation:hbFloat 6s ease-in-out infinite; }
+.animate-float-slow { animation:hbFloatSlow 8s ease-in-out infinite; }
+.animate-pulse-glow { animation:hbPulse 2.4s ease-in-out infinite; }
+.animate-shimmer { animation:hbShimmer 2.8s ease-in-out infinite; }
+.delay-0 { animation-delay:0ms; }
+.delay-1 { animation-delay:120ms; }
+.delay-2 { animation-delay:240ms; }
+.delay-3 { animation-delay:360ms; }
+.delay-4 { animation-delay:480ms; }
+.delay-5 { animation-delay:600ms; }
+.delay-6 { animation-delay:720ms; }
+.shimmer-card::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(105deg,transparent 42%,color-mix(in srgb,var(--primary) 5%,transparent) 50%,transparent 58%);
+  animation:hbShimmer 3.2s ease-in-out infinite;
+  pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce) {
+  .animate-float,.animate-float-slow,.animate-pulse-glow,.animate-shimmer,.shimmer-card::after {
+    animation:none !important;
+  }
+}

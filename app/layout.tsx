@@ -45,7 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body className="min-h-screen flex flex-col bg-background text-foreground font-sans">
         {children}
-        <Toaster position="top-right" />
+        <Toaster position="bottom-right" toastOptions={{ style: { background: "var(--surface-raised)", color: "var(--foreground)", border: "1px solid var(--border)", borderRadius: "10px", boxShadow: "var(--shadow-md)", fontFamily: "var(--font-inter)" } }} />
       </body>
     </html>
   );
