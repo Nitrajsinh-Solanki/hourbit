@@ -1,4 +1,5 @@
 "use client";
+// TODO(theme): The PDF export keeps its own ink and paper palette so saved diary formatting is preserved in exported documents.
 // app/components/DiaryExportButton.tsx
 // Beautiful PDF export for diary entries — client-side generation via jsPDF
 // Max 3 downloads per date per user (enforced server-side)

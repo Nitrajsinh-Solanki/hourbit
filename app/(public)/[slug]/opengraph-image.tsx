@@ -26,8 +26,8 @@ export default async function OpenGraphImage({ params }: ImageProps) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px",
-          background: "#0a0a0f",
-          color: "#f4f2ff",
+          background: "#0E1020",
+          color: "#ECEEFB",
           fontFamily: "Arial, sans-serif",
           position: "relative",
           overflow: "hidden",
@@ -41,7 +41,7 @@ export default async function OpenGraphImage({ params }: ImageProps) {
             right: "-180px",
             top: "-300px",
             borderRadius: "50%",
-            background: "rgba(124, 110, 243, 0.2)",
+            background: "color-mix(in srgb, #818CF8 20%, transparent)",
           }}
         />
         <div style={{ display: "flex", alignItems: "center", gap: "18px", zIndex: 1 }}>
@@ -50,7 +50,7 @@ export default async function OpenGraphImage({ params }: ImageProps) {
               width: "58px",
               height: "58px",
               borderRadius: "18px",
-              background: "#7868ef",
+              background: "#818CF8",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -62,18 +62,18 @@ export default async function OpenGraphImage({ params }: ImageProps) {
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
             <span style={{ fontSize: "30px", fontWeight: 800, letterSpacing: "-1px" }}>Hour Bit</span>
-            <span style={{ fontSize: "16px", color: "#aaa8c0", letterSpacing: "3px", textTransform: "uppercase" }}>Work and everyday tools</span>
+            <span style={{ fontSize: "16px", color: "#9AA0C0", letterSpacing: "3px", textTransform: "uppercase" }}>Work and everyday tools</span>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "24px", maxWidth: "1000px", zIndex: 1 }}>
           <div style={{ fontSize: title.length > 42 ? "48px" : "58px", lineHeight: 1.08, fontWeight: 800, letterSpacing: "-2px" }}>
             {title}
           </div>
-          <div style={{ fontSize: "25px", lineHeight: 1.35, color: "#c7c3dc", maxHeight: "112px", overflow: "hidden" }}>
+          <div style={{ fontSize: "25px", lineHeight: 1.35, color: "#ECEEFB", maxHeight: "112px", overflow: "hidden" }}>
             {description}
           </div>
         </div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #36344c", paddingTop: "24px", color: "#9898b0", fontSize: "19px", zIndex: 1 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #2A2E4A", paddingTop: "24px", color: "#9AA0C0", fontSize: "19px", zIndex: 1 }}>
           <span>Free productivity workspace</span>
           <span>hourbit-web.vercel.app</span>
         </div>
