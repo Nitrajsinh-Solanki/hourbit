@@ -214,10 +214,10 @@ function ExpensesToastContent({
         maxWidth: 340,
         overflow: "hidden",
         borderRadius: 14,
-        background: "var(--surface, #16162a)",
-        border: "1px solid rgba(124,110,243,0.4)",
+        background: "var(--surface, var(--surface))",
+        border: "1px solid color-mix(in srgb, var(--primary) 40%, transparent)",
         boxShadow:
-          "0 0 0 1px rgba(124,110,243,0.12), 0 8px 32px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.3)",
+          "0 0 0 1px color-mix(in srgb, var(--primary) 12%, transparent), 0 8px 32px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.3)",
         position: "relative",
       }}
     >
@@ -225,7 +225,7 @@ function ExpensesToastContent({
         style={{
           height: 3,
           background:
-            "linear-gradient(90deg, #7c6ef3 0%, #c4b5fd 40%, #f9a8d4 70%, #fb923c 100%)",
+            "linear-gradient(90deg, var(--primary) 0%, var(--soft-foreground) 40%, var(--soft-foreground) 70%, var(--warning-text) 100%)",
           borderRadius: "14px 14px 0 0",
           flexShrink: 0,
         }}
@@ -237,14 +237,14 @@ function ExpensesToastContent({
             width: 40,
             height: 40,
             borderRadius: 10,
-            background: "linear-gradient(135deg, rgba(124,110,243,0.25) 0%, rgba(196,181,253,0.12) 100%)",
-            border: "1px solid rgba(124,110,243,0.3)",
+            background: "linear-gradient(135deg, color-mix(in srgb, var(--primary) 25%, transparent) 0%, rgba(196,181,253,0.12) 100%)",
+            border: "1px solid color-mix(in srgb, var(--primary) 30%, transparent)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             fontSize: 20,
             flexShrink: 0,
-            boxShadow: "0 2px 8px rgba(124,110,243,0.2)",
+            boxShadow: "0 2px 8px color-mix(in srgb, var(--primary) 20%, transparent)",
           }}
         >
           {emoji}
@@ -256,7 +256,7 @@ function ExpensesToastContent({
               fontSize: 13,
               fontWeight: 700,
               lineHeight: 1.35,
-              color: "var(--text, #e2e8f0)",
+              color: "var(--text, var(--foreground))",
               marginBottom: 3,
             }}
           >
@@ -266,7 +266,7 @@ function ExpensesToastContent({
             style={{
               fontSize: 11.5,
               lineHeight: 1.45,
-              color: "var(--text2, #94a3b8)",
+              color: "var(--text2, var(--muted))",
               fontWeight: 400,
             }}
           >
@@ -280,7 +280,7 @@ function ExpensesToastContent({
             background: "transparent",
             border: "none",
             cursor: "pointer",
-            color: "var(--text3, #64748b)",
+            color: "var(--text3, var(--muted))",
             fontSize: 16,
             lineHeight: 1,
             padding: "0 2px",
@@ -288,8 +288,8 @@ function ExpensesToastContent({
             borderRadius: 4,
             transition: "color 150ms",
           }}
-          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "var(--text, #e2e8f0)"; }}
-          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "var(--text3, #64748b)"; }}
+          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "var(--text, var(--foreground))"; }}
+          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "var(--text3, var(--muted))"; }}
           aria-label="Dismiss"
         >
           ×
@@ -307,9 +307,9 @@ function ExpensesToastContent({
             gap: 6,
             padding: "8px 14px",
             borderRadius: 9,
-            background: "linear-gradient(135deg, rgba(124,110,243,0.22) 0%, rgba(196,181,253,0.10) 100%)",
-            border: "1px solid rgba(124,110,243,0.38)",
-            color: "var(--accent2, #c4b5fd)",
+            background: "linear-gradient(135deg, color-mix(in srgb, var(--primary) 22%, transparent) 0%, rgba(196,181,253,0.10) 100%)",
+            border: "1px solid color-mix(in srgb, var(--primary) 38%, transparent)",
+            color: "var(--accent2, var(--soft-foreground))",
             fontSize: 12,
             fontWeight: 700,
             letterSpacing: "0.04em",
@@ -319,14 +319,14 @@ function ExpensesToastContent({
           }}
           onMouseEnter={e => {
             const el = e.currentTarget as HTMLElement;
-            el.style.background = "linear-gradient(135deg, rgba(124,110,243,0.35) 0%, rgba(196,181,253,0.18) 100%)";
+            el.style.background = "linear-gradient(135deg, color-mix(in srgb, var(--primary) 35%, transparent) 0%, rgba(196,181,253,0.18) 100%)";
             el.style.borderColor = "rgba(167,139,250,0.6)";
-            el.style.boxShadow = "0 0 12px rgba(124,110,243,0.3)";
+            el.style.boxShadow = "0 0 12px color-mix(in srgb, var(--primary) 30%, transparent)";
           }}
           onMouseLeave={e => {
             const el = e.currentTarget as HTMLElement;
-            el.style.background = "linear-gradient(135deg, rgba(124,110,243,0.22) 0%, rgba(196,181,253,0.10) 100%)";
-            el.style.borderColor = "rgba(124,110,243,0.38)";
+            el.style.background = "linear-gradient(135deg, color-mix(in srgb, var(--primary) 22%, transparent) 0%, rgba(196,181,253,0.10) 100%)";
+            el.style.borderColor = "color-mix(in srgb, var(--primary) 38%, transparent)";
             el.style.boxShadow = "none";
           }}
         >
@@ -338,7 +338,7 @@ function ExpensesToastContent({
       <div
         style={{
           height: 3,
-          background: "rgba(124,110,243,0.15)",
+          background: "color-mix(in srgb, var(--primary) 15%, transparent)",
           borderRadius: "0 0 14px 14px",
           overflow: "hidden",
           flexShrink: 0,
@@ -347,7 +347,7 @@ function ExpensesToastContent({
         <div
           style={{
             height: "100%",
-            background: "linear-gradient(90deg, #7c6ef3, #c4b5fd)",
+            background: "linear-gradient(90deg, var(--primary), var(--soft-foreground))",
             borderRadius: "0 0 14px 14px",
             animation: "expenses-toast-progress 10s linear forwards",
             transformOrigin: "left center",
@@ -1027,16 +1027,16 @@ export default function TypingPage() {
           to   { width: 0%;   }
         }
 
-        .tc-p  { color: var(--tc-p, #7a7a8c); }
-        .tc-ok { color: var(--tc-ok, var(--green, #22d3a0)); }
+        .tc-p  { color: var(--tc-p, var(--muted)); }
+        .tc-ok { color: var(--tc-ok, var(--green, var(--success))); }
         .tc-er {
-          color: var(--tc-er, var(--danger, #f87171));
+          color: var(--tc-er, var(--danger, var(--danger-text)));
           text-decoration-line: underline;
           text-decoration-style: wavy;
-          text-decoration-color: var(--tc-er, #f87171);
+          text-decoration-color: var(--tc-er, var(--danger-text));
         }
-        body[data-theme="light"] { --tc-p: #55556a; }
-        @media (prefers-color-scheme: light) { :root { --tc-p: #55556a; } }
+        body[data-theme="light"] { --tc-p: var(--muted); }
+        @media (prefers-color-scheme: light) { :root { --tc-p: var(--muted); } }
 
         .wt { display: inline-flex; white-space: nowrap; flex-shrink: 0; }
         .ty-text {
@@ -1066,9 +1066,9 @@ export default function TypingPage() {
           85%            { transform: translateY(-1.5px) rotate(-2deg); }
         }
         @keyframes hist-glow-pulse {
-          0%,100% { box-shadow: 0 0 0 0 rgba(124,110,243,0), 0 0 0 0 rgba(99,102,241,0); }
-          30%     { box-shadow: 0 0 8px 2px rgba(124,110,243,.45), 0 0 18px 4px rgba(99,102,241,.2); }
-          60%     { box-shadow: 0 0 4px 1px rgba(124,110,243,.25), 0 0 10px 2px rgba(99,102,241,.1); }
+          0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 0%, transparent), 0 0 0 0 rgba(99,102,241,0); }
+          30%     { box-shadow: 0 0 8px 2px color-mix(in srgb, var(--primary) 45%, transparent), 0 0 18px 4px rgba(99,102,241,.2); }
+          60%     { box-shadow: 0 0 4px 1px color-mix(in srgb, var(--primary) 25%, transparent), 0 0 10px 2px rgba(99,102,241,.1); }
         }
         @keyframes hist-text-flicker {
           0%,94%,100% { opacity: 1; }
@@ -1083,9 +1083,9 @@ export default function TypingPage() {
           font-size: 11.5px; font-weight: 700; letter-spacing: .04em;
           text-decoration: none; position: relative; overflow: hidden;
           isolation: isolate; white-space: nowrap;
-          color: var(--accent2, #c4b5fd);
-          background: rgba(124,110,243,.08);
-          border: 1px solid rgba(124,110,243,.3);
+          color: var(--accent2, var(--soft-foreground));
+          background: color-mix(in srgb, var(--primary) 8%, transparent);
+          border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
           transition: color 200ms, background 200ms, border-color 200ms;
           animation: hist-glow-pulse 3.5s ease-in-out infinite 1.2s;
         }
@@ -1097,9 +1097,9 @@ export default function TypingPage() {
           pointer-events: none; z-index: 1;
         }
         .ty-hist-link:hover {
-          color: #fff; background: rgba(124,110,243,.22);
+          color: var(--on-primary); background: color-mix(in srgb, var(--primary) 22%, transparent);
           border-color: rgba(167,139,250,.65);
-          box-shadow: 0 0 14px 3px rgba(124,110,243,.35), 0 0 28px 6px rgba(99,102,241,.15);
+          box-shadow: 0 0 14px 3px color-mix(in srgb, var(--primary) 35%, transparent), 0 0 28px 6px rgba(99,102,241,.15);
           animation: none;
         }
         .ty-hist-link:hover::before { animation: none; }
@@ -1112,15 +1112,15 @@ export default function TypingPage() {
         .ty-hist-text { position: relative; z-index: 2; animation: hist-text-flicker 7s ease-in-out infinite 2s; }
         .ty-hist-dot {
           width: 5px; height: 5px; border-radius: 50%;
-          background: var(--accent2, #c4b5fd); display: inline-block; margin-right: 1px;
+          background: var(--accent2, var(--soft-foreground)); display: inline-block; margin-right: 1px;
           position: relative; z-index: 2; animation: hist-dot-pulse 1.8s ease-in-out infinite;
           box-shadow: 0 0 4px 1px rgba(167,139,250,.55);
         }
-        body[data-theme="light"] .ty-hist-link { color:#5b21b6; background:rgba(109,40,217,.06); border-color:rgba(109,40,217,.28); }
-        body[data-theme="light"] .ty-hist-dot  { background:#7c3aed; box-shadow:0 0 3px 1px rgba(124,58,237,.4); }
+        body[data-theme="light"] .ty-hist-link { color:var(--primary); background:color-mix(in srgb, var(--primary) 6%, transparent); border-color:color-mix(in srgb, var(--primary) 28%, transparent); }
+        body[data-theme="light"] .ty-hist-dot  { background:var(--primary); box-shadow:0 0 3px 1px color-mix(in srgb, var(--primary) 40%, transparent); }
         @media (prefers-color-scheme:light) {
-          .ty-hist-link { color:#5b21b6; background:rgba(109,40,217,.06); border-color:rgba(109,40,217,.28); }
-          .ty-hist-dot  { background:#7c3aed; box-shadow:0 0 3px 1px rgba(124,58,237,.4); }
+          .ty-hist-link { color:var(--primary); background:color-mix(in srgb, var(--primary) 6%, transparent); border-color:color-mix(in srgb, var(--primary) 28%, transparent); }
+          .ty-hist-dot  { background:var(--primary); box-shadow:0 0 3px 1px color-mix(in srgb, var(--primary) 40%, transparent); }
         }
 
         .ty-caret {
@@ -1141,7 +1141,7 @@ export default function TypingPage() {
           50%,100% { opacity: 0; }
         }
         [data-cursor="minimal"] .ty-caret {
-          background: var(--accent, #7c6ef3);
+          background: var(--accent, var(--primary));
           box-shadow: none;
           animation: minimal-blink 1.05s step-end infinite;
         }
@@ -1159,22 +1159,22 @@ export default function TypingPage() {
         [data-cursor="laser"] .ty-caret {
           background: linear-gradient(180deg,
             transparent 0%, rgba(233,213,255,.9) 15%,
-            #c4b5fd 45%, #a78bfa 55%,
+            var(--soft-foreground) 45%, var(--primary) 55%,
             rgba(233,213,255,.9) 85%, transparent 100%);
           animation: laser-breathe 1s ease-in-out infinite;
         }
         body[data-theme="light"] [data-cursor="laser"] .ty-caret {
           background: linear-gradient(180deg,
-            transparent 0%, rgba(109,40,217,.85) 15%,
-            #7c3aed 45%, #6d28d9 55%,
-            rgba(109,40,217,.85) 85%, transparent 100%);
+            transparent 0%, color-mix(in srgb, var(--primary) 85%, transparent) 15%,
+            var(--primary) 45%, var(--primary) 55%,
+            color-mix(in srgb, var(--primary) 85%, transparent) 85%, transparent 100%);
         }
         @media (prefers-color-scheme:light) {
           [data-cursor="laser"] .ty-caret {
             background: linear-gradient(180deg,
-              transparent 0%, rgba(109,40,217,.85) 15%,
-              #7c3aed 45%, #6d28d9 55%,
-              rgba(109,40,217,.85) 85%, transparent 100%);
+              transparent 0%, color-mix(in srgb, var(--primary) 85%, transparent) 15%,
+              var(--primary) 45%, var(--primary) 55%,
+              color-mix(in srgb, var(--primary) 85%, transparent) 85%, transparent 100%);
           }
         }
 
@@ -1192,22 +1192,22 @@ export default function TypingPage() {
         [data-cursor="electric"] .ty-caret {
           background: linear-gradient(180deg,
             transparent 0%, rgba(224,242,254,.7) 8%,
-            #fff 20%, #bae6fd 35%,
-            #38bdf8 55%, #0ea5e9 75%,
+            var(--on-primary) 20%, var(--soft-foreground) 35%,
+            var(--primary) 55%, var(--primary) 75%,
             rgba(14,165,233,.4) 90%, transparent 100%);
           animation: electric-surge 700ms ease-in-out infinite;
         }
         body[data-theme="light"] [data-cursor="electric"] .ty-caret {
           background: linear-gradient(180deg,
             transparent 0%, rgba(3,105,161,.65) 10%,
-            #0284c7 30%, #0369a1 55%,
+            var(--primary) 30%, var(--primary) 55%,
             rgba(3,105,161,.5) 85%, transparent 100%);
         }
         @media (prefers-color-scheme:light) {
           [data-cursor="electric"] .ty-caret {
             background: linear-gradient(180deg,
               transparent 0%, rgba(3,105,161,.65) 10%,
-              #0284c7 30%, #0369a1 55%,
+              var(--primary) 30%, var(--primary) 55%,
               rgba(3,105,161,.5) 85%, transparent 100%);
           }
         }
@@ -1225,39 +1225,39 @@ export default function TypingPage() {
         }
         [data-cursor="poison"] .ty-caret {
           background: linear-gradient(180deg,
-            rgba(255,255,255,.92) 0%, #bbf7d0 10%, #4ade80 30%,
-            #22c55e 55%, #16a34a 78%, rgba(21,128,61,.3) 100%);
+            color-mix(in srgb, var(--surface) 92%, transparent) 0%, var(--success-soft) 10%, var(--success) 30%,
+            var(--success) 55%, var(--success) 78%, color-mix(in srgb, var(--success) 30%, transparent) 100%);
           animation: poison-pulse 1.4s ease-in-out infinite;
         }
         body[data-theme="light"] [data-cursor="poison"] .ty-caret {
-          background: linear-gradient(180deg,rgba(255,255,255,.8) 0%,#86efac 12%,#16a34a 38%,#15803d 64%,rgba(20,83,45,.4) 100%);
+          background: linear-gradient(180deg,color-mix(in srgb, var(--surface) 80%, transparent) 0%,var(--success) 12%,var(--success) 38%,var(--success) 64%,rgba(20,83,45,.4) 100%);
         }
         @media (prefers-color-scheme:light) {
           [data-cursor="poison"] .ty-caret {
-            background: linear-gradient(180deg,rgba(255,255,255,.8) 0%,#86efac 12%,#16a34a 38%,#15803d 64%,rgba(20,83,45,.4) 100%);
+            background: linear-gradient(180deg,color-mix(in srgb, var(--surface) 80%, transparent) 0%,var(--success) 12%,var(--success) 38%,var(--success) 64%,rgba(20,83,45,.4) 100%);
           }
         }
 
         @keyframes heartbeat {
-          0%   { opacity: .35; box-shadow: 0 0 2px 0px rgba(248,113,113,.2); }
-          10%  { opacity: 1;   box-shadow: 0 0 6px 0px rgba(248,113,113,.95), 0 0 16px 2px rgba(239,68,68,.45); }
-          20%  { opacity: .45; box-shadow: 0 0 2px 0px rgba(248,113,113,.3); }
-          30%  { opacity: 1;   box-shadow: 0 0 8px 1px rgba(248,113,113,.98), 0 0 20px 3px rgba(239,68,68,.5); }
-          44%  { opacity: .3;  box-shadow: 0 0 1px 0px rgba(248,113,113,.15); }
-          100% { opacity: .35; box-shadow: 0 0 2px 0px rgba(248,113,113,.2); }
+          0%   { opacity: .35; box-shadow: 0 0 2px 0px color-mix(in srgb, var(--danger-text) 20%, transparent); }
+          10%  { opacity: 1;   box-shadow: 0 0 6px 0px color-mix(in srgb, var(--danger-text) 95%, transparent), 0 0 16px 2px rgba(239,68,68,.45); }
+          20%  { opacity: .45; box-shadow: 0 0 2px 0px color-mix(in srgb, var(--danger-text) 30%, transparent); }
+          30%  { opacity: 1;   box-shadow: 0 0 8px 1px color-mix(in srgb, var(--danger-text) 98%, transparent), 0 0 20px 3px rgba(239,68,68,.5); }
+          44%  { opacity: .3;  box-shadow: 0 0 1px 0px color-mix(in srgb, var(--danger-text) 15%, transparent); }
+          100% { opacity: .35; box-shadow: 0 0 2px 0px color-mix(in srgb, var(--danger-text) 20%, transparent); }
         }
         [data-cursor="heartbeat"] .ty-caret {
           background: linear-gradient(180deg,
-            rgba(255,255,255,.62) 0%, #fca5a5 18%, #f87171 42%,
-            #ef4444 65%, rgba(185,28,28,.5) 100%);
+            color-mix(in srgb, var(--surface) 62%, transparent) 0%, var(--danger-text) 18%, var(--danger-text) 42%,
+            var(--danger-text) 65%, color-mix(in srgb, var(--danger-text) 50%, transparent) 100%);
           animation: heartbeat 900ms ease-in-out infinite;
         }
         body[data-theme="light"] [data-cursor="heartbeat"] .ty-caret {
-          background: linear-gradient(180deg,rgba(255,255,255,.6) 0%,#fca5a5 18%,#ef4444 42%,#dc2626 65%,rgba(153,27,27,.5) 100%);
+          background: linear-gradient(180deg,color-mix(in srgb, var(--surface) 60%, transparent) 0%,var(--danger-text) 18%,var(--danger-text) 42%,var(--danger-text) 65%,rgba(153,27,27,.5) 100%);
         }
         @media (prefers-color-scheme:light) {
           [data-cursor="heartbeat"] .ty-caret {
-            background: linear-gradient(180deg,rgba(255,255,255,.6) 0%,#fca5a5 18%,#ef4444 42%,#dc2626 65%,rgba(153,27,27,.5) 100%);
+            background: linear-gradient(180deg,color-mix(in srgb, var(--surface) 60%, transparent) 0%,var(--danger-text) 18%,var(--danger-text) 42%,var(--danger-text) 65%,rgba(153,27,27,.5) 100%);
           }
         }
 
@@ -1274,29 +1274,29 @@ export default function TypingPage() {
         }
         [data-cursor="ninja"] .ty-caret {
           background: linear-gradient(180deg,
-            rgba(255,255,255,.85) 0%,
-            #fca5a5 10%,
-            #f87171 28%,
-            #dc2626 52%,
-            #991b1b 78%,
+            color-mix(in srgb, var(--surface) 85%, transparent) 0%,
+            var(--danger-text) 10%,
+            var(--danger-text) 28%,
+            var(--danger-text) 52%,
+            var(--danger-text) 78%,
             rgba(127,29,29,.2) 100%);
           animation: ninja-caret-pulse 600ms ease-in-out infinite;
         }
         body[data-theme="light"] [data-cursor="ninja"] .ty-caret {
           background: linear-gradient(180deg,
-            rgba(255,255,255,.9) 0%,
-            #fca5a5 12%,
-            #ef4444 35%,
-            #b91c1c 62%,
+            color-mix(in srgb, var(--surface) 90%, transparent) 0%,
+            var(--danger-text) 12%,
+            var(--danger-text) 35%,
+            var(--danger-text) 62%,
             rgba(127,29,29,.35) 100%);
         }
         @media (prefers-color-scheme:light) {
           [data-cursor="ninja"] .ty-caret {
             background: linear-gradient(180deg,
-              rgba(255,255,255,.9) 0%,
-              #fca5a5 12%,
-              #ef4444 35%,
-              #b91c1c 62%,
+              color-mix(in srgb, var(--surface) 90%, transparent) 0%,
+              var(--danger-text) 12%,
+              var(--danger-text) 35%,
+              var(--danger-text) 62%,
               rgba(127,29,29,.35) 100%);
           }
         }
@@ -1321,18 +1321,18 @@ export default function TypingPage() {
         }
         .ninja-frag-text {
           display: inline-block;
-          color: var(--tc-ok, #22d3a0);
+          color: var(--tc-ok, var(--success));
           position: relative;
           z-index: 2;
-          text-shadow: 0 0 8px rgba(34,211,160,.55), 0 0 16px rgba(34,211,160,.22);
+          text-shadow: 0 0 8px color-mix(in srgb, var(--success) 55%, transparent), 0 0 16px color-mix(in srgb, var(--success) 22%, transparent);
         }
         body[data-theme="light"] .ninja-frag-text {
-          color: var(--tc-ok, #059669);
+          color: var(--tc-ok, var(--success));
           text-shadow: 0 0 6px rgba(5,150,105,.45), 0 0 12px rgba(5,150,105,.18);
         }
         @media (prefers-color-scheme:light) {
           .ninja-frag-text {
-            color: var(--tc-ok, #059669);
+            color: var(--tc-ok, var(--success));
             text-shadow: 0 0 6px rgba(5,150,105,.45), 0 0 12px rgba(5,150,105,.18);
           }
         }
@@ -1351,10 +1351,10 @@ export default function TypingPage() {
             90deg,
             transparent 0%,
             rgba(252,165,165,.9) 8%,
-            #f87171 30%,
-            #ef4444 55%,
-            #dc2626 72%,
-            rgba(185,28,28,.6) 88%,
+            var(--danger-text) 30%,
+            var(--danger-text) 55%,
+            var(--danger-text) 72%,
+            color-mix(in srgb, var(--danger-text) 60%, transparent) 88%,
             transparent 100%
           );
           box-shadow: 0 0 4px 1px rgba(239,68,68,.65), 0 0 10px 2px rgba(220,38,38,.3);
@@ -1364,18 +1364,18 @@ export default function TypingPage() {
         }
         body[data-theme="light"] .ninja-slash-line {
           background: linear-gradient(
-            90deg, transparent 0%, rgba(185,28,28,.8) 10%,
-            #b91c1c 35%, #991b1b 60%, rgba(127,29,29,.7) 85%, transparent 100%
+            90deg, transparent 0%, color-mix(in srgb, var(--danger-text) 80%, transparent) 10%,
+            var(--danger-text) 35%, var(--danger-text) 60%, rgba(127,29,29,.7) 85%, transparent 100%
           );
-          box-shadow: 0 0 3px 1px rgba(185,28,28,.55), 0 0 7px 1px rgba(153,27,27,.25);
+          box-shadow: 0 0 3px 1px color-mix(in srgb, var(--danger-text) 55%, transparent), 0 0 7px 1px rgba(153,27,27,.25);
         }
         @media (prefers-color-scheme:light) {
           .ninja-slash-line {
             background: linear-gradient(
-              90deg, transparent 0%, rgba(185,28,28,.8) 10%,
-              #b91c1c 35%, #991b1b 60%, rgba(127,29,29,.7) 85%, transparent 100%
+              90deg, transparent 0%, color-mix(in srgb, var(--danger-text) 80%, transparent) 10%,
+              var(--danger-text) 35%, var(--danger-text) 60%, rgba(127,29,29,.7) 85%, transparent 100%
             );
-            box-shadow: 0 0 3px 1px rgba(185,28,28,.55), 0 0 7px 1px rgba(153,27,27,.25);
+            box-shadow: 0 0 3px 1px color-mix(in srgb, var(--danger-text) 55%, transparent), 0 0 7px 1px rgba(153,27,27,.25);
           }
         }
 
@@ -1399,25 +1399,25 @@ export default function TypingPage() {
         }
         .cs-pill:hover:not(.cs-pill--active) { color:var(--text2); background:var(--surface2); }
         .cs-icon { font-size:10px; opacity:.82; }
-        .cs-pill--minimal.cs-pill--active   { background:rgba(124,110,243,.14); border-color:rgba(167,139,250,.45); color:var(--accent2,#c4b5fd); }
-        .cs-pill--laser.cs-pill--active     { background:rgba(139,92,246,.18);  border-color:rgba(167,139,250,.55); color:#ddd6fe; box-shadow:0 0 8px rgba(139,92,246,.22); }
-        .cs-pill--electric.cs-pill--active  { background:rgba(56,189,248,.14);  border-color:rgba(125,211,252,.5);  color:#bae6fd; box-shadow:0 0 8px rgba(56,189,248,.2); }
-        .cs-pill--poison.cs-pill--active    { background:rgba(74,222,128,.13);  border-color:rgba(74,222,128,.48);  color:#bbf7d0; box-shadow:0 0 8px rgba(74,222,128,.18); }
-        .cs-pill--heartbeat.cs-pill--active { background:rgba(248,113,113,.13); border-color:rgba(248,113,113,.48); color:#fecaca; box-shadow:0 0 8px rgba(248,113,113,.18); }
-        .cs-pill--ninja.cs-pill--active     { background:rgba(220,38,38,.13);   border-color:rgba(239,68,68,.50);   color:#fca5a5; box-shadow:0 0 8px rgba(220,38,38,.22); }
-        body[data-theme="light"] .cs-pill--minimal.cs-pill--active   { background:rgba(91,33,182,.08);   border-color:rgba(91,33,182,.4);   color:#5b21b6; box-shadow:none; }
-        body[data-theme="light"] .cs-pill--laser.cs-pill--active     { background:rgba(109,40,217,.08);  border-color:rgba(109,40,217,.4);  color:#5b21b6; box-shadow:none; }
-        body[data-theme="light"] .cs-pill--electric.cs-pill--active  { background:rgba(3,105,161,.08);   border-color:rgba(3,105,161,.4);   color:#0369a1; box-shadow:none; }
-        body[data-theme="light"] .cs-pill--poison.cs-pill--active    { background:rgba(21,128,61,.08);   border-color:rgba(21,128,61,.4);   color:#166534; box-shadow:none; }
-        body[data-theme="light"] .cs-pill--heartbeat.cs-pill--active { background:rgba(185,28,28,.08);   border-color:rgba(185,28,28,.4);   color:#991b1b; box-shadow:none; }
-        body[data-theme="light"] .cs-pill--ninja.cs-pill--active     { background:rgba(153,27,27,.07);   border-color:rgba(185,28,28,.38);  color:#991b1b; box-shadow:none; }
+        .cs-pill--minimal.cs-pill--active   { background:color-mix(in srgb, var(--primary) 14%, transparent); border-color:rgba(167,139,250,.45); color:var(--accent2,var(--soft-foreground)); }
+        .cs-pill--laser.cs-pill--active     { background:rgba(139,92,246,.18);  border-color:rgba(167,139,250,.55); color:var(--soft-foreground); box-shadow:0 0 8px rgba(139,92,246,.22); }
+        .cs-pill--electric.cs-pill--active  { background:rgba(56,189,248,.14);  border-color:rgba(125,211,252,.5);  color:var(--soft-foreground); box-shadow:0 0 8px rgba(56,189,248,.2); }
+        .cs-pill--poison.cs-pill--active    { background:rgba(74,222,128,.13);  border-color:rgba(74,222,128,.48);  color:var(--success-soft); box-shadow:0 0 8px rgba(74,222,128,.18); }
+        .cs-pill--heartbeat.cs-pill--active { background:color-mix(in srgb, var(--danger-text) 13%, transparent); border-color:color-mix(in srgb, var(--danger-text) 48%, transparent); color:var(--danger-soft); box-shadow:0 0 8px color-mix(in srgb, var(--danger-text) 18%, transparent); }
+        .cs-pill--ninja.cs-pill--active     { background:rgba(220,38,38,.13);   border-color:rgba(239,68,68,.50);   color:var(--danger-text); box-shadow:0 0 8px rgba(220,38,38,.22); }
+        body[data-theme="light"] .cs-pill--minimal.cs-pill--active   { background:rgba(91,33,182,.08);   border-color:rgba(91,33,182,.4);   color:var(--primary); box-shadow:none; }
+        body[data-theme="light"] .cs-pill--laser.cs-pill--active     { background:color-mix(in srgb, var(--primary) 8%, transparent);  border-color:color-mix(in srgb, var(--primary) 40%, transparent);  color:var(--primary); box-shadow:none; }
+        body[data-theme="light"] .cs-pill--electric.cs-pill--active  { background:rgba(3,105,161,.08);   border-color:rgba(3,105,161,.4);   color:var(--primary); box-shadow:none; }
+        body[data-theme="light"] .cs-pill--poison.cs-pill--active    { background:color-mix(in srgb, var(--success) 8%, transparent);   border-color:color-mix(in srgb, var(--success) 40%, transparent);   color:var(--success); box-shadow:none; }
+        body[data-theme="light"] .cs-pill--heartbeat.cs-pill--active { background:color-mix(in srgb, var(--danger-text) 8%, transparent);   border-color:color-mix(in srgb, var(--danger-text) 40%, transparent);   color:var(--danger-text); box-shadow:none; }
+        body[data-theme="light"] .cs-pill--ninja.cs-pill--active     { background:rgba(153,27,27,.07);   border-color:color-mix(in srgb, var(--danger-text) 38%, transparent);  color:var(--danger-text); box-shadow:none; }
         @media (prefers-color-scheme:light) {
-          .cs-pill--minimal.cs-pill--active   { background:rgba(91,33,182,.08);   border-color:rgba(91,33,182,.4);   color:#5b21b6; box-shadow:none; }
-          .cs-pill--laser.cs-pill--active     { background:rgba(109,40,217,.08);  border-color:rgba(109,40,217,.4);  color:#5b21b6; box-shadow:none; }
-          .cs-pill--electric.cs-pill--active  { background:rgba(3,105,161,.08);   border-color:rgba(3,105,161,.4);   color:#0369a1; box-shadow:none; }
-          .cs-pill--poison.cs-pill--active    { background:rgba(21,128,61,.08);   border-color:rgba(21,128,61,.4);   color:#166534; box-shadow:none; }
-          .cs-pill--heartbeat.cs-pill--active { background:rgba(185,28,28,.08);   border-color:rgba(185,28,28,.4);   color:#991b1b; box-shadow:none; }
-          .cs-pill--ninja.cs-pill--active     { background:rgba(153,27,27,.07);   border-color:rgba(185,28,28,.38);  color:#991b1b; box-shadow:none; }
+          .cs-pill--minimal.cs-pill--active   { background:rgba(91,33,182,.08);   border-color:rgba(91,33,182,.4);   color:var(--primary); box-shadow:none; }
+          .cs-pill--laser.cs-pill--active     { background:color-mix(in srgb, var(--primary) 8%, transparent);  border-color:color-mix(in srgb, var(--primary) 40%, transparent);  color:var(--primary); box-shadow:none; }
+          .cs-pill--electric.cs-pill--active  { background:rgba(3,105,161,.08);   border-color:rgba(3,105,161,.4);   color:var(--primary); box-shadow:none; }
+          .cs-pill--poison.cs-pill--active    { background:color-mix(in srgb, var(--success) 8%, transparent);   border-color:color-mix(in srgb, var(--success) 40%, transparent);   color:var(--success); box-shadow:none; }
+          .cs-pill--heartbeat.cs-pill--active { background:color-mix(in srgb, var(--danger-text) 8%, transparent);   border-color:color-mix(in srgb, var(--danger-text) 40%, transparent);   color:var(--danger-text); box-shadow:none; }
+          .cs-pill--ninja.cs-pill--active     { background:rgba(153,27,27,.07);   border-color:color-mix(in srgb, var(--danger-text) 38%, transparent);  color:var(--danger-text); box-shadow:none; }
         }
 
         .custom-timer-group {
@@ -1435,7 +1435,7 @@ export default function TypingPage() {
           border-radius: 5px;
           border: 1px solid transparent;
           background: transparent;
-          color: var(--danger, #f87171);
+          color: var(--danger, var(--danger-text));
           font-size: 14px;
           line-height: 1;
           cursor: pointer;
@@ -1448,11 +1448,11 @@ export default function TypingPage() {
           opacity: 1;
         }
         .custom-timer-del:hover {
-          background: rgba(248,113,113,.12);
-          border-color: rgba(248,113,113,.3);
+          background: color-mix(in srgb, var(--danger-text) 12%, transparent);
+          border-color: color-mix(in srgb, var(--danger-text) 30%, transparent);
         }
-        body[data-theme="light"] .custom-timer-del { color: #dc2626; }
-        @media (prefers-color-scheme:light) { .custom-timer-del { color: #dc2626; } }
+        body[data-theme="light"] .custom-timer-del { color: var(--danger-text); }
+        @media (prefers-color-scheme:light) { .custom-timer-del { color: var(--danger-text); } }
 
         .ty-overlay {
           position:absolute; inset:0; border-radius:12px; z-index:20;
@@ -1466,7 +1466,7 @@ export default function TypingPage() {
         <span style={{ color: "var(--accent)", fontSize: 22 }}>⌨</span>
         <h1 className="text-lg sm:text-xl font-bold" style={{ color: "var(--text)" }}>Typing Practice</h1>
         <span className="text-xs font-semibold px-2 py-0.5 rounded-full font-mono"
-          style={{ background: "rgba(124,110,243,.15)", color: "var(--accent2)", border: "1px solid rgba(124,110,243,.25)" }}>
+          style={{ background: "color-mix(in srgb, var(--primary) 15%, transparent)", color: "var(--accent2)", border: "1px solid color-mix(in srgb, var(--primary) 25%, transparent)" }}>
           {timerLabel}
         </span>
 
@@ -1495,7 +1495,7 @@ export default function TypingPage() {
           accent="var(--amber)" loading={statsLoading} />
         <StatsCard title={`Avg WPM · ${timerLabel}`} primary={`${s.averageWpm}`}
           sub1={`${s.totalTests} test${s.totalTests !== 1 ? "s" : ""}`}
-          accent="#38bdf8" loading={statsLoading} />
+          accent="var(--primary)" loading={statsLoading} />
       </div>
 
       {/* ── Typing panel ── */}
@@ -1512,7 +1512,7 @@ export default function TypingPage() {
                 className="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-mono font-medium transition-all"
                 style={{
                   background: selectedTimer === t ? "var(--accent)"  : "var(--surface2)",
-                  color:      selectedTimer === t ? "#fff"            : "var(--text2)",
+                  color:      selectedTimer === t ? "var(--on-primary)"            : "var(--text2)",
                   border:     selectedTimer === t ? "1px solid var(--accent)" : "1px solid var(--border2)",
                 }}>
                 {fmtDur(t)}
@@ -1526,7 +1526,7 @@ export default function TypingPage() {
                   className="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-mono font-medium transition-all"
                   style={{
                     background: selectedTimer === ct.duration ? "var(--accent)"  : "var(--surface2)",
-                    color:      selectedTimer === ct.duration ? "#fff"            : "var(--text2)",
+                    color:      selectedTimer === ct.duration ? "var(--on-primary)"            : "var(--text2)",
                     border:     selectedTimer === ct.duration ? "1px solid var(--accent)" : "1px solid var(--border2)",
                   }}>
                   {fmtDur(ct.duration)}
@@ -1573,9 +1573,9 @@ export default function TypingPage() {
               <button key={key} onClick={() => setTypingMode(key)} title={title}
                 className="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-mono font-medium transition-all"
                 style={{
-                  background: typingMode === key ? "rgba(124,110,243,.15)" : "transparent",
+                  background: typingMode === key ? "color-mix(in srgb, var(--primary) 15%, transparent)" : "transparent",
                   color:      typingMode === key ? "var(--accent2)"         : "var(--text3)",
-                  border:     typingMode === key ? "1px solid rgba(124,110,243,.35)" : "1px solid transparent",
+                  border:     typingMode === key ? "1px solid color-mix(in srgb, var(--primary) 35%, transparent)" : "1px solid transparent",
                 }}>
                 {label}
               </button>
@@ -1719,7 +1719,7 @@ export default function TypingPage() {
               {[
                 { label: "Effective WPM",  value: `${result.effectiveWpm}`, sub: "speed × accuracy²",       color: "var(--accent2)" },
                 { label: "Accuracy",       value: `${result.accuracy}%`,    sub: `${result.totalKeystrokes} keystrokes`, color: "var(--green)"   },
-                { label: "Raw WPM",        value: `${result.wpm}`,          sub: "before accuracy penalty",  color: "#38bdf8"        },
+                { label: "Raw WPM",        value: `${result.wpm}`,          sub: "before accuracy penalty",  color: "var(--primary)"        },
                 { label: "Errors Made",    value: `${result.errors}`,       sub: "incl. corrected",          color: "var(--danger)"  },
               ].map(({ label, value, sub, color }) => (
                 <div key={label} className="rounded-xl p-3 sm:p-4 text-center"
@@ -1757,7 +1757,7 @@ export default function TypingPage() {
 
             <button onClick={handleRestartWithNudge}
               className="w-full py-3 rounded-xl text-sm font-semibold transition-opacity"
-              style={{ background: "var(--accent)", color: "#fff" }}
+              style={{ background: "var(--accent)", color: "var(--on-primary)" }}
               onMouseEnter={e => { (e.currentTarget as HTMLElement).style.opacity = ".85"; }}
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}>
               Next Test ↵
@@ -1789,7 +1789,7 @@ export default function TypingPage() {
               </button>
               <button onClick={handleDeleteTimer} disabled={deletingTimer}
                 className="flex-1 px-4 py-2.5 rounded-xl text-sm font-medium disabled:opacity-50"
-                style={{ background: "rgba(248,113,113,.12)", color: "var(--danger)", border: "1px solid rgba(248,113,113,.3)" }}>
+                style={{ background: "color-mix(in srgb, var(--danger-text) 12%, transparent)", color: "var(--danger)", border: "1px solid color-mix(in srgb, var(--danger-text) 30%, transparent)" }}>
                 {deletingTimer ? "Deleting…" : "Delete"}
               </button>
             </div>

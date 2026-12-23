@@ -109,9 +109,9 @@ const DEFAULT_CATEGORIES = [
 ];
 
 const CAT_COLORS = [
-  "#818cf8", "#34d399", "#fb923c", "#60a5fa",
-  "#f472b6", "#a78bfa", "#2dd4bf", "#facc15",
-  "#f87171", "#4ade80", "#e879f9", "#38bdf8",
+  "var(--primary)", "var(--success)", "var(--warning-text)", "var(--primary)",
+  "var(--primary)", "var(--primary)", "#2dd4bf", "var(--warning-text)",
+  "var(--danger-text)", "var(--success)", "var(--primary)", "var(--primary)",
 ];
 
 // ─── Global CSS ───────────────────────────────────────────────────────────────
@@ -143,7 +143,7 @@ const GLOBAL_CSS = `
     --ac:      var(--accent);
     --ac-d:    var(--accent2);
     --red:     var(--danger);
-    --blue:    #60a5fa;
+    --blue:    var(--primary);
     --radius:    12px;
     --radius-sm: 8px;
     --shadow:    0 1px 3px rgba(0,0,0,0.14), 0 1px 2px rgba(0,0,0,0.10);
@@ -210,7 +210,7 @@ const GLOBAL_CSS = `
     white-space: nowrap;
   }
   .tab-btn:hover { color: var(--tx2); background: var(--sf2); }
-  .tab-btn.active { background: var(--ac); color: #fff; }
+  .tab-btn.active { background: var(--ac); color: var(--on-primary); }
 
   /* Inputs */
   .inp {
@@ -246,7 +246,7 @@ const GLOBAL_CSS = `
     font-family: inherit;
   }
   .toggle-pill:hover { border-color: var(--ac); color: var(--tx); }
-  .toggle-pill.active { background: var(--ac); border-color: var(--ac); color: #fff; }
+  .toggle-pill.active { background: var(--ac); border-color: var(--ac); color: var(--on-primary); }
 
   /* Buttons */
   .btn {
@@ -264,19 +264,19 @@ const GLOBAL_CSS = `
     white-space: nowrap;
   }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  .btn-primary { background: var(--ac); color: #fff; }
+  .btn-primary { background: var(--ac); color: var(--on-primary); }
   .btn-primary:hover:not(:disabled) { background: var(--ac-d); }
   .btn-ghost { background: transparent; color: var(--tx2); border: 1.5px solid var(--b1); }
   .btn-ghost:hover:not(:disabled) { border-color: var(--b2); color: var(--tx); }
-  .btn-danger { background: rgba(248,113,113,0.08); color: var(--red); border: 1.5px solid rgba(248,113,113,0.2); }
-  .btn-danger:hover:not(:disabled) { background: rgba(248,113,113,0.15); }
+  .btn-danger { background: color-mix(in srgb, var(--danger-text) 8%, transparent); color: var(--red); border: 1.5px solid color-mix(in srgb, var(--danger-text) 20%, transparent); }
+  .btn-danger:hover:not(:disabled) { background: color-mix(in srgb, var(--danger-text) 15%, transparent); }
   .btn-green { background: rgba(52,211,153,0.08); color: var(--green); border: 1.5px solid rgba(52,211,153,0.2); }
   .btn-green:hover:not(:disabled) { background: rgba(52,211,153,0.14); }
   .btn-sm { padding: 6px 12px; font-size: 12px; }
   .btn-icon { padding: 7px; width: 30px; height: 30px; justify-content: center; border: 1.5px solid var(--b1); background: transparent; color: var(--tx3); border-radius: var(--radius-sm); }
   .btn-icon:hover { color: var(--tx); border-color: var(--b2); }
-  .btn-icon-danger { border-color: rgba(248,113,113,0.2); color: var(--red); }
-  .btn-icon-danger:hover { border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.08); }
+  .btn-icon-danger { border-color: color-mix(in srgb, var(--danger-text) 20%, transparent); color: var(--red); }
+  .btn-icon-danger:hover { border-color: color-mix(in srgb, var(--danger-text) 40%, transparent); background: color-mix(in srgb, var(--danger-text) 8%, transparent); }
 
   /* Modal */
   .modal-backdrop {
@@ -317,8 +317,8 @@ const GLOBAL_CSS = `
 
   /* Error */
   .err-box {
-    background: rgba(248,113,113,0.08);
-    border: 1px solid rgba(248,113,113,0.2);
+    background: color-mix(in srgb, var(--danger-text) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger-text) 20%, transparent);
     border-radius: var(--radius-sm);
     padding: 10px 13px;
     font-size: 13px;
@@ -360,7 +360,7 @@ const GLOBAL_CSS = `
     font-size: 11px;
     font-weight: 500;
   }
-  .badge-expense { background: rgba(248,113,113,0.1); color: var(--red); }
+  .badge-expense { background: color-mix(in srgb, var(--danger-text) 10%, transparent); color: var(--red); }
   .badge-income { background: rgba(52,211,153,0.1); color: var(--green); }
   .badge-method { background: var(--sf3); color: var(--tx3); border: 1px solid var(--b1); }
 
@@ -457,8 +457,8 @@ const GLOBAL_CSS = `
 
   /* Danger box */
   .danger-box {
-    background: rgba(248,113,113,0.06);
-    border: 1px solid rgba(248,113,113,0.16);
+    background: color-mix(in srgb, var(--danger-text) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger-text) 16%, transparent);
     border-radius: var(--radius-sm);
     padding: 14px;
     display: flex; gap: 10px; align-items: flex-start;
@@ -1425,7 +1425,7 @@ function OverviewTab({
           value={filterMonth}
           onChange={(e) => setFilterMonth(e.target.value)}
         />
-        <div style={{ display: "flex", gap: 6, padding: "6px 12px", borderRadius: 8, background: "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.16)", color: "var(--red)", fontSize: 13, fontWeight: 500, alignItems: "center" }}>
+        <div style={{ display: "flex", gap: 6, padding: "6px 12px", borderRadius: 8, background: "color-mix(in srgb, var(--danger-text) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--danger-text) 16%, transparent)", color: "var(--red)", fontSize: 13, fontWeight: 500, alignItems: "center" }}>
           <TrendingDown size={12} />
           ₹{fmt(monthExpenses)} spent
         </div>
@@ -1465,7 +1465,7 @@ function OverviewTab({
               return (
                 <div key={txn._id} className="txn-list-item">
                   <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                    <span style={{ width: 36, height: 36, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", background: isExp ? "rgba(248,113,113,0.1)" : "rgba(52,211,153,0.1)", color: isExp ? "var(--red)" : "var(--green)", flexShrink: 0 }}>
+                    <span style={{ width: 36, height: 36, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", background: isExp ? "color-mix(in srgb, var(--danger-text) 10%, transparent)" : "rgba(52,211,153,0.1)", color: isExp ? "var(--red)" : "var(--green)", flexShrink: 0 }}>
                       {isExp ? <ArrowDownRight size={15} /> : <ArrowUpRight size={15} />}
                     </span>
                     <div>
@@ -2091,12 +2091,12 @@ function ManageTab({
         </div>
       </div>
 
-      <div className="surface" style={{ padding: 20, border: "1px solid rgba(248,113,113,0.35)" }}>
-        <p className="section-title"><ShieldAlert size={14} color="#f87171" />Danger Zone</p>
+      <div className="surface" style={{ padding: 20, border: "1px solid color-mix(in srgb, var(--danger-text) 35%, transparent)" }}>
+        <p className="section-title"><ShieldAlert size={14} color="var(--danger-text)" />Danger Zone</p>
         <p style={{ color: "var(--tx3)", fontSize: 13, lineHeight: 1.6, margin: "0 0 12px" }}>
           Permanently remove all of your expense transactions and reset Cash Balance and Online Balance independently to ₹0. This does not affect other account data.
         </p>
-        <button type="button" className="btn" onClick={clearExpenseHistory} disabled={clearingHistory} style={{ background: "rgba(248,113,113,0.1)", color: "#f87171", border: "1px solid rgba(248,113,113,0.35)" }}>
+        <button type="button" className="btn" onClick={clearExpenseHistory} disabled={clearingHistory} style={{ background: "color-mix(in srgb, var(--danger-text) 10%, transparent)", color: "var(--danger-text)", border: "1px solid color-mix(in srgb, var(--danger-text) 35%, transparent)" }}>
           {clearingHistory ? <Loader2 size={13} className="spin" /> : <Trash2 size={13} />}
           {clearingHistory ? "Clearing…" : "Delete complete expense history"}
         </button>
