@@ -34,7 +34,7 @@ async function getAuthedUser() {
 
   await connectDB();
   const user = await User.findById(auth.payload.userId).select(
-    "email password otp otpExpiry"
+    "email password otp otpExpiry tokenVersion"
   );
   if (!user) return { error: "User not found", status: 404 };
   return { user };
