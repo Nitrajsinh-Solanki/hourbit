@@ -619,13 +619,13 @@ export default function MotivationalQuoteBanner({
 
     const shimmerInterval = setInterval(() => {
       setShimmer(true);
-      setTimeout(() => setShimmer(false), 1200);
-    }, 7000);
+      setTimeout(() => setShimmer(false), 850);
+    }, 15000);
 
     const glowInterval = setInterval(() => {
       setGlowing(false);
       setTimeout(() => setGlowing(true), 150);
-    }, 10000);
+    }, 30000);
 
     return () => {
       clearInterval(shimmerInterval);
@@ -660,7 +660,7 @@ export default function MotivationalQuoteBanner({
           0% {
             opacity: 0;
             transform: translateX(-12px);
-            filter: blur(4px);
+            filter: blur(1.5px);
           }
           100% {
             opacity: 1;
@@ -675,7 +675,7 @@ export default function MotivationalQuoteBanner({
             opacity: 0.8;
           }
           50% {
-            transform: scale(1.4);
+            transform: scale(1.18);
             opacity: 1;
           }
         }
@@ -698,7 +698,7 @@ export default function MotivationalQuoteBanner({
           }
           50% {
             box-shadow:
-              0 0 30px 2px var(--glow-color),
+              0 0 18px 1px var(--glow-color),
               0 8px 30px -2px rgba(0,0,0,0.12),
               inset 0 1px 0 0 rgba(255,255,255,0.15);
           }
@@ -713,7 +713,7 @@ export default function MotivationalQuoteBanner({
           }
           50% {
             box-shadow:
-              0 0 40px 4px var(--glow-color),
+              0 0 22px 1px var(--glow-color),
               0 12px 40px -4px rgba(0,0,0,0.5),
               inset 0 1px 0 0 rgba(255,255,255,0.12);
           }
@@ -799,23 +799,23 @@ export default function MotivationalQuoteBanner({
         }
 
         .mq-banner:hover {
-          transform: translateY(-2px) scale(1.005);
+          transform: translateY(-1px) scale(1.002);
         }
 
         .mq-banner.mq-in {
-          animation: mqBannerSlideIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+          animation: mqBannerSlideIn 0.45s ease-out forwards;
         }
 
         .mq-banner.mq-glow {
           animation:
-            mqBannerSlideIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
-            mqGlowPulse 5s ease-in-out 1.2s infinite;
+            mqBannerSlideIn 0.45s ease-out forwards,
+            mqGlowPulse 9s ease-in-out 1.2s infinite;
         }
 
         .mq-banner.mq-glow.mq-dark {
           animation:
-            mqBannerSlideIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
-            mqGlowPulseDark 5s ease-in-out 1.2s infinite;
+            mqBannerSlideIn 0.45s ease-out forwards,
+            mqGlowPulseDark 9s ease-in-out 1.2s infinite;
         }
 
         /* Animated gradient border */
@@ -834,7 +834,7 @@ export default function MotivationalQuoteBanner({
             transparent 100%
           );
           background-size: 300% 300%;
-          animation: mqBorderShine 6s linear infinite;
+          animation: mqBorderShine 16s linear infinite;
           -webkit-mask:
             linear-gradient(#fff 0 0) content-box,
             linear-gradient(#fff 0 0);
@@ -842,7 +842,7 @@ export default function MotivationalQuoteBanner({
           mask-composite: exclude;
           pointer-events: none;
           z-index: 3;
-          opacity: 0.7;
+          opacity: 0.4;
         }
 
         /* ─────────────────────────────
@@ -858,7 +858,7 @@ export default function MotivationalQuoteBanner({
           width: 9px;
           height: 9px;
           border-radius: 999px;
-          animation: mqDotBreathe 3s ease-in-out infinite;
+          animation: mqDotBreathe 5.5s ease-in-out infinite;
           box-shadow: 0 0 12px currentColor;
         }
 
@@ -937,7 +937,7 @@ export default function MotivationalQuoteBanner({
         }
 
         .mq-quote-wrapper.mq-marquee {
-          animation: mqMarqueeScroll 22s linear infinite;
+          animation: mqMarqueeScroll 36s linear infinite;
         }
 
         .mq-quote-wrapper.mq-marquee.mq-paused {
@@ -1014,7 +1014,7 @@ export default function MotivationalQuoteBanner({
         }
 
         .mq-tag:hover {
-          transform: translateY(-2px) scale(1.05);
+          transform: translateY(-1px) scale(1.02);
         }
 
         .mq-tag.mq-tag-in {
