@@ -565,7 +565,7 @@ export default function QuizPage() {
     return (
       <div className="flex items-center justify-center min-h-[400px] flex-col gap-4">
         <div className="w-16 h-16 rounded-2xl flex items-center justify-center"
-          style={{ background: "rgba(248,113,113,0.12)", border: "1px solid rgba(248,113,113,0.25)" }}>
+          style={{ background: "color-mix(in srgb, var(--danger-text) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--danger-text) 25%, transparent)" }}>
           <AlertTriangle size={28} style={{ color: "var(--danger)" }} />
         </div>
         <div className="text-center">
@@ -615,8 +615,8 @@ export default function QuizPage() {
           <div className="px-6 py-5 text-center"
             style={{
               background: isLastAttempt
-                ? "linear-gradient(135deg, rgba(248,113,113,0.12), rgba(245,158,11,0.08))"
-                : "linear-gradient(135deg, rgba(124,110,243,0.12), rgba(34,211,160,0.06))",
+                ? "linear-gradient(135deg, color-mix(in srgb, var(--danger-text) 12%, transparent), color-mix(in srgb, var(--warning-text) 8%, transparent))"
+                : "linear-gradient(135deg, color-mix(in srgb, var(--primary) 12%, transparent), color-mix(in srgb, var(--success) 6%, transparent))",
               borderBottom: "1px solid var(--border2)",
             }}>
             <div className="text-[44px] mb-2">🧠</div>
@@ -632,10 +632,10 @@ export default function QuizPage() {
           <div className="p-6 flex flex-col gap-5" style={{ background: "var(--surface)" }}>
             <div className="grid grid-cols-2 gap-3">
               {[
-                { label: "Questions",     value: String(levelInfo.questionCount), icon: <Target size={14} />,   color: "var(--accent)", bg: "rgba(124,110,243,0.10)" },
-                { label: "Time Limit",    value: levelInfo.timeLimitMinutes > 0 ? `${levelInfo.timeLimitMinutes} min` : "No limit", icon: <Clock size={14} />, color: "var(--amber)", bg: "rgba(245,158,11,0.10)" },
-                { label: "XP Reward",     value: `${levelInfo.xpReward} XP`,     icon: <Zap size={14} />,      color: "var(--amber)", bg: "rgba(245,158,11,0.10)" },
-                { label: "Attempts Left", value: String(attemptsRemaining),       icon: <RefreshCw size={14} />, color: attemptsRemaining <= 1 ? "var(--danger)" : "var(--green)", bg: attemptsRemaining <= 1 ? "rgba(248,113,113,0.10)" : "rgba(34,211,160,0.10)" },
+                { label: "Questions",     value: String(levelInfo.questionCount), icon: <Target size={14} />,   color: "var(--accent)", bg: "color-mix(in srgb, var(--primary) 10%, transparent)" },
+                { label: "Time Limit",    value: levelInfo.timeLimitMinutes > 0 ? `${levelInfo.timeLimitMinutes} min` : "No limit", icon: <Clock size={14} />, color: "var(--amber)", bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)" },
+                { label: "XP Reward",     value: `${levelInfo.xpReward} XP`,     icon: <Zap size={14} />,      color: "var(--amber)", bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)" },
+                { label: "Attempts Left", value: String(attemptsRemaining),       icon: <RefreshCw size={14} />, color: attemptsRemaining <= 1 ? "var(--danger)" : "var(--green)", bg: attemptsRemaining <= 1 ? "color-mix(in srgb, var(--danger-text) 10%, transparent)" : "color-mix(in srgb, var(--success) 10%, transparent)" },
               ].map(s => (
                 <div key={s.label} className="rounded-xl p-3 flex flex-col gap-1"
                   style={{ background: s.bg, border: `1px solid ${s.color}22` }}>
@@ -653,7 +653,7 @@ export default function QuizPage() {
 
             {isLastAttempt && (
               <div className="rounded-xl p-3.5 flex items-start gap-3"
-                style={{ background: "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.22)" }}>
+                style={{ background: "color-mix(in srgb, var(--danger-text) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--danger-text) 22%, transparent)" }}>
                 <AlertTriangle size={16} style={{ color: "var(--danger)", flexShrink: 0, marginTop: 1 }} />
                 <div>
                   <p className="text-[12px] font-bold" style={{ color: "var(--danger)" }}>
@@ -689,7 +689,7 @@ export default function QuizPage() {
 
             {levelInfo.bestScore > 0 && (
               <div className="rounded-xl p-3 flex items-center justify-between"
-                style={{ background: "rgba(124,110,243,0.06)", border: "1px solid rgba(124,110,243,0.18)" }}>
+                style={{ background: "color-mix(in srgb, var(--primary) 6%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 18%, transparent)" }}>
                 <div className="flex items-center gap-2">
                   <TrendingUp size={14} style={{ color: "var(--accent)" }} />
                   <span className="text-[12px] font-mono" style={{ color: "var(--text3)" }}>Your best score</span>
@@ -705,7 +705,7 @@ export default function QuizPage() {
               style={{
                 background: isLastAttempt ? "linear-gradient(135deg, var(--danger-text), var(--danger-text))" : "var(--accent)",
                 color:      "var(--on-primary)",
-                boxShadow:  isLastAttempt ? "0 0 24px rgba(248,113,113,0.35)" : "0 0 24px rgba(124,110,243,0.35)",
+                boxShadow:  isLastAttempt ? "0 0 24px color-mix(in srgb, var(--danger-text) 35%, transparent)" : "0 0 24px color-mix(in srgb, var(--primary) 35%, transparent)",
               }}>
               {isRetry
                 ? isLastAttempt ? "⚠ Last Attempt — Start Quiz →" : "Retry Quiz →"
@@ -758,8 +758,8 @@ export default function QuizPage() {
             <div className={`flex items-center gap-1.5 font-mono font-bold text-[14px] px-3 py-1.5 rounded-lg ${isUrgent ? "animate-pulse" : ""}`}
               style={{
                 color:      timerColor,
-                background: isUrgent ? "rgba(248,113,113,0.10)" : "transparent",
-                border:     isUrgent ? "1px solid rgba(248,113,113,0.22)" : "1px solid transparent",
+                background: isUrgent ? "color-mix(in srgb, var(--danger-text) 10%, transparent)" : "transparent",
+                border:     isUrgent ? "1px solid color-mix(in srgb, var(--danger-text) 22%, transparent)" : "1px solid transparent",
               }}>
               <Clock size={14} /> {fmtTime(timeLeft)}
             </div>
@@ -797,12 +797,12 @@ export default function QuizPage() {
           <div>
             <div className="flex items-center gap-2 mb-3">
               <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded-lg"
-                style={{ color: "var(--accent)", background: "rgba(124,110,243,0.10)" }}>
+                style={{ color: "var(--accent)", background: "color-mix(in srgb, var(--primary) 10%, transparent)" }}>
                 Question {currentIdx + 1}
               </span>
               {answers[q._id]?.hintUsed && (
                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg"
-                  style={{ color: "var(--amber)", background: "rgba(245,158,11,0.10)" }}>
+                  style={{ color: "var(--amber)", background: "color-mix(in srgb, var(--warning-text) 10%, transparent)" }}>
                   💡 Hint Used
                 </span>
               )}
@@ -822,15 +822,15 @@ export default function QuizPage() {
                   <button key={opt.key} onClick={() => saveAnswer(q._id, opt.key)}
                     className="w-full text-left px-4 py-3.5 rounded-xl flex items-center gap-3 transition-all border-none cursor-pointer"
                     style={{
-                      background: selected ? "rgba(124,110,243,0.18)" : "var(--surface2)",
-                      border:     selected ? "1.5px solid rgba(124,110,243,0.55)" : "1.5px solid var(--border)",
+                      background: selected ? "color-mix(in srgb, var(--primary) 18%, transparent)" : "var(--surface2)",
+                      border:     selected ? "1.5px solid color-mix(in srgb, var(--primary) 55%, transparent)" : "1.5px solid var(--border)",
                       color:      "var(--text)",
                       transform:  selected ? "translateX(4px)" : "translateX(0)",
                     }}
                     onMouseEnter={e => {
                       if (!selected) {
                         (e.currentTarget as HTMLElement).style.background  = "var(--bg)";
-                        (e.currentTarget as HTMLElement).style.borderColor = "rgba(124,110,243,0.30)";
+                        (e.currentTarget as HTMLElement).style.borderColor = "color-mix(in srgb, var(--primary) 30%, transparent)";
                       }
                     }}
                     onMouseLeave={e => {
@@ -865,7 +865,7 @@ export default function QuizPage() {
                 onContextMenu={e => e.preventDefault()}
                 className="w-full px-4 py-3 rounded-xl text-[14px] font-mono border-none outline-none"
                 style={{ background: "var(--surface2)", color: "var(--text)", border: "1.5px solid var(--border2)", userSelect: "text" }}
-                onFocus={e => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(124,110,243,0.55)"; }}
+                onFocus={e => { (e.currentTarget as HTMLElement).style.borderColor = "color-mix(in srgb, var(--primary) 55%, transparent)"; }}
                 onBlur={e  => { (e.currentTarget as HTMLElement).style.borderColor = "var(--border2)"; }}
               />
             </div>
@@ -876,7 +876,7 @@ export default function QuizPage() {
             <div>
               {hintText !== undefined ? (
                 <div className="rounded-xl p-3.5 flex items-start gap-3"
-                  style={{ background: "rgba(245,158,11,0.10)", border: "1px solid rgba(245,158,11,0.25)" }}>
+                  style={{ background: "color-mix(in srgb, var(--warning-text) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)" }}>
                   <span style={{ color: "var(--amber)", flexShrink: 0 }}>💡</span>
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-wider mb-1"
@@ -897,21 +897,21 @@ export default function QuizPage() {
                   disabled={hintLoading || !canAffordHint}
                   className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-[12px] font-mono font-semibold border-none cursor-pointer transition-all"
                   style={{
-                    background: canAffordHint ? "rgba(245,158,11,0.08)" : "rgba(100,100,100,0.06)",
-                    border:     canAffordHint ? "1px solid rgba(245,158,11,0.22)" : "1px solid rgba(100,100,100,0.15)",
+                    background: canAffordHint ? "color-mix(in srgb, var(--warning-text) 8%, transparent)" : "color-mix(in srgb, var(--muted) 6%, transparent)",
+                    border:     canAffordHint ? "1px solid color-mix(in srgb, var(--warning-text) 22%, transparent)" : "1px solid color-mix(in srgb, var(--muted) 15%, transparent)",
                     color:      canAffordHint ? "var(--amber)" : "var(--text4)",
                     opacity:    hintLoading ? 0.6 : 1,
                     cursor:     (!canAffordHint || hintLoading) ? "not-allowed" : "pointer",
                   }}
                   onMouseEnter={e => {
                     if (canAffordHint && !hintLoading) {
-                      (e.currentTarget as HTMLElement).style.background  = "rgba(245,158,11,0.16)";
-                      (e.currentTarget as HTMLElement).style.borderColor = "rgba(245,158,11,0.40)";
+                      (e.currentTarget as HTMLElement).style.background  = "color-mix(in srgb, var(--warning-text) 16%, transparent)";
+                      (e.currentTarget as HTMLElement).style.borderColor = "color-mix(in srgb, var(--warning-text) 40%, transparent)";
                     }
                   }}
                   onMouseLeave={e => {
-                    (e.currentTarget as HTMLElement).style.background  = canAffordHint ? "rgba(245,158,11,0.08)" : "rgba(100,100,100,0.06)";
-                    (e.currentTarget as HTMLElement).style.borderColor = canAffordHint ? "rgba(245,158,11,0.22)" : "rgba(100,100,100,0.15)";
+                    (e.currentTarget as HTMLElement).style.background  = canAffordHint ? "color-mix(in srgb, var(--warning-text) 8%, transparent)" : "color-mix(in srgb, var(--muted) 6%, transparent)";
+                    (e.currentTarget as HTMLElement).style.borderColor = canAffordHint ? "color-mix(in srgb, var(--warning-text) 22%, transparent)" : "color-mix(in srgb, var(--muted) 15%, transparent)";
                   }}
                 >
                   {hintLoading ? (
@@ -962,7 +962,7 @@ export default function QuizPage() {
               style={{
                 background: unansweredCount > 0 ? "var(--amber)" : "var(--green)",
                 color:      "var(--on-primary)",
-                boxShadow:  unansweredCount > 0 ? "0 0 16px rgba(245,158,11,0.30)" : "0 0 16px rgba(34,211,160,0.30)",
+                boxShadow:  unansweredCount > 0 ? "0 0 16px color-mix(in srgb, var(--warning-text) 30%, transparent)" : "0 0 16px color-mix(in srgb, var(--success) 30%, transparent)",
               }}>
               {isSubmitting ? "Submitting…" : unansweredCount > 0 ? `Submit (${unansweredCount} skipped)` : "Submit Quiz ✓"}
             </button>
@@ -978,12 +978,12 @@ export default function QuizPage() {
         {/* Submit confirmation modal */}
         {showSubmitConfirm && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
-            style={{ background: "rgba(0,0,0,0.6)", backdropFilter: "blur(4px)" }}>
+            style={{ background: "color-mix(in srgb, var(--overlay) 60%, transparent)", backdropFilter: "blur(4px)" }}>
             <div className="rounded-2xl p-6 w-full max-w-[360px] flex flex-col gap-4"
               style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                  style={{ background: "rgba(245,158,11,0.12)" }}>
+                  style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)" }}>
                   <AlertTriangle size={18} style={{ color: "var(--amber)" }} />
                 </div>
                 <div>
@@ -1039,12 +1039,12 @@ export default function QuizPage() {
         )}
 
         <div className="rounded-2xl overflow-hidden"
-          style={{ border: res.isPassing ? "1px solid rgba(34,211,160,0.35)" : "1px solid rgba(248,113,113,0.25)" }}>
+          style={{ border: res.isPassing ? "1px solid color-mix(in srgb, var(--success) 35%, transparent)" : "1px solid color-mix(in srgb, var(--danger-text) 25%, transparent)" }}>
 
           <div className="px-5 py-2.5 flex items-center justify-center gap-2"
             style={{
-              background: res.isPassing ? "rgba(34,211,160,0.15)" : "rgba(248,113,113,0.10)",
-              borderBottom: res.isPassing ? "1px solid rgba(34,211,160,0.20)" : "1px solid rgba(248,113,113,0.15)",
+              background: res.isPassing ? "color-mix(in srgb, var(--success) 15%, transparent)" : "color-mix(in srgb, var(--danger-text) 10%, transparent)",
+              borderBottom: res.isPassing ? "1px solid color-mix(in srgb, var(--success) 20%, transparent)" : "1px solid color-mix(in srgb, var(--danger-text) 15%, transparent)",
             }}>
             {res.isPassing ? (
               <><CheckCircle size={14} style={{ color: "var(--green)" }} /><span className="text-[12px] font-bold" style={{ color: "var(--green)" }}>Level Passed</span></>
@@ -1056,7 +1056,7 @@ export default function QuizPage() {
           </div>
 
           <div className="px-6 py-8 text-center"
-            style={{ background: res.isPassing ? "linear-gradient(135deg, rgba(34,211,160,0.06), rgba(124,110,243,0.04))" : "linear-gradient(135deg, rgba(248,113,113,0.06), rgba(124,110,243,0.04))" }}>
+            style={{ background: res.isPassing ? "linear-gradient(135deg, color-mix(in srgb, var(--success) 6%, transparent), color-mix(in srgb, var(--primary) 4%, transparent))" : "linear-gradient(135deg, color-mix(in srgb, var(--danger-text) 6%, transparent), color-mix(in srgb, var(--primary) 4%, transparent))" }}>
             <div className="text-[64px] font-bold font-mono leading-none" style={{ color: scoreColor }}>
               {displayScore}%
             </div>
@@ -1120,7 +1120,7 @@ export default function QuizPage() {
 
         {isExhaustionResult && (
           <div className="rounded-xl p-4 flex flex-col gap-2"
-            style={{ background: "var(--surface)", border: "1px solid rgba(245,158,11,0.30)" }}>
+            style={{ background: "var(--surface)", border: "1px solid color-mix(in srgb, var(--warning-text) 30%, transparent)" }}>
             <div className="flex items-center gap-2 mb-1">
               <Award size={14} style={{ color: "var(--amber)" }} />
               <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--amber)" }}>Consolation XP Award</p>
@@ -1149,7 +1149,7 @@ export default function QuizPage() {
 
         {isNoXpResult && !isPast && !isExhaustedAfterSubmit && (
           <div className="rounded-xl p-3.5 flex items-start gap-2.5"
-            style={{ background: "rgba(124,110,243,0.06)", border: "1px solid rgba(124,110,243,0.18)" }}>
+            style={{ background: "color-mix(in srgb, var(--primary) 6%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 18%, transparent)" }}>
             <Zap size={14} style={{ color: "var(--accent)", flexShrink: 0, marginTop: 1 }} />
             <p className="text-[12px] font-mono" style={{ color: "var(--text3)" }}>
               No XP awarded for failed attempts. Pass the level — or use all attempts — to earn XP.
@@ -1159,7 +1159,7 @@ export default function QuizPage() {
 
         {!res.isPassing && attemptsRemaining > 0 && !isPast && !isExhaustedAfterSubmit && (
           <div className="rounded-xl p-3.5 text-center"
-            style={{ background: "rgba(124,110,243,0.08)", border: "1px solid rgba(124,110,243,0.20)" }}>
+            style={{ background: "color-mix(in srgb, var(--primary) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 20%, transparent)" }}>
             <p className="text-[13px] font-mono" style={{ color: "var(--accent)" }}>
               You need 100% to pass.{" "}
               <strong>{attemptsRemaining} attempt{attemptsRemaining !== 1 ? "s" : ""}</strong> remaining.
@@ -1191,7 +1191,7 @@ export default function QuizPage() {
               }
             }}
             className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all hover:-translate-y-0.5"
-            style={{ background: "var(--accent)", color: "var(--on-primary)", boxShadow: "0 0 16px rgba(124,110,243,0.25)" }}>
+            style={{ background: "var(--accent)", color: "var(--on-primary)", boxShadow: "0 0 16px color-mix(in srgb, var(--primary) 25%, transparent)" }}>
             {actionLabel}
           </button>
         </div>
@@ -1224,7 +1224,7 @@ export default function QuizPage() {
           <div className="flex items-center gap-3">
             <span className="text-[12px] font-mono" style={{ color: "var(--text4)" }}>{reviewIdx + 1} / {allCount}</span>
             <span className="text-[11px] font-mono px-2 py-0.5 rounded-full"
-              style={{ color: "var(--green)", background: "rgba(34,211,160,0.10)" }}>
+              style={{ color: "var(--green)", background: "color-mix(in srgb, var(--success) 10%, transparent)" }}>
               {rightCount}/{allCount} correct
             </span>
           </div>
@@ -1244,18 +1244,18 @@ export default function QuizPage() {
           <div className="flex items-center gap-2 flex-wrap">
             {q.isCorrect ? (
               <span className="flex items-center gap-1.5 text-[12px] font-bold px-3 py-1 rounded-full"
-                style={{ background: "rgba(34,211,160,0.15)", color: "var(--green)" }}>
+                style={{ background: "color-mix(in srgb, var(--success) 15%, transparent)", color: "var(--green)" }}>
                 <CheckCircle size={13} /> Correct
               </span>
             ) : (
               <span className="flex items-center gap-1.5 text-[12px] font-bold px-3 py-1 rounded-full"
-                style={{ background: "rgba(248,113,113,0.12)", color: "var(--danger)" }}>
+                style={{ background: "color-mix(in srgb, var(--danger-text) 12%, transparent)", color: "var(--danger)" }}>
                 <XCircle size={13} /> Incorrect
               </span>
             )}
             {q.hintUsed && (
               <span className="text-[11px] font-mono px-2.5 py-1 rounded-full"
-                style={{ background: "rgba(245,158,11,0.12)", color: "var(--amber)" }}>
+                style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", color: "var(--amber)" }}>
                 💡 Hint Used
               </span>
             )}
@@ -1277,8 +1277,8 @@ export default function QuizPage() {
                 return (
                   <div key={opt.key} className="flex items-center gap-3 px-4 py-3 rounded-xl"
                     style={{
-                      background: isCorrect ? "rgba(34,211,160,0.10)" : isWrong ? "rgba(248,113,113,0.08)" : "var(--surface2)",
-                      border:     isCorrect ? "1.5px solid rgba(34,211,160,0.35)" : isWrong ? "1.5px solid rgba(248,113,113,0.28)" : "1.5px solid var(--border)",
+                      background: isCorrect ? "color-mix(in srgb, var(--success) 10%, transparent)" : isWrong ? "color-mix(in srgb, var(--danger-text) 8%, transparent)" : "var(--surface2)",
+                      border:     isCorrect ? "1.5px solid color-mix(in srgb, var(--success) 35%, transparent)" : isWrong ? "1.5px solid color-mix(in srgb, var(--danger-text) 28%, transparent)" : "1.5px solid var(--border)",
                     }}>
                     <span className="w-7 h-7 rounded-lg flex items-center justify-center text-[12px] font-bold shrink-0"
                       style={{ background: isCorrect ? "var(--green)" : isWrong ? "var(--danger)" : "var(--surface)", color: (isCorrect || isWrong) ? "var(--on-primary)" : "var(--text3)" }}>
@@ -1296,7 +1296,7 @@ export default function QuizPage() {
           {q.questionType === "text" && (
             <div className="flex flex-col gap-2">
               <div className="rounded-xl px-4 py-3"
-                style={{ background: q.isCorrect ? "rgba(34,211,160,0.08)" : "rgba(248,113,113,0.07)", border: q.isCorrect ? "1px solid rgba(34,211,160,0.28)" : "1px solid rgba(248,113,113,0.22)" }}>
+                style={{ background: q.isCorrect ? "color-mix(in srgb, var(--success) 8%, transparent)" : "color-mix(in srgb, var(--danger-text) 7%, transparent)", border: q.isCorrect ? "1px solid color-mix(in srgb, var(--success) 28%, transparent)" : "1px solid color-mix(in srgb, var(--danger-text) 22%, transparent)" }}>
                 <p className="text-[10px] font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--text4)" }}>Your Answer</p>
                 <p className="text-[14px] font-mono" style={{ color: q.isCorrect ? "var(--green)" : "var(--danger)" }}>
                   {q.userAnswer || "(no answer given)"}
@@ -1304,7 +1304,7 @@ export default function QuizPage() {
               </div>
               {!q.isCorrect && q.acceptedAnswers && (
                 <div className="rounded-xl px-4 py-3"
-                  style={{ background: "rgba(34,211,160,0.07)", border: "1px solid rgba(34,211,160,0.22)" }}>
+                  style={{ background: "color-mix(in srgb, var(--success) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 22%, transparent)" }}>
                   <p className="text-[10px] font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--green)" }}>Accepted Answers</p>
                   <p className="text-[13px] font-mono" style={{ color: "var(--text)" }}>{q.acceptedAnswers.join(" / ")}</p>
                 </div>
@@ -1314,7 +1314,7 @@ export default function QuizPage() {
 
           {q.hintUsed && q.hintText && (
             <div className="rounded-xl p-3.5"
-              style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.22)" }}>
+              style={{ background: "color-mix(in srgb, var(--warning-text) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 22%, transparent)" }}>
               <p className="text-[10px] font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--amber)" }}>Hint You Used</p>
               <p className="text-[13px]" style={{ color: "var(--text2)" }}>{q.hintText}</p>
             </div>
@@ -1322,7 +1322,7 @@ export default function QuizPage() {
 
           {q.explanation && (
             <div className="rounded-xl p-3.5"
-              style={{ background: "rgba(124,110,243,0.08)", border: "1px solid rgba(124,110,243,0.18)" }}>
+              style={{ background: "color-mix(in srgb, var(--primary) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 18%, transparent)" }}>
               <p className="text-[10px] font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--accent)" }}>Explanation</p>
               <p className="text-[13px] leading-[1.65]" style={{ color: "var(--text2)" }}>{q.explanation}</p>
             </div>

@@ -47,7 +47,7 @@ const TOOLS: Tool[] = [
     href:     "/brain-quiz",
     emoji:    "🧠",
     accent:   "var(--warning-text)",
-    accentBg: "rgba(251,191,36,0.10)",
+    accentBg: "color-mix(in srgb, var(--warning-text) 10%, transparent)",
     title:    "Brain Quiz & XP",
     tagline:  "Challenge your mind. Earn XP. Climb the leaderboard.",
     bullets: [
@@ -64,7 +64,7 @@ const TOOLS: Tool[] = [
     href:     "/online-diary",
     emoji:    "📓",
     accent:   "var(--primary)",
-    accentBg: "rgba(244,114,182,0.10)",
+    accentBg: "color-mix(in srgb, var(--danger-text) 10%, transparent)",
     title:    "Personal Diary",
     tagline:  "Your private daily journal — secured by your account.",
     bullets: [
@@ -98,7 +98,7 @@ const TOOLS: Tool[] = [
     href:     "/expense-tracker",
     emoji:    "💰",
     accent:   "var(--success)",
-    accentBg: "rgba(52,211,153,0.10)",
+    accentBg: "color-mix(in srgb, var(--success) 10%, transparent)",
     title:    "Expense Tracker",
     tagline:  "Log spending, manage your wallet, understand your habits.",
     bullets: [
@@ -111,7 +111,7 @@ const TOOLS: Tool[] = [
     ],
   },
   {
-    id: "todo-list", href: "/todo-list", emoji: "✅", accent: "var(--primary)", accentBg: "rgba(96,165,250,0.10)",
+    id: "todo-list", href: "/todo-list", emoji: "✅", accent: "var(--primary)", accentBg: "color-mix(in srgb, var(--primary) 10%, transparent)",
     title: "Daily To-Do List", tagline: "Plan today, prepare tomorrow and track completed tasks.",
     bullets: ["Create and edit daily tasks", "Mark tasks as complete", "Plan tomorrow's priorities", "Review recent task history", "Up to 20 tasks per day"],
   },
@@ -207,8 +207,8 @@ export default function HomePage() {
           className="absolute inset-0 pointer-events-none"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(30,30,46,0.5) 1px,transparent 1px)," +
-              "linear-gradient(90deg,rgba(30,30,46,0.5) 1px,transparent 1px)",
+              "linear-gradient(color-mix(in srgb, var(--muted) 50%, transparent) 1px,transparent 1px)," +
+              "linear-gradient(90deg,color-mix(in srgb, var(--muted) 50%, transparent) 1px,transparent 1px)",
             backgroundSize: "56px 56px",
             WebkitMaskImage:
               "radial-gradient(ellipse 80% 70% at 50% 0%,black 20%,transparent 80%)",
@@ -607,7 +607,7 @@ export default function HomePage() {
             <div
               aria-hidden="true"
               className="absolute -inset-6 rounded-3xl blur-3xl"
-              style={{ background: "rgba(251,191,36,0.06)" }}
+              style={{ background: "color-mix(in srgb, var(--warning-text) 6%, transparent)" }}
             />
             <div className="relative bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-6">
               <div aria-hidden="true" className="flex items-center gap-1.5 mb-6">
@@ -676,7 +676,7 @@ export default function HomePage() {
             <div
               aria-hidden="true"
               className="inline-flex items-center justify-center w-11 h-11 rounded-xl text-[22px] mb-5"
-              style={{ background: "rgba(251,191,36,0.10)", border: "1px solid rgba(251,191,36,0.2)" }}
+              style={{ background: "color-mix(in srgb, var(--warning-text) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 20%, transparent)" }}
             >
               🧠
             </div>
@@ -744,7 +744,7 @@ export default function HomePage() {
               <div
                 aria-hidden="true"
                 className="w-11 h-11 rounded-xl flex items-center justify-center text-xl mb-5"
-                style={{ background: "rgba(244,114,182,0.10)", border: "1px solid rgba(244,114,182,0.2)" }}
+                style={{ background: "color-mix(in srgb, var(--danger-text) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger-text) 20%, transparent)" }}
               >
                 📓
               </div>
@@ -827,7 +827,7 @@ export default function HomePage() {
               <div
                 aria-hidden="true"
                 className="w-11 h-11 rounded-xl flex items-center justify-center text-xl mb-5"
-                style={{ background: "rgba(52,211,153,0.10)", border: "1px solid rgba(52,211,153,0.2)" }}
+                style={{ background: "color-mix(in srgb, var(--success) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 20%, transparent)" }}
               >
                 💰
               </div>

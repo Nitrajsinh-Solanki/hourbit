@@ -217,7 +217,7 @@ function ExpensesToastContent({
         background: "var(--surface, var(--surface))",
         border: "1px solid color-mix(in srgb, var(--primary) 40%, transparent)",
         boxShadow:
-          "0 0 0 1px color-mix(in srgb, var(--primary) 12%, transparent), 0 8px 32px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.3)",
+          "0 0 0 1px color-mix(in srgb, var(--primary) 12%, transparent), 0 8px 32px color-mix(in srgb, var(--overlay) 45%, transparent), 0 2px 8px color-mix(in srgb, var(--overlay) 30%, transparent)",
         position: "relative",
       }}
     >
@@ -237,7 +237,7 @@ function ExpensesToastContent({
             width: 40,
             height: 40,
             borderRadius: 10,
-            background: "linear-gradient(135deg, color-mix(in srgb, var(--primary) 25%, transparent) 0%, rgba(196,181,253,0.12) 100%)",
+            background: "linear-gradient(135deg, color-mix(in srgb, var(--primary) 25%, transparent) 0%, color-mix(in srgb, var(--primary) 12%, transparent) 100%)",
             border: "1px solid color-mix(in srgb, var(--primary) 30%, transparent)",
             display: "flex",
             alignItems: "center",
@@ -307,7 +307,7 @@ function ExpensesToastContent({
             gap: 6,
             padding: "8px 14px",
             borderRadius: 9,
-            background: "linear-gradient(135deg, color-mix(in srgb, var(--primary) 22%, transparent) 0%, rgba(196,181,253,0.10) 100%)",
+            background: "linear-gradient(135deg, color-mix(in srgb, var(--primary) 22%, transparent) 0%, color-mix(in srgb, var(--primary) 10%, transparent) 100%)",
             border: "1px solid color-mix(in srgb, var(--primary) 38%, transparent)",
             color: "var(--accent2, var(--soft-foreground))",
             fontSize: 12,
@@ -319,13 +319,13 @@ function ExpensesToastContent({
           }}
           onMouseEnter={e => {
             const el = e.currentTarget as HTMLElement;
-            el.style.background = "linear-gradient(135deg, color-mix(in srgb, var(--primary) 35%, transparent) 0%, rgba(196,181,253,0.18) 100%)";
-            el.style.borderColor = "rgba(167,139,250,0.6)";
+            el.style.background = "linear-gradient(135deg, color-mix(in srgb, var(--primary) 35%, transparent) 0%, color-mix(in srgb, var(--primary) 18%, transparent) 100%)";
+            el.style.borderColor = "color-mix(in srgb, var(--primary) 60%, transparent)";
             el.style.boxShadow = "0 0 12px color-mix(in srgb, var(--primary) 30%, transparent)";
           }}
           onMouseLeave={e => {
             const el = e.currentTarget as HTMLElement;
-            el.style.background = "linear-gradient(135deg, color-mix(in srgb, var(--primary) 22%, transparent) 0%, rgba(196,181,253,0.10) 100%)";
+            el.style.background = "linear-gradient(135deg, color-mix(in srgb, var(--primary) 22%, transparent) 0%, color-mix(in srgb, var(--primary) 10%, transparent) 100%)";
             el.style.borderColor = "color-mix(in srgb, var(--primary) 38%, transparent)";
             el.style.boxShadow = "none";
           }}
@@ -1064,9 +1064,9 @@ export default function TypingPage() {
           85%            { transform: translateY(-1.5px) rotate(-2deg); }
         }
         @keyframes hist-glow-pulse {
-          0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 0%, transparent), 0 0 0 0 rgba(99,102,241,0); }
-          30%     { box-shadow: 0 0 8px 2px color-mix(in srgb, var(--primary) 45%, transparent), 0 0 18px 4px rgba(99,102,241,.2); }
-          60%     { box-shadow: 0 0 4px 1px color-mix(in srgb, var(--primary) 25%, transparent), 0 0 10px 2px rgba(99,102,241,.1); }
+          0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 0%, transparent), 0 0 0 0 color-mix(in srgb, var(--primary) 0%, transparent); }
+          30%     { box-shadow: 0 0 8px 2px color-mix(in srgb, var(--primary) 45%, transparent), 0 0 18px 4px color-mix(in srgb, var(--primary) 20%, transparent); }
+          60%     { box-shadow: 0 0 4px 1px color-mix(in srgb, var(--primary) 25%, transparent), 0 0 10px 2px color-mix(in srgb, var(--primary) 10%, transparent); }
         }
         @keyframes hist-text-flicker {
           0%,94%,100% { opacity: 1; }
@@ -1089,15 +1089,15 @@ export default function TypingPage() {
         }
         .ty-hist-link::before {
           content: ''; position: absolute; inset: 0;
-          background: linear-gradient(105deg,transparent 35%,rgba(167,139,250,.18) 50%,transparent 65%);
+          background: linear-gradient(105deg,transparent 35%,color-mix(in srgb, var(--primary) 18%, transparent) 50%,transparent 65%);
           transform: translateX(-100%) skewX(-15deg);
           animation: hist-shimmer 3.5s ease-in-out infinite 1.2s;
           pointer-events: none; z-index: 1;
         }
         .ty-hist-link:hover {
           color: var(--on-primary); background: color-mix(in srgb, var(--primary) 22%, transparent);
-          border-color: rgba(167,139,250,.65);
-          box-shadow: 0 0 14px 3px color-mix(in srgb, var(--primary) 35%, transparent), 0 0 28px 6px rgba(99,102,241,.15);
+          border-color: color-mix(in srgb, var(--primary) 65%, transparent);
+          box-shadow: 0 0 14px 3px color-mix(in srgb, var(--primary) 35%, transparent), 0 0 28px 6px color-mix(in srgb, var(--primary) 15%, transparent);
           animation: none;
         }
         .ty-hist-link:hover::before { animation: none; }
@@ -1112,7 +1112,7 @@ export default function TypingPage() {
           width: 5px; height: 5px; border-radius: 50%;
           background: var(--accent2, var(--soft-foreground)); display: inline-block; margin-right: 1px;
           position: relative; z-index: 2; animation: hist-dot-pulse 1.8s ease-in-out infinite;
-          box-shadow: 0 0 4px 1px rgba(167,139,250,.55);
+          box-shadow: 0 0 4px 1px color-mix(in srgb, var(--primary) 55%, transparent);
         }
         body[data-theme="light"] .ty-hist-link { color:var(--primary); background:color-mix(in srgb, var(--primary) 6%, transparent); border-color:color-mix(in srgb, var(--primary) 28%, transparent); }
         body[data-theme="light"] .ty-hist-dot  { background:var(--primary); box-shadow:0 0 3px 1px color-mix(in srgb, var(--primary) 40%, transparent); }
@@ -1147,18 +1147,18 @@ export default function TypingPage() {
         @keyframes laser-breathe {
           0%,100% {
             opacity: 1;
-            box-shadow: 0 0 4px 0px rgba(167,139,250,.9), 0 0 10px 1px rgba(139,92,246,.5);
+            box-shadow: 0 0 4px 0px color-mix(in srgb, var(--primary) 90%, transparent), 0 0 10px 1px color-mix(in srgb, var(--primary) 50%, transparent);
           }
           50% {
             opacity: .5;
-            box-shadow: 0 0 2px 0px rgba(167,139,250,.4), 0 0 5px 0px rgba(139,92,246,.2);
+            box-shadow: 0 0 2px 0px color-mix(in srgb, var(--primary) 40%, transparent), 0 0 5px 0px color-mix(in srgb, var(--primary) 20%, transparent);
           }
         }
         [data-cursor="laser"] .ty-caret {
           background: linear-gradient(180deg,
-            transparent 0%, rgba(233,213,255,.9) 15%,
+            transparent 0%, color-mix(in srgb, var(--primary) 90%, transparent) 15%,
             var(--soft-foreground) 45%, var(--primary) 55%,
-            rgba(233,213,255,.9) 85%, transparent 100%);
+            color-mix(in srgb, var(--primary) 90%, transparent) 85%, transparent 100%);
           animation: laser-breathe 1s ease-in-out infinite;
         }
         body[data-theme="light"] [data-cursor="laser"] .ty-caret {
@@ -1179,46 +1179,46 @@ export default function TypingPage() {
         @keyframes electric-surge {
           0%,100% {
             opacity: 1;
-            box-shadow: 0 0 4px 0px rgba(125,211,252,.9), 0 0 12px 1px rgba(56,189,248,.5);
+            box-shadow: 0 0 4px 0px color-mix(in srgb, var(--primary) 90%, transparent), 0 0 12px 1px color-mix(in srgb, var(--primary) 50%, transparent);
           }
-          35% { opacity: .6; box-shadow: 0 0 2px 0px rgba(125,211,252,.35); }
+          35% { opacity: .6; box-shadow: 0 0 2px 0px color-mix(in srgb, var(--primary) 35%, transparent); }
           65% {
             opacity: 1;
-            box-shadow: 0 0 6px 0px rgba(125,211,252,1), 0 0 16px 2px rgba(56,189,248,.65);
+            box-shadow: 0 0 6px 0px color-mix(in srgb, var(--primary) 100%, transparent), 0 0 16px 2px color-mix(in srgb, var(--primary) 65%, transparent);
           }
         }
         [data-cursor="electric"] .ty-caret {
           background: linear-gradient(180deg,
-            transparent 0%, rgba(224,242,254,.7) 8%,
+            transparent 0%, color-mix(in srgb, var(--primary) 70%, transparent) 8%,
             var(--on-primary) 20%, var(--soft-foreground) 35%,
             var(--primary) 55%, var(--primary) 75%,
-            rgba(14,165,233,.4) 90%, transparent 100%);
+            color-mix(in srgb, var(--primary) 40%, transparent) 90%, transparent 100%);
           animation: electric-surge 700ms ease-in-out infinite;
         }
         body[data-theme="light"] [data-cursor="electric"] .ty-caret {
           background: linear-gradient(180deg,
-            transparent 0%, rgba(3,105,161,.65) 10%,
+            transparent 0%, color-mix(in srgb, var(--primary) 65%, transparent) 10%,
             var(--primary) 30%, var(--primary) 55%,
-            rgba(3,105,161,.5) 85%, transparent 100%);
+            color-mix(in srgb, var(--primary) 50%, transparent) 85%, transparent 100%);
         }
         @media (prefers-color-scheme:light) {
           [data-cursor="electric"] .ty-caret {
             background: linear-gradient(180deg,
-              transparent 0%, rgba(3,105,161,.65) 10%,
+              transparent 0%, color-mix(in srgb, var(--primary) 65%, transparent) 10%,
               var(--primary) 30%, var(--primary) 55%,
-              rgba(3,105,161,.5) 85%, transparent 100%);
+              color-mix(in srgb, var(--primary) 50%, transparent) 85%, transparent 100%);
           }
         }
 
         @keyframes poison-pulse {
           0%,100% {
             opacity: 1;
-            box-shadow: 0 0 4px 0px rgba(74,222,128,.85), 0 0 12px 1px rgba(22,163,74,.45);
+            box-shadow: 0 0 4px 0px color-mix(in srgb, var(--success) 85%, transparent), 0 0 12px 1px color-mix(in srgb, var(--success) 45%, transparent);
           }
-          35% { opacity: .5; box-shadow: 0 0 2px 0px rgba(74,222,128,.3); }
+          35% { opacity: .5; box-shadow: 0 0 2px 0px color-mix(in srgb, var(--success) 30%, transparent); }
           68% {
             opacity: .95;
-            box-shadow: 0 0 5px 0px rgba(74,222,128,.9), 0 0 14px 2px rgba(22,163,74,.5);
+            box-shadow: 0 0 5px 0px color-mix(in srgb, var(--success) 90%, transparent), 0 0 14px 2px color-mix(in srgb, var(--success) 50%, transparent);
           }
         }
         [data-cursor="poison"] .ty-caret {
@@ -1228,19 +1228,19 @@ export default function TypingPage() {
           animation: poison-pulse 1.4s ease-in-out infinite;
         }
         body[data-theme="light"] [data-cursor="poison"] .ty-caret {
-          background: linear-gradient(180deg,color-mix(in srgb, var(--surface) 80%, transparent) 0%,var(--success) 12%,var(--success) 38%,var(--success) 64%,rgba(20,83,45,.4) 100%);
+          background: linear-gradient(180deg,color-mix(in srgb, var(--surface) 80%, transparent) 0%,var(--success) 12%,var(--success) 38%,var(--success) 64%,color-mix(in srgb, var(--success) 40%, transparent) 100%);
         }
         @media (prefers-color-scheme:light) {
           [data-cursor="poison"] .ty-caret {
-            background: linear-gradient(180deg,color-mix(in srgb, var(--surface) 80%, transparent) 0%,var(--success) 12%,var(--success) 38%,var(--success) 64%,rgba(20,83,45,.4) 100%);
+            background: linear-gradient(180deg,color-mix(in srgb, var(--surface) 80%, transparent) 0%,var(--success) 12%,var(--success) 38%,var(--success) 64%,color-mix(in srgb, var(--success) 40%, transparent) 100%);
           }
         }
 
         @keyframes heartbeat {
           0%   { opacity: .35; box-shadow: 0 0 2px 0px color-mix(in srgb, var(--danger-text) 20%, transparent); }
-          10%  { opacity: 1;   box-shadow: 0 0 6px 0px color-mix(in srgb, var(--danger-text) 95%, transparent), 0 0 16px 2px rgba(239,68,68,.45); }
+          10%  { opacity: 1;   box-shadow: 0 0 6px 0px color-mix(in srgb, var(--danger-text) 95%, transparent), 0 0 16px 2px color-mix(in srgb, var(--danger-text) 45%, transparent); }
           20%  { opacity: .45; box-shadow: 0 0 2px 0px color-mix(in srgb, var(--danger-text) 30%, transparent); }
-          30%  { opacity: 1;   box-shadow: 0 0 8px 1px color-mix(in srgb, var(--danger-text) 98%, transparent), 0 0 20px 3px rgba(239,68,68,.5); }
+          30%  { opacity: 1;   box-shadow: 0 0 8px 1px color-mix(in srgb, var(--danger-text) 98%, transparent), 0 0 20px 3px color-mix(in srgb, var(--danger-text) 50%, transparent); }
           44%  { opacity: .3;  box-shadow: 0 0 1px 0px color-mix(in srgb, var(--danger-text) 15%, transparent); }
           100% { opacity: .35; box-shadow: 0 0 2px 0px color-mix(in srgb, var(--danger-text) 20%, transparent); }
         }
@@ -1251,23 +1251,23 @@ export default function TypingPage() {
           animation: heartbeat 900ms ease-in-out infinite;
         }
         body[data-theme="light"] [data-cursor="heartbeat"] .ty-caret {
-          background: linear-gradient(180deg,color-mix(in srgb, var(--surface) 60%, transparent) 0%,var(--danger-text) 18%,var(--danger-text) 42%,var(--danger-text) 65%,rgba(153,27,27,.5) 100%);
+          background: linear-gradient(180deg,color-mix(in srgb, var(--surface) 60%, transparent) 0%,var(--danger-text) 18%,var(--danger-text) 42%,var(--danger-text) 65%,color-mix(in srgb, var(--danger-text) 50%, transparent) 100%);
         }
         @media (prefers-color-scheme:light) {
           [data-cursor="heartbeat"] .ty-caret {
-            background: linear-gradient(180deg,color-mix(in srgb, var(--surface) 60%, transparent) 0%,var(--danger-text) 18%,var(--danger-text) 42%,var(--danger-text) 65%,rgba(153,27,27,.5) 100%);
+            background: linear-gradient(180deg,color-mix(in srgb, var(--surface) 60%, transparent) 0%,var(--danger-text) 18%,var(--danger-text) 42%,var(--danger-text) 65%,color-mix(in srgb, var(--danger-text) 50%, transparent) 100%);
           }
         }
 
         @keyframes ninja-caret-pulse {
           0%,100% {
             opacity: 1;
-            box-shadow: 0 0 3px 0px rgba(239,68,68,.9), 0 0 8px 1px rgba(220,38,38,.4);
+            box-shadow: 0 0 3px 0px color-mix(in srgb, var(--danger-text) 90%, transparent), 0 0 8px 1px color-mix(in srgb, var(--danger-text) 40%, transparent);
           }
-          45% { opacity: .7; box-shadow: 0 0 2px 0px rgba(239,68,68,.5); }
+          45% { opacity: .7; box-shadow: 0 0 2px 0px color-mix(in srgb, var(--danger-text) 50%, transparent); }
           80% {
             opacity: 1;
-            box-shadow: 0 0 5px 0px rgba(239,68,68,1), 0 0 12px 1px rgba(220,38,38,.55);
+            box-shadow: 0 0 5px 0px color-mix(in srgb, var(--danger-text) 100%, transparent), 0 0 12px 1px color-mix(in srgb, var(--danger-text) 55%, transparent);
           }
         }
         [data-cursor="ninja"] .ty-caret {
@@ -1277,7 +1277,7 @@ export default function TypingPage() {
             var(--danger-text) 28%,
             var(--danger-text) 52%,
             var(--danger-text) 78%,
-            rgba(127,29,29,.2) 100%);
+            color-mix(in srgb, var(--danger-text) 20%, transparent) 100%);
           animation: ninja-caret-pulse 600ms ease-in-out infinite;
         }
         body[data-theme="light"] [data-cursor="ninja"] .ty-caret {
@@ -1286,7 +1286,7 @@ export default function TypingPage() {
             var(--danger-text) 12%,
             var(--danger-text) 35%,
             var(--danger-text) 62%,
-            rgba(127,29,29,.35) 100%);
+            color-mix(in srgb, var(--danger-text) 35%, transparent) 100%);
         }
         @media (prefers-color-scheme:light) {
           [data-cursor="ninja"] .ty-caret {
@@ -1295,7 +1295,7 @@ export default function TypingPage() {
               var(--danger-text) 12%,
               var(--danger-text) 35%,
               var(--danger-text) 62%,
-              rgba(127,29,29,.35) 100%);
+              color-mix(in srgb, var(--danger-text) 35%, transparent) 100%);
           }
         }
 
@@ -1326,12 +1326,12 @@ export default function TypingPage() {
         }
         body[data-theme="light"] .ninja-frag-text {
           color: var(--tc-ok, var(--success));
-          text-shadow: 0 0 6px rgba(5,150,105,.45), 0 0 12px rgba(5,150,105,.18);
+          text-shadow: 0 0 6px color-mix(in srgb, var(--success) 45%, transparent), 0 0 12px color-mix(in srgb, var(--success) 18%, transparent);
         }
         @media (prefers-color-scheme:light) {
           .ninja-frag-text {
             color: var(--tc-ok, var(--success));
-            text-shadow: 0 0 6px rgba(5,150,105,.45), 0 0 12px rgba(5,150,105,.18);
+            text-shadow: 0 0 6px color-mix(in srgb, var(--success) 45%, transparent), 0 0 12px color-mix(in srgb, var(--success) 18%, transparent);
           }
         }
         .ninja-slash-line {
@@ -1348,14 +1348,14 @@ export default function TypingPage() {
           background: linear-gradient(
             90deg,
             transparent 0%,
-            rgba(252,165,165,.9) 8%,
+            color-mix(in srgb, var(--warning-text) 90%, transparent) 8%,
             var(--danger-text) 30%,
             var(--danger-text) 55%,
             var(--danger-text) 72%,
             color-mix(in srgb, var(--danger-text) 60%, transparent) 88%,
             transparent 100%
           );
-          box-shadow: 0 0 4px 1px rgba(239,68,68,.65), 0 0 10px 2px rgba(220,38,38,.3);
+          box-shadow: 0 0 4px 1px color-mix(in srgb, var(--danger-text) 65%, transparent), 0 0 10px 2px color-mix(in srgb, var(--danger-text) 30%, transparent);
           animation: ninja-slash-sweep 190ms ease-out forwards;
           animation-delay: 0ms;
           will-change: transform, opacity;
@@ -1363,17 +1363,17 @@ export default function TypingPage() {
         body[data-theme="light"] .ninja-slash-line {
           background: linear-gradient(
             90deg, transparent 0%, color-mix(in srgb, var(--danger-text) 80%, transparent) 10%,
-            var(--danger-text) 35%, var(--danger-text) 60%, rgba(127,29,29,.7) 85%, transparent 100%
+            var(--danger-text) 35%, var(--danger-text) 60%, color-mix(in srgb, var(--danger-text) 70%, transparent) 85%, transparent 100%
           );
-          box-shadow: 0 0 3px 1px color-mix(in srgb, var(--danger-text) 55%, transparent), 0 0 7px 1px rgba(153,27,27,.25);
+          box-shadow: 0 0 3px 1px color-mix(in srgb, var(--danger-text) 55%, transparent), 0 0 7px 1px color-mix(in srgb, var(--danger-text) 25%, transparent);
         }
         @media (prefers-color-scheme:light) {
           .ninja-slash-line {
             background: linear-gradient(
               90deg, transparent 0%, color-mix(in srgb, var(--danger-text) 80%, transparent) 10%,
-              var(--danger-text) 35%, var(--danger-text) 60%, rgba(127,29,29,.7) 85%, transparent 100%
+              var(--danger-text) 35%, var(--danger-text) 60%, color-mix(in srgb, var(--danger-text) 70%, transparent) 85%, transparent 100%
             );
-            box-shadow: 0 0 3px 1px color-mix(in srgb, var(--danger-text) 55%, transparent), 0 0 7px 1px rgba(153,27,27,.25);
+            box-shadow: 0 0 3px 1px color-mix(in srgb, var(--danger-text) 55%, transparent), 0 0 7px 1px color-mix(in srgb, var(--danger-text) 25%, transparent);
           }
         }
 
@@ -1397,25 +1397,25 @@ export default function TypingPage() {
         }
         .cs-pill:hover:not(.cs-pill--active) { color:var(--text2); background:var(--surface2); }
         .cs-icon { font-size:10px; opacity:.82; }
-        .cs-pill--minimal.cs-pill--active   { background:color-mix(in srgb, var(--primary) 14%, transparent); border-color:rgba(167,139,250,.45); color:var(--accent2,var(--soft-foreground)); }
-        .cs-pill--laser.cs-pill--active     { background:rgba(139,92,246,.18);  border-color:rgba(167,139,250,.55); color:var(--soft-foreground); box-shadow:0 0 8px rgba(139,92,246,.22); }
-        .cs-pill--electric.cs-pill--active  { background:rgba(56,189,248,.14);  border-color:rgba(125,211,252,.5);  color:var(--soft-foreground); box-shadow:0 0 8px rgba(56,189,248,.2); }
-        .cs-pill--poison.cs-pill--active    { background:rgba(74,222,128,.13);  border-color:rgba(74,222,128,.48);  color:var(--success-soft); box-shadow:0 0 8px rgba(74,222,128,.18); }
+        .cs-pill--minimal.cs-pill--active   { background:color-mix(in srgb, var(--primary) 14%, transparent); border-color:color-mix(in srgb, var(--primary) 45%, transparent); color:var(--accent2,var(--soft-foreground)); }
+        .cs-pill--laser.cs-pill--active     { background:color-mix(in srgb, var(--primary) 18%, transparent);  border-color:color-mix(in srgb, var(--primary) 55%, transparent); color:var(--soft-foreground); box-shadow:0 0 8px color-mix(in srgb, var(--primary) 22%, transparent); }
+        .cs-pill--electric.cs-pill--active  { background:color-mix(in srgb, var(--primary) 14%, transparent);  border-color:color-mix(in srgb, var(--primary) 50%, transparent);  color:var(--soft-foreground); box-shadow:0 0 8px color-mix(in srgb, var(--primary) 20%, transparent); }
+        .cs-pill--poison.cs-pill--active    { background:color-mix(in srgb, var(--success) 13%, transparent);  border-color:color-mix(in srgb, var(--success) 48%, transparent);  color:var(--success-soft); box-shadow:0 0 8px color-mix(in srgb, var(--success) 18%, transparent); }
         .cs-pill--heartbeat.cs-pill--active { background:color-mix(in srgb, var(--danger-text) 13%, transparent); border-color:color-mix(in srgb, var(--danger-text) 48%, transparent); color:var(--danger-soft); box-shadow:0 0 8px color-mix(in srgb, var(--danger-text) 18%, transparent); }
-        .cs-pill--ninja.cs-pill--active     { background:rgba(220,38,38,.13);   border-color:rgba(239,68,68,.50);   color:var(--danger-text); box-shadow:0 0 8px rgba(220,38,38,.22); }
-        body[data-theme="light"] .cs-pill--minimal.cs-pill--active   { background:rgba(91,33,182,.08);   border-color:rgba(91,33,182,.4);   color:var(--primary); box-shadow:none; }
+        .cs-pill--ninja.cs-pill--active     { background:color-mix(in srgb, var(--danger-text) 13%, transparent);   border-color:color-mix(in srgb, var(--danger-text) 50%, transparent);   color:var(--danger-text); box-shadow:0 0 8px color-mix(in srgb, var(--danger-text) 22%, transparent); }
+        body[data-theme="light"] .cs-pill--minimal.cs-pill--active   { background:color-mix(in srgb, var(--primary) 8%, transparent);   border-color:color-mix(in srgb, var(--primary) 40%, transparent);   color:var(--primary); box-shadow:none; }
         body[data-theme="light"] .cs-pill--laser.cs-pill--active     { background:color-mix(in srgb, var(--primary) 8%, transparent);  border-color:color-mix(in srgb, var(--primary) 40%, transparent);  color:var(--primary); box-shadow:none; }
-        body[data-theme="light"] .cs-pill--electric.cs-pill--active  { background:rgba(3,105,161,.08);   border-color:rgba(3,105,161,.4);   color:var(--primary); box-shadow:none; }
+        body[data-theme="light"] .cs-pill--electric.cs-pill--active  { background:color-mix(in srgb, var(--primary) 8%, transparent);   border-color:color-mix(in srgb, var(--primary) 40%, transparent);   color:var(--primary); box-shadow:none; }
         body[data-theme="light"] .cs-pill--poison.cs-pill--active    { background:color-mix(in srgb, var(--success) 8%, transparent);   border-color:color-mix(in srgb, var(--success) 40%, transparent);   color:var(--success); box-shadow:none; }
         body[data-theme="light"] .cs-pill--heartbeat.cs-pill--active { background:color-mix(in srgb, var(--danger-text) 8%, transparent);   border-color:color-mix(in srgb, var(--danger-text) 40%, transparent);   color:var(--danger-text); box-shadow:none; }
-        body[data-theme="light"] .cs-pill--ninja.cs-pill--active     { background:rgba(153,27,27,.07);   border-color:color-mix(in srgb, var(--danger-text) 38%, transparent);  color:var(--danger-text); box-shadow:none; }
+        body[data-theme="light"] .cs-pill--ninja.cs-pill--active     { background:color-mix(in srgb, var(--danger-text) 7%, transparent);   border-color:color-mix(in srgb, var(--danger-text) 38%, transparent);  color:var(--danger-text); box-shadow:none; }
         @media (prefers-color-scheme:light) {
-          .cs-pill--minimal.cs-pill--active   { background:rgba(91,33,182,.08);   border-color:rgba(91,33,182,.4);   color:var(--primary); box-shadow:none; }
+          .cs-pill--minimal.cs-pill--active   { background:color-mix(in srgb, var(--primary) 8%, transparent);   border-color:color-mix(in srgb, var(--primary) 40%, transparent);   color:var(--primary); box-shadow:none; }
           .cs-pill--laser.cs-pill--active     { background:color-mix(in srgb, var(--primary) 8%, transparent);  border-color:color-mix(in srgb, var(--primary) 40%, transparent);  color:var(--primary); box-shadow:none; }
-          .cs-pill--electric.cs-pill--active  { background:rgba(3,105,161,.08);   border-color:rgba(3,105,161,.4);   color:var(--primary); box-shadow:none; }
+          .cs-pill--electric.cs-pill--active  { background:color-mix(in srgb, var(--primary) 8%, transparent);   border-color:color-mix(in srgb, var(--primary) 40%, transparent);   color:var(--primary); box-shadow:none; }
           .cs-pill--poison.cs-pill--active    { background:color-mix(in srgb, var(--success) 8%, transparent);   border-color:color-mix(in srgb, var(--success) 40%, transparent);   color:var(--success); box-shadow:none; }
           .cs-pill--heartbeat.cs-pill--active { background:color-mix(in srgb, var(--danger-text) 8%, transparent);   border-color:color-mix(in srgb, var(--danger-text) 40%, transparent);   color:var(--danger-text); box-shadow:none; }
-          .cs-pill--ninja.cs-pill--active     { background:rgba(153,27,27,.07);   border-color:color-mix(in srgb, var(--danger-text) 38%, transparent);  color:var(--danger-text); box-shadow:none; }
+          .cs-pill--ninja.cs-pill--active     { background:color-mix(in srgb, var(--danger-text) 7%, transparent);   border-color:color-mix(in srgb, var(--danger-text) 38%, transparent);  color:var(--danger-text); box-shadow:none; }
         }
 
         .custom-timer-group {
@@ -1455,7 +1455,7 @@ export default function TypingPage() {
         .ty-overlay {
           position:absolute; inset:0; border-radius:12px; z-index:20;
           display:flex; align-items:center; justify-content:center;
-          background:rgba(0,0,0,.50); backdrop-filter:blur(3px); cursor:pointer;
+          background:color-mix(in srgb, var(--overlay) 50%, transparent); backdrop-filter:blur(3px); cursor:pointer;
         }
       `}</style>
 
@@ -1699,7 +1699,7 @@ export default function TypingPage() {
       {/* ── Result modal ── */}
       {testState === "finished" && result && (
         <div className="fixed inset-0 flex items-end sm:items-center justify-center z-50"
-          style={{ background: "rgba(0,0,0,.82)", backdropFilter: "blur(6px)" }}>
+          style={{ background: "color-mix(in srgb, var(--overlay) 82%, transparent)", backdropFilter: "blur(6px)" }}>
           <div className="w-full sm:max-w-sm sm:mx-4 rounded-t-3xl sm:rounded-2xl p-6 sm:p-8 flex flex-col gap-5"
             style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
 
@@ -1768,7 +1768,7 @@ export default function TypingPage() {
       {/* ── Delete timer confirm ── */}
       {confirmDel && (
         <div className="fixed inset-0 flex items-end sm:items-center justify-center z-50"
-          style={{ background: "rgba(0,0,0,.72)", backdropFilter: "blur(6px)" }}>
+          style={{ background: "color-mix(in srgb, var(--overlay) 72%, transparent)", backdropFilter: "blur(6px)" }}>
           <div className="w-full sm:max-w-sm sm:mx-4 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6"
             style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
             <h3 className="text-base font-semibold mb-2" style={{ color: "var(--text)" }}>

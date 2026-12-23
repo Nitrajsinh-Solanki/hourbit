@@ -201,7 +201,7 @@ function ChartTooltip({ active, payload, label }: {
       background: "var(--surface)",
       border: "1px solid color-mix(in srgb, var(--surface) 12%, transparent)",
       borderRadius: 10, padding: "10px 14px",
-      boxShadow: "0 8px 24px rgba(0,0,0,0.4)",
+      boxShadow: "0 8px 24px color-mix(in srgb, var(--overlay) 40%, transparent)",
     }}>
       <p style={{ color: "var(--muted)", marginBottom: 6, fontSize: 11, fontWeight: 600 }}>
         {typeof label === "number" ? `Test #${label}` : label}
@@ -338,9 +338,9 @@ function ModeBadge({ mode }: { mode: string }) {
 function TimerBadge({ duration }: { duration: number }) {
   return (
     <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded" style={{
-      background: "rgba(56,189,248,.10)",
+      background: "color-mix(in srgb, var(--primary) 10%, transparent)",
       color: "var(--primary)",
-      border: "1px solid rgba(56,189,248,.22)",
+      border: "1px solid color-mix(in srgb, var(--primary) 22%, transparent)",
     }}>
       {fmtDur(duration)}
     </span>
