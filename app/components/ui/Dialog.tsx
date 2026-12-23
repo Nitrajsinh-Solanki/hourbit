@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import Button from "./Button";
+import { X } from "lucide-react";
 
 export interface DialogProps {
   open: boolean;
@@ -73,6 +74,18 @@ export function Dialog({
           <h2 id={titleId} className="text-base font-medium text-foreground">{title}</h2>
           {description ? <p id={descriptionId} className="mt-1 text-[13px] leading-5 text-muted">{description}</p> : null}
         </div>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          iconOnly
+          onClick={onClose}
+          disabled={loading}
+          aria-label="Close dialog"
+          className="ml-auto h-8 w-8 shrink-0 rounded-lg text-muted"
+        >
+          <X size={15} aria-hidden="true" />
+        </Button>
       </div>
       {children ? <div className="mt-4">{children}</div> : null}
       {footer ? <div className="mt-5 flex justify-end gap-2">{footer}</div> : null}

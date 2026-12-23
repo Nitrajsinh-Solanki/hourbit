@@ -2,7 +2,7 @@
 // app/dashboard/expenses/page.tsx
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import { DestructiveDialog } from "@/app/components/ui/Dialog";
+import { Dialog, DestructiveDialog } from "@/app/components/ui/Dialog";
 import {
   Wallet,
   PlusCircle,
@@ -634,43 +634,18 @@ function TogglePill({
 
 // ─── Modal Wrapper ────────────────────────────────────────────────────────────
 
-function Modal({
-  open,
-  onClose,
-  title,
-  children,
-}: {
-  open: boolean;
-  onClose: () => void;
-  title: string;
-  children: React.ReactNode;
-}) {
-  useEffect(() => {
-    if (open) document.body.style.overflow = "hidden";
-    else document.body.style.overflow = "";
-    return () => { document.body.style.overflow = ""; };
-  }, [open]);
-
-  if (!open) return null;
+function Modal({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode }) {
   return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-title">
-          <span>{title}</span>
-          <button
-            className="btn btn-ghost btn-sm"
-            style={{ padding: "4px 8px", gap: 4 }}
-            onClick={onClose}
-          >
-            <X size={13} />
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>
+    <Dialog
+      open={open}
+      title={title}
+      onClose={onClose}
+      className="max-w-md max-h-[90vh] overflow-y-auto"
+    >
+      {children}
+    </Dialog>
   );
 }
-
 // ─── Rate Limit Banner ────────────────────────────────────────────────────────
 
 function RateLimitBanner({

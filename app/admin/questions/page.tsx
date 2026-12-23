@@ -542,40 +542,15 @@ function PreviewModal({ question, onClose }: { question: Question; onClose: () =
   const OPTION_COLORS = { A: "var(--primary)", B: "var(--success)", C: "var(--warning-text)", D: "var(--primary)" };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "color-mix(in srgb, var(--overlay) 70%, transparent)", backdropFilter: "blur(4px)" }}
-      onClick={e => { if (e.target === e.currentTarget) onClose(); }}
+    <Dialog
+      open={true}
+      title="Question Preview"
+      description={(question.questionType === "option" ? "Option-Based" : "Text Answer") + " · " + question.status}
+      onClose={onClose}
+      className="max-w-lg max-h-[90vh] overflow-y-auto"
+      footer={<Button type="button" variant="outline" onClick={onClose}>Close</Button>}
     >
-      <div
-        className="w-full max-w-lg rounded-2xl flex flex-col"
-        style={{ background: "var(--surface)", border: "1px solid var(--border2)", maxHeight: "90vh", overflowY: "auto" }}
-      >
-        {/* Header */}
-        <div
-          className="flex items-center justify-between px-6 py-4 sticky top-0"
-          style={{ borderBottom: "1px solid var(--border)", background: "var(--surface)", zIndex: 1 }}
-        >
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)" }}>
-              <Eye size={15} style={{ color: "var(--primary)" }} />
-            </div>
-            <h2 className="text-[15px] font-bold" style={{ color: "var(--text)" }}>Question Preview</h2>
-          </div>
-          <div className="flex items-center gap-2">
-            <QTypeBadge type={question.questionType} />
-            <QStatusBadge status={question.status} />
-            <button
-              onClick={onClose}
-              className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer ml-1"
-              style={{ background: "var(--surface2)", color: "var(--text3)" }}
-            >
-              <X size={15} />
-            </button>
-          </div>
-        </div>
-
-        <div className="p-6 flex flex-col gap-5">
+       <div className="p-6 flex flex-col gap-5">
           {/* Question content */}
           <div>
             <p style={sectionLabel}>Question</p>
@@ -666,11 +641,11 @@ function PreviewModal({ question, onClose }: { question: Question; onClose: () =
               <p className="text-[13px] leading-relaxed" style={{ color: "var(--text2)" }}>{question.explanation}</p>
             </div>
           )}
-        </div>
       </div>
-    </div>
+    </Dialog>
   );
 }
+
 
 // ─────────────────────────────────────────────────────────────────────────────
 // MOBILE QUESTION CARD
