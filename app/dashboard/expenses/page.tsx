@@ -2005,6 +2005,11 @@ function ManageTab({
   const [categoryToRemove, setCategoryToRemove] = useState<string | null>(null);
   const [clearHistoryDialogOpen, setClearHistoryDialogOpen] = useState(false);
   const [clearingHistory, setClearingHistory] = useState(false);
+  const [requestingClearOtp, setRequestingClearOtp] = useState(false);
+  const [verifyingClearOtp, setVerifyingClearOtp] = useState(false);
+  const [clearHistoryOtp, setClearHistoryOtp] = useState("");
+  const [clearHistoryOtpSent, setClearHistoryOtpSent] = useState(false);
+  const [clearHistoryOtpVerified, setClearHistoryOtpVerified] = useState(false);
   const [clearHistoryError, setClearHistoryError] = useState("");
   const [clearHistorySuccess, setClearHistorySuccess] = useState("");
 
@@ -2031,7 +2036,44 @@ function ManageTab({
     }
   };
 
+  const requestClearHistoryOtp = async () => {
+    setRequestingClearOtp(true);
+    setClearHistoryError("");
+    try {
+      const response = await fetch("/api/expenses/transactions/request-clear-otp", { method: "POST" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not send verification code.");
+      setClearHistoryOtpSent(true);
+      setClearHistoryOtpVerified(false);
+      setClearHistoryOtp("");
+    } catch (error) {
+      setClearHistoryError(error instanceof Error ? error.message : "Could not send verification code.");
+    } finally {
+      setRequestingClearOtp(false);
+    }
+  };
+
+  const verifyClearHistoryOtp = async () => {
+    setVerifyingClearOtp(true);
+    setClearHistoryError("");
+    try {
+      const response = await fetch("/api/expenses/transactions/verify-clear-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ otp: clearHistoryOtp }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not verify code.");
+      setClearHistoryOtpVerified(true);
+    } catch (error) {
+      setClearHistoryError(error instanceof Error ? error.message : "Could not verify code.");
+    } finally {
+      setVerifyingClearOtp(false);
+    }
+  };
+
   const clearExpenseHistory = async () => {
+    if (!clearHistoryOtpVerified) return;
     setClearingHistory(true);
     setClearHistoryError("");
     setClearHistorySuccess("");
@@ -2041,6 +2083,9 @@ function ManageTab({
       if (!response.ok) throw new Error(data.error || "Failed to clear history.");
       setClearHistorySuccess("Deleted " + data.deletedCount + " transaction(s). Cash and Online balances are now ₹0.");
       setClearHistoryDialogOpen(false);
+      setClearHistoryOtp("");
+      setClearHistoryOtpSent(false);
+      setClearHistoryOtpVerified(false);
       window.dispatchEvent(new Event("expenses:changed"));
       window.dispatchEvent(new Event("expenses:history-cleared"));
     } catch (error) {
@@ -2139,16 +2184,46 @@ function ManageTab({
       onConfirm={() => void removeCategory()}
       loading={removingCategory !== null}
     />
-    <DestructiveDialog
+    <Dialog
       open={clearHistoryDialogOpen}
       title="Delete all expense history?"
-      description="Permanently delete all expense transactions and reset your Cash Balance and Online Balance to ₹0. This cannot be undone."
-      confirmLabel="Delete all history"
-      keepLabel="Cancel"
-      onClose={() => { if (!clearingHistory) setClearHistoryDialogOpen(false); }}
-      onConfirm={() => void clearExpenseHistory()}
-      loading={clearingHistory}
-    />
+      description="This permanently deletes every expense transaction and resets Cash and Online balances to ₹0. Verify your account email first. This cannot be undone."
+      onClose={() => {
+        if (!clearingHistory && !requestingClearOtp && !verifyingClearOtp) {
+          setClearHistoryDialogOpen(false);
+          setClearHistoryOtp("");
+          setClearHistoryOtpSent(false);
+          setClearHistoryOtpVerified(false);
+          setClearHistoryError("");
+        }
+      }}
+      loading={clearingHistory || requestingClearOtp || verifyingClearOtp}
+      icon={<ShieldAlert size={16} />}
+      iconVariant="danger"
+      role="alertdialog"
+      footer={<>
+        <button type="button" className="btn" disabled={clearingHistory || requestingClearOtp || verifyingClearOtp} onClick={() => setClearHistoryDialogOpen(false)}>Cancel</button>
+        {!clearHistoryOtpSent ? (
+          <button type="button" className="btn" disabled={requestingClearOtp} onClick={() => void requestClearHistoryOtp()}>{requestingClearOtp ? "Sending…" : "Email me a code"}</button>
+        ) : !clearHistoryOtpVerified ? (
+          <button type="button" className="btn" disabled={verifyingClearOtp || !/^\\d{6}$/.test(clearHistoryOtp)} onClick={() => void verifyClearHistoryOtp()}>{verifyingClearOtp ? "Verifying…" : "Verify code"}</button>
+        ) : (
+          <button type="button" className="btn" disabled={clearingHistory} onClick={() => void clearExpenseHistory()}>{clearingHistory ? "Deleting…" : "Permanently delete history"}</button>
+        )}
+      </>}
+    >
+      {!clearHistoryOtpSent ? (
+        <p style={{ color: "var(--tx2)", fontSize: 13 }}>We will send a one-time code to the email address registered to your account.</p>
+      ) : (
+        <div>
+          <label htmlFor="clear-history-otp" style={{ display: "block", fontSize: 13, marginBottom: 8 }}>Enter the 6-digit code sent to your email</label>
+          <input id="clear-history-otp" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={clearHistoryOtp} disabled={clearHistoryOtpVerified || verifyingClearOtp} onChange={(event) => setClearHistoryOtp(event.target.value.replace(/\\D/g, "").slice(0, 6))} style={{ width: "100%", padding: "12px", border: "1px solid var(--border)", borderRadius: 8, background: "var(--surface)", color: "var(--tx)", letterSpacing: 4, fontSize: 18 }} />
+          {clearHistoryOtpVerified && <p role="status" style={{ color: "var(--success)", fontSize: 13, marginTop: 8 }}>Email verified. Press “Permanently delete history” to continue.</p>}
+          {!clearHistoryOtpVerified && <button type="button" className="btn" style={{ marginTop: 10 }} disabled={requestingClearOtp} onClick={() => void requestClearHistoryOtp()}>Resend code</button>}
+        </div>
+      )}
+      {clearHistoryError && <div className="err-box" role="alert" style={{ marginTop: 12 }}>{clearHistoryError}</div>}
+    </Dialog>
     </>
   );
 }
