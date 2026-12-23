@@ -81,6 +81,18 @@ test("application pages do not use native browser confirmation or palette utilit
       .filter((value) => value !== "bg-black/50" && value !== "bg-black/60");
     if (paletteMatches.length) violations.push(relativePath + ": " + [...new Set(paletteMatches)].join(", "));
 
+    const arbitraryThemeUtilities = [...source.matchAll(/(?:bg|text|border|ring|placeholder|from|to|via|divide|fill|stroke)-\\[[^\\]]*var\\(--/g)];
+    if (arbitraryThemeUtilities.length) {
+      violations.push(relativePath + ": arbitrary CSS-variable utility classes");
+    }
+
+    const darkPaletteVariants = [...source.matchAll(/dark:(?:[a-z]+:)*(?:bg|text|border|ring|shadow|fill|stroke)-[^\\s"'`]+/g)]
+      .map((match) => match[0])
+      .filter((value) => value !== "dark:backdrop:bg-black/60");
+    if (darkPaletteVariants.length) {
+      violations.push(relativePath + ": scattered dark theme variants " + [...new Set(darkPaletteVariants)].join(", "));
+    }
+
     if (!allowRawInk.has(relativePath) && rawHex.test(source)) {
       violations.push(relativePath + ": raw hex color");
     }
