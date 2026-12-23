@@ -850,7 +850,7 @@ export default function DiaryPage() {
                         {h.isDefault ? "✓ Default" : "Set"}
                       </button>
                       <button onClick={() => persistHeadings(headings.filter((_, j) => j !== i))}
-                        className="text-red-400 hover:text-red-600 text-sm transition-colors">✕</button>
+                        className="text-danger-text hover:text-danger-text text-sm transition-colors">✕</button>
                     </div>
                   ))}
                 </div>
@@ -915,7 +915,7 @@ export default function DiaryPage() {
                     Cancel
                   </button>
                   <button onClick={handleDeleteContent} disabled={isDeleting}
-                    className="flex-1 py-2.5 rounded-xl text-sm font-bold text-white disabled:opacity-50 transition-colors"
+                    className="flex-1 py-2.5 rounded-xl text-sm font-bold text-on-danger disabled:opacity-50 transition-colors"
                     style={{ background: "var(--danger-text)" }}>
                     {isDeleting ? "Deleting…" : `Delete (${deletesLeft} left)`}
                   </button>
@@ -1155,14 +1155,14 @@ export default function DiaryPage() {
                         {isWide ? fmtFull(currentDate) : fmtMed(currentDate)}
                       </span>
                     </div>
-                    {isLocked && <p className="text-xs font-bold mt-1 text-red-500">🔒 Locked</p>}
+                    {isLocked && <p className="text-xs font-bold mt-1 text-danger-text">🔒 Locked</p>}
                     {!isLocked && entry && (
                       <p className="text-[10px] sm:text-xs mt-1" style={{ color: "var(--d-muted)" }}>
                         {editsLeft} edit{editsLeft !== 1 ? "s" : ""} left
                       </p>
                     )}
                     {entry && deleteCount > 0 && (
-                      <p className={`text-[10px] sm:text-xs font-bold mt-1 ${deleteMaxed ? "text-red-500" : ""}`}
+                      <p className={`text-[10px] sm:text-xs font-bold mt-1 ${deleteMaxed ? "text-danger-text" : ""}`}
                         style={!deleteMaxed ? { color: "var(--d-accent)" } : {}}>
                         {deleteMaxed ? "🚫 No deletes" : `🗑️ ${deletesLeft} del left`}
                       </p>
@@ -1213,7 +1213,7 @@ export default function DiaryPage() {
                         title="Ink color" onClick={() => setShowInkPicker(v => !v)}>
                         <span style={{
                           display: "inline-block", width: 10, height: 10, borderRadius: "50%", flexShrink: 0,
-                          background: "linear-gradient(135deg,var(--danger-text),#1d4ed8,#166534)",
+                          background: "linear-gradient(135deg,var(--danger),var(--primary),var(--success))",
                           border: "1px solid var(--d-border2)",
                         }} />
                         <span className="hidden sm:inline">Ink</span>
@@ -1227,7 +1227,7 @@ export default function DiaryPage() {
                             {INK_COLORS.map(c => (
                               <button key={c.hex} title={c.label} onClick={() => applyInk(c.hex)}
                                 className="group flex flex-col items-center gap-1 p-1 rounded-xl transition-opacity hover:opacity-80">
-                                <span className="w-6 h-6 rounded-full border-2 border-white shadow-sm block transition-transform group-hover:scale-110"
+                                <span className="w-6 h-6 rounded-full border-2 border-border-strong shadow-sm block transition-transform group-hover:scale-110"
                                   style={{ background: c.hex }} />
                                 <span className="text-[8px] text-center leading-none" style={{ color: "var(--d-muted)" }}>{c.label}</span>
                               </button>
@@ -1247,7 +1247,7 @@ export default function DiaryPage() {
                     </div>
 
                     <div className="flex-1" />
-                    <span className={`text-[11px] tabular-nums font-medium ${charCount > MAX_CHARS * 0.9 ? "text-amber-500" : ""}`}
+                    <span className={`text-[11px] tabular-nums font-medium ${charCount > MAX_CHARS * 0.9 ? "text-warning-text" : ""}`}
                       style={charCount <= MAX_CHARS * 0.9 ? { color: "var(--d-muted)" } : {}}>
                       {charCount}/{MAX_CHARS}
                     </span>
@@ -1294,7 +1294,7 @@ export default function DiaryPage() {
                           ].join(" ")}>
                           {m.emoji}
                         </button>
-                        <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 text-white text-[10px] rounded-lg px-2 py-1 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity z-20 hidden sm:block"
+                        <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 text-on-primary text-[10px] rounded-lg px-2 py-1 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity z-20 hidden sm:block"
                           style={{ background: "var(--d-text)" }}>{m.label}</span>
                       </div>
                     ))}
@@ -1317,7 +1317,7 @@ export default function DiaryPage() {
                         : entry ? `Manual saves: ${entry.editCount} / 5` : "New page"}
                     </span>
                     {deleteMsg && (
-                      <span className={`text-xs font-semibold ${deleteMsg.startsWith("🚫") || deleteMsg.startsWith("❌") ? "text-red-500" : ""}`}
+                      <span className={`text-xs font-semibold ${deleteMsg.startsWith("🚫") || deleteMsg.startsWith("❌") ? "text-danger-text" : ""}`}
                         style={!deleteMsg.startsWith("🚫") && !deleteMsg.startsWith("❌")
                           ? { color: "var(--d-accent)" } : {}}>
                         {deleteMsg}

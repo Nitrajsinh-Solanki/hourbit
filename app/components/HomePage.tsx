@@ -284,7 +284,7 @@ export default function HomePage() {
         <div className="relative z-10 flex flex-wrap items-center justify-center gap-3 mb-20 animate-fade-up delay-3">
           <Link
             href="/auth/register"
-            className="font-mono text-[14px] font-semibold text-white px-8 py-3.5 rounded-xl transition-all no-underline"
+            className="font-mono text-[14px] font-semibold text-on-primary px-8 py-3.5 rounded-xl transition-all no-underline"
             style={{
               background: "linear-gradient(135deg,var(--primary),var(--primary-hover))",
               boxShadow:  "0 0 30px color-mix(in srgb, var(--primary) 40%, transparent)",
@@ -300,7 +300,7 @@ export default function HomePage() {
           >
             Sign In
           </Link>
-          <Link href="/leave-time-calculator" className="font-mono text-[14px] text-[var(--success)] hover:text-white px-8 py-3.5 rounded-xl border border-[var(--success)]/30 hover:border-[var(--success)]/60 transition-all no-underline">
+          <Link href="/leave-time-calculator" className="font-mono text-[14px] text-[var(--success)] hover:text-on-primary px-8 py-3.5 rounded-xl border border-[var(--success)]/30 hover:border-[var(--success)]/60 transition-all no-underline">
             Try Free Calculator →
           </Link>
         </div>
@@ -414,7 +414,7 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ul>
-                <Link href={tool.href} className="mt-5 inline-flex text-xs font-mono text-[var(--primary)] transition hover:text-white">Explore {tool.title} →</Link>
+                <Link href={tool.href} className="mt-5 inline-flex text-xs font-mono text-[var(--primary)] transition hover:text-on-primary">Explore {tool.title} →</Link>
               </article>
             ))}
 
@@ -442,7 +442,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/auth/register"
-                className="inline-flex items-center gap-2 font-mono text-[13px] font-medium text-white px-5 py-3 rounded-xl transition-all no-underline"
+                className="inline-flex items-center gap-2 font-mono text-[13px] font-medium text-on-primary px-5 py-3 rounded-xl transition-all no-underline"
                 style={{
                   background: "linear-gradient(135deg,var(--primary),var(--primary-hover))",
                   boxShadow:  "0 0 22px color-mix(in srgb, var(--primary) 30%, transparent)",
@@ -939,7 +939,7 @@ export default function HomePage() {
       <section aria-label="Why use Hour Bit" className="px-6 py-20 bg-[var(--background)]">
         <div className="mx-auto max-w-[900px]">
           <p className="mb-3 text-center font-mono text-[11px] uppercase tracking-[2px] text-[var(--primary)]">One workspace</p>
-          <h2 className="mb-5 text-center text-3xl font-extrabold text-white">Everyday productivity tools, together</h2>
+          <h2 className="mb-5 text-center text-3xl font-extrabold text-foreground">Everyday productivity tools, together</h2>
           <p className="mx-auto max-w-3xl text-center font-mono text-[14px] leading-8 text-[var(--muted)]">
             Hour Bit brings time tracking, personal planning, learning, journaling and expense records into one account.
             Use the public leave-time calculator for a quick estimate, then sign in when you want to keep your own history.
@@ -960,7 +960,7 @@ export default function HomePage() {
             ))}
           </div>
           <div className="mt-8 text-center">
-            <Link href="/leave-time-calculator" className="inline-flex rounded-xl border border-[var(--soft-foreground)] px-5 py-3 font-mono text-sm text-[var(--soft-foreground)] transition hover:border-[var(--primary)] hover:text-white">Try the free leave-time calculator →</Link>
+            <Link href="/leave-time-calculator" className="inline-flex rounded-xl border border-[var(--soft-foreground)] px-5 py-3 font-mono text-sm text-[var(--soft-foreground)] transition hover:border-[var(--primary)] hover:text-on-primary">Try the free leave-time calculator →</Link>
           </div>
         </div>
       </section>
@@ -1059,7 +1059,7 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
             <Link
               href="/auth/register"
-              className="inline-flex items-center gap-2 font-mono text-[14px] font-semibold text-white px-8 py-4 rounded-xl transition-all no-underline"
+              className="inline-flex items-center gap-2 font-mono text-[14px] font-semibold text-on-primary px-8 py-4 rounded-xl transition-all no-underline"
               style={{
                 background: "linear-gradient(135deg,var(--primary),var(--primary-hover))",
                 boxShadow:  "0 0 36px color-mix(in srgb, var(--primary) 40%, transparent)",

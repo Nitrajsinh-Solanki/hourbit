@@ -343,7 +343,7 @@ function ClockPicker({
             </button>
           )}
           <button onClick={confirmTime}
-            className="flex-1 py-2.5 rounded-xl font-mono font-medium text-[13px] text-white cursor-pointer border-none"
+            className="flex-1 py-2.5 rounded-xl font-mono font-medium text-[13px] text-on-primary cursor-pointer border-none"
             style={{ background: "var(--accent)", boxShadow: "0 0 18px color-mix(in srgb, var(--primary) 35%, transparent)" }}>
             Confirm {to12h(to24h(display12h, minute, ampm))}
           </button>
@@ -508,7 +508,7 @@ function RequiredHoursEditor({
             />
             <span className="font-mono text-[12px]" style={{ color: "var(--text3)" }}>hours</span>
             <button onClick={() => commit(inputVal)}
-              className="px-4 py-2 rounded-xl text-white font-mono text-[12px] font-medium cursor-pointer border-none"
+              className="px-4 py-2 rounded-xl text-on-primary font-mono text-[12px] font-medium cursor-pointer border-none"
               style={{ background: "var(--accent)" }}>
               Set
             </button>
@@ -1196,7 +1196,7 @@ export default function TodayTrackPage() {
                 }}>
                 <span className="relative inline-flex h-5 w-9 items-center rounded-full"
                   style={{ background: includeWeeklyOvertime ? "var(--green)" : "var(--border2)" }}>
-                  <span className="inline-block h-4 w-4 rounded-full bg-white transition-transform"
+                  <span className="inline-block h-4 w-4 rounded-full bg-surface transition-transform"
                     style={{ transform: includeWeeklyOvertime ? "translateX(18px)" : "translateX(2px)" }} />
                 </span>
                 {includeWeeklyOvertime ? "ON" : "OFF"}
@@ -1382,7 +1382,7 @@ export default function TodayTrackPage() {
                           onBlur={e  => (e.currentTarget.style.borderColor = "var(--border2)")} />
                         <span className="font-mono text-[12px]" style={{ color: "var(--text3)" }}>min</span>
                         <button onClick={addCustomBreak}
-                          className="px-4 py-2 rounded-xl text-white font-mono text-[12px] font-medium cursor-pointer border-none"
+                          className="px-4 py-2 rounded-xl text-on-primary font-mono text-[12px] font-medium cursor-pointer border-none"
                           style={{ background: "var(--accent2)" }}>
                           Add
                         </button>

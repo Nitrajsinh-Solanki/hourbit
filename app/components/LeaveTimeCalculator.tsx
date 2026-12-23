@@ -60,19 +60,19 @@ export default function LeaveTimeCalculator() {
       <div className="grid gap-4 sm:grid-cols-3">
         <label className="flex flex-col gap-2 text-sm text-[var(--foreground)]">
           Clock-in time
-          <input type="time" value={start} onChange={(event) => setStart(event.target.value)} className="min-h-12 rounded-xl border border-[var(--border-strong)] bg-[var(--background)] px-3 text-base text-white outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20" />
+          <input type="time" value={start} onChange={(event) => setStart(event.target.value)} className="min-h-12 rounded-xl border border-[var(--border-strong)] bg-[var(--background)] px-3 text-base text-foreground outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20" />
         </label>
         <label className="flex flex-col gap-2 text-sm text-[var(--foreground)]">
           Total breaks (minutes)
-          <input type="number" min="0" max="1440" step="5" inputMode="numeric" value={breaks} onChange={(event) => setBreaks(event.target.value)} className="min-h-12 rounded-xl border border-[var(--border-strong)] bg-[var(--background)] px-3 text-base text-white outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20" />
+          <input type="number" min="0" max="1440" step="5" inputMode="numeric" value={breaks} onChange={(event) => setBreaks(event.target.value)} className="min-h-12 rounded-xl border border-[var(--border-strong)] bg-[var(--background)] px-3 text-base text-foreground outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20" />
         </label>
         <label className="flex flex-col gap-2 text-sm text-[var(--foreground)]">
           Productive-hours target
-          <input type="number" min="0.25" max="24" step="0.25" inputMode="decimal" value={target} onChange={(event) => setTarget(event.target.value)} className="min-h-12 rounded-xl border border-[var(--border-strong)] bg-[var(--background)] px-3 text-base text-white outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20" />
+          <input type="number" min="0.25" max="24" step="0.25" inputMode="decimal" value={target} onChange={(event) => setTarget(event.target.value)} className="min-h-12 rounded-xl border border-[var(--border-strong)] bg-[var(--background)] px-3 text-base text-foreground outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20" />
         </label>
       </div>
       <div className="mt-6 rounded-2xl border border-[var(--soft)] bg-[var(--surface)] p-5" aria-live="polite" aria-atomic="true">
-        {result.error ? <p className="text-sm text-amber-300">{result.error}</p> : result.time ? (
+        {result.error ? <p className="text-sm text-warning-text">{result.error}</p> : result.time ? (
           <>
             <p className="text-sm text-[var(--muted)]">Your estimated finish time</p>
             <p className="mt-1 text-4xl font-bold tracking-tight text-[var(--success)] sm:text-5xl">{result.time.time}</p>
@@ -82,7 +82,7 @@ export default function LeaveTimeCalculator() {
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
         <p className="max-w-xl text-xs leading-5 text-[var(--muted)]">Assumes break minutes are outside your productive-hours target. Your employer's paid-break, overtime and shift policies may differ.</p>
-        <button type="button" onClick={reset} className="rounded-lg border border-[var(--border-strong)] px-4 py-2 text-sm text-[var(--foreground)] transition hover:border-[var(--primary)] hover:text-white">Reset</button>
+        <button type="button" onClick={reset} className="rounded-lg border border-[var(--border-strong)] px-4 py-2 text-sm text-[var(--foreground)] transition hover:border-[var(--primary)] hover:text-foreground">Reset</button>
       </div>
     </section>
   );

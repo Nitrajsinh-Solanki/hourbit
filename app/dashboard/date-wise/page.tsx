@@ -228,7 +228,7 @@ function DeleteConfirmModal({
           <button
             onClick={onConfirm}
             disabled={deleting}
-            className="flex-1 py-2.5 rounded-xl font-mono font-medium text-[13px] text-white border-none transition-all"
+            className="flex-1 py-2.5 rounded-xl font-mono font-medium text-[13px] text-on-primary border-none transition-all"
             style={{
               background: deleting ? "color-mix(in srgb, var(--danger-text) 50%, transparent)" : "var(--danger-text)",
               boxShadow:  deleting ? "none" : "0 0 18px color-mix(in srgb, var(--danger-text) 35%, transparent)",
@@ -610,7 +610,7 @@ function ClockPicker({ value, onChange, onClose }: {
           )}
           <button
             onClick={() => { onChange(`${pad2(hour)}:${pad2(minute)}`); onClose(); }}
-            className="flex-1 py-2.5 rounded-xl font-mono font-medium text-[12px] sm:text-[13px] text-white cursor-pointer border-none transition-all"
+            className="flex-1 py-2.5 rounded-xl font-mono font-medium text-[12px] sm:text-[13px] text-on-primary cursor-pointer border-none transition-all"
             style={{ background: "var(--accent)", boxShadow: "0 0 18px color-mix(in srgb, var(--primary) 35%, transparent)" }}
           >
             Confirm {to12h(`${pad2(hour)}:${pad2(minute)}`)}
@@ -783,7 +783,7 @@ function RequiredHoursEditor({
             <span className="font-mono text-[11px] sm:text-[12px]" style={{ color: "var(--text3)" }}>hours</span>
             <button
               onClick={() => commit(inputVal)}
-              className="px-3 sm:px-4 py-2 rounded-xl text-white font-mono text-[11px] sm:text-[12px] font-medium cursor-pointer border-none"
+              className="px-3 sm:px-4 py-2 rounded-xl text-on-primary font-mono text-[11px] sm:text-[12px] font-medium cursor-pointer border-none"
               style={{ background: "var(--accent)" }}
             >Set</button>
             <button onClick={() => setEditing(false)} className="bg-transparent border-none cursor-pointer p-0" style={{ color: "var(--text3)" }}>
@@ -1189,7 +1189,7 @@ function LogForm({
               <span className="font-mono text-[11px] sm:text-[12px]" style={{ color: "var(--text3)" }}>min</span>
               <button
                 onClick={addCustomBreak}
-                className="px-3 sm:px-4 py-2 rounded-xl text-white font-mono text-[11px] sm:text-[12px] font-medium cursor-pointer border-none"
+                className="px-3 sm:px-4 py-2 rounded-xl text-on-primary font-mono text-[11px] sm:text-[12px] font-medium cursor-pointer border-none"
                 style={{ background: "var(--accent)" }}
               >Add</button>
               <button

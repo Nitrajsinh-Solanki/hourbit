@@ -1028,15 +1028,13 @@ export default function TypingPage() {
         }
 
         .tc-p  { color: var(--tc-p, var(--muted)); }
-        .tc-ok { color: var(--tc-ok, var(--green, var(--success))); }
+        .tc-ok { color: var(--tc-ok, var(--success)); }
         .tc-er {
-          color: var(--tc-er, var(--danger, var(--danger-text)));
+          color: var(--tc-er, var(--danger-text));
           text-decoration-line: underline;
           text-decoration-style: wavy;
           text-decoration-color: var(--tc-er, var(--danger-text));
         }
-        body[data-theme="light"] { --tc-p: var(--muted); }
-        @media (prefers-color-scheme: light) { :root { --tc-p: var(--muted); } }
 
         .wt { display: inline-flex; white-space: nowrap; flex-shrink: 0; }
         .ty-text {
@@ -1652,7 +1650,7 @@ export default function TypingPage() {
 
             {!isFocused && testState !== "finished" && (
               <div className="ty-overlay" onClick={() => wrapperRef.current?.focus()}>
-                <div className="flex flex-col items-center gap-2 text-white text-center px-4">
+                <div className="flex flex-col items-center gap-2 text-foreground text-center px-4">
                   <span className="text-3xl">⌨️</span>
                   <span className="text-sm sm:text-base font-semibold">Click here to start typing</span>
                   <span className="text-[11px] opacity-70">or tap this box on mobile</span>

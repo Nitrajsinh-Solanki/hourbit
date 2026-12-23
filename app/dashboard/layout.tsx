@@ -146,7 +146,7 @@ function Sidebar({
     <>
       {mobileOpen && (
         <div
-          className="fixed inset-0 bg-black/60 z-30 md:hidden"
+          className="fixed inset-0 z-30 md:hidden"
           onClick={onMobileClose}
           style={{ backdropFilter: "blur(3px)" }}
         />
@@ -552,7 +552,7 @@ function DashFooter({ sidebarCollapsed }: { sidebarCollapsed: boolean }) {
       `}</style>
 
       <p className="text-[12px] whitespace-nowrap" style={{ color: "var(--text3)" }}>
-        Made with <span style={{ color: "#e05252" }}>♥</span> —{" "}
+        Made with <span style={{ color: "var(--danger-text)" }}>♥</span> —{" "}
         <span style={{ color: "var(--text2)" }}>Nikulsinh Solanki</span>
       </p>
 

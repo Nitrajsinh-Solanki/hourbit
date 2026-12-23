@@ -276,7 +276,7 @@ export default function AdminDashboardPage() {
             whiteSpace: "nowrap",
           }}
         >
-          <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse inline-block" />
+          <span className="w-2 h-2 rounded-full bg-success animate-pulse inline-block" />
           System Online
         </div>
       </div>
