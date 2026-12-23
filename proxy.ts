@@ -11,22 +11,10 @@ function noIndex(response: NextResponse) {
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // Keep the homepage public to crawlers; redirect valid signed-in sessions server-side.
-  if (pathname === "/") {
-    const token = req.cookies.get("token")?.value;
-    if (!token) return NextResponse.next();
-    try {
-      const secret = new TextEncoder().encode(process.env.JWT_SECRET!);
-      const { payload } = await jwtVerify(token, secret);
-      const url = req.nextUrl.clone();
-      url.pathname = payload.role === "admin" ? "/admin" : "/dashboard";
-      return noIndex(NextResponse.redirect(url));
-    } catch {
-      const response = NextResponse.next();
-      response.cookies.set("token", "", { httpOnly: true, secure: true, sameSite: "strict", maxAge: 0, path: "/" });
-      return response;
-    }
-  }
+  // The homepage performs a full server-side requireAuth() check before rendering.
+  // Do not redirect on JWT signature alone here: that would skip account/device bans
+  // and tokenVersion revocation checks.
+  if (pathname === "/") return NextResponse.next();
 
   const isAuthPage = pathname === "/auth" || pathname.startsWith("/auth/");
   if (isAuthPage) return noIndex(NextResponse.next());
