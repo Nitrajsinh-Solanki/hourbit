@@ -94,8 +94,8 @@ function PasswordInput({
             color:      "var(--text)",
           }}
           onFocus={(e) => {
-            e.currentTarget.style.borderColor = "rgba(232,67,147,0.55)";
-            e.currentTarget.style.boxShadow   = "0 0 0 3px rgba(232,67,147,0.08)";
+            e.currentTarget.style.borderColor = "color-mix(in srgb, var(--danger) 55%, transparent)";
+            e.currentTarget.style.boxShadow   = "0 0 0 3px color-mix(in srgb, var(--danger) 8%, transparent)";
           }}
           onBlur={(e) => {
             e.currentTarget.style.borderColor = "var(--border2)";
@@ -173,16 +173,16 @@ function OtpBoxes({ value, onChange, disabled }: {
           style={{
             width: "44px", height: "52px",
             borderRadius: "10px",
-            background:   d ? "rgba(232,67,147,0.12)" : "var(--surface2)",
-            border:       d ? "1.5px solid rgba(232,67,147,0.45)" : "1.5px solid var(--border2)",
+            background:   d ? "color-mix(in srgb, var(--danger) 12%, transparent)" : "var(--surface2)",
+            border:       d ? "1.5px solid color-mix(in srgb, var(--danger) 45%, transparent)" : "1.5px solid var(--border2)",
             color:        "var(--text)",
           }}
           onFocus={(e) => {
-            e.currentTarget.style.borderColor = "rgba(232,67,147,0.6)";
-            e.currentTarget.style.boxShadow   = "0 0 0 3px rgba(232,67,147,0.10)";
+            e.currentTarget.style.borderColor = "color-mix(in srgb, var(--danger) 60%, transparent)";
+            e.currentTarget.style.boxShadow   = "0 0 0 3px color-mix(in srgb, var(--danger) 10%, transparent)";
           }}
           onBlur={(e) => {
-            e.currentTarget.style.borderColor = d ? "rgba(232,67,147,0.45)" : "var(--border2)";
+            e.currentTarget.style.borderColor = d ? "color-mix(in srgb, var(--danger) 45%, transparent)" : "var(--border2)";
             e.currentTarget.style.boxShadow   = "none";
           }}
         />
@@ -339,7 +339,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
               onClick={handleDeleteAll}
               disabled={actionId === "all"}
               className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[12px] font-semibold border-none cursor-pointer transition-all disabled:opacity-50"
-              style={{ background: "rgba(248,113,113,0.12)", color: "#f87171" }}
+              style={{ background: "color-mix(in srgb, var(--danger) 12%, transparent)", color: "var(--danger-text)" }}
             >
               <LogOut size={13} />
               Remove All Other Sessions
@@ -380,14 +380,14 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
               <div
                 className="rounded-2xl p-4 flex items-start justify-between gap-4"
                 style={{
-                  background: "rgba(34,211,160,0.06)",
-                  border:     "1px solid rgba(34,211,160,0.25)",
+                  background: "color-mix(in srgb, var(--success) 6%, transparent)",
+                  border:     "1px solid color-mix(in srgb, var(--success) 25%, transparent)",
                 }}
               >
                 <div className="flex items-start gap-3">
                   <div
                     className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: "rgba(34,211,160,0.15)", color: "#22d3a0" }}
+                    style={{ background: "color-mix(in srgb, var(--success) 15%, transparent)", color: "var(--success)" }}
                   >
                     {getDeviceIcon(currentSession.userAgent)}
                   </div>
@@ -398,7 +398,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                       </span>
                       <span
                         className="text-[10px] font-bold px-2 py-0.5 rounded-full"
-                        style={{ background: "rgba(34,211,160,0.15)", color: "#22d3a0" }}
+                        style={{ background: "color-mix(in srgb, var(--success) 15%, transparent)", color: "var(--success)" }}
                       >
                         ● This Session
                       </span>
@@ -432,10 +432,10 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                     className="rounded-2xl p-4 flex items-start justify-between gap-4"
                     style={{
                       background: session.isBanned
-                        ? "rgba(248,113,113,0.05)"
+                        ? "color-mix(in srgb, var(--danger) 5%, transparent)"
                         : "var(--surface)",
                       border: session.isBanned
-                        ? "1px solid rgba(248,113,113,0.28)"
+                        ? "1px solid color-mix(in srgb, var(--danger) 28%, transparent)"
                         : "1px solid var(--border2)",
                     }}
                   >
@@ -444,9 +444,9 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                         className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
                         style={{
                           background: session.isBanned
-                            ? "rgba(248,113,113,0.12)"
+                            ? "color-mix(in srgb, var(--danger) 12%, transparent)"
                             : "var(--surface2)",
-                          color: session.isBanned ? "#f87171" : "var(--text3)",
+                          color: session.isBanned ? "var(--danger-text)" : "var(--text3)",
                         }}
                       >
                         {getDeviceIcon(session.userAgent)}
@@ -459,7 +459,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                           {session.isBanned && (
                             <span
                               className="text-[10px] font-bold px-2 py-0.5 rounded-full"
-                              style={{ background: "rgba(248,113,113,0.15)", color: "#f87171" }}
+                              style={{ background: "color-mix(in srgb, var(--danger) 15%, transparent)", color: "var(--danger-text)" }}
                             >
                               🚫 Banned
                             </span>
@@ -476,7 +476,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                           )}
                         </div>
                         {session.isBanned && session.banReason && (
-                          <p className="text-[11px] font-mono mt-1" style={{ color: "#f87171" }}>
+                          <p className="text-[11px] font-mono mt-1" style={{ color: "var(--danger-text)" }}>
                             Reason: {session.banReason}
                           </p>
                         )}
@@ -498,7 +498,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                           onClick={() => handleBan(session.deviceId, false)}
                           disabled={actionId === session.deviceId + "_ban"}
                           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold border-none cursor-pointer transition-all disabled:opacity-50"
-                          style={{ background: "rgba(34,211,160,0.12)", color: "#22d3a0" }}
+                          style={{ background: "color-mix(in srgb, var(--success) 12%, transparent)", color: "var(--success)" }}
                         >
                           {actionId === session.deviceId + "_ban"
                             ? <Loader2 size={11} className="animate-spin" />
@@ -510,7 +510,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                           onClick={() => handleBan(session.deviceId, true)}
                           disabled={actionId === session.deviceId + "_ban"}
                           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold border-none cursor-pointer transition-all disabled:opacity-50"
-                          style={{ background: "rgba(248,113,113,0.12)", color: "#f87171" }}
+                          style={{ background: "color-mix(in srgb, var(--danger) 12%, transparent)", color: "var(--danger-text)" }}
                         >
                           {actionId === session.deviceId + "_ban"
                             ? <Loader2 size={11} className="animate-spin" />
@@ -527,8 +527,8 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                         style={{ background: "var(--surface2)", color: "var(--text4)" }}
                         title="Remove session"
                         onMouseEnter={(e) => {
-                          (e.currentTarget as HTMLElement).style.background = "rgba(248,113,113,0.12)";
-                          (e.currentTarget as HTMLElement).style.color = "#f87171";
+                          (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--danger) 12%, transparent)";
+                          (e.currentTarget as HTMLElement).style.color = "var(--danger-text)";
                         }}
                         onMouseLeave={(e) => {
                           (e.currentTarget as HTMLElement).style.background = "var(--surface2)";
@@ -592,7 +592,7 @@ function ChangePasswordTab() {
   })();
 
   const strengthLabel = ["", "Weak", "Fair", "Good", "Strong", "Very Strong"][strength];
-  const strengthColor = ["", "#f87171", "#fbbf24", "#fbbf24", "#22d3a0", "#22d3a0"][strength];
+  const strengthColor = ["", "var(--danger-text)", "var(--warning-text)", "var(--warning-text)", "var(--success)", "var(--success)"][strength];
 
   const handleSendOtp = async () => {
     if (!currentPassword.trim()) { toast.error("Enter your current password."); return; }
@@ -683,7 +683,7 @@ function ChangePasswordTab() {
       <div className="flex flex-col items-center justify-center py-12 gap-5 text-center">
         <div
           className="w-16 h-16 rounded-2xl flex items-center justify-center"
-          style={{ background: "rgba(34,211,160,0.12)" }}
+          style={{ background: "color-mix(in srgb, var(--success) 12%, transparent)" }}
         >
           <CheckCircle2 size={30} style={{ color: "var(--green)" }} />
         </div>
@@ -700,7 +700,7 @@ function ChangePasswordTab() {
           className="px-5 py-2.5 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all"
           style={{ background: "var(--surface2)", color: "var(--text2)" }}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.background = "rgba(232,67,147,0.12)";
+            (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--danger) 12%, transparent)";
             (e.currentTarget as HTMLElement).style.color      = "var(--accent)";
           }}
           onMouseLeave={(e) => {
@@ -722,7 +722,7 @@ function ChangePasswordTab() {
         <div className="flex flex-col items-center text-center gap-3">
           <div
             className="w-14 h-14 rounded-2xl flex items-center justify-center"
-            style={{ background: "rgba(232,67,147,0.12)" }}
+            style={{ background: "color-mix(in srgb, var(--danger) 12%, transparent)" }}
           >
             <MailCheck size={26} style={{ color: "var(--accent)" }} />
           </div>
@@ -755,8 +755,8 @@ function ChangePasswordTab() {
           className="w-full py-3 rounded-xl text-[14px] font-semibold border-none cursor-pointer transition-all disabled:opacity-50"
           style={{
             background: "var(--accent)",
-            color:      "#fff",
-            boxShadow:  "0 0 18px rgba(232,67,147,0.28)",
+            color:      "var(--on-primary)",
+            boxShadow:  "0 0 18px color-mix(in srgb, var(--danger) 28%, transparent)",
           }}
         >
           {loading ? (
@@ -805,8 +805,8 @@ function ChangePasswordTab() {
       <div
         className="flex items-start gap-3 p-3.5 rounded-xl"
         style={{
-          background: "rgba(245,158,11,0.07)",
-          border:     "1px solid rgba(245,158,11,0.20)",
+          background: "color-mix(in srgb, var(--warning-text) 7%, transparent)",
+          border:     "1px solid color-mix(in srgb, var(--warning-text) 20%, transparent)",
         }}
       >
         <AlertCircle size={14} style={{ color: "var(--amber)", flexShrink: 0, marginTop: 1 }} />
@@ -884,8 +884,8 @@ function ChangePasswordTab() {
         className="w-full py-3 rounded-xl text-[14px] font-semibold border-none cursor-pointer transition-all disabled:opacity-50"
         style={{
           background: "var(--accent)",
-          color:      "#fff",
-          boxShadow:  "0 0 18px rgba(232,67,147,0.25)",
+          color:      "var(--on-primary)",
+          boxShadow:  "0 0 18px color-mix(in srgb, var(--danger) 25%, transparent)",
         }}
       >
         {loading ? (
@@ -944,13 +944,13 @@ export default function AdminProfilePage() {
       <div
         className="rounded-2xl px-5 py-4 flex items-center gap-4"
         style={{
-          background: "linear-gradient(135deg, rgba(232,67,147,0.10) 0%, rgba(96,165,250,0.07) 100%)",
+          background: "linear-gradient(135deg, color-mix(in srgb, var(--danger) 10%, transparent) 0%, color-mix(in srgb, var(--primary) 7%, transparent) 100%)",
           border:     "1px solid var(--border2)",
         }}
       >
         <div
           className="w-12 h-12 rounded-xl flex items-center justify-center font-bold text-xl shrink-0"
-          style={{ background: "rgba(232,67,147,0.15)", color: "var(--accent)" }}
+          style={{ background: "color-mix(in srgb, var(--danger) 15%, transparent)", color: "var(--accent)" }}
         >
           {loadingUser ? "…" : (adminName.charAt(0).toUpperCase() || "A")}
         </div>
@@ -964,9 +964,9 @@ export default function AdminProfilePage() {
           <span
             className="text-[10px] font-bold px-2 py-0.5 rounded-full mt-1 inline-block"
             style={{
-              background: "rgba(232,67,147,0.12)",
+              background: "color-mix(in srgb, var(--danger) 12%, transparent)",
               color:      "var(--accent)",
-              border:     "1px solid rgba(232,67,147,0.25)",
+              border:     "1px solid color-mix(in srgb, var(--danger) 25%, transparent)",
             }}
           >
             ⚡ Admin
@@ -992,11 +992,11 @@ export default function AdminProfilePage() {
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-[13px] font-medium whitespace-nowrap transition-all duration-150 border-none cursor-pointer"
               style={{
                 background: active
-                  ? "rgba(232,67,147,0.13)"
+                  ? "color-mix(in srgb, var(--danger) 13%, transparent)"
                   : "transparent",
                 color:  active ? "var(--accent)" : "var(--text3)",
                 border: active
-                  ? "1px solid rgba(232,67,147,0.30)"
+                  ? "1px solid color-mix(in srgb, var(--danger) 30%, transparent)"
                   : "1px solid transparent",
               }}
             >

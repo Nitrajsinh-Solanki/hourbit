@@ -51,38 +51,38 @@ export default function LeaveTimeCalculator() {
   };
 
   return (
-    <section aria-labelledby="calculator-title" className="my-10 rounded-3xl border border-[#2a2a3d] bg-[#111118] p-5 shadow-2xl shadow-black/20 sm:p-8">
+    <section aria-labelledby="calculator-title" className="my-10 rounded-3xl border border-border bg-surface p-5 shadow-lg sm:p-8">
       <div className="mb-6">
-        <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-[#a78bfa]">Instant calculation</p>
-        <h2 id="calculator-title" className="text-2xl font-bold text-[#f2f0ff]">When can I leave work?</h2>
-        <p className="mt-2 text-sm leading-6 text-[#aaa8c0]">Enter your start time, total breaks and the productive hours you need to complete.</p>
+        <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-primary">Instant calculation</p>
+        <h2 id="calculator-title" className="text-2xl font-bold text-foreground">When can I leave work?</h2>
+        <p className="mt-2 text-sm leading-6 text-muted">Enter your start time, total breaks and the productive hours you need to complete.</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
-        <label className="flex flex-col gap-2 text-sm text-[#c3c0d6]">
+        <label className="flex flex-col gap-2 text-sm text-foreground">
           Clock-in time
-          <input type="time" value={start} onChange={(event) => setStart(event.target.value)} className="min-h-12 rounded-xl border border-[#35344a] bg-[#09090e] px-3 text-base text-white outline-none transition focus:border-[#8b7cf6] focus:ring-2 focus:ring-[#8b7cf6]/20" />
+          <input type="time" value={start} onChange={(event) => setStart(event.target.value)} className="min-h-12 rounded-xl border border-border-strong bg-background px-3 text-base text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-ring" />
         </label>
-        <label className="flex flex-col gap-2 text-sm text-[#c3c0d6]">
+        <label className="flex flex-col gap-2 text-sm text-foreground">
           Total breaks (minutes)
-          <input type="number" min="0" max="1440" step="5" inputMode="numeric" value={breaks} onChange={(event) => setBreaks(event.target.value)} className="min-h-12 rounded-xl border border-[#35344a] bg-[#09090e] px-3 text-base text-white outline-none transition focus:border-[#8b7cf6] focus:ring-2 focus:ring-[#8b7cf6]/20" />
+          <input type="number" min="0" max="1440" step="5" inputMode="numeric" value={breaks} onChange={(event) => setBreaks(event.target.value)} className="min-h-12 rounded-xl border border-border-strong bg-background px-3 text-base text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-ring" />
         </label>
-        <label className="flex flex-col gap-2 text-sm text-[#c3c0d6]">
+        <label className="flex flex-col gap-2 text-sm text-foreground">
           Productive-hours target
-          <input type="number" min="0.25" max="24" step="0.25" inputMode="decimal" value={target} onChange={(event) => setTarget(event.target.value)} className="min-h-12 rounded-xl border border-[#35344a] bg-[#09090e] px-3 text-base text-white outline-none transition focus:border-[#8b7cf6] focus:ring-2 focus:ring-[#8b7cf6]/20" />
+          <input type="number" min="0.25" max="24" step="0.25" inputMode="decimal" value={target} onChange={(event) => setTarget(event.target.value)} className="min-h-12 rounded-xl border border-border-strong bg-background px-3 text-base text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-ring" />
         </label>
       </div>
-      <div className="mt-6 rounded-2xl border border-[#2f3150] bg-[#17172a] p-5" aria-live="polite" aria-atomic="true">
-        {result.error ? <p className="text-sm text-amber-300">{result.error}</p> : result.time ? (
+      <div className="mt-6 rounded-2xl border border-border bg-surface p-5" aria-live="polite" aria-atomic="true">
+        {result.error ? <p className="text-sm text-warning-text">{result.error}</p> : result.time ? (
           <>
-            <p className="text-sm text-[#aaa8c0]">Your estimated finish time</p>
-            <p className="mt-1 text-4xl font-bold tracking-tight text-[#22d3a0] sm:text-5xl">{result.time.time}</p>
-            <p className="mt-2 text-sm text-[#aaa8c0]">{result.time.dayLabel} · based on the values above</p>
+            <p className="text-sm text-muted">Your estimated finish time</p>
+            <p className="mt-1 text-4xl font-bold tracking-tight text-success sm:text-5xl">{result.time.time}</p>
+            <p className="mt-2 text-sm text-muted">{result.time.dayLabel} · based on the values above</p>
           </>
         ) : null}
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <p className="max-w-xl text-xs leading-5 text-[#85839b]">Assumes break minutes are outside your productive-hours target. Your employer's paid-break, overtime and shift policies may differ.</p>
-        <button type="button" onClick={reset} className="rounded-lg border border-[#3a3850] px-4 py-2 text-sm text-[#d4d0eb] transition hover:border-[#8b7cf6] hover:text-white">Reset</button>
+        <p className="max-w-xl text-xs leading-5 text-muted">Assumes break minutes are outside your productive-hours target. Your employer&apos;s paid-break, overtime and shift policies may differ.</p>
+        <button type="button" onClick={reset} className="rounded-lg border border-border-strong px-4 py-2 text-sm text-foreground transition hover:border-primary hover:text-foreground">Reset</button>
       </div>
     </section>
   );

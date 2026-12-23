@@ -52,10 +52,10 @@ type Level = {
 };
 
 const DIFF_META = {
-  easy:   { color: "var(--green)",  bg: "rgba(34,211,160,0.12)",  label: "Easy"   },
-  medium: { color: "var(--amber)",  bg: "rgba(245,158,11,0.12)",  label: "Medium" },
-  hard:   { color: "#f472b6",       bg: "rgba(244,114,182,0.12)", label: "Hard"   },
-  expert: { color: "var(--danger)", bg: "rgba(248,113,113,0.12)", label: "Expert" },
+  easy:   { color: "var(--green)",  bg: "color-mix(in srgb, var(--success) 12%, transparent)",  label: "Easy"   },
+  medium: { color: "var(--amber)",  bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)",  label: "Medium" },
+  hard:   { color: "var(--primary)",       bg: "color-mix(in srgb, var(--danger-text) 12%, transparent)", label: "Hard"   },
+  expert: { color: "var(--danger)", bg: "color-mix(in srgb, var(--danger-text) 12%, transparent)", label: "Expert" },
 };
 
 function LevelSkeleton() {
@@ -141,8 +141,8 @@ export default function LevelSelectionPage() {
         <div
           className="rounded-2xl px-6 py-5 flex items-center justify-between gap-4"
           style={{
-            background: "linear-gradient(135deg, rgba(124,110,243,0.10), rgba(245,158,11,0.06))",
-            border:     "1px solid rgba(124,110,243,0.22)",
+            background: "linear-gradient(135deg, color-mix(in srgb, var(--primary) 10%, transparent), color-mix(in srgb, var(--warning-text) 6%, transparent))",
+            border:     "1px solid color-mix(in srgb, var(--primary) 22%, transparent)",
           }}
         >
           <div>
@@ -161,17 +161,17 @@ export default function LevelSelectionPage() {
             title="Refresh levels"
             className="flex items-center gap-2 px-4 py-2 rounded-xl text-[12px] font-semibold border-none cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5"
             style={{
-              background: "rgba(124,110,243,0.12)",
-              border:     "1px solid rgba(124,110,243,0.25)",
+              background: "color-mix(in srgb, var(--primary) 12%, transparent)",
+              border:     "1px solid color-mix(in srgb, var(--primary) 25%, transparent)",
               color:      "var(--accent)",
             }}
             onMouseEnter={e => {
-              (e.currentTarget as HTMLElement).style.background  = "rgba(124,110,243,0.22)";
-              (e.currentTarget as HTMLElement).style.borderColor = "rgba(124,110,243,0.45)";
+              (e.currentTarget as HTMLElement).style.background  = "color-mix(in srgb, var(--primary) 22%, transparent)";
+              (e.currentTarget as HTMLElement).style.borderColor = "color-mix(in srgb, var(--primary) 45%, transparent)";
             }}
             onMouseLeave={e => {
-              (e.currentTarget as HTMLElement).style.background  = "rgba(124,110,243,0.12)";
-              (e.currentTarget as HTMLElement).style.borderColor = "rgba(124,110,243,0.25)";
+              (e.currentTarget as HTMLElement).style.background  = "color-mix(in srgb, var(--primary) 12%, transparent)";
+              (e.currentTarget as HTMLElement).style.borderColor = "color-mix(in srgb, var(--primary) 25%, transparent)";
             }}
           >
             <RefreshCw size={13} className={refreshing ? "animate-spin" : ""} />
@@ -272,9 +272,9 @@ export default function LevelSelectionPage() {
                 style={{
                   background: "var(--surface)",
                   border: level.isCompleted
-                    ? "1px solid rgba(34,211,160,0.35)"
+                    ? "1px solid color-mix(in srgb, var(--success) 35%, transparent)"
                     : isEffectivelyExhausted
-                    ? "1px solid rgba(248,113,113,0.25)"
+                    ? "1px solid color-mix(in srgb, var(--danger-text) 25%, transparent)"
                     : locked
                     ? "1px solid var(--border)"
                     : "1px solid var(--border2)",
@@ -283,15 +283,15 @@ export default function LevelSelectionPage() {
                 onMouseEnter={e => {
                   if (!locked) {
                     (e.currentTarget as HTMLElement).style.borderColor = level.isCompleted
-                      ? "rgba(34,211,160,0.55)"
-                      : "rgba(124,110,243,0.35)";
+                      ? "color-mix(in srgb, var(--success) 55%, transparent)"
+                      : "color-mix(in srgb, var(--primary) 35%, transparent)";
                   }
                 }}
                 onMouseLeave={e => {
                   (e.currentTarget as HTMLElement).style.borderColor = level.isCompleted
-                    ? "rgba(34,211,160,0.35)"
+                    ? "color-mix(in srgb, var(--success) 35%, transparent)"
                     : isEffectivelyExhausted
-                    ? "rgba(248,113,113,0.25)"
+                    ? "color-mix(in srgb, var(--danger-text) 25%, transparent)"
                     : locked
                     ? "var(--border)"
                     : "var(--border2)";
@@ -307,9 +307,9 @@ export default function LevelSelectionPage() {
                       className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 font-bold text-[15px]"
                       style={{
                         background: level.isCompleted
-                          ? "rgba(34,211,160,0.15)"
+                          ? "color-mix(in srgb, var(--success) 15%, transparent)"
                           : isEffectivelyExhausted
-                          ? "rgba(248,113,113,0.12)"
+                          ? "color-mix(in srgb, var(--danger-text) 12%, transparent)"
                           : locked
                           ? "var(--surface2)"
                           : diff.bg,
@@ -348,7 +348,7 @@ export default function LevelSelectionPage() {
                         {level.unlockedViaExhaustion && !level.isCompleted && !isEffectivelyExhausted && (
                           <span
                             className="text-[10px] font-bold px-2 py-0.5 rounded-full"
-                            style={{ color: "var(--amber)", background: "rgba(245,158,11,0.12)" }}
+                            style={{ color: "var(--amber)", background: "color-mix(in srgb, var(--warning-text) 12%, transparent)" }}
                           >
                             ⚠ {Math.round((level.penaltyXpMultiplier ?? 0.30) * 100)}% XP if passed
                           </span>
@@ -486,11 +486,11 @@ export default function LevelSelectionPage() {
                         style={{
                           color:      level.isCompleted ? "var(--green)" : "var(--amber)",
                           background: level.isCompleted
-                            ? "rgba(34,211,160,0.12)"
-                            : "rgba(245,158,11,0.12)",
+                            ? "color-mix(in srgb, var(--success) 12%, transparent)"
+                            : "color-mix(in srgb, var(--warning-text) 12%, transparent)",
                           border: level.isCompleted
-                            ? "1px solid rgba(34,211,160,0.30)"
-                            : "1px solid rgba(245,158,11,0.25)",
+                            ? "1px solid color-mix(in srgb, var(--success) 30%, transparent)"
+                            : "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)",
                         }}
                       >
                         {level.isCompleted ? "View Result ✓" : "View Result →"}
@@ -506,12 +506,12 @@ export default function LevelSelectionPage() {
                         className="px-5 py-2 rounded-xl text-[12px] font-semibold border-none cursor-pointer transition-all hover:-translate-y-0.5"
                         style={{
                           background: level.attemptsRemaining === 1
-                            ? "linear-gradient(135deg, #f87171, #ef4444)"
+                            ? "linear-gradient(135deg, var(--danger-text), var(--danger-text))"
                             : "var(--accent)",
-                          color:     "#fff",
+                          color:     "var(--on-primary)",
                           boxShadow: level.attemptsRemaining === 1
-                            ? "0 0 14px rgba(248,113,113,0.30)"
-                            : "0 0 14px rgba(124,110,243,0.28)",
+                            ? "0 0 14px color-mix(in srgb, var(--danger-text) 30%, transparent)"
+                            : "0 0 14px color-mix(in srgb, var(--primary) 28%, transparent)",
                         }}
                       >
                         {level.attemptsUsed > 0

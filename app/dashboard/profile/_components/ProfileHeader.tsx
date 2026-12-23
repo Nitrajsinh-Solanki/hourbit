@@ -46,10 +46,10 @@ export default function ProfileHeader({ user }: { user: ProfileUser }) {
               className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center text-xl sm:text-2xl font-bold"
               style={{
                 background:
-                  "linear-gradient(135deg, var(--accent) 0%, rgba(124,110,243,0.5) 100%)",
-                color: "#fff",
-                border: "2px solid rgba(124,110,243,0.3)",
-                boxShadow: "0 8px 32px rgba(124,110,243,0.25)",
+                  "linear-gradient(135deg, var(--accent) 0%, color-mix(in srgb, var(--primary) 50%, transparent) 100%)",
+                color: "var(--on-primary)",
+                border: "2px solid color-mix(in srgb, var(--primary) 30%, transparent)",
+                boxShadow: "0 8px 32px color-mix(in srgb, var(--primary) 25%, transparent)",
               }}
             >
               {initials}
@@ -78,9 +78,9 @@ export default function ProfileHeader({ user }: { user: ProfileUser }) {
               <span
                 className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold"
                 style={{
-                  background: "rgba(34,211,160,0.10)",
+                  background: "color-mix(in srgb, var(--success) 10%, transparent)",
                   color: "var(--green)",
-                  border: "1px solid rgba(34,211,160,0.22)",
+                  border: "1px solid color-mix(in srgb, var(--success) 22%, transparent)",
                 }}
               >
                 <BadgeCheck className="w-3 h-3" />
@@ -102,28 +102,28 @@ export default function ProfileHeader({ user }: { user: ProfileUser }) {
                 label="Email"
                 value={user.email || "—"}
                 color="var(--accent)"
-                bg="rgba(124,110,243,0.10)"
+                bg="color-mix(in srgb, var(--primary) 10%, transparent)"
               />
               <InfoChip
                 icon={<Building2 className="w-3.5 h-3.5" />}
                 label="Company"
                 value={user.companyName || "Not set"}
-                color="#60a5fa"
-                bg="rgba(96,165,250,0.10)"
+                color="var(--primary)"
+                bg="color-mix(in srgb, var(--primary) 10%, transparent)"
               />
               <InfoChip
                 icon={<Clock3 className="w-3.5 h-3.5" />}
                 label="Daily Target"
                 value={`${user.defaultWorkHours ?? 8.5} hrs`}
                 color="var(--green)"
-                bg="rgba(34,211,160,0.10)"
+                bg="color-mix(in srgb, var(--success) 10%, transparent)"
               />
               <InfoChip
                 icon={<Shield className="w-3.5 h-3.5" />}
                 label="Role"
                 value={role.charAt(0).toUpperCase() + role.slice(1)}
                 color="var(--amber)"
-                bg="rgba(245,158,11,0.10)"
+                bg="color-mix(in srgb, var(--warning-text) 10%, transparent)"
               />
             </div>
           </div>

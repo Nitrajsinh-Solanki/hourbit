@@ -104,8 +104,8 @@ const HolidayCalendar = forwardRef<HolidayCalHandle, {
       {/* Legend */}
       <div className="flex flex-wrap items-center gap-4 mb-4">
         {[
-          { color: "#22d3a0",        label: "Logged"  },
-          { color: "#f59e0b",        label: "Holiday" },
+          { color: "var(--success)",        label: "Logged"  },
+          { color: "var(--warning-text)",        label: "Holiday" },
           { color: "var(--border2)", label: "Weekend" },
         ].map(({ color, label }) => (
           <div key={label} className="flex items-center gap-1.5">
@@ -174,9 +174,9 @@ const HolidayCalendar = forwardRef<HolidayCalHandle, {
           const isOldNoEdit  = age > EDIT_WINDOW && !isHol;
           const isDeepPast   = age > ENTRY_WINDOW;
 
-          const dotColor = isHol     ? "#f59e0b"
-                         : isLogged  ? "#22d3a0"
-                         : isMissing ? "#f87171"
+          const dotColor = isHol     ? "var(--warning-text)"
+                         : isLogged  ? "var(--success)"
+                         : isMissing ? "var(--danger-text)"
                          : isWeekend ? "var(--border2)"
                          : "transparent";
 
@@ -190,32 +190,32 @@ const HolidayCalendar = forwardRef<HolidayCalHandle, {
                 minHeight:  "38px",
                 cursor:     isFuture ? "not-allowed" : "pointer",
                 opacity:    isFuture ? 0.22 : isDeepPast && !isHol ? 0.35 : 1,
-                background: isSel    ? (isHol ? "#f59e0b" : "var(--accent)")
-                           : isToday ? "rgba(124,110,243,0.12)"
-                           : isHol   ? "rgba(245,158,11,0.10)"
+                background: isSel    ? (isHol ? "var(--warning-text)" : "var(--accent)")
+                           : isToday ? "color-mix(in srgb, var(--primary) 12%, transparent)"
+                           : isHol   ? "color-mix(in srgb, var(--warning-text) 10%, transparent)"
                            : "transparent",
-                color:      isSel    ? "#fff"
+                color:      isSel    ? "var(--on-primary)"
                            : isToday ? "var(--accent)"
-                           : isHol   ? "#f59e0b"
+                           : isHol   ? "var(--warning-text)"
                            : isDeepPast ? "var(--text4)"
                            : "var(--text2)",
                 border:     isToday && !isSel
-                           ? "1px solid rgba(124,110,243,0.35)"
+                           ? "1px solid color-mix(in srgb, var(--primary) 35%, transparent)"
                            : isSel && isHol
-                           ? "1px solid #f59e0b"
+                           ? "1px solid var(--warning-text)"
                            : "1px solid transparent",
                 fontWeight: isSel || isToday ? 700 : 400,
               }}
               onMouseEnter={e => {
                 if (!isFuture && !isSel)
                   (e.currentTarget as HTMLElement).style.background =
-                    isHol ? "rgba(245,158,11,0.18)" : "rgba(124,110,243,0.08)";
+                    isHol ? "color-mix(in srgb, var(--warning-text) 18%, transparent)" : "color-mix(in srgb, var(--primary) 8%, transparent)";
               }}
               onMouseLeave={e => {
                 if (!isSel)
                   (e.currentTarget as HTMLElement).style.background =
-                    isToday ? "rgba(124,110,243,0.12)"
-                    : isHol  ? "rgba(245,158,11,0.10)"
+                    isToday ? "color-mix(in srgb, var(--primary) 12%, transparent)"
+                    : isHol  ? "color-mix(in srgb, var(--warning-text) 10%, transparent)"
                     : "transparent";
               }}>
               <span style={{ lineHeight: 1 }}>{day}</span>
@@ -270,14 +270,14 @@ function HolidayChip({
   return (
     <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl"
       style={{
-        background: isDeepPast ? "rgba(245,158,11,0.04)" : "rgba(245,158,11,0.07)",
-        border:     `1px solid ${isDeepPast ? "rgba(245,158,11,0.12)" : "rgba(245,158,11,0.20)"}`,
+        background: isDeepPast ? "color-mix(in srgb, var(--warning-text) 4%, transparent)" : "color-mix(in srgb, var(--warning-text) 7%, transparent)",
+        border:     `1px solid ${isDeepPast ? "color-mix(in srgb, var(--warning-text) 12%, transparent)" : "color-mix(in srgb, var(--warning-text) 20%, transparent)"}`,
         opacity:    isDeepPast ? 0.7 : 1,
       }}>
       <div className="flex items-center gap-3 min-w-0">
         <span className="text-base shrink-0">{isDeepPast ? "🔒" : "🌴"}</span>
         <div className="min-w-0">
-          <p className="text-[13px] font-semibold truncate" style={{ color: "#f59e0b" }}>
+          <p className="text-[13px] font-semibold truncate" style={{ color: "var(--warning-text)" }}>
             {shortMonthDay(date)}
           </p>
           {reason && (
@@ -292,7 +292,7 @@ function HolidayChip({
             </p>
           )}
           {isOneTime && !isDeepPast && (
-            <p className="font-mono text-[10px] mt-0.5" style={{ color: "#d97706" }}>
+            <p className="font-mono text-[10px] mt-0.5" style={{ color: "var(--warning-text)" }}>
               One-time entry · cannot be edited
             </p>
           )}
@@ -456,7 +456,7 @@ export default function MarkHoliday() {
 
       {/* ── Info banner ─────────────────────────────────────── */}
       <div className="flex items-start gap-3 px-4 py-3 rounded-2xl"
-        style={{ background: "rgba(124,110,243,0.07)", border: "1px solid rgba(124,110,243,0.18)" }}>
+        style={{ background: "color-mix(in srgb, var(--primary) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 18%, transparent)" }}>
         <Info size={14} className="mt-0.5 shrink-0" style={{ color: "var(--accent)" }} />
         <div className="space-y-1">
           <p className="text-[13px]" style={{ color: "var(--text2)" }}>
@@ -500,7 +500,7 @@ export default function MarkHoliday() {
 
           {/* ── Selected date action panel ─────────────────── */}
           <div className="rounded-2xl p-5 space-y-4"
-            style={{ background: "var(--surface)", border: `1px solid ${isDeepPast ? "var(--border)" : isOneTimeZone && !selectedIsHoliday ? "rgba(245,158,11,0.25)" : "var(--border)"}` }}>
+            style={{ background: "var(--surface)", border: `1px solid ${isDeepPast ? "var(--border)" : isOneTimeZone && !selectedIsHoliday ? "color-mix(in srgb, var(--warning-text) 25%, transparent)" : "var(--border)"}` }}>
 
             {/* Date label + badge */}
             <div className="flex items-start justify-between gap-3">
@@ -527,31 +527,31 @@ export default function MarkHoliday() {
               {/* Status badge */}
               {isDeepPast && !isWeekend && (
                 <span className="shrink-0 flex items-center gap-1 font-mono text-[11px] px-2.5 py-1 rounded-full whitespace-nowrap"
-                  style={{ background: "rgba(90,90,114,0.12)", color: "var(--text4)", border: "1px solid var(--border2)" }}>
+                  style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", color: "var(--text4)", border: "1px solid var(--border2)" }}>
                   <Lock size={10} /> Locked
                 </span>
               )}
               {isOneTimeZone && selectedIsHoliday && !isWeekend && (
                 <span className="shrink-0 flex items-center gap-1 font-mono text-[11px] px-2.5 py-1 rounded-full whitespace-nowrap"
-                  style={{ background: "rgba(245,158,11,0.12)", color: "#f59e0b", border: "1px solid rgba(245,158,11,0.25)" }}>
+                  style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", color: "var(--warning-text)", border: "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)" }}>
                   🌴 Holiday · Locked
                 </span>
               )}
               {isOneTimeZone && !selectedIsHoliday && !isWeekend && (
                 <span className="shrink-0 flex items-center gap-1 font-mono text-[11px] px-2.5 py-1 rounded-full whitespace-nowrap"
-                  style={{ background: "rgba(245,158,11,0.10)", color: "#d97706", border: "1px solid rgba(245,158,11,0.22)" }}>
+                  style={{ background: "color-mix(in srgb, var(--warning-text) 10%, transparent)", color: "var(--warning-text)", border: "1px solid color-mix(in srgb, var(--warning-text) 22%, transparent)" }}>
                   <AlertTriangle size={10} /> One-time
                 </span>
               )}
               {isEditable && selectedIsHoliday && !isWeekend && (
                 <span className="shrink-0 font-mono text-[11px] px-2.5 py-1 rounded-full whitespace-nowrap"
-                  style={{ background: "rgba(245,158,11,0.12)", color: "#f59e0b", border: "1px solid rgba(245,158,11,0.25)" }}>
+                  style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", color: "var(--warning-text)", border: "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)" }}>
                   🌴 Holiday
                 </span>
               )}
               {isWeekend && (
                 <span className="shrink-0 font-mono text-[11px] px-2.5 py-1 rounded-full whitespace-nowrap"
-                  style={{ background: "rgba(90,90,114,0.12)", color: "var(--text3)", border: "1px solid var(--border2)" }}>
+                  style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", color: "var(--text3)", border: "1px solid var(--border2)" }}>
                   Weekend
                 </span>
               )}
@@ -560,7 +560,7 @@ export default function MarkHoliday() {
             {/* ── DEEP PAST: view-only notice ───────────────── */}
             {isDeepPast && !isWeekend && (
               <div className="flex items-start gap-3 px-4 py-3 rounded-xl"
-                style={{ background: "rgba(90,90,114,0.08)", border: "1px solid var(--border2)" }}>
+                style={{ background: "color-mix(in srgb, var(--primary) 8%, transparent)", border: "1px solid var(--border2)" }}>
                 <Lock size={14} className="mt-0.5 shrink-0" style={{ color: "var(--text4)" }} />
                 <div>
                   <p className="font-mono text-[12px] font-semibold" style={{ color: "var(--text3)" }}>
@@ -578,10 +578,10 @@ export default function MarkHoliday() {
             {/* ── ONE-TIME ZONE: already marked → locked notice ─ */}
             {isOneTimeZone && selectedIsHoliday && !isWeekend && (
               <div className="flex items-start gap-3 px-4 py-3 rounded-xl"
-                style={{ background: "rgba(245,158,11,0.07)", border: "1px solid rgba(245,158,11,0.22)" }}>
-                <Lock size={14} className="mt-0.5 shrink-0" style={{ color: "#f59e0b" }} />
+                style={{ background: "color-mix(in srgb, var(--warning-text) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 22%, transparent)" }}>
+                <Lock size={14} className="mt-0.5 shrink-0" style={{ color: "var(--warning-text)" }} />
                 <div>
-                  <p className="font-mono text-[12px] font-semibold" style={{ color: "#d97706" }}>
+                  <p className="font-mono text-[12px] font-semibold" style={{ color: "var(--warning-text)" }}>
                     One-time entry — cannot be removed
                   </p>
                   <p className="font-mono text-[11px] mt-0.5" style={{ color: "var(--text3)" }}>
@@ -595,10 +595,10 @@ export default function MarkHoliday() {
             {/* ── ONE-TIME ZONE: not yet marked → warn before marking ─ */}
             {isOneTimeZone && !selectedIsHoliday && !isWeekend && (
               <div className="flex items-start gap-3 px-4 py-3 rounded-xl"
-                style={{ background: "rgba(245,158,11,0.07)", border: "1px solid rgba(245,158,11,0.22)" }}>
-                <AlertTriangle size={14} className="mt-0.5 shrink-0" style={{ color: "#f59e0b" }} />
+                style={{ background: "color-mix(in srgb, var(--warning-text) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 22%, transparent)" }}>
+                <AlertTriangle size={14} className="mt-0.5 shrink-0" style={{ color: "var(--warning-text)" }} />
                 <div>
-                  <p className="font-mono text-[12px] font-semibold" style={{ color: "#d97706" }}>
+                  <p className="font-mono text-[12px] font-semibold" style={{ color: "var(--warning-text)" }}>
                     One-time mark — cannot be removed after saving
                   </p>
                   <p className="font-mono text-[11px] mt-0.5" style={{ color: "var(--text3)" }}>
@@ -635,7 +635,7 @@ export default function MarkHoliday() {
                     }
                     className="w-full rounded-xl px-4 py-3 font-mono text-[13px] focus:outline-none transition-colors"
                     style={{ background: "var(--bg)", border: "1px solid var(--border2)", color: "var(--text)" }}
-                    onFocus={e  => (e.currentTarget.style.borderColor = isOneTimeZone ? "#f59e0b" : "#7c6ef3")}
+                    onFocus={e  => (e.currentTarget.style.borderColor = isOneTimeZone ? "var(--warning-text)" : "var(--primary)")}
                     onBlur={e   => (e.currentTarget.style.borderColor = "var(--border2)")}
                   />
                 </div>
@@ -648,14 +648,14 @@ export default function MarkHoliday() {
                     className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-mono text-[13px] font-medium cursor-pointer border-none transition-all"
                     style={{
                       background: saving
-                        ? "rgba(245,158,11,0.35)"
+                        ? "color-mix(in srgb, var(--warning-text) 35%, transparent)"
                         : selectedIsHoliday
-                        ? "rgba(245,158,11,0.15)"
+                        ? "color-mix(in srgb, var(--warning-text) 15%, transparent)"
                         : isOneTimeZone
-                        ? "#d97706"         // amber-filled to signal caution
-                        : "#f59e0b",
-                      color: selectedIsHoliday ? "#f59e0b" : "#0a0a0f",
-                      border: selectedIsHoliday ? "1px solid rgba(245,158,11,0.30)" : "1px solid transparent",
+                        ? "var(--warning-text)"         // amber-filled to signal caution
+                        : "var(--warning-text)",
+                      color: selectedIsHoliday ? "var(--warning-text)" : "var(--background)",
+                      border: selectedIsHoliday ? "1px solid color-mix(in srgb, var(--warning-text) 30%, transparent)" : "1px solid transparent",
                       opacity: saving ? 0.7 : 1,
                     }}>
                     {saving
@@ -674,9 +674,9 @@ export default function MarkHoliday() {
                       disabled={saving}
                       className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-mono text-[13px] font-medium cursor-pointer border-none transition-all"
                       style={{
-                        background: "rgba(248,113,113,0.08)",
+                        background: "color-mix(in srgb, var(--danger-text) 8%, transparent)",
                         color:      "var(--danger)",
-                        border:     "1px solid rgba(248,113,113,0.20)",
+                        border:     "1px solid color-mix(in srgb, var(--danger-text) 20%, transparent)",
                         opacity:    saving ? 0.6 : 1,
                       }}>
                       <X size={13} /> Remove Holiday
@@ -696,12 +696,12 @@ export default function MarkHoliday() {
             style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
 
             <div className="flex items-center gap-2 mb-4 pb-4" style={{ borderBottom: "1px solid var(--border)" }}>
-              <CalendarDays size={14} style={{ color: "#f59e0b" }} />
+              <CalendarDays size={14} style={{ color: "var(--warning-text)" }} />
               <h2 className="text-[14px] font-semibold" style={{ color: "var(--text)" }}>
                 {MONTHS[viewM]} {viewY}
               </h2>
               <span className="ml-auto font-mono text-[11px] px-2 py-0.5 rounded-full"
-                style={{ background: "rgba(245,158,11,0.10)", color: "#f59e0b", border: "1px solid rgba(245,158,11,0.20)" }}>
+                style={{ background: "color-mix(in srgb, var(--warning-text) 10%, transparent)", color: "var(--warning-text)", border: "1px solid color-mix(in srgb, var(--warning-text) 20%, transparent)" }}>
                 {holidayCount} holiday{holidayCount !== 1 ? "s" : ""}
               </span>
             </div>
@@ -743,8 +743,8 @@ export default function MarkHoliday() {
                 { label: "Total days",          value: daysInMonth,   color: "var(--text)"  },
                 { label: "Weekends (auto off)",  value: weekendsCount, color: "var(--text3)" },
                 { label: "Work days",            value: workdays,      color: "var(--text2)" },
-                { label: "Holidays marked",      value: holidayCount,  color: "#f59e0b"      },
-                { label: "Effective work days",  value: effectiveDays, color: "#22d3a0"      },
+                { label: "Holidays marked",      value: holidayCount,  color: "var(--warning-text)"      },
+                { label: "Effective work days",  value: effectiveDays, color: "var(--success)"      },
               ].map(({ label, value, color }) => (
                 <div key={label} className="flex items-center justify-between">
                   <span className="font-mono text-[12px]" style={{ color: "var(--text3)" }}>{label}</span>
@@ -757,8 +757,8 @@ export default function MarkHoliday() {
             <div className="pt-1">
               <div className="flex h-2 rounded-full overflow-hidden gap-px" style={{ background: "var(--border)" }}>
                 <div style={{ width: `${(weekendsCount / daysInMonth) * 100}%`, background: "var(--border2)" }} />
-                <div style={{ width: `${(holidayCount / daysInMonth) * 100}%`, background: "#f59e0b" }} />
-                <div style={{ width: `${(effectiveDays / daysInMonth) * 100}%`, background: "rgba(124,110,243,0.5)" }} />
+                <div style={{ width: `${(holidayCount / daysInMonth) * 100}%`, background: "var(--warning-text)" }} />
+                <div style={{ width: `${(effectiveDays / daysInMonth) * 100}%`, background: "color-mix(in srgb, var(--primary) 50%, transparent)" }} />
               </div>
               <div className="flex justify-between mt-1.5">
                 <span className="font-mono text-[9px]" style={{ color: "var(--text4)" }}>Weekends</span>
@@ -784,7 +784,7 @@ export default function MarkHoliday() {
                 icon: "⚠️",
                 text: `${EDIT_WINDOW + 1}–${ENTRY_WINDOW} days ago`,
                 detail: "Mark once — cannot remove",
-                color: "#d97706",
+                color: "var(--warning-text)",
               },
               {
                 icon: "🔒",

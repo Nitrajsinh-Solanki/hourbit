@@ -113,11 +113,11 @@ const MODE_LABEL: Record<string, string> = {
 };
 
 const C = {
-  wpm:      "#a78bfa",
-  accuracy: "#34d399",
-  best:     "#fb923c",
-  count:    "#38bdf8",
-  errors:   "#f87171",
+  wpm:      "var(--primary)",
+  accuracy: "var(--success)",
+  best:     "var(--warning-text)",
+  count:    "var(--primary)",
+  errors:   "var(--danger-text)",
 };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -198,12 +198,12 @@ function ChartTooltip({ active, payload, label }: {
   if (!active || !payload?.length) return null;
   return (
     <div style={{
-      background: "#1a1a2e",
-      border: "1px solid rgba(255,255,255,0.12)",
+      background: "var(--surface)",
+      border: "1px solid color-mix(in srgb, var(--surface) 12%, transparent)",
       borderRadius: 10, padding: "10px 14px",
-      boxShadow: "0 8px 24px rgba(0,0,0,0.4)",
+      boxShadow: "0 8px 24px color-mix(in srgb, var(--overlay) 40%, transparent)",
     }}>
-      <p style={{ color: "#9ca3af", marginBottom: 6, fontSize: 11, fontWeight: 600 }}>
+      <p style={{ color: "var(--muted)", marginBottom: 6, fontSize: 11, fontWeight: 600 }}>
         {typeof label === "number" ? `Test #${label}` : label}
       </p>
       {payload.map((p, i) => (
@@ -233,7 +233,7 @@ function SkeletonRow() {
           <div className="animate-pulse rounded" style={{
             height: 14,
             width: i === 0 ? 32 : i === 1 ? 90 : 60,
-            background: "rgba(255,255,255,0.07)",
+            background: "color-mix(in srgb, var(--surface) 7%, transparent)",
           }} />
         </td>
       ))}
@@ -244,8 +244,8 @@ function SkeletonRow() {
 function ChartSkeleton({ height = 240 }: { height?: number }) {
   return (
     <div className="animate-pulse rounded-2xl" style={{
-      height, background: "rgba(255,255,255,0.04)",
-      border: "1px solid rgba(255,255,255,0.07)",
+      height, background: "color-mix(in srgb, var(--surface) 4%, transparent)",
+      border: "1px solid color-mix(in srgb, var(--surface) 7%, transparent)",
     }} />
   );
 }
@@ -314,7 +314,7 @@ function EmptyState({ message }: { message: string }) {
       <p className="text-sm font-medium">{message}</p>
       <Link href="/dashboard/typing"
         className="text-xs font-semibold px-4 py-2 rounded-xl transition-opacity hover:opacity-80"
-        style={{ background: "rgba(124,110,243,.15)", color: "var(--accent2)", border: "1px solid rgba(124,110,243,.3)" }}>
+        style={{ background: "color-mix(in srgb, var(--primary) 15%, transparent)", color: "var(--accent2)", border: "1px solid color-mix(in srgb, var(--primary) 30%, transparent)" }}>
         Start a test →
       </Link>
     </div>
@@ -326,9 +326,9 @@ function EmptyState({ message }: { message: string }) {
 function ModeBadge({ mode }: { mode: string }) {
   return (
     <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded" style={{
-      background: "rgba(124,110,243,.12)",
+      background: "color-mix(in srgb, var(--primary) 12%, transparent)",
       color: "var(--accent2)",
-      border: "1px solid rgba(124,110,243,.2)",
+      border: "1px solid color-mix(in srgb, var(--primary) 20%, transparent)",
     }}>
       {MODE_LABEL[mode] ?? mode}
     </span>
@@ -338,9 +338,9 @@ function ModeBadge({ mode }: { mode: string }) {
 function TimerBadge({ duration }: { duration: number }) {
   return (
     <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded" style={{
-      background: "rgba(56,189,248,.10)",
-      color: "#38bdf8",
-      border: "1px solid rgba(56,189,248,.22)",
+      background: "color-mix(in srgb, var(--primary) 10%, transparent)",
+      color: "var(--primary)",
+      border: "1px solid color-mix(in srgb, var(--primary) 22%, transparent)",
     }}>
       {fmtDur(duration)}
     </span>
@@ -494,7 +494,7 @@ export default function TypingHistoryPage() {
           white-space: nowrap;
         }
         .hist-table tr:not(:last-child) td {
-          border-bottom: 1px solid rgba(255,255,255,.04);
+          border-bottom: 1px solid color-mix(in srgb, var(--surface) 4%, transparent);
         }
         .hist-table td {
           padding: 12px 14px;
@@ -502,7 +502,7 @@ export default function TypingHistoryPage() {
           vertical-align: middle;
         }
         .hist-table tbody tr:hover td {
-          background: rgba(255,255,255,.03);
+          background: color-mix(in srgb, var(--surface) 3%, transparent);
         }
         /* Tab pill */
         .ht-tab {
@@ -520,9 +520,9 @@ export default function TypingHistoryPage() {
           color: var(--text2); background: var(--surface2);
         }
         .ht-tab--active {
-          background: rgba(124,110,243,.15);
+          background: color-mix(in srgb, var(--primary) 15%, transparent);
           color: var(--accent2);
-          border-color: rgba(124,110,243,.35);
+          border-color: color-mix(in srgb, var(--primary) 35%, transparent);
         }
 
         /* ── Pagination ── */
@@ -556,7 +556,7 @@ export default function TypingHistoryPage() {
         .pg-arrow:hover:not(:disabled) {
           background: var(--surface);
           color: var(--text);
-          border-color: rgba(124,110,243,.4);
+          border-color: color-mix(in srgb, var(--primary) 40%, transparent);
         }
         .pg-arrow:disabled {
           opacity: .3;
@@ -584,13 +584,13 @@ export default function TypingHistoryPage() {
         .pg-num:hover:not(.pg-num--active) {
           background: var(--surface);
           color: var(--text);
-          border-color: rgba(124,110,243,.3);
+          border-color: color-mix(in srgb, var(--primary) 30%, transparent);
         }
         .pg-num--active {
-          background: rgba(124,110,243,.20);
-          border-color: rgba(124,110,243,.55);
+          background: color-mix(in srgb, var(--primary) 20%, transparent);
+          border-color: color-mix(in srgb, var(--primary) 55%, transparent);
           color: var(--accent2);
-          box-shadow: 0 0 0 1px rgba(124,110,243,.18);
+          box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 18%, transparent);
         }
         /* Ellipsis */
         .pg-ellipsis {
@@ -619,9 +619,9 @@ export default function TypingHistoryPage() {
         /* Recharts overrides — make grid lines subtle */
         .recharts-cartesian-grid-horizontal line,
         .recharts-cartesian-grid-vertical line {
-          stroke: rgba(255,255,255,.06) !important;
+          stroke: color-mix(in srgb, var(--surface) 6%, transparent) !important;
         }
-        .recharts-text { fill: #6b7280 !important; font-size: 11px !important; }
+        .recharts-text { fill: var(--muted) !important; font-size: 11px !important; }
       `}</style>
 
       {/* ── Header ── */}
@@ -648,7 +648,7 @@ export default function TypingHistoryPage() {
             className="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-mono font-semibold transition-all"
             style={{
               background:   selectedTimer === t ? "var(--accent)"          : "var(--surface)",
-              color:        selectedTimer === t ? "#fff"                    : "var(--text2)",
+              color:        selectedTimer === t ? "var(--on-primary)"                    : "var(--text2)",
               border:       selectedTimer === t ? "1px solid var(--accent)" : "1px solid var(--border2)",
             }}>
             {t === 0 ? "All" : fmtDur(t)}
@@ -679,9 +679,9 @@ export default function TypingHistoryPage() {
                 onClick={() => setSelectedMode(key)}
                 className="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono font-semibold transition-all"
                 style={{
-                  background: selectedMode === key ? "rgba(124,110,243,.15)" : "transparent",
+                  background: selectedMode === key ? "color-mix(in srgb, var(--primary) 15%, transparent)" : "transparent",
                   color:      selectedMode === key ? "var(--accent2)"         : "var(--text3)",
-                  border:     selectedMode === key ? "1px solid rgba(124,110,243,.35)" : "1px solid transparent",
+                  border:     selectedMode === key ? "1px solid color-mix(in srgb, var(--primary) 35%, transparent)" : "1px solid transparent",
                 }}>
                 {label}
               </button>
@@ -726,7 +726,7 @@ export default function TypingHistoryPage() {
                         const rank = (currentPage - 1) * 20 + i + 1;
                         const accColor =
                           r.accuracy >= 98 ? C.accuracy :
-                          r.accuracy >= 90 ? "#fbbf24" : C.errors;
+                          r.accuracy >= 90 ? "var(--warning-text)" : C.errors;
                         return (
                           <tr key={r._id}>
                             <td style={{ color: "var(--text3)", fontSize: 11, fontFamily: "monospace" }}>
@@ -753,7 +753,7 @@ export default function TypingHistoryPage() {
                             </td>
                             <td>
                               <span className="font-mono" style={{
-                                color: r.errors === 0 ? C.accuracy : r.errors > 10 ? C.errors : "#fbbf24",
+                                color: r.errors === 0 ? C.accuracy : r.errors > 10 ? C.errors : "var(--warning-text)",
                                 fontWeight: 600, fontSize: 13,
                               }}>
                                 {r.errors}
@@ -887,7 +887,7 @@ export default function TypingHistoryPage() {
               title="Avg Accuracy"
               value={`${analysis?.summary.avgAccuracy ?? 0}%`}
               sub="across all tests"
-              accent="#fbbf24" icon="📊" loading={analysisLoading}
+              accent="var(--warning-text)" icon="📊" loading={analysisLoading}
             />
           </div>
 
@@ -1022,8 +1022,8 @@ export default function TypingHistoryPage() {
                         <Bar dataKey="count" name="Tests" radius={[4,4,0,0]} maxBarSize={40}>
                           {analysis.wpmDistribution.map((_, i) => (
                             <Cell key={i} fill={
-                              ["#4b5563","#6b7280","#38bdf8","#60a5fa",
-                               "#a78bfa","#c084fc","#f472b6","#fb923c"][i % 8]
+                              ["var(--muted)","var(--muted)","var(--primary)","var(--primary)",
+                               "var(--primary)","var(--primary)","var(--primary)","var(--warning-text)"][i % 8]
                             } />
                           ))}
                         </Bar>
@@ -1077,7 +1077,7 @@ export default function TypingHistoryPage() {
                         <td>
                           <span className="font-mono font-bold" style={{
                             color: row["Avg Accuracy"] >= 95 ? C.accuracy :
-                                   row["Avg Accuracy"] >= 85 ? "#fbbf24" : C.errors,
+                                   row["Avg Accuracy"] >= 85 ? "var(--warning-text)" : C.errors,
                           }}>
                             {row["Avg Accuracy"]}%
                           </span>

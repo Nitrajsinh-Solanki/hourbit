@@ -16,8 +16,6 @@ import {
   ShieldCheck,
   User,
   LogOut,
-  Sun,
-  Moon,
   Menu,
   X,
   ChevronLeft,
@@ -27,6 +25,8 @@ import {
   Globe,
 } from "lucide-react";
 import Logo from "../components/Logo";
+import Button from "../components/ui/Button";
+import ThemeToggle from "../components/ThemeToggle";
 import LogoutConfirmDialog from "../components/LogoutConfirmDialog";
 
 // ── Nav items ─────────────────────────────────────────────────
@@ -45,77 +45,6 @@ const NAV_ITEMS = [
 
 const SIDEBAR_WIDTH     = 240;
 const SIDEBAR_COLLAPSED = 64;
-
-// ── CSS variable themes ───────────────────────────────────────
-const DARK_THEME = `
-  :root {
-    --bg:       #0f1117;
-    --surface:  #181b24;
-    --surface2: #1e2130;
-    --border:   rgba(255,255,255,0.07);
-    --border2:  rgba(255,255,255,0.13);
-    --text:     #f0f2f8;
-    --text2:    #c2c8d8;
-    --text3:    #7a8499;
-    --text4:    #4a5468;
-    --accent:   #e84393;
-    --accent2:  #f472b6;
-    --green:    #22d3a0;
-    --amber:    #f59e0b;
-    --danger:   #f87171;
-  }
-`;
-
-const LIGHT_THEME = `
-  :root {
-    --bg:       #f0f2f8;
-    --surface:  #ffffff;
-    --surface2: #e8ecf5;
-    --border:   rgba(0,0,0,0.09);
-    --border2:  rgba(0,0,0,0.16);
-    --text:     #111827;
-    --text2:    #1f2937;
-    --text3:    #4b5563;
-    --text4:    #9ca3af;
-    --accent:   #c2185b;
-    --accent2:  #e84393;
-    --green:    #059669;
-    --amber:    #d97706;
-    --danger:   #dc2626;
-  }
-  * { box-sizing: border-box; }
-`;
-
-function useTheme() {
-  const [dark, setDark] = useState(true);
-
-  useEffect(() => {
-    const stored = localStorage.getItem("hb-admin-theme");
-    const isDark = stored ? stored === "dark" : true;
-    setDark(isDark);
-    applyTheme(isDark);
-  }, []);
-
-  function applyTheme(isDark: boolean) {
-    const existing = document.getElementById("hb-admin-theme-vars");
-    if (existing) existing.remove();
-    const style = document.createElement("style");
-    style.id = "hb-admin-theme-vars";
-    style.textContent = isDark ? DARK_THEME : LIGHT_THEME;
-    document.head.appendChild(style);
-    document.body.style.background = isDark ? "#0f1117" : "#f4f6fb";
-    document.body.style.color      = isDark ? "#f0f2f8" : "#111827";
-  }
-
-  const toggle = () => {
-    const next = !dark;
-    setDark(next);
-    localStorage.setItem("hb-admin-theme", next ? "dark" : "light");
-    applyTheme(next);
-  };
-
-  return { dark, toggle };
-}
 
 // ── Sidebar Content ───────────────────────────────────────────
 function SidebarContent({
@@ -161,7 +90,7 @@ function SidebarContent({
               style={{ background: "var(--surface2)", color: "var(--text3)" }}
               onMouseEnter={e => {
                 (e.currentTarget as HTMLElement).style.color = "var(--accent)";
-                (e.currentTarget as HTMLElement).style.background = "rgba(232,67,147,0.12)";
+                (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--primary) 12%, transparent)";
               }}
               onMouseLeave={e => {
                 (e.currentTarget as HTMLElement).style.color = "var(--text3)";
@@ -183,7 +112,7 @@ function SidebarContent({
             style={{ background: "var(--surface2)", color: "var(--text3)" }}
             onMouseEnter={e => {
               (e.currentTarget as HTMLElement).style.color = "var(--accent)";
-              (e.currentTarget as HTMLElement).style.background = "rgba(232,67,147,0.12)";
+              (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--primary) 12%, transparent)";
             }}
             onMouseLeave={e => {
               (e.currentTarget as HTMLElement).style.color = "var(--text3)";
@@ -209,7 +138,7 @@ function SidebarContent({
               style={{
                 padding:        collapsed ? "10px 0" : "9px 12px",
                 justifyContent: collapsed ? "center" : "flex-start",
-                background:     isActive ? "rgba(232,67,147,0.13)" : "transparent",
+                background:     isActive ? "color-mix(in srgb, var(--primary) 13%, transparent)" : "transparent",
                 color:          isActive ? "var(--accent)" : "var(--text3)",
                 fontWeight:     isActive ? 600 : 400,
                 fontSize:       "13.5px",
@@ -217,7 +146,7 @@ function SidebarContent({
               }}
               onMouseEnter={e => {
                 if (!isActive) {
-                  (e.currentTarget as HTMLElement).style.background = "rgba(232,67,147,0.07)";
+                  (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--primary) 7%, transparent)";
                   (e.currentTarget as HTMLElement).style.color = "var(--text)";
                 }
               }}
@@ -250,7 +179,7 @@ function SidebarContent({
             fontWeight:     500,
           }}
           onMouseEnter={e => {
-            (e.currentTarget as HTMLElement).style.background = "rgba(248,113,113,0.10)";
+            (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--danger) 10%, transparent)";
           }}
           onMouseLeave={e => {
             (e.currentTarget as HTMLElement).style.background = "transparent";
@@ -317,7 +246,7 @@ function Sidebar({
     <>
       {mobileOpen && (
         <div
-          className="fixed inset-0 bg-black/60 z-30 md:hidden"
+          className="fixed inset-0 z-30 md:hidden"
           onClick={onMobileClose}
           style={{ backdropFilter: "blur(2px)" }}
         />
@@ -382,7 +311,7 @@ function Sidebar({
 // ── Root layout ───────────────────────────────────────────────
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const router         = useRouter();
-  const { dark, toggle } = useTheme();
+
 
   const [fullName,   setFullName]   = useState("");
   const [loading,    setLoading]    = useState(true);
@@ -465,8 +394,8 @@ useEffect(() => {
             className="font-mono font-bold text-[15px] tracking-wider uppercase px-3 py-1 rounded-full"
             style={{
               color:      "var(--accent)",
-              background: "rgba(232,67,147,0.10)",
-              border:     "1px solid rgba(232,67,147,0.25)",
+              background: "color-mix(in srgb, var(--primary) 10%, transparent)",
+              border:     "1px solid color-mix(in srgb, var(--primary) 25%, transparent)",
             }}
           >
             ⚡ Admin Dashboard
@@ -475,22 +404,7 @@ useEffect(() => {
 
         {/* Right: theme toggle */}
         <div className="flex items-center gap-3">
-          <button
-            onClick={toggle}
-            title={dark ? "Switch to Light mode" : "Switch to Dark mode"}
-            className="w-9 h-9 rounded-xl flex items-center justify-center border-none cursor-pointer transition-all"
-            style={{ background: "var(--surface2)", color: dark ? "#f59e0b" : "#6152e8" }}
-            onMouseEnter={e => {
-              (e.currentTarget as HTMLElement).style.background = dark
-                ? "rgba(245,158,11,0.15)"
-                : "rgba(97,82,232,0.15)";
-            }}
-            onMouseLeave={e => {
-              (e.currentTarget as HTMLElement).style.background = "var(--surface2)";
-            }}
-          >
-            {dark ? <Sun size={17} /> : <Moon size={17} />}
-          </button>
+          <ThemeToggle />
         </div>
       </header>
 
@@ -533,7 +447,7 @@ useEffect(() => {
         }}
       >
         <p className="text-xs" style={{ color: "var(--text4)", whiteSpace: "nowrap" }}>
-          Made with <span style={{ color: "#f87171" }}>♥</span> by{" "}
+          Made with <span style={{ color: "var(--danger)" }}>♥</span> by{" "}
           <a
             href="https://nitrajsinh-solanki.vercel.app/"
             target="_blank"

@@ -1,0 +1,60 @@
+name: Indigo Focus checks
+
+on:
+  push:
+    branches:
+      - feat/indigo-focus-theme
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline-lint:
+    name: Baseline lint on master
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out master baseline
+        uses: actions/checkout@v4
+        with:
+          ref: master
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Baseline lint
+        run: npm run lint
+
+  quality:
+    name: ${{ matrix.check }} (Node 22)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [lint, typecheck, test, build]
+    env:
+      JWT_SECRET: hourbit-ci-only-not-a-production-secret
+      MONGODB_URI: mongodb://127.0.0.1:27017/hourbit_ci
+      EMAIL_USER: ci@example.invalid
+      EMAIL_PASS: ci-only-placeholder
+      GROQ_API_KEY: ci-only-placeholder
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run ${{ matrix.check }}
+        run: npm run ${{ matrix.check }}

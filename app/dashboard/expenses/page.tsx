@@ -2,6 +2,7 @@
 // app/dashboard/expenses/page.tsx
 
 import { useState, useEffect, useCallback, useRef } from "react";
+import { Dialog, DestructiveDialog } from "@/app/components/ui/Dialog";
 import {
   Wallet,
   PlusCircle,
@@ -108,18 +109,14 @@ const DEFAULT_CATEGORIES = [
   "Health", "Entertainment", "Rent", "Recharge", "Groceries", "Miscellaneous",
 ];
 
-const CAT_COLORS = [
-  "#818cf8", "#34d399", "#fb923c", "#60a5fa",
-  "#f472b6", "#a78bfa", "#2dd4bf", "#facc15",
-  "#f87171", "#4ade80", "#e879f9", "#38bdf8",
-];
+const CAT_COLORS = ["var(--primary)"];
 
 // ─── Global CSS ───────────────────────────────────────────────────────────────
 //
 // KEY FIX: We no longer define our own hardcoded dark/light colour blocks.
 // Instead, .exp-root aliases its local shorthand vars (--sf, --tx, etc.)
-// to the layout's shared CSS variables (--surface, --text, etc.) that are
-// injected onto :root by the dashboard layout's useTheme() hook.
+// to the shared CSS variables in app/globals.css. The .dark class changes
+// those tokens once, and these aliases inherit the selected color scheme.
 // When the user toggles dark ↔ light, the layout updates :root, and every
 // alias here automatically reflects the new values — no extra work needed.
 
@@ -143,11 +140,11 @@ const GLOBAL_CSS = `
     --ac:      var(--accent);
     --ac-d:    var(--accent2);
     --red:     var(--danger);
-    --blue:    #60a5fa;
+    --blue:    var(--primary);
     --radius:    12px;
     --radius-sm: 8px;
-    --shadow:    0 1px 3px rgba(0,0,0,0.14), 0 1px 2px rgba(0,0,0,0.10);
-    --shadow-lg: 0 10px 40px rgba(0,0,0,0.22);
+    --shadow:    0 1px 3px color-mix(in srgb, var(--overlay) 14%, transparent), 0 1px 2px color-mix(in srgb, var(--overlay) 10%, transparent);
+    --shadow-lg: 0 10px 40px color-mix(in srgb, var(--overlay) 22%, transparent);
   }
 
   .exp-root * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -210,7 +207,7 @@ const GLOBAL_CSS = `
     white-space: nowrap;
   }
   .tab-btn:hover { color: var(--tx2); background: var(--sf2); }
-  .tab-btn.active { background: var(--ac); color: #fff; }
+  .tab-btn.active { background: var(--ac); color: var(--on-primary); }
 
   /* Inputs */
   .inp {
@@ -225,7 +222,7 @@ const GLOBAL_CSS = `
     transition: border-color 0.15s, box-shadow 0.15s;
     font-family: inherit;
   }
-  .inp:focus { border-color: var(--ac); box-shadow: 0 0 0 3px rgba(129,140,248,0.12); }
+  .inp:focus { border-color: var(--ac); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent); }
   .inp::placeholder { color: var(--tx4); }
   select.inp { appearance: none; cursor: pointer; }
 
@@ -246,7 +243,7 @@ const GLOBAL_CSS = `
     font-family: inherit;
   }
   .toggle-pill:hover { border-color: var(--ac); color: var(--tx); }
-  .toggle-pill.active { background: var(--ac); border-color: var(--ac); color: #fff; }
+  .toggle-pill.active { background: var(--ac); border-color: var(--ac); color: var(--on-primary); }
 
   /* Buttons */
   .btn {
@@ -264,24 +261,24 @@ const GLOBAL_CSS = `
     white-space: nowrap;
   }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  .btn-primary { background: var(--ac); color: #fff; }
+  .btn-primary { background: var(--ac); color: var(--on-primary); }
   .btn-primary:hover:not(:disabled) { background: var(--ac-d); }
   .btn-ghost { background: transparent; color: var(--tx2); border: 1.5px solid var(--b1); }
   .btn-ghost:hover:not(:disabled) { border-color: var(--b2); color: var(--tx); }
-  .btn-danger { background: rgba(248,113,113,0.08); color: var(--red); border: 1.5px solid rgba(248,113,113,0.2); }
-  .btn-danger:hover:not(:disabled) { background: rgba(248,113,113,0.15); }
-  .btn-green { background: rgba(52,211,153,0.08); color: var(--green); border: 1.5px solid rgba(52,211,153,0.2); }
-  .btn-green:hover:not(:disabled) { background: rgba(52,211,153,0.14); }
+  .btn-danger { background: color-mix(in srgb, var(--danger-text) 8%, transparent); color: var(--red); border: 1.5px solid color-mix(in srgb, var(--danger-text) 20%, transparent); }
+  .btn-danger:hover:not(:disabled) { background: color-mix(in srgb, var(--danger-text) 15%, transparent); }
+  .btn-green { background: color-mix(in srgb, var(--success) 8%, transparent); color: var(--green); border: 1.5px solid color-mix(in srgb, var(--success) 20%, transparent); }
+  .btn-green:hover:not(:disabled) { background: color-mix(in srgb, var(--success) 14%, transparent); }
   .btn-sm { padding: 6px 12px; font-size: 12px; }
   .btn-icon { padding: 7px; width: 30px; height: 30px; justify-content: center; border: 1.5px solid var(--b1); background: transparent; color: var(--tx3); border-radius: var(--radius-sm); }
   .btn-icon:hover { color: var(--tx); border-color: var(--b2); }
-  .btn-icon-danger { border-color: rgba(248,113,113,0.2); color: var(--red); }
-  .btn-icon-danger:hover { border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.08); }
+  .btn-icon-danger { border-color: color-mix(in srgb, var(--danger-text) 20%, transparent); color: var(--red); }
+  .btn-icon-danger:hover { border-color: color-mix(in srgb, var(--danger-text) 40%, transparent); background: color-mix(in srgb, var(--danger-text) 8%, transparent); }
 
   /* Modal */
   .modal-backdrop {
     position: fixed; inset: 0; z-index: 200;
-    background: rgba(0,0,0,0.65);
+    background: color-mix(in srgb, var(--overlay) 65%, transparent);
     backdrop-filter: blur(8px);
     display: flex; align-items: center; justify-content: center;
     padding: 16px;
@@ -317,8 +314,8 @@ const GLOBAL_CSS = `
 
   /* Error */
   .err-box {
-    background: rgba(248,113,113,0.08);
-    border: 1px solid rgba(248,113,113,0.2);
+    background: color-mix(in srgb, var(--danger-text) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger-text) 20%, transparent);
     border-radius: var(--radius-sm);
     padding: 10px 13px;
     font-size: 13px;
@@ -347,7 +344,7 @@ const GLOBAL_CSS = `
     background: var(--sf);
     transition: background 0.1s;
   }
-  .txn-row.selected td { background: rgba(129,140,248,0.05); }
+  .txn-row.selected td { background: color-mix(in srgb, var(--primary) 5%, transparent); }
   .txn-row:last-child td { border-bottom: none; }
 
   /* Tags / badges */
@@ -360,8 +357,8 @@ const GLOBAL_CSS = `
     font-size: 11px;
     font-weight: 500;
   }
-  .badge-expense { background: rgba(248,113,113,0.1); color: var(--red); }
-  .badge-income { background: rgba(52,211,153,0.1); color: var(--green); }
+  .badge-expense { background: color-mix(in srgb, var(--danger-text) 10%, transparent); color: var(--red); }
+  .badge-income { background: color-mix(in srgb, var(--success) 10%, transparent); color: var(--green); }
   .badge-method { background: var(--sf3); color: var(--tx3); border: 1px solid var(--b1); }
 
   /* Wallet cards */
@@ -439,8 +436,8 @@ const GLOBAL_CSS = `
     display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     padding: 10px 16px;
     border-radius: var(--radius);
-    background: rgba(129,140,248,0.06);
-    border: 1.5px solid rgba(129,140,248,0.2);
+    background: color-mix(in srgb, var(--primary) 6%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--primary) 20%, transparent);
     animation: fadeUp 0.2s ease both;
   }
 
@@ -449,16 +446,16 @@ const GLOBAL_CSS = `
     display: flex; align-items: center; gap: 8px;
     padding: 10px 14px;
     border-radius: var(--radius-sm);
-    background: rgba(251,191,36,0.08);
-    border: 1px solid rgba(251,191,36,0.2);
+    background: color-mix(in srgb, var(--warning-text) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--warning-text) 20%, transparent);
     color: var(--amber);
     font-size: 12px;
   }
 
   /* Danger box */
   .danger-box {
-    background: rgba(248,113,113,0.06);
-    border: 1px solid rgba(248,113,113,0.16);
+    background: color-mix(in srgb, var(--danger-text) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger-text) 16%, transparent);
     border-radius: var(--radius-sm);
     padding: 14px;
     display: flex; gap: 10px; align-items: flex-start;
@@ -479,7 +476,7 @@ const GLOBAL_CSS = `
     padding: 13px 14px;
     transition: background 0.1s;
   }
-  .txn-card.selected { background: rgba(129,140,248,0.05); border-color: rgba(129,140,248,0.2); }
+  .txn-card.selected { background: color-mix(in srgb, var(--primary) 5%, transparent); border-color: color-mix(in srgb, var(--primary) 20%, transparent); }
 
   /* Analysis */
   .analysis-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -558,7 +555,7 @@ const GLOBAL_CSS = `
     transition: border-color 0.2s;
   }
   .wallet-card:hover { border-color: var(--b2); }
-  .wallet-card-total { background: linear-gradient(135deg, rgba(129,140,248,0.1) 0%, rgba(129,140,248,0.03) 100%); border-color: rgba(129,140,248,0.22); }
+  .wallet-card-total { background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 10%, transparent) 0%, color-mix(in srgb, var(--primary) 3%, transparent) 100%); border-color: color-mix(in srgb, var(--primary) 22%, transparent); }
 
   /* Loading empty states */
   .empty-state {
@@ -637,43 +634,18 @@ function TogglePill({
 
 // ─── Modal Wrapper ────────────────────────────────────────────────────────────
 
-function Modal({
-  open,
-  onClose,
-  title,
-  children,
-}: {
-  open: boolean;
-  onClose: () => void;
-  title: string;
-  children: React.ReactNode;
-}) {
-  useEffect(() => {
-    if (open) document.body.style.overflow = "hidden";
-    else document.body.style.overflow = "";
-    return () => { document.body.style.overflow = ""; };
-  }, [open]);
-
-  if (!open) return null;
+function Modal({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode }) {
   return (
-    <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-title">
-          <span>{title}</span>
-          <button
-            className="btn btn-ghost btn-sm"
-            style={{ padding: "4px 8px", gap: 4 }}
-            onClick={onClose}
-          >
-            <X size={13} />
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>
+    <Dialog
+      open={open}
+      title={title}
+      onClose={onClose}
+      className="max-w-md max-h-[90vh] overflow-y-auto"
+    >
+      {children}
+    </Dialog>
   );
 }
-
 // ─── Rate Limit Banner ────────────────────────────────────────────────────────
 
 function RateLimitBanner({
@@ -1425,11 +1397,11 @@ function OverviewTab({
           value={filterMonth}
           onChange={(e) => setFilterMonth(e.target.value)}
         />
-        <div style={{ display: "flex", gap: 6, padding: "6px 12px", borderRadius: 8, background: "rgba(248,113,113,0.08)", border: "1px solid rgba(248,113,113,0.16)", color: "var(--red)", fontSize: 13, fontWeight: 500, alignItems: "center" }}>
+        <div style={{ display: "flex", gap: 6, padding: "6px 12px", borderRadius: 8, background: "color-mix(in srgb, var(--danger-text) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--danger-text) 16%, transparent)", color: "var(--red)", fontSize: 13, fontWeight: 500, alignItems: "center" }}>
           <TrendingDown size={12} />
           ₹{fmt(monthExpenses)} spent
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 8, background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.16)", color: "var(--green)", fontSize: 13, fontWeight: 500 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 8, background: "color-mix(in srgb, var(--success) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 16%, transparent)", color: "var(--green)", fontSize: 13, fontWeight: 500 }}>
           <TrendingUp size={12} />
           ₹{fmt(monthIncome)} added
         </div>
@@ -1465,7 +1437,7 @@ function OverviewTab({
               return (
                 <div key={txn._id} className="txn-list-item">
                   <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                    <span style={{ width: 36, height: 36, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", background: isExp ? "rgba(248,113,113,0.1)" : "rgba(52,211,153,0.1)", color: isExp ? "var(--red)" : "var(--green)", flexShrink: 0 }}>
+                    <span style={{ width: 36, height: 36, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", background: isExp ? "color-mix(in srgb, var(--danger-text) 10%, transparent)" : "color-mix(in srgb, var(--success) 10%, transparent)", color: isExp ? "var(--red)" : "var(--green)", flexShrink: 0 }}>
                       {isExp ? <ArrowDownRight size={15} /> : <ArrowUpRight size={15} />}
                     </span>
                     <div>
@@ -1825,8 +1797,8 @@ function AnalysisTab() {
         {[
           { label: "Total Spent", value: fmt(summary.totalSpent), color: "var(--red)", icon: TrendingDown },
           { label: "Total Added", value: fmt(summary.totalAdded), color: "var(--green)", icon: TrendingUp },
-          { label: "Cash Spent", value: fmt(summary.cashSpent), color: "var(--amber)", icon: Banknote },
-          { label: "Online Spent", value: fmt(summary.onlineSpent), color: "var(--blue)", icon: CreditCard },
+          { label: "Cash Spent", value: fmt(summary.cashSpent), color: "var(--primary)", icon: Banknote },
+          { label: "Online Spent", value: fmt(summary.onlineSpent), color: "var(--muted)", icon: CreditCard },
         ].map(({ label, value, color, icon: Icon }) => (
           <div key={label} className="surface" style={{ padding: "14px 16px" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
@@ -1913,7 +1885,7 @@ function AnalysisTab() {
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {paymentMethodBreakdown.map(({ method, amount }) => {
               const pct = Math.round((amount / summary.totalSpent) * 100);
-              const color = method === "Cash" ? "var(--amber)" : "var(--blue)";
+              const color = method === "Cash" ? "var(--primary)" : "var(--muted)";
               return (
                 <div key={method}>
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 6, alignItems: "center" }}>
@@ -1981,12 +1953,15 @@ function ManageTab({
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [removingCategory, setRemovingCategory] = useState<string | null>(null);
+  const [categoryToRemove, setCategoryToRemove] = useState<string | null>(null);
+  const [clearHistoryDialogOpen, setClearHistoryDialogOpen] = useState(false);
   const [clearingHistory, setClearingHistory] = useState(false);
   const [clearHistoryError, setClearHistoryError] = useState("");
   const [clearHistorySuccess, setClearHistorySuccess] = useState("");
 
-  const removeCategory = async (category: string) => {
-    if (!window.confirm('Remove "' + category + '" from your categories? Existing transactions will keep this category label.')) return;
+  const removeCategory = async () => {
+    if (!categoryToRemove) return;
+    const category = categoryToRemove;
     setRemovingCategory(category);
     setError("");
     try {
@@ -2003,12 +1978,11 @@ function ManageTab({
       setError(error instanceof Error ? error.message : "Failed to remove category.");
     } finally {
       setRemovingCategory(null);
+      setCategoryToRemove(null);
     }
   };
 
   const clearExpenseHistory = async () => {
-    const confirmed = window.confirm("Permanently delete ALL your expense history? Your Cash Balance and Online Balance will each be set to ₹0. This cannot be undone.");
-    if (!confirmed) return;
     setClearingHistory(true);
     setClearHistoryError("");
     setClearHistorySuccess("");
@@ -2017,6 +1991,7 @@ function ManageTab({
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Failed to clear history.");
       setClearHistorySuccess("Deleted " + data.deletedCount + " transaction(s). Cash and Online balances are now ₹0.");
+      setClearHistoryDialogOpen(false);
       window.dispatchEvent(new Event("expenses:changed"));
       window.dispatchEvent(new Event("expenses:history-cleared"));
     } catch (error) {
@@ -2049,6 +2024,7 @@ function ManageTab({
   };
 
   return (
+    <>
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       <div className="surface" style={{ padding: 20 }}>
         <p className="section-title"><Tag size={14} color="var(--ac)" />Add Custom Category</p>
@@ -2070,7 +2046,7 @@ function ManageTab({
         </div>
         {error && <div className="err-box" style={{ marginTop: 10 }}>{error}</div>}
         {success && (
-          <div style={{ marginTop: 10, padding: "9px 12px", borderRadius: "var(--radius-sm)", background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.2)", color: "var(--green)", fontSize: 13 }}>
+          <div style={{ marginTop: 10, padding: "9px 12px", borderRadius: "var(--radius-sm)", background: "color-mix(in srgb, var(--success) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 20%, transparent)", color: "var(--green)", fontSize: 13 }}>
             ✓ {success}
           </div>
         )}
@@ -2083,7 +2059,7 @@ function ManageTab({
             <span key={cat} style={{ padding: "6px 9px 6px 12px", borderRadius: 7, fontSize: 12, fontWeight: 500, background: "var(--sf2)", border: "1px solid var(--b1)", color: "var(--tx2)", display: "inline-flex", alignItems: "center", gap: 7 }}>
               <span style={{ width: 6, height: 6, borderRadius: "50%", background: CAT_COLORS[i % CAT_COLORS.length], flexShrink: 0 }} />
               {cat}
-              <button type="button" aria-label={"Remove " + cat + " category"} title="Remove category" disabled={removingCategory === cat} onClick={() => removeCategory(cat)} style={{ border: 0, background: "transparent", color: "var(--tx3)", padding: 2, display: "inline-flex", cursor: "pointer", opacity: removingCategory === cat ? 0.5 : 1 }}>
+              <button type="button" aria-label={"Remove " + cat + " category"} title="Remove category" disabled={removingCategory === cat} onClick={() => setCategoryToRemove(cat)} style={{ border: 0, background: "transparent", color: "var(--tx3)", padding: 2, display: "inline-flex", cursor: "pointer", opacity: removingCategory === cat ? 0.5 : 1 }}>
                 {removingCategory === cat ? <Loader2 size={12} className="spin" /> : <X size={12} />}
               </button>
             </span>
@@ -2091,12 +2067,12 @@ function ManageTab({
         </div>
       </div>
 
-      <div className="surface" style={{ padding: 20, border: "1px solid rgba(248,113,113,0.35)" }}>
-        <p className="section-title"><ShieldAlert size={14} color="#f87171" />Danger Zone</p>
+      <div className="surface" style={{ padding: 20, border: "1px solid color-mix(in srgb, var(--danger-text) 35%, transparent)" }}>
+        <p className="section-title"><ShieldAlert size={14} color="var(--danger-text)" />Danger Zone</p>
         <p style={{ color: "var(--tx3)", fontSize: 13, lineHeight: 1.6, margin: "0 0 12px" }}>
           Permanently remove all of your expense transactions and reset Cash Balance and Online Balance independently to ₹0. This does not affect other account data.
         </p>
-        <button type="button" className="btn" onClick={clearExpenseHistory} disabled={clearingHistory} style={{ background: "rgba(248,113,113,0.1)", color: "#f87171", border: "1px solid rgba(248,113,113,0.35)" }}>
+        <button type="button" className="btn" onClick={() => setClearHistoryDialogOpen(true)} disabled={clearingHistory} style={{ background: "color-mix(in srgb, var(--danger-text) 10%, transparent)", color: "var(--danger-text)", border: "1px solid color-mix(in srgb, var(--danger-text) 35%, transparent)" }}>
           {clearingHistory ? <Loader2 size={13} className="spin" /> : <Trash2 size={13} />}
           {clearingHistory ? "Clearing…" : "Delete complete expense history"}
         </button>
@@ -2104,6 +2080,27 @@ function ManageTab({
         {clearHistorySuccess && <p role="status" style={{ color: "var(--green)", fontSize: 12, marginTop: 10 }}>{clearHistorySuccess}</p>}
       </div>
     </div>
+    <DestructiveDialog
+      open={categoryToRemove !== null}
+      title="Remove this category?"
+      description={categoryToRemove ? `Remove "${categoryToRemove}" from your categories? Existing transactions will keep this category label.` : undefined}
+      confirmLabel="Remove category"
+      keepLabel="Cancel"
+      onClose={() => { if (!removingCategory) setCategoryToRemove(null); }}
+      onConfirm={() => void removeCategory()}
+      loading={removingCategory !== null}
+    />
+    <DestructiveDialog
+      open={clearHistoryDialogOpen}
+      title="Delete all expense history?"
+      description="Permanently delete all expense transactions and reset your Cash Balance and Online Balance to ₹0. This cannot be undone."
+      confirmLabel="Delete all history"
+      keepLabel="Cancel"
+      onClose={() => { if (!clearingHistory) setClearHistoryDialogOpen(false); }}
+      onConfirm={() => void clearExpenseHistory()}
+      loading={clearingHistory}
+    />
+    </>
   );
 }
 

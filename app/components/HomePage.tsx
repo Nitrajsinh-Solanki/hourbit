@@ -29,8 +29,8 @@ const TOOLS: Tool[] = [
     id:       "work-tracker",
     href:     "/work-hours-tracker",
     emoji:    "⏱️",
-    accent:   "#a78bfa",
-    accentBg: "rgba(124,110,243,0.10)",
+    accent:   "var(--primary)",
+    accentBg: "color-mix(in srgb, var(--primary) 10%, transparent)",
     title:    "Work Hours Tracker",
     tagline:  "Know exactly when you've done 8.5 hours — live.",
     bullets: [
@@ -46,8 +46,8 @@ const TOOLS: Tool[] = [
     id:       "brain-quiz",
     href:     "/brain-quiz",
     emoji:    "🧠",
-    accent:   "#fbbf24",
-    accentBg: "rgba(251,191,36,0.10)",
+    accent:   "var(--warning-text)",
+    accentBg: "color-mix(in srgb, var(--warning-text) 10%, transparent)",
     title:    "Brain Quiz & XP",
     tagline:  "Challenge your mind. Earn XP. Climb the leaderboard.",
     bullets: [
@@ -63,8 +63,8 @@ const TOOLS: Tool[] = [
     id:       "diary",
     href:     "/online-diary",
     emoji:    "📓",
-    accent:   "#f472b6",
-    accentBg: "rgba(244,114,182,0.10)",
+    accent:   "var(--primary)",
+    accentBg: "color-mix(in srgb, var(--danger-text) 10%, transparent)",
     title:    "Personal Diary",
     tagline:  "Your private daily journal — secured by your account.",
     bullets: [
@@ -80,8 +80,8 @@ const TOOLS: Tool[] = [
     id:       "typing-test",
     href:     "/typing-speed-test",
     emoji:    "⌨️",
-    accent:   "#22d3a0",
-    accentBg: "rgba(34,211,160,0.10)",
+    accent:   "var(--success)",
+    accentBg: "color-mix(in srgb, var(--success) 10%, transparent)",
     title:    "Typing Speed Test",
     tagline:  "Measure your WPM. Track improvement. Type faster.",
     bullets: [
@@ -97,8 +97,8 @@ const TOOLS: Tool[] = [
     id:       "expenses",
     href:     "/expense-tracker",
     emoji:    "💰",
-    accent:   "#34d399",
-    accentBg: "rgba(52,211,153,0.10)",
+    accent:   "var(--success)",
+    accentBg: "color-mix(in srgb, var(--success) 10%, transparent)",
     title:    "Expense Tracker",
     tagline:  "Log spending, manage your wallet, understand your habits.",
     bullets: [
@@ -111,7 +111,7 @@ const TOOLS: Tool[] = [
     ],
   },
   {
-    id: "todo-list", href: "/todo-list", emoji: "✅", accent: "#60a5fa", accentBg: "rgba(96,165,250,0.10)",
+    id: "todo-list", href: "/todo-list", emoji: "✅", accent: "var(--primary)", accentBg: "color-mix(in srgb, var(--primary) 10%, transparent)",
     title: "Daily To-Do List", tagline: "Plan today, prepare tomorrow and track completed tasks.",
     bullets: ["Create and edit daily tasks", "Mark tasks as complete", "Plan tomorrow's priorities", "Review recent task history", "Up to 20 tasks per day"],
   },
@@ -191,7 +191,7 @@ export const HOME_FAQS: FAQ[] = [
 /* ─── Component ──────────────────────────────────────────── */
 export default function HomePage() {
   return (
-    <div className="bg-[#0a0a0f] text-[#e8e8f0] overflow-x-hidden">
+    <div className="bg-background text-foreground overflow-x-hidden">
 
       {/* ══════════════════════════════════════════════════════
           HERO
@@ -207,8 +207,8 @@ export default function HomePage() {
           className="absolute inset-0 pointer-events-none"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(30,30,46,0.5) 1px,transparent 1px)," +
-              "linear-gradient(90deg,rgba(30,30,46,0.5) 1px,transparent 1px)",
+              "linear-gradient(color-mix(in srgb, var(--muted) 50%, transparent) 1px,transparent 1px)," +
+              "linear-gradient(90deg,color-mix(in srgb, var(--muted) 50%, transparent) 1px,transparent 1px)",
             backgroundSize: "56px 56px",
             WebkitMaskImage:
               "radial-gradient(ellipse 80% 70% at 50% 0%,black 20%,transparent 80%)",
@@ -221,7 +221,7 @@ export default function HomePage() {
         <div
           aria-hidden="true"
           className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full pointer-events-none"
-          style={{ background: "rgba(124,110,243,0.09)", filter: "blur(140px)" }}
+          style={{ background: "color-mix(in srgb, var(--primary) 9%, transparent)", filter: "blur(140px)" }}
         />
 
         {/* floating tool icons */}
@@ -244,12 +244,12 @@ export default function HomePage() {
         </div>
 
         {/* badge */}
-        <div className="relative z-10 inline-flex items-center gap-2 bg-[#111118] border border-[#2a2a35] rounded-full px-4 py-2 mb-8 animate-fade-up">
+        <div className="relative z-10 inline-flex items-center gap-2 bg-surface border border-border-strong rounded-full px-4 py-2 mb-8 animate-fade-up">
           <span
             aria-hidden="true"
-            className="w-2 h-2 rounded-full bg-[#22d3a0] animate-pulse-glow block"
+            className="w-2 h-2 rounded-full bg-success-soft animate-pulse-glow block"
           />
-          <span className="font-mono text-[12px] text-[#9898b0]">
+          <span className="font-mono text-[12px] text-muted">
             6 Free Tools · 1 Productivity Workspace
           </span>
         </div>
@@ -269,13 +269,13 @@ export default function HomePage() {
 
         {/* subtitle */}
         <p
-          className="relative z-10 font-mono text-[15px] text-[#9898b0] leading-[1.88] mb-10 animate-fade-up delay-2"
+          className="relative z-10 font-mono text-[15px] text-muted leading-[1.88] mb-10 animate-fade-up delay-2"
           style={{ maxWidth: 560 }}
          
         >
           Track work hours &amp; predict leave time · Challenge yourself with Brain Quizzes ·
           Journal your day · Measure typing speed · Manage expenses.{" "}
-          <strong className="text-[#e8e8f0] font-normal">
+          <strong className="text-foreground font-normal">
             Six tools. One account. No payment card at sign-up.
           </strong>
         </p>
@@ -284,10 +284,10 @@ export default function HomePage() {
         <div className="relative z-10 flex flex-wrap items-center justify-center gap-3 mb-20 animate-fade-up delay-3">
           <Link
             href="/auth/register"
-            className="font-mono text-[14px] font-semibold text-white px-8 py-3.5 rounded-xl transition-all no-underline"
+            className="font-mono text-[14px] font-semibold text-on-primary px-8 py-3.5 rounded-xl transition-all no-underline"
             style={{
-              background: "linear-gradient(135deg,#7c6ef3,#6c5ee3)",
-              boxShadow:  "0 0 30px rgba(124,110,243,0.4)",
+              background: "linear-gradient(135deg,var(--primary),var(--primary-hover))",
+              boxShadow:  "0 0 30px color-mix(in srgb, var(--primary) 40%, transparent)",
             }}
             aria-label="Create free Hour Bit account — all 6 tools, no credit card"
           >
@@ -295,19 +295,19 @@ export default function HomePage() {
           </Link>
           <Link
             href="/auth/login"
-            className="font-mono text-[14px] text-[#9898b0] hover:text-[#e8e8f0] px-8 py-3.5 rounded-xl border border-[#2a2a35] hover:border-[#7c6ef3]/40 hover:bg-[#7c6ef3]/10 transition-all no-underline"
+            className="font-mono text-[14px] text-muted hover:text-foreground px-8 py-3.5 rounded-xl border border-border-strong hover:border-primary/40 hover:bg-primary-hover/10 transition-all no-underline"
             aria-label="Sign in to your Hour Bit account"
           >
             Sign In
           </Link>
-          <Link href="/leave-time-calculator" className="font-mono text-[14px] text-[#22d3a0] hover:text-white px-8 py-3.5 rounded-xl border border-[#22d3a0]/30 hover:border-[#22d3a0]/60 transition-all no-underline">
+          <Link href="/leave-time-calculator" className="font-mono text-[14px] text-success hover:text-primary px-8 py-3.5 rounded-xl border border-success/30 hover:border-success/60 transition-all no-underline">
             Try Free Calculator →
           </Link>
         </div>
 
         {/* stats bar */}
         <div
-          className="relative z-10 w-full max-w-[760px] grid grid-cols-5 bg-[#111118] border border-[#1e1e2e] rounded-2xl overflow-hidden animate-fade-up delay-4"
+          className="relative z-10 w-full max-w-[760px] grid grid-cols-5 bg-surface border border-border rounded-2xl overflow-hidden animate-fade-up delay-4"
           role="list"
           aria-label="Hour Bit key stats"
         >
@@ -315,18 +315,18 @@ export default function HomePage() {
             <div
               key={i}
               role="listitem"
-              className={`flex flex-col items-center justify-center py-5 px-2 ${i < 4 ? "border-r border-[#1e1e2e]" : ""}`}
+              className={`flex flex-col items-center justify-center py-5 px-2 ${i < 4 ? "border-r border-border" : ""}`}
             >
               <span
                 className="font-extrabold text-xl leading-none mb-1.5"
                 style={{
-                  color:       "#a78bfa",
+                  color:       "var(--primary)",
                   fontFamily: "var(--font-manrope), system-ui, sans-serif",
                 }}
               >
                 {s.num}
               </span>
-              <span className="font-mono text-[10px] text-[#5a5a72] text-center leading-tight">
+              <span className="font-mono text-[10px] text-muted text-center leading-tight">
                 {s.label}
               </span>
             </div>
@@ -339,15 +339,15 @@ export default function HomePage() {
       ══════════════════════════════════════════════════════ */}
       <section
         aria-label="Who Hour Bit is designed for"
-        className="px-6 py-10 border-y border-[#1e1e2e] bg-[#0d0d14]"
+        className="px-6 py-10 border-y border-border bg-background"
       >
         <div className="max-w-[900px] mx-auto flex flex-wrap items-center justify-center gap-x-12 gap-y-5">
-          <p className="font-mono text-[12px] text-[#5a5a72] tracking-widest uppercase">
+          <p className="font-mono text-[12px] text-muted tracking-widest uppercase">
             Designed for
           </p>
           {["Startups", "IT Companies", "Remote Teams", "BPO Firms", "Freelancers", "Agencies"].map(
             (label) => (
-              <span key={label} className="font-extrabold text-[14px] text-[#2e2e42]"
+              <span key={label} className="font-extrabold text-[14px] text-soft-foreground"
                 style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}>
                 {label}
               </span>
@@ -365,7 +365,7 @@ export default function HomePage() {
         className="px-6 py-24"
       >
         <div className="max-w-[1140px] mx-auto">
-          <p className="font-mono text-[11px] text-[#7c6ef3] tracking-[2px] uppercase mb-3">
+          <p className="font-mono text-[11px] text-primary tracking-[2px] uppercase mb-3">
             All Features
           </p>
           <h2
@@ -374,7 +374,7 @@ export default function HomePage() {
           >
             6 Tools in 1 Free Workspace
           </h2>
-          <p className="font-mono text-[14px] text-[#9898b0] leading-[1.82] mb-14" style={{ maxWidth: 560 }}>
+          <p className="font-mono text-[14px] text-muted leading-[1.82] mb-14" style={{ maxWidth: 560 }}>
             Most productivity apps charge separately for every tool. Hour Bit gives you an entire
             employee productivity suite — work tracking, mental training, journaling, typing, and
             finances — all free under one login.
@@ -385,7 +385,7 @@ export default function HomePage() {
               <article
                 key={tool.id}
                 id={tool.id}
-                className="shimmer-card p-6 rounded-2xl bg-[#111118] border border-[#1e1e2e] hover:border-[#7c6ef3]/35 hover:-translate-y-1 transition-all duration-300 cursor-default"
+                className="shimmer-card p-6 rounded-2xl bg-surface border border-border hover:border-primary/35 hover:-translate-y-1 transition-all duration-300 cursor-default"
                 aria-label={`${tool.title} — ${tool.tagline}`}
               >
                 {/* icon */}
@@ -398,8 +398,8 @@ export default function HomePage() {
                 </div>
 
                 {/* title + tagline */}
-                <h3 className="font-semibold text-[16px] text-[#e8e8f0] mb-1.5" style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}>
-                  <Link href={tool.href} className="transition hover:text-[#a78bfa]">{tool.title}</Link>
+                <h3 className="font-semibold text-[16px] text-foreground mb-1.5" style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}>
+                  <Link href={tool.href} className="transition hover:text-primary">{tool.title}</Link>
                 </h3>
                 <p className="font-mono text-[12px] mb-5" style={{ color: tool.accent }}>
                   {tool.tagline}
@@ -408,44 +408,44 @@ export default function HomePage() {
                 {/* bullets */}
                 <ul className="flex flex-col gap-2" role="list">
                   {tool.bullets.map((b) => (
-                    <li key={b} className="font-mono text-[12px] text-[#9898b0] flex items-start gap-2">
+                    <li key={b} className="font-mono text-[12px] text-muted flex items-start gap-2">
                       <span aria-hidden="true" style={{ color: tool.accent }} className="shrink-0 mt-0.5">✓</span>
                       {b}
                     </li>
                   ))}
                 </ul>
-                <Link href={tool.href} className="mt-5 inline-flex text-xs font-mono text-[#a78bfa] transition hover:text-white">Explore {tool.title} →</Link>
+                <Link href={tool.href} className="mt-5 inline-flex text-xs font-mono text-primary transition hover:text-primary">Explore {tool.title} →</Link>
               </article>
             ))}
 
             {/* CTA card — fills 6th cell in 3-col grid */}
             <div
-              className="p-6 rounded-2xl flex flex-col items-start justify-between border border-dashed border-[#2a2a35] hover:border-[#7c6ef3]/40 transition-all duration-300 cursor-default"
-              style={{ background: "rgba(124,110,243,0.04)" }}
+              className="p-6 rounded-2xl flex flex-col items-start justify-between border border-dashed border-border-strong hover:border-primary/40 transition-all duration-300 cursor-default"
+              style={{ background: "color-mix(in srgb, var(--primary) 4%, transparent)" }}
             >
               <div>
-                <p className="font-mono text-[11px] text-[#5a5a72] tracking-[2px] uppercase mb-3">
+                <p className="font-mono text-[11px] text-muted tracking-[2px] uppercase mb-3">
                   Everything included
                 </p>
                 <h3
-                  className="font-bold text-[20px] text-[#e8e8f0] mb-3 leading-tight"
+                  className="font-bold text-[20px] text-foreground mb-3 leading-tight"
                   style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
                 >
                   All 6 Tools
                   <br />
                   Currently Free
                 </h3>
-                <p className="font-mono text-[13px] text-[#9898b0] leading-[1.72] mb-6">
+                <p className="font-mono text-[13px] text-muted leading-[1.72] mb-6">
                   No feature gating. No premium tier. Create one free account and access every tool
                   from day one.
                 </p>
               </div>
               <Link
                 href="/auth/register"
-                className="inline-flex items-center gap-2 font-mono text-[13px] font-medium text-white px-5 py-3 rounded-xl transition-all no-underline"
+                className="inline-flex items-center gap-2 font-mono text-[13px] font-medium text-on-primary px-5 py-3 rounded-xl transition-all no-underline"
                 style={{
-                  background: "linear-gradient(135deg,#7c6ef3,#6c5ee3)",
-                  boxShadow:  "0 0 22px rgba(124,110,243,0.3)",
+                  background: "linear-gradient(135deg,var(--primary),var(--primary-hover))",
+                  boxShadow:  "0 0 22px color-mix(in srgb, var(--primary) 30%, transparent)",
                 }}
               >
                 Get Started Free →
@@ -460,7 +460,7 @@ export default function HomePage() {
       ══════════════════════════════════════════════════════ */}
       <section
         aria-label="Work hours tracker — real-time leave time prediction"
-        className="px-6 py-24 bg-[#0d0d14]"
+        className="px-6 py-24 bg-background"
       >
         <div className="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
 
@@ -469,11 +469,11 @@ export default function HomePage() {
             <div
               aria-hidden="true"
               className="inline-flex items-center justify-center w-11 h-11 rounded-xl text-[22px] mb-5"
-              style={{ background: "rgba(124,110,243,0.10)", border: "1px solid rgba(124,110,243,0.2)" }}
+              style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 20%, transparent)" }}
             >
               ⏱️
             </div>
-            <p className="font-mono text-[11px] text-[#7c6ef3] tracking-[2px] uppercase mb-3">
+            <p className="font-mono text-[11px] text-primary tracking-[2px] uppercase mb-3">
               Work Hours Tracker
             </p>
             <h2
@@ -484,14 +484,14 @@ export default function HomePage() {
               <br />
               When to Leave Work
             </h2>
-            <p className="font-mono text-[14px] text-[#9898b0] leading-[1.88] mb-5">
+            <p className="font-mono text-[14px] text-muted leading-[1.88] mb-5">
               Employees with flexible timing spend minutes every day mentally calculating —
               &ldquo;have I done 8.5 hours?&rdquo; Hour Bit eliminates this with a{" "}
-              <strong className="text-[#e8e8f0] font-normal">real-time work hours tracker</strong>{" "}
+              <strong className="text-foreground font-normal">real-time work hours tracker</strong>{" "}
               that auto-deducts breaks and shows your predicted leave time live.
             </p>
-            <p className="font-mono text-[14px] text-[#9898b0] leading-[1.88] mb-8">
-              Forgot to log yesterday? Use <strong className="text-[#e8e8f0] font-normal">Go Date Wise</strong>{" "}
+            <p className="font-mono text-[14px] text-muted leading-[1.88] mb-8">
+              Forgot to log yesterday? Use <strong className="text-foreground font-normal">Go Date Wise</strong>{" "}
               to retroactively fill any past date. Mark public holidays and they&apos;re auto-excluded
               from your productivity averages.
             </p>
@@ -504,7 +504,7 @@ export default function HomePage() {
                 "Holiday auto-excluded from weekly stats",
                 "Productivity charts · Monthly summaries",
               ].map((item) => (
-                <p key={item} className="font-mono text-[12px] text-[#22d3a0] flex items-center gap-2">
+                <p key={item} className="font-mono text-[12px] text-success flex items-center gap-2">
                   <span aria-hidden="true">✓</span>{item}
                 </p>
               ))}
@@ -520,24 +520,24 @@ export default function HomePage() {
             <div
               aria-hidden="true"
               className="absolute -inset-6 rounded-3xl blur-3xl"
-              style={{ background: "rgba(124,110,243,0.07)" }}
+              style={{ background: "color-mix(in srgb, var(--primary) 7%, transparent)" }}
             />
-            <div className="relative bg-[#111118] border border-[#1e1e2e] rounded-2xl p-6">
+            <div className="relative bg-surface border border-border rounded-2xl p-6">
               {/* window chrome */}
               <div aria-hidden="true" className="flex items-center gap-1.5 mb-6">
-                <div className="w-2.5 h-2.5 rounded-full bg-[#f87171]" />
-                <div className="w-2.5 h-2.5 rounded-full bg-[#fbbf24]" />
-                <div className="w-2.5 h-2.5 rounded-full bg-[#22d3a0]" />
-                <span className="font-mono text-[11px] text-[#5a5a72] ml-2">
+                <div className="w-2.5 h-2.5 rounded-full bg-danger-soft" />
+                <div className="w-2.5 h-2.5 rounded-full bg-warning-soft" />
+                <div className="w-2.5 h-2.5 rounded-full bg-success-soft" />
+                <span className="font-mono text-[11px] text-muted ml-2">
                   hourbit — illustrative work-session preview
                 </span>
               </div>
 
-              <p className="font-mono text-[11px] text-[#5a5a72] tracking-widest uppercase mb-2">
+              <p className="font-mono text-[11px] text-muted tracking-widest uppercase mb-2">
                 Productive Hours · Target 8.5h
               </p>
               <p
-                className="font-extrabold text-[#a78bfa] leading-none tracking-tight mb-5"
+                className="font-extrabold text-primary leading-none tracking-tight mb-5"
                 style={{ fontSize: 52, fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
               >
                 05:42:17
@@ -545,32 +545,32 @@ export default function HomePage() {
 
               {/* progress bar */}
               <div className="mb-5">
-                <div className="flex justify-between font-mono text-[11px] text-[#5a5a72] mb-2">
+                <div className="flex justify-between font-mono text-[11px] text-muted mb-2">
                   <span>Daily progress</span>
-                  <span className="text-[#22d3a0]">67.3% complete</span>
+                  <span className="text-success">67.3% complete</span>
                 </div>
-                <div className="h-1.5 bg-[#1e1e2e] rounded-full overflow-hidden">
+                <div className="h-1.5 bg-soft rounded-full overflow-hidden">
                   <div
                     className="h-full rounded-full"
-                    style={{ width: "67.3%", background: "linear-gradient(to right,#7c6ef3,#a78bfa)" }}
+                    style={{ width: "67.3%", background: "linear-gradient(to right,var(--primary),var(--primary))" }}
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3 mb-5">
-                <div className="bg-[#0a0a0f] rounded-xl p-3.5">
-                  <p className="font-mono text-[10px] text-[#5a5a72] mb-1.5">Break Time</p>
+                <div className="bg-background rounded-xl p-3.5">
+                  <p className="font-mono text-[10px] text-muted mb-1.5">Break Time</p>
                   <p
-                    className="font-semibold text-[17px] text-[#fbbf24]"
+                    className="font-semibold text-[17px] text-warning-text"
                     style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
                   >
                     00:50:00
                   </p>
                 </div>
-                <div className="bg-[#0a0a0f] rounded-xl p-3.5">
-                  <p className="font-mono text-[10px] text-[#5a5a72] mb-1.5">Leave at</p>
+                <div className="bg-background rounded-xl p-3.5">
+                  <p className="font-mono text-[10px] text-muted mb-1.5">Leave at</p>
                   <p
-                    className="font-semibold text-[17px] text-[#22d3a0]"
+                    className="font-semibold text-[17px] text-success"
                     style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
                   >
                     06:29 PM
@@ -579,8 +579,8 @@ export default function HomePage() {
               </div>
 
               <div className="flex items-center gap-2">
-                <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#22d3a0] animate-pulse-glow block" />
-                <span className="font-mono text-[12px] text-[#22d3a0]">
+                <span aria-hidden="true" className="w-2 h-2 rounded-full bg-success-soft animate-pulse-glow block" />
+                <span className="font-mono text-[12px] text-success">
                   Live — 2h 47m remaining
                 </span>
               </div>
@@ -607,59 +607,59 @@ export default function HomePage() {
             <div
               aria-hidden="true"
               className="absolute -inset-6 rounded-3xl blur-3xl"
-              style={{ background: "rgba(251,191,36,0.06)" }}
+              style={{ background: "color-mix(in srgb, var(--warning-text) 6%, transparent)" }}
             />
-            <div className="relative bg-[#111118] border border-[#1e1e2e] rounded-2xl p-6">
+            <div className="relative bg-surface border border-border rounded-2xl p-6">
               <div aria-hidden="true" className="flex items-center gap-1.5 mb-6">
-                <div className="w-2.5 h-2.5 rounded-full bg-[#f87171]" />
-                <div className="w-2.5 h-2.5 rounded-full bg-[#fbbf24]" />
-                <div className="w-2.5 h-2.5 rounded-full bg-[#22d3a0]" />
-                <span className="font-mono text-[11px] text-[#5a5a72] ml-2">
+                <div className="w-2.5 h-2.5 rounded-full bg-danger-soft" />
+                <div className="w-2.5 h-2.5 rounded-full bg-warning-soft" />
+                <div className="w-2.5 h-2.5 rounded-full bg-success-soft" />
+                <span className="font-mono text-[11px] text-muted ml-2">
                   hourbit — brain quiz · science
                 </span>
               </div>
 
               {/* XP counter */}
-              <p className="font-mono text-[11px] text-[#5a5a72] tracking-widest uppercase mb-2">
+              <p className="font-mono text-[11px] text-muted tracking-widest uppercase mb-2">
                 Example XP Balance
               </p>
               <p
                 className="font-extrabold leading-none mb-6"
-                style={{ fontSize: 48, fontFamily: "var(--font-manrope), system-ui, sans-serif", color: "#fbbf24" }}
+                style={{ fontSize: 48, fontFamily: "var(--font-manrope), system-ui, sans-serif", color: "var(--warning-text)" }}
               >
                 2,480 XP
               </p>
 
               {/* last result */}
-              <div className="bg-[#0a0a0f] rounded-xl p-4 mb-4">
+              <div className="bg-background rounded-xl p-4 mb-4">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="font-mono text-[11px] text-[#5a5a72]">Example quiz result · Level 3</p>
+                  <p className="font-mono text-[11px] text-muted">Example quiz result · Level 3</p>
                   <span
                     className="font-mono text-[10px] px-2 py-0.5 rounded-full"
-                    style={{ background: "rgba(34,211,160,0.1)", color: "#22d3a0" }}
+                    style={{ background: "color-mix(in srgb, var(--success) 10%, transparent)", color: "var(--success)" }}
                   >
                     +120 XP
                   </span>
                 </div>
-                <div className="flex justify-between font-mono text-[12px] text-[#9898b0]">
-                  <span>Score: <strong className="text-[#e8e8f0]">80%</strong></span>
+                <div className="flex justify-between font-mono text-[12px] text-muted">
+                  <span>Score: <strong className="text-foreground">80%</strong></span>
                   <span>8/10 correct</span>
                   <span>Time: 4m 12s</span>
                 </div>
               </div>
 
               {/* mini leaderboard */}
-              <p className="font-mono text-[10px] text-[#5a5a72] tracking-widest uppercase mb-3">
+              <p className="font-mono text-[10px] text-muted tracking-widest uppercase mb-3">
                 Sample leaderboard preview
               </p>
               <div className="flex flex-col gap-2">
                 {[
-                  { rank: "🥇", name: "You",   xp: "2,480", color: "#fbbf24" },
-                  { rank: "🥈", name: "Raj",   xp: "2,210", color: "#9898b0" },
-                  { rank: "🥉", name: "Priya", xp: "1,990", color: "#cd7c3a" },
+                  { rank: "🥇", name: "You",   xp: "2,480", color: "var(--warning-text)" },
+                  { rank: "🥈", name: "Raj",   xp: "2,210", color: "var(--muted)" },
+                  { rank: "🥉", name: "Priya", xp: "1,990", color: "var(--warning-text)" },
                 ].map((row) => (
                   <div key={row.name} className="flex items-center justify-between">
-                    <span className="font-mono text-[12px] text-[#9898b0]">
+                    <span className="font-mono text-[12px] text-muted">
                       {row.rank} {row.name}
                     </span>
                     <span className="font-mono text-[12px] font-semibold" style={{ color: row.color }}>
@@ -676,11 +676,11 @@ export default function HomePage() {
             <div
               aria-hidden="true"
               className="inline-flex items-center justify-center w-11 h-11 rounded-xl text-[22px] mb-5"
-              style={{ background: "rgba(251,191,36,0.10)", border: "1px solid rgba(251,191,36,0.2)" }}
+              style={{ background: "color-mix(in srgb, var(--warning-text) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 20%, transparent)" }}
             >
               🧠
             </div>
-            <p className="font-mono text-[11px] tracking-[2px] uppercase mb-3" style={{ color: "#fbbf24" }}>
+            <p className="font-mono text-[11px] tracking-[2px] uppercase mb-3" style={{ color: "var(--warning-text)" }}>
               Brain Quiz
             </p>
             <h2
@@ -691,7 +691,7 @@ export default function HomePage() {
               <br />
               Every Single Day
             </h2>
-            <p className="font-mono text-[14px] text-[#9898b0] leading-[1.88] mb-8">
+            <p className="font-mono text-[14px] text-muted leading-[1.88] mb-8">
               Hour Bit&apos;s Brain Quiz system lets you test your knowledge across categories
               and levels. Earn XP for correct answers, lose XP for hints, and compete on a
               live leaderboard. It&apos;s daily mental training with real rewards built in.
@@ -705,7 +705,7 @@ export default function HomePage() {
                 "Live leaderboard ranking",
                 "Per-question detailed result breakdown",
               ].map((item) => (
-                <p key={item} className="font-mono text-[12px] flex items-center gap-2" style={{ color: "#fbbf24" }}>
+                <p key={item} className="font-mono text-[12px] flex items-center gap-2" style={{ color: "var(--warning-text)" }}>
                   <span aria-hidden="true">✓</span>{item}
                 </p>
               ))}
@@ -719,10 +719,10 @@ export default function HomePage() {
       ══════════════════════════════════════════════════════ */}
       <section
         aria-label="Personal Diary, Typing Speed Test, and Expense Tracker features"
-        className="px-6 py-24 bg-[#0d0d14]"
+        className="px-6 py-24 bg-background"
       >
         <div className="max-w-[1100px] mx-auto">
-          <p className="font-mono text-[11px] text-[#7c6ef3] tracking-[2px] uppercase mb-3">
+          <p className="font-mono text-[11px] text-primary tracking-[2px] uppercase mb-3">
             More Tools
           </p>
           <h2
@@ -738,33 +738,33 @@ export default function HomePage() {
 
             {/* Diary */}
             <article
-              className="shimmer-card bg-[#111118] border border-[#1e1e2e] rounded-2xl p-6 hover:border-[#f472b6]/30 hover:-translate-y-1 transition-all duration-300"
+              className="shimmer-card bg-surface border border-border rounded-2xl p-6 hover:border-primary/30 hover:-translate-y-1 transition-all duration-300"
               aria-label="Personal Diary — private daily journaling"
             >
               <div
                 aria-hidden="true"
                 className="w-11 h-11 rounded-xl flex items-center justify-center text-xl mb-5"
-                style={{ background: "rgba(244,114,182,0.10)", border: "1px solid rgba(244,114,182,0.2)" }}
+                style={{ background: "color-mix(in srgb, var(--danger-text) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger-text) 20%, transparent)" }}
               >
                 📓
               </div>
               <h3
-                className="font-semibold text-[16px] text-[#e8e8f0] mb-2"
+                className="font-semibold text-[16px] text-foreground mb-2"
                 style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
               >
                 Personal Diary
               </h3>
-              <p className="font-mono text-[12px] mb-5" style={{ color: "#f472b6" }}>
+              <p className="font-mono text-[12px] mb-5" style={{ color: "var(--primary)" }}>
                 Your private daily journal
               </p>
-              <p className="font-mono text-[13px] text-[#9898b0] leading-[1.75] mb-5">
+              <p className="font-mono text-[13px] text-muted leading-[1.75] mb-5">
                 Write dated journal entries, search your history, receive an after-work diary prompt after a completed work session, and configure diary preferences.
               </p>
-              <div className="bg-[#0a0a0f] rounded-xl p-4">
-                <p className="font-mono text-[10px] text-[#5a5a72] mb-2.5 tracking-wider uppercase">
+              <div className="bg-background rounded-xl p-4">
+                <p className="font-mono text-[10px] text-muted mb-2.5 tracking-wider uppercase">
                   Example diary entry
                 </p>
-                <p className="font-mono text-[12px] text-[#9898b0] leading-[1.6] italic">
+                <p className="font-mono text-[12px] text-muted leading-[1.6] italic">
                   &ldquo;Had a productive morning session. Completed the feature review and submitted
                   the weekly report before lunch...&rdquo;
                 </p>
@@ -773,90 +773,90 @@ export default function HomePage() {
 
             {/* Typing Test */}
             <article
-                            className="shimmer-card bg-[#111118] border border-[#1e1e2e] rounded-2xl p-6 hover:border-[#22d3a0]/30 hover:-translate-y-1 transition-all duration-300"
+                            className="shimmer-card bg-surface border border-border rounded-2xl p-6 hover:border-success/30 hover:-translate-y-1 transition-all duration-300"
               aria-label="Typing Speed Test — measure WPM and track improvement"
             >
               <div
                 aria-hidden="true"
                 className="w-11 h-11 rounded-xl flex items-center justify-center text-xl mb-5"
-                style={{ background: "rgba(34,211,160,0.10)", border: "1px solid rgba(34,211,160,0.2)" }}
+                style={{ background: "color-mix(in srgb, var(--success) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 20%, transparent)" }}
               >
                 ⌨️
               </div>
               <h3
-                className="font-semibold text-[16px] text-[#e8e8f0] mb-2"
+                className="font-semibold text-[16px] text-foreground mb-2"
                 style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
               >
                 Typing Speed Test
               </h3>
-              <p className="font-mono text-[12px] mb-5" style={{ color: "#22d3a0" }}>
+              <p className="font-mono text-[12px] mb-5" style={{ color: "var(--success)" }}>
                 Measure WPM. Track improvement.
               </p>
-              <p className="font-mono text-[13px] text-[#9898b0] leading-[1.75] mb-5">
+              <p className="font-mono text-[13px] text-muted leading-[1.75] mb-5">
                 Take timed typing tests, track WPM and accuracy across all sessions, view
                 your history, and watch your speed improve over time with analytics.
               </p>
               <div className="grid grid-cols-2 gap-3">
-                <div className="bg-[#0a0a0f] rounded-xl p-3">
-                  <p className="font-mono text-[10px] text-[#5a5a72] mb-1">Best WPM</p>
+                <div className="bg-background rounded-xl p-3">
+                  <p className="font-mono text-[10px] text-muted mb-1">Best WPM</p>
                   <p
-                    className="font-bold text-[20px] text-[#22d3a0]"
+                    className="font-bold text-[20px] text-success"
                     style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
                   >
                     84
                   </p>
                 </div>
-                <div className="bg-[#0a0a0f] rounded-xl p-3">
-                  <p className="font-mono text-[10px] text-[#5a5a72] mb-1">Accuracy</p>
+                <div className="bg-background rounded-xl p-3">
+                  <p className="font-mono text-[10px] text-muted mb-1">Accuracy</p>
                   <p
-                    className="font-bold text-[20px] text-[#a78bfa]"
+                    className="font-bold text-[20px] text-primary"
                     style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
                   >
                     97%
                   </p>
                 </div>
               </div>
-              <p className="mt-3 font-mono text-[10px] text-[#5a5a72]">Illustrative WPM and accuracy values, not a real user result.</p>
+              <p className="mt-3 font-mono text-[10px] text-muted">Illustrative WPM and accuracy values, not a real user result.</p>
             </article>
 
             {/* Expense Tracker */}
             <article
-                            className="shimmer-card bg-[#111118] border border-[#1e1e2e] rounded-2xl p-6 hover:border-[#34d399]/30 hover:-translate-y-1 transition-all duration-300"
+                            className="shimmer-card bg-surface border border-border rounded-2xl p-6 hover:border-success/30 hover:-translate-y-1 transition-all duration-300"
               aria-label="Expense Tracker — manage your wallet and daily spending"
             >
               <div
                 aria-hidden="true"
                 className="w-11 h-11 rounded-xl flex items-center justify-center text-xl mb-5"
-                style={{ background: "rgba(52,211,153,0.10)", border: "1px solid rgba(52,211,153,0.2)" }}
+                style={{ background: "color-mix(in srgb, var(--success) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 20%, transparent)" }}
               >
                 💰
               </div>
               <h3
-                className="font-semibold text-[16px] text-[#e8e8f0] mb-2"
+                className="font-semibold text-[16px] text-foreground mb-2"
                 style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
               >
                 Expense Tracker
               </h3>
-              <p className="font-mono text-[12px] mb-5" style={{ color: "#34d399" }}>
+              <p className="font-mono text-[12px] mb-5" style={{ color: "var(--success)" }}>
                 Wallet · Spending · Analysis
               </p>
-              <p className="font-mono text-[13px] text-[#9898b0] leading-[1.75] mb-5">
+              <p className="font-mono text-[13px] text-muted leading-[1.75] mb-5">
                 Maintain a personal digital wallet. Add money, log categorized expenses,
                 delete batches of transactions, and get clear spending analysis with charts.
               </p>
               <div className="flex flex-col gap-2">
                 {[
-                  { label: "Food & Dining",   pct: 42, color: "#fbbf24" },
-                  { label: "Transport",        pct: 25, color: "#60a5fa" },
-                  { label: "Shopping",         pct: 21, color: "#f472b6" },
-                  { label: "Other",            pct: 12, color: "#9898b0" },
+                  { label: "Food & Dining",   pct: 42, color: "var(--warning-text)" },
+                  { label: "Transport",        pct: 25, color: "var(--primary)" },
+                  { label: "Shopping",         pct: 21, color: "var(--primary)" },
+                  { label: "Other",            pct: 12, color: "var(--muted)" },
                 ].map(({ label, pct, color }) => (
                   <div key={label}>
-                    <div className="flex justify-between font-mono text-[10px] text-[#5a5a72] mb-1">
+                    <div className="flex justify-between font-mono text-[10px] text-muted mb-1">
                       <span>{label}</span>
                       <span>{pct}%</span>
                     </div>
-                    <div className="h-1 bg-[#1e1e2e] rounded-full overflow-hidden">
+                    <div className="h-1 bg-soft rounded-full overflow-hidden">
                       <div className="h-full rounded-full" style={{ width: `${pct}%`, background: color }} />
                     </div>
                   </div>
@@ -877,7 +877,7 @@ export default function HomePage() {
         className="px-6 py-24"
       >
         <div className="max-w-[800px] mx-auto">
-          <p className="font-mono text-[11px] text-[#7c6ef3] tracking-[2px] uppercase mb-3">
+          <p className="font-mono text-[11px] text-primary tracking-[2px] uppercase mb-3">
             Getting Started
           </p>
           <h2
@@ -887,7 +887,7 @@ export default function HomePage() {
           >
             Up & Running in 3 Steps
           </h2>
-          <p className="font-mono text-[14px] text-[#9898b0] leading-[1.82] mb-14">
+          <p className="font-mono text-[14px] text-muted leading-[1.82] mb-14">
             No training required. No complex setup. Start using all 6 productivity tools
             in under 60 seconds.
           </p>
@@ -898,7 +898,7 @@ export default function HomePage() {
               className="absolute left-[23px] top-6 bottom-6 w-px"
               style={{
                 background:
-                  "linear-gradient(to bottom,#7c6ef3,rgba(124,110,243,0.15),transparent)",
+                  "linear-gradient(to bottom,var(--primary),color-mix(in srgb, var(--primary) 15%, transparent),transparent)",
               }}
             />
             {STEPS.map((s, i) => (
@@ -908,10 +908,10 @@ export default function HomePage() {
               >
                 <div
                   aria-hidden="true"
-                  className="shrink-0 w-12 h-12 rounded-full bg-[#111118] border border-[#2a2a35] flex items-center justify-center relative z-10"
+                  className="shrink-0 w-12 h-12 rounded-full bg-surface border border-border-strong flex items-center justify-center relative z-10"
                 >
                   <span
-                    className="font-bold text-[13px] text-[#a78bfa]"
+                    className="font-bold text-[13px] text-primary"
                     style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
                   >
                     {s.num}
@@ -919,13 +919,13 @@ export default function HomePage() {
                 </div>
                 <div className="pt-2.5">
                   <h3
-                    className="font-semibold text-[16px] text-[#e8e8f0] mb-2"
+                    className="font-semibold text-[16px] text-foreground mb-2"
                     style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
                    
                   >
                     {s.title}
                   </h3>
-                  <p className="font-mono text-[13px] text-[#9898b0] leading-[1.75]">
+                  <p className="font-mono text-[13px] text-muted leading-[1.75]">
                     {s.desc}
                   </p>
                 </div>
@@ -936,11 +936,11 @@ export default function HomePage() {
       </section>
 
       {/* WHY HOUR BIT */}
-      <section aria-label="Why use Hour Bit" className="px-6 py-20 bg-[#0d0d14]">
+      <section aria-label="Why use Hour Bit" className="px-6 py-20 bg-background">
         <div className="mx-auto max-w-[900px]">
-          <p className="mb-3 text-center font-mono text-[11px] uppercase tracking-[2px] text-[#7c6ef3]">One workspace</p>
-          <h2 className="mb-5 text-center text-3xl font-extrabold text-white">Everyday productivity tools, together</h2>
-          <p className="mx-auto max-w-3xl text-center font-mono text-[14px] leading-8 text-[#9898b0]">
+          <p className="mb-3 text-center font-mono text-[11px] uppercase tracking-[2px] text-primary">One workspace</p>
+          <h2 className="mb-5 text-center text-3xl font-extrabold text-foreground">Everyday productivity tools, together</h2>
+          <p className="mx-auto max-w-3xl text-center font-mono text-[14px] leading-8 text-muted">
             Hour Bit brings time tracking, personal planning, learning, journaling and expense records into one account.
             Use the public leave-time calculator for a quick estimate, then sign in when you want to keep your own history.
           </p>
@@ -953,14 +953,14 @@ export default function HomePage() {
               ["Review personal spending", "Record transactions and view category-based summaries."],
               ["Calculate leave time", "Estimate your finish time instantly without creating an account."],
             ].map(([title, description]) => (
-              <div key={title} className="rounded-xl border border-[#24243a] bg-[#111118] p-5">
-                <h3 className="font-semibold text-[#e8e8f0]">{title}</h3>
-                <p className="mt-2 font-mono text-[12px] leading-6 text-[#8f8da5]">{description}</p>
+              <div key={title} className="rounded-xl border border-border bg-surface p-5">
+                <h3 className="font-semibold text-foreground">{title}</h3>
+                <p className="mt-2 font-mono text-[12px] leading-6 text-muted">{description}</p>
               </div>
             ))}
           </div>
           <div className="mt-8 text-center">
-            <Link href="/leave-time-calculator" className="inline-flex rounded-xl border border-[#4d477e] px-5 py-3 font-mono text-sm text-[#d8d3ff] transition hover:border-[#8b7cf6] hover:text-white">Try the free leave-time calculator →</Link>
+            <Link href="/leave-time-calculator" className="inline-flex rounded-xl border border-primary px-5 py-3 font-mono text-sm text-soft-foreground transition hover:border-primary hover:text-primary">Try the free leave-time calculator →</Link>
           </div>
         </div>
       </section>
@@ -975,7 +975,7 @@ export default function HomePage() {
         className="px-6 py-24"
       >
         <div className="max-w-[800px] mx-auto">
-          <p className="font-mono text-[11px] text-[#7c6ef3] tracking-[2px] uppercase mb-3">
+          <p className="font-mono text-[11px] text-primary tracking-[2px] uppercase mb-3">
             FAQ
           </p>
           <h2
@@ -984,7 +984,7 @@ export default function HomePage() {
           >
             Frequently Asked Questions
           </h2>
-          <p className="font-mono text-[14px] text-[#9898b0] leading-[1.82] mb-14">
+          <p className="font-mono text-[14px] text-muted leading-[1.82] mb-14">
             Everything you need to know about Hour Bit&apos;s six free productivity tools.
           </p>
 
@@ -992,10 +992,10 @@ export default function HomePage() {
             {HOME_FAQS.map((faq, i) => (
               <div
                 key={i}
-                className="p-6 rounded-2xl bg-[#111118] border border-[#1e1e2e]"
+                className="p-6 rounded-2xl bg-surface border border-border"
               >
                 <h3
-                  className="font-semibold text-[15px] text-[#e8e8f0] mb-3"
+                  className="font-semibold text-[15px] text-foreground mb-3"
                   style={{ fontFamily: "var(--font-manrope), system-ui, sans-serif" }}
                  
                 >
@@ -1004,7 +1004,7 @@ export default function HomePage() {
                 <div
                  
                 >
-                  <p className="font-mono text-[13px] text-[#9898b0] leading-[1.78]">
+                  <p className="font-mono text-[13px] text-muted leading-[1.78]">
                     {faq.a}
                   </p>
                 </div>
@@ -1019,13 +1019,13 @@ export default function HomePage() {
       ══════════════════════════════════════════════════════ */}
       <section
         aria-label="Sign up free for Hour Bit — 5 productivity tools in 1 account"
-        className="px-6 py-28 bg-[#0d0d14] text-center relative overflow-hidden"
+        className="px-6 py-28 bg-background text-center relative overflow-hidden"
       >
         {/* glow */}
         <div
           aria-hidden="true"
           className="absolute left-1/2 top-0 -translate-x-1/2 w-[700px] h-[300px] rounded-full pointer-events-none"
-          style={{ background: "rgba(124,110,243,0.08)", filter: "blur(100px)" }}
+          style={{ background: "color-mix(in srgb, var(--primary) 8%, transparent)", filter: "blur(100px)" }}
         />
 
         <div className="relative max-w-[640px] mx-auto">
@@ -1050,7 +1050,7 @@ export default function HomePage() {
             <br />
             <span className="gradient-text">One Free Account.</span>
           </h2>
-          <p className="font-mono text-[14px] text-[#9898b0] leading-[1.85] mb-10">
+          <p className="font-mono text-[14px] text-muted leading-[1.85] mb-10">
             Keep common daily activities together in one workspace. Hour Bit brings a work-hours tracker,
             Brain Quiz, diary, typing test, expense tracker and daily To-Do List into one account.
             The leave-time calculator is also available publicly without sign-in.
@@ -1059,10 +1059,10 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
             <Link
               href="/auth/register"
-              className="inline-flex items-center gap-2 font-mono text-[14px] font-semibold text-white px-8 py-4 rounded-xl transition-all no-underline"
+              className="inline-flex items-center gap-2 font-mono text-[14px] font-semibold text-on-primary px-8 py-4 rounded-xl transition-all no-underline"
               style={{
-                background: "linear-gradient(135deg,#7c6ef3,#6c5ee3)",
-                boxShadow:  "0 0 36px rgba(124,110,243,0.4)",
+                background: "linear-gradient(135deg,var(--primary),var(--primary-hover))",
+                boxShadow:  "0 0 36px color-mix(in srgb, var(--primary) 40%, transparent)",
               }}
               aria-label="Create your free Hour Bit account — all 6 tools, no credit card"
             >
@@ -1070,7 +1070,7 @@ export default function HomePage() {
             </Link>
             <Link
               href="/auth/login"
-              className="inline-flex items-center gap-2 font-mono text-[14px] text-[#9898b0] hover:text-[#e8e8f0] px-8 py-4 rounded-xl border border-[#2a2a35] hover:border-[#7c6ef3]/40 hover:bg-[#7c6ef3]/08 transition-all no-underline"
+              className="inline-flex items-center gap-2 font-mono text-[14px] text-muted hover:text-foreground px-8 py-4 rounded-xl border border-border-strong hover:border-primary/40 hover:bg-primary-hover/08 transition-all no-underline"
               aria-label="Sign in to your existing Hour Bit account"
             >
               Already have an account?
@@ -1084,7 +1084,7 @@ export default function HomePage() {
               "✓  All 6 tools included",
               "✓  Setup in 60 seconds",
             ].map((item) => (
-              <span key={item} className="font-mono text-[11px] text-[#5a5a72]">
+              <span key={item} className="font-mono text-[11px] text-muted">
                 {item}
               </span>
             ))}

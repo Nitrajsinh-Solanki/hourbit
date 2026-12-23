@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useDiaryReminder } from "@/app/hooks/useDiaryReminder";
+import Button from "@/app/components/ui/Button";
+import { ConfirmDialog, Dialog } from "@/app/components/ui/Dialog";
 
 // ─────────────────────────────────────────────────────────────────
 // CONSTANTS
@@ -171,24 +173,13 @@ function clearDraft() {
 // THEME STYLE INJECTION
 // ─────────────────────────────────────────────────────────────────
 const themeStyles = `
-  :root, [data-theme="dark"], .dark {
-    --bg: #0f1117; --surface: #181b24; --surface2: #1e2130;
-    --border: rgba(255,255,255,0.09); --border2: rgba(255,255,255,0.16);
-    --text: #f0f2f8; --text2: #c2c8d8; --text3: #8892a4; --text4: #556070;
-    --accent: #7c6ef3; --accent2: #a78bfa; --green: #22d3a0;
-    --amber: #f59e0b; --danger: #f87171;
+  :root {
+    --bg: var(--background); --surface2: var(--soft);
+    --border2: var(--border-strong); --text: var(--foreground);
+    --text2: var(--foreground); --text3: var(--muted); --text4: var(--muted);
+    --accent: var(--primary); --accent2: var(--soft-foreground);
+    --green: var(--success); --amber: var(--warning-text); --danger: var(--danger-text);
   }
-  [data-theme="light"], .light {
-    --bg: #f4f6fb; --surface: #ffffff; --surface2: #f0f3fa;
-    --border: rgba(0,0,0,0.08); --border2: rgba(0,0,0,0.14);
-    --text: #111827; --text2: #374151; --text3: #6b7280; --text4: #9ca3af;
-    --accent: #6152e8; --accent2: #7c6ef3; --green: #059669;
-    --amber: #d97706; --danger: #dc2626;
-  }
-  * { box-sizing: border-box; }
-  input[type="number"]::-webkit-inner-spin-button,
-  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-  input[type="number"] { -moz-appearance: textfield; }
 `;
 
 function ThemeStyleInjector() {
@@ -270,20 +261,13 @@ function ClockPicker({
     : (minute / 60) * 360 - 90;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center"
-      style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(4px)" }}>
-      <div ref={clockRef} className="relative rounded-3xl p-6 w-[300px]"
-        style={{ background: "var(--surface)", border: "1px solid var(--border2)", boxShadow: "0 0 60px rgba(124,110,243,0.20)" }}>
-
-        <div className="flex items-center justify-between mb-4">
-          <span className="font-mono text-[11px] uppercase tracking-widest" style={{ color: "var(--text3)" }}>
-            {mode === "hour" ? "Select hour" : "Select minute"}
-          </span>
-          <button onClick={onClose} className="bg-transparent border-none cursor-pointer p-0" style={{ color: "var(--text3)" }}>
-            <X size={14} />
-          </button>
-        </div>
-
+    <Dialog
+      open={true}
+      title={mode === "hour" ? "Select hour" : "Select minute"}
+      onClose={onClose}
+      className="!p-0 w-[340px] max-w-[calc(100%-2rem)]"
+    >
+      <div ref={clockRef} className="relative p-6">
         <div className="flex items-center justify-center gap-3 mb-5">
           <div className="flex items-center rounded-2xl px-4 py-2 gap-1.5"
             style={{ background: "var(--bg)", border: "1px solid var(--border2)" }}>
@@ -304,7 +288,7 @@ function ClockPicker({
               <button key={ap} onClick={() => toggleAmPm(ap)}
                 className="font-mono text-[12px] font-medium px-3 py-1 rounded-lg cursor-pointer border-none transition-all"
                 style={ampm === ap
-                  ? { background: "var(--accent)", color: "#fff" }
+                  ? { background: "var(--accent)", color: "var(--on-primary)" }
                   : { background: "transparent", border: "1px solid var(--border2)", color: "var(--text3)" }}>
                 {ap}
               </button>
@@ -321,7 +305,7 @@ function ClockPicker({
               transformOrigin: "bottom center",
               transform: `rotate(${handAngle + 90}deg)`,
               transition: "transform 0.2s ease",
-              background: "rgba(124,110,243,0.55)",
+              background: "color-mix(in srgb, var(--primary) 55%, transparent)",
             }} />
           <div className="absolute w-3 h-3 rounded-full"
             style={{ top: "calc(50% - 6px)", left: "calc(50% - 6px)", background: "var(--accent)" }} />
@@ -336,8 +320,8 @@ function ClockPicker({
                 style={{
                   left: pos.left, top: pos.top,
                   background: isSelected ? "var(--accent)" : "transparent",
-                  color:      isSelected ? "#fff" : "var(--text2)",
-                  boxShadow:  isSelected ? "0 0 12px rgba(124,110,243,0.5)" : "none",
+                  color:      isSelected ? "var(--on-primary)" : "var(--text2)",
+                  boxShadow:  isSelected ? "0 0 12px color-mix(in srgb, var(--primary) 50%, transparent)" : "none",
                 }}>
                 {mode === "minute" ? pad2(num) : num}
               </button>
@@ -354,13 +338,13 @@ function ClockPicker({
             </button>
           )}
           <button onClick={confirmTime}
-            className="flex-1 py-2.5 rounded-xl font-mono font-medium text-[13px] text-white cursor-pointer border-none"
-            style={{ background: "var(--accent)", boxShadow: "0 0 18px rgba(124,110,243,0.35)" }}>
+            className="flex-1 py-2.5 rounded-xl font-mono font-medium text-[13px] text-on-primary cursor-pointer border-none"
+            style={{ background: "var(--accent)", boxShadow: "0 0 18px color-mix(in srgb, var(--primary) 35%, transparent)" }}>
             Confirm {to12h(to24h(display12h, minute, ampm))}
           </button>
         </div>
       </div>
-    </div>
+    </Dialog>
   );
 }
 
@@ -418,11 +402,11 @@ function TimeButton({
           className="absolute flex items-center gap-1 px-2 py-1 rounded-lg border-none cursor-pointer transition-all"
           style={{
             bottom: "10px", right: "10px",
-            background: "rgba(248,113,113,0.13)", color: "#ef4444",
+            background: "color-mix(in srgb, var(--danger-text) 13%, transparent)", color: "var(--danger-text)",
             fontSize: "10px", fontFamily: "monospace",
           }}
-          onMouseEnter={e => (e.currentTarget.style.background = "rgba(248,113,113,0.28)")}
-          onMouseLeave={e => (e.currentTarget.style.background = "rgba(248,113,113,0.13)")}>
+          onMouseEnter={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--danger-text) 28%, transparent)")}
+          onMouseLeave={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--danger-text) 13%, transparent)")}>
           <X size={10} /> Clear
         </button>
       )}
@@ -459,7 +443,7 @@ function RequiredHoursEditor({
     <div className="rounded-2xl p-5 space-y-3"
       style={{
         background: "var(--surface)",
-        border: `1px solid ${hasOverride ? "rgba(124,110,243,0.45)" : "var(--border)"}`,
+        border: `1px solid ${hasOverride ? "color-mix(in srgb, var(--primary) 45%, transparent)" : "var(--border)"}`,
       }}>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -471,9 +455,9 @@ function RequiredHoursEditor({
           {hasOverride && (
             <span className="font-mono text-[10px] px-2 py-0.5 rounded-md"
               style={{
-                background: "rgba(124,110,243,0.15)",
+                background: "color-mix(in srgb, var(--primary) 15%, transparent)",
                 color: "var(--accent)",
-                border: "1px solid rgba(124,110,243,0.3)",
+                border: "1px solid color-mix(in srgb, var(--primary) 30%, transparent)",
               }}>
               Custom
             </span>
@@ -483,9 +467,9 @@ function RequiredHoursEditor({
         {hasOverride && (
           <button onClick={onClear}
             className="font-mono text-[11px] flex items-center gap-1 px-2 py-1 rounded-lg border-none cursor-pointer"
-            style={{ background: "rgba(248,113,113,0.12)", color: "#ef4444" }}
-            onMouseEnter={e => (e.currentTarget.style.background = "rgba(248,113,113,0.25)")}
-            onMouseLeave={e => (e.currentTarget.style.background = "rgba(248,113,113,0.12)")}>
+            style={{ background: "color-mix(in srgb, var(--danger-text) 12%, transparent)", color: "var(--danger-text)" }}
+            onMouseEnter={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--danger-text) 25%, transparent)")}
+            onMouseLeave={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--danger-text) 12%, transparent)")}>
             <X size={10} /> Reset to {fmtHoursLabel(defaultValue)}
           </button>
         )}
@@ -498,7 +482,7 @@ function RequiredHoursEditor({
               <button key={p} onClick={() => { onChange(p); setEditing(false); }}
                 className="px-2.5 py-1 rounded-lg font-mono text-[11px] cursor-pointer border-none transition-all"
                 style={Math.abs(value - p) < 0.01
-                  ? { background: "var(--accent)", color: "#fff" }
+                  ? { background: "var(--accent)", color: "var(--on-primary)" }
                   : { background: "var(--surface2)", border: "1px solid var(--border2)", color: "var(--text2)" }}>
                 {fmtHoursLabel(p)}
               </button>
@@ -519,7 +503,7 @@ function RequiredHoursEditor({
             />
             <span className="font-mono text-[12px]" style={{ color: "var(--text3)" }}>hours</span>
             <button onClick={() => commit(inputVal)}
-              className="px-4 py-2 rounded-xl text-white font-mono text-[12px] font-medium cursor-pointer border-none"
+              className="px-4 py-2 rounded-xl text-on-primary font-mono text-[12px] font-medium cursor-pointer border-none"
               style={{ background: "var(--accent)" }}>
               Set
             </button>
@@ -552,12 +536,12 @@ function RequiredHoursEditor({
           <button onClick={() => { setInputVal(String(value)); setEditing(true); }}
             className="flex items-center gap-1.5 px-4 py-2 rounded-xl font-mono text-[12px] cursor-pointer border-none transition-all"
             style={{
-              background: "rgba(124,110,243,0.12)",
+              background: "color-mix(in srgb, var(--primary) 12%, transparent)",
               color: "var(--accent)",
-              border: "1px solid rgba(124,110,243,0.25)",
+              border: "1px solid color-mix(in srgb, var(--primary) 25%, transparent)",
             }}
-            onMouseEnter={e => (e.currentTarget.style.background = "rgba(124,110,243,0.22)")}
-            onMouseLeave={e => (e.currentTarget.style.background = "rgba(124,110,243,0.12)")}>
+            onMouseEnter={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--primary) 22%, transparent)")}
+            onMouseLeave={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--primary) 12%, transparent)")}>
             <Settings2 size={12} /> Change
           </button>
         </div>
@@ -595,7 +579,7 @@ function LiveTimer({
   const targetSecs = requiredHours * 3600;
   const pct        = Math.min(100, (elapsed / targetSecs) * 100);
   const remainSecs = Math.max(0, targetSecs - elapsed);
-  const rawColor   = pct >= 100 ? "#22d3a0" : pct >= 70 ? "#7c6ef3" : pct >= 40 ? "#a78bfa" : "#f59e0b";
+  const rawColor   = pct >= 100 ? "var(--success)" : pct >= 70 ? "var(--primary)" : pct >= 40 ? "var(--primary)" : "var(--warning-text)";
 
   return (
     <div className="rounded-2xl p-5 space-y-3"
@@ -623,18 +607,18 @@ function LiveTimer({
         {pct < 100 ? (
           <div
             className="flex flex-col items-start rounded-xl px-4 py-3 sm:items-end"
-            style={{ background: "rgba(245,158,11,0.12)", border: "1px solid rgba(245,158,11,0.32)" }}
+            style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 32%, transparent)" }}
             aria-label={`${fmtSecs(remainSecs)} remaining to reach your work-hours target`}
           >
-            <span className="font-mono text-[10px] uppercase tracking-widest" style={{ color: "#fbbf24" }}>
+            <span className="font-mono text-[10px] uppercase tracking-widest" style={{ color: "var(--warning-text)" }}>
               Time left
             </span>
-            <span className="mt-1 font-syne font-extrabold text-[24px] leading-none tabular-nums" style={{ color: "#fbbf24" }}>
+            <span className="mt-1 font-syne font-extrabold text-[24px] leading-none tabular-nums" style={{ color: "var(--warning-text)" }}>
               {fmtSecs(remainSecs)}
             </span>
           </div>
         ) : (
-          <p className="font-mono text-[11px] font-semibold" style={{ color: "#22d3a0" }}>
+          <p className="font-mono text-[11px] font-semibold" style={{ color: "var(--success)" }}>
             Target reached ✓
           </p>
         )}
@@ -648,9 +632,9 @@ function LiveTimer({
 // ─────────────────────────────────────────────────────────────────
 function BreakChip({ br, onRemove }: { br: BreakEntry; onRemove: () => void }) {
   const colors = {
-    tea:    { bg: "#fbbf2418", border: "#fbbf2450", text: "#d97706" },
-    lunch:  { bg: "#22d3a018", border: "#22d3a050", text: "#059669" },
-    custom: { bg: "#a78bfa18", border: "#a78bfa50", text: "#7c6ef3" },
+    tea:    { bg: "color-mix(in srgb, var(--warning-text) 9%, transparent)", border: "color-mix(in srgb, var(--warning-text) 31%, transparent)", text: "var(--warning-text)" },
+    lunch:  { bg: "color-mix(in srgb, var(--success) 9%, transparent)", border: "color-mix(in srgb, var(--success) 31%, transparent)", text: "var(--success)" },
+    custom: { bg: "color-mix(in srgb, var(--primary) 9%, transparent)", border: "color-mix(in srgb, var(--primary) 31%, transparent)", text: "var(--primary)" },
   };
   const c = colors[br.type];
   return (
@@ -700,13 +684,13 @@ function CardHeader({ icon: Icon, iconColor, title, right }: {
 function HolidayBanner({ notes }: { notes: string }) {
   return (
     <div className="flex flex-col items-center justify-center gap-5 py-16 rounded-2xl"
-      style={{ background: "var(--surface)", border: "1px solid rgba(245,158,11,0.35)" }}>
+      style={{ background: "var(--surface)", border: "1px solid color-mix(in srgb, var(--warning-text) 35%, transparent)" }}>
       <div className="w-16 h-16 rounded-2xl flex items-center justify-center"
-        style={{ background: "rgba(245,158,11,0.15)" }}>
-        <Palmtree size={28} style={{ color: "#f59e0b" }} />
+        style={{ background: "color-mix(in srgb, var(--warning-text) 15%, transparent)" }}>
+        <Palmtree size={28} style={{ color: "var(--warning-text)" }} />
       </div>
       <div className="text-center space-y-2 px-6">
-        <h2 className="font-syne font-bold text-[20px]" style={{ color: "#d97706" }}>
+        <h2 className="font-syne font-bold text-[20px]" style={{ color: "var(--warning-text)" }}>
           Today is a Holiday 🌴
         </h2>
         {notes && <p className="font-mono text-[13px]" style={{ color: "var(--text2)" }}>{notes}</p>}
@@ -718,9 +702,9 @@ function HolidayBanner({ notes }: { notes: string }) {
       <Link href="/dashboard/holiday"
         className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-mono text-[13px] font-medium no-underline"
         style={{
-          background: "rgba(245,158,11,0.12)",
-          border: "1px solid rgba(245,158,11,0.35)",
-          color: "#d97706",
+          background: "color-mix(in srgb, var(--warning-text) 12%, transparent)",
+          border: "1px solid color-mix(in srgb, var(--warning-text) 35%, transparent)",
+          color: "var(--warning-text)",
         }}>
         <Palmtree size={14} /> Manage Holidays
       </Link>
@@ -741,6 +725,7 @@ export default function TodayTrackPage() {
   const [breaks,       setBreaks]        = useState<BreakEntry[]>([]);
   const [notes,        setNotes]         = useState("");
   const [saving,       setSaving]        = useState(false);
+  const [showClockOutConfirm, setShowClockOutConfirm] = useState(false);
   const [loading,      setLoading]       = useState(true);
   const [activePicker, setActivePicker]  = useState<"entry" | "exit" | null>(null);
 
@@ -993,7 +978,7 @@ export default function TodayTrackPage() {
       const loadedEntry = isoToHHMM(d.entryTime);
       const loadedExit  = isoToHHMM(d.exitTime);
       const loadedNotes = d.notes || "";
-      const loadedBreaks: BreakEntry[] = (d.breaks || []).map((b: any) => ({
+      const loadedBreaks: BreakEntry[] = (d.breaks || []).map((b: { duration: number; type?: string; label?: string }) => ({
         id:      uid(),
         label:   b.label || (b.type === "tea" ? "Tea Break" : b.type === "lunch" ? "Lunch Break" : "Custom Break"),
         minutes: Math.round(b.duration / 60),
@@ -1059,6 +1044,13 @@ export default function TodayTrackPage() {
     setShowCustom(false);
     setCustomMins("10");
     setCustomLabel("");
+  }
+
+  function confirmClockOutNow() {
+    const t = nowHHMM();
+    setExitTime(t);
+    setExitAmpmAndSave(parseInt(t.split(":")[0]) >= 12 ? "PM" : "AM");
+    setShowClockOutConfirm(false);
   }
 
   // ── Save ─────────────────────────────────────────────────────
@@ -1168,7 +1160,7 @@ export default function TodayTrackPage() {
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl font-mono text-[11px] cursor-pointer"
             style={{ background: "var(--surface)", border: "1px solid var(--border)", color: "var(--text2)" }}
             onMouseEnter={e => {
-              (e.currentTarget as HTMLElement).style.borderColor = "rgba(124,110,243,0.4)";
+              (e.currentTarget as HTMLElement).style.borderColor = "color-mix(in srgb, var(--primary) 40%, transparent)";
               (e.currentTarget as HTMLElement).style.color = "var(--text)";
             }}
             onMouseLeave={e => {
@@ -1201,13 +1193,13 @@ export default function TodayTrackPage() {
                 onClick={() => toggleWeeklyOvertime(!includeWeeklyOvertime)}
                 className="inline-flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 font-mono text-[12px] font-semibold transition-all"
                 style={{
-                  background: includeWeeklyOvertime ? "rgba(34,211,160,0.14)" : "var(--surface2)",
-                  border: `1px solid ${includeWeeklyOvertime ? "rgba(34,211,160,0.45)" : "var(--border2)"}`,
+                  background: includeWeeklyOvertime ? "color-mix(in srgb, var(--success) 14%, transparent)" : "var(--surface2)",
+                  border: `1px solid ${includeWeeklyOvertime ? "color-mix(in srgb, var(--success) 45%, transparent)" : "var(--border2)"}`,
                   color: includeWeeklyOvertime ? "var(--green)" : "var(--text3)",
                 }}>
                 <span className="relative inline-flex h-5 w-9 items-center rounded-full"
                   style={{ background: includeWeeklyOvertime ? "var(--green)" : "var(--border2)" }}>
-                  <span className="inline-block h-4 w-4 rounded-full bg-white transition-transform"
+                  <span className="inline-block h-4 w-4 rounded-full bg-surface transition-transform"
                     style={{ transform: includeWeeklyOvertime ? "translateX(18px)" : "translateX(2px)" }} />
                 </span>
                 {includeWeeklyOvertime ? "ON" : "OFF"}
@@ -1218,11 +1210,11 @@ export default function TodayTrackPage() {
             {calc.predictedLeave && (
               <div
                 className="flex flex-col gap-4 rounded-2xl px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5"
-                style={{ background: "rgba(124,110,243,0.08)", border: "1px solid rgba(124,110,243,0.28)" }}
+                style={{ background: "color-mix(in srgb, var(--primary) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 28%, transparent)" }}
               >
                 <div className="flex min-w-0 items-center gap-3">
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl"
-                    style={{ background: "rgba(124,110,243,0.15)" }}>
+                    style={{ background: "color-mix(in srgb, var(--primary) 15%, transparent)" }}>
                     <Clock size={15} style={{ color: "var(--accent)" }} />
                   </div>
                   <div className="min-w-0">
@@ -1236,13 +1228,13 @@ export default function TodayTrackPage() {
                 </div>
                 <div
                   className="flex w-full shrink-0 flex-col items-start rounded-xl px-4 py-3 sm:w-auto sm:items-end"
-                  style={{ background: "rgba(245,158,11,0.12)", border: "1px solid rgba(245,158,11,0.35)" }}
+                  style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 35%, transparent)" }}
                   aria-label={`${fmtDuration(calc.remaining)} remaining until your predicted leave time`}
                 >
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-widest" style={{ color: "#fbbf24" }}>
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-widest" style={{ color: "var(--warning-text)" }}>
                     Time left
                   </span>
-                  <span className="mt-1 font-syne text-[24px] font-extrabold leading-none tracking-tight tabular-nums sm:text-[28px]" style={{ color: "#fbbf24" }}>
+                  <span className="mt-1 font-syne text-[24px] font-extrabold leading-none tracking-tight tabular-nums sm:text-[28px]" style={{ color: "var(--warning-text)" }}>
                     {fmtDuration(calc.remaining)}
                   </span>
                 </div>
@@ -1252,9 +1244,9 @@ export default function TodayTrackPage() {
             {/* Work done banner */}
             {calc.pct >= 100 && exitTime && (
               <div className="flex items-center gap-3 px-5 py-4 rounded-2xl"
-                style={{ background: "rgba(34,211,160,0.08)", border: "1px solid rgba(34,211,160,0.28)" }}>
+                style={{ background: "color-mix(in srgb, var(--success) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 28%, transparent)" }}>
                 <div className="w-8 h-8 rounded-xl flex items-center justify-center"
-                  style={{ background: "rgba(34,211,160,0.15)" }}>
+                  style={{ background: "color-mix(in srgb, var(--success) 15%, transparent)" }}>
                   <Zap size={15} style={{ color: "var(--green)" }} />
                 </div>
                 <p className="font-syne font-bold text-[18px]" style={{ color: "var(--green)" }}>
@@ -1281,42 +1273,44 @@ export default function TodayTrackPage() {
                   />
                   <div className="grid grid-cols-2 gap-3">
                     <TimeButton
-                      label="Entry Time" icon={LogIn} value={entryTime} accentColor="#7c6ef3"
+                      label="Entry Time" icon={LogIn} value={entryTime} accentColor="var(--primary)"
                       onClick={() => setActivePicker("entry")}
                       onClear={() => { setEntryTime(""); setEntryAmpmAndSave("AM"); }}
                     />
                     <TimeButton
-                      label="Exit Time" icon={LogOut} value={exitTime} accentColor="#22d3a0"
+                      label="Exit Time" icon={LogOut} value={exitTime} accentColor="var(--success)"
                       onClick={() => setActivePicker("exit")}
                       onClear={() => { setExitTime(""); setExitAmpmAndSave("PM"); }}
                     />
                   </div>
 
                   {!entryTime && (
-                    <button onClick={() => {
-                      const t = nowHHMM();
-                      setEntryTime(t);
-                      setEntryAmpmAndSave(parseInt(t.split(":")[0]) >= 12 ? "PM" : "AM");
-                    }}
-                      className="w-full py-2.5 rounded-xl border border-dashed font-mono text-[12px] cursor-pointer mt-3"
-                      style={{ borderColor: "rgba(124,110,243,0.40)", color: "var(--accent)", background: "transparent" }}
-                      onMouseEnter={e => (e.currentTarget.style.background = "rgba(124,110,243,0.06)")}
-                      onMouseLeave={e => (e.currentTarget.style.background = "transparent")}>
+                    <Button
+                      type="button"
+                      variant="primary"
+                      size="md"
+                      fullWidth
+                      onClick={() => {
+                        const t = nowHHMM();
+                        setEntryTime(t);
+                        setEntryAmpmAndSave(parseInt(t.split(":")[0]) >= 12 ? "PM" : "AM");
+                      }}
+                      className="mt-3 h-auto rounded-xl py-2.5 font-mono text-[12px]"
+                    >
                       ⚡ Clock in now — {to12h(nowHHMM())}
-                    </button>
+                    </Button>
                   )}
                   {entryTime && !exitTime && (
-                    <button onClick={() => {
-                      const t = nowHHMM();
-                      setExitTime(t);
-                      setExitAmpmAndSave(parseInt(t.split(":")[0]) >= 12 ? "PM" : "AM");
-                    }}
-                      className="w-full py-2.5 rounded-xl border border-dashed font-mono text-[12px] cursor-pointer mt-3"
-                      style={{ borderColor: "rgba(34,211,160,0.40)", color: "var(--green)", background: "transparent" }}
-                      onMouseEnter={e => (e.currentTarget.style.background = "rgba(34,211,160,0.06)")}
-                      onMouseLeave={e => (e.currentTarget.style.background = "transparent")}>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="md"
+                      fullWidth
+                      onClick={() => setShowClockOutConfirm(true)}
+                      className="mt-3 h-auto rounded-xl py-2.5 font-mono text-[12px]"
+                    >
                       ⚡ Clock out now — {to12h(nowHHMM())}
-                    </button>
+                    </Button>
                   )}
                 </Card>
 
@@ -1336,7 +1330,7 @@ export default function TodayTrackPage() {
                     right={
                       calc.totalBreak > 0 ? (
                         <span className="font-mono text-[11px] px-2 py-0.5 rounded-md font-medium"
-                          style={{ color: "var(--amber)", background: "rgba(245,158,11,0.12)", border: "1px solid rgba(245,158,11,0.30)" }}>
+                          style={{ color: "var(--amber)", background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 30%, transparent)" }}>
                           Total: {fmtDuration(calc.totalBreak)}
                         </span>
                       ) : undefined
@@ -1346,32 +1340,32 @@ export default function TodayTrackPage() {
                   <div className="flex flex-wrap gap-2 mb-4">
                     <button onClick={() => addQuickBreak("tea", "Tea / Coffee", 15)}
                       className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-[12px] font-medium hover:-translate-y-0.5 transition-all cursor-pointer"
-                      style={{ background: "rgba(245,158,11,0.10)", border: "1px solid rgba(245,158,11,0.30)", color: "var(--amber)" }}
-                      onMouseEnter={e => (e.currentTarget.style.background = "rgba(245,158,11,0.20)")}
-                      onMouseLeave={e => (e.currentTarget.style.background = "rgba(245,158,11,0.10)")}>
+                      style={{ background: "color-mix(in srgb, var(--warning-text) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 30%, transparent)", color: "var(--amber)" }}
+                      onMouseEnter={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--warning-text) 20%, transparent)")}
+                      onMouseLeave={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--warning-text) 10%, transparent)")}>
                       <Coffee size={13} /> Tea / Coffee
                       <span style={{ color: "var(--text3)", fontSize: "10px" }}>15m</span>
                     </button>
                     <button onClick={() => addQuickBreak("lunch", "Lunch Break", 30)}
                       className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-[12px] font-medium hover:-translate-y-0.5 transition-all cursor-pointer"
-                      style={{ background: "rgba(34,211,160,0.10)", border: "1px solid rgba(34,211,160,0.28)", color: "var(--green)" }}
-                      onMouseEnter={e => (e.currentTarget.style.background = "rgba(34,211,160,0.20)")}
-                      onMouseLeave={e => (e.currentTarget.style.background = "rgba(34,211,160,0.10)")}>
+                      style={{ background: "color-mix(in srgb, var(--success) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 28%, transparent)", color: "var(--green)" }}
+                      onMouseEnter={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--success) 20%, transparent)")}
+                      onMouseLeave={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--success) 10%, transparent)")}>
                       <UtensilsCrossed size={13} /> Lunch Break
                       <span style={{ color: "var(--text3)", fontSize: "10px" }}>30m</span>
                     </button>
                     <button onClick={() => setShowCustom(!showCustom)}
                       className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-[12px] font-medium hover:-translate-y-0.5 transition-all cursor-pointer"
-                      style={{ background: "rgba(124,110,243,0.10)", border: "1px solid rgba(124,110,243,0.28)", color: "var(--accent2)" }}
-                      onMouseEnter={e => (e.currentTarget.style.background = "rgba(124,110,243,0.20)")}
-                      onMouseLeave={e => (e.currentTarget.style.background = "rgba(124,110,243,0.10)")}>
+                      style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 28%, transparent)", color: "var(--accent2)" }}
+                      onMouseEnter={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--primary) 20%, transparent)")}
+                      onMouseLeave={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--primary) 10%, transparent)")}>
                       <Plus size={13} /> Custom
                     </button>
                   </div>
 
                   {showCustom && (
                     <div className="flex flex-col sm:flex-row gap-2 p-4 rounded-xl mb-4"
-                      style={{ background: "var(--bg)", border: "1px solid rgba(124,110,243,0.25)" }}>
+                      style={{ background: "var(--bg)", border: "1px solid color-mix(in srgb, var(--primary) 25%, transparent)" }}>
                       <input
                         placeholder="Label (e.g. Prayer Break)"
                         value={customLabel}
@@ -1393,7 +1387,7 @@ export default function TodayTrackPage() {
                           onBlur={e  => (e.currentTarget.style.borderColor = "var(--border2)")} />
                         <span className="font-mono text-[12px]" style={{ color: "var(--text3)" }}>min</span>
                         <button onClick={addCustomBreak}
-                          className="px-4 py-2 rounded-xl text-white font-mono text-[12px] font-medium cursor-pointer border-none"
+                          className="px-4 py-2 rounded-xl text-on-primary font-mono text-[12px] font-medium cursor-pointer border-none"
                           style={{ background: "var(--accent2)" }}>
                           Add
                         </button>
@@ -1452,7 +1446,7 @@ export default function TodayTrackPage() {
                       label: "Productive",
                       value: entryTime ? fmtDuration(calc.productive) + (calc.isLive ? " ↑" : "") : "—",
                       color: entryTime ? "var(--accent)"  : "var(--text4)",
-                      icon:  Zap, bg: "rgba(124,110,243,0.14)",
+                      icon:  Zap, bg: "color-mix(in srgb, var(--primary) 14%, transparent)",
                     },
                     {
                       label: "Total in Company",
@@ -1464,21 +1458,21 @@ export default function TodayTrackPage() {
                       label: "Break Time",
                       value: fmtDuration(calc.totalBreak),
                       color: calc.totalBreak > 0 ? "var(--amber)" : "var(--text4)",
-                      icon:  Coffee, bg: "rgba(245,158,11,0.14)",
+                      icon:  Coffee, bg: "color-mix(in srgb, var(--warning-text) 14%, transparent)",
                     },
                     {
                       label: calc.pct >= 100 ? "Completed!" : "Remaining",
                       value: !entryTime ? fmtDuration(calc.remaining) : calc.pct >= 100 ? "Done ✓" : fmtDuration(calc.remaining),
-                      color: calc.pct >= 100 ? "var(--green)" : "#fbbf24",
+                      color: calc.pct >= 100 ? "var(--green)" : "var(--warning-text)",
                       icon:  calc.pct >= 100 ? CheckCircle2 : Timer,
-                      bg:    calc.pct >= 100 ? "rgba(34,211,160,0.14)" : "rgba(245,158,11,0.14)",
+                      bg:    calc.pct >= 100 ? "color-mix(in srgb, var(--success) 14%, transparent)" : "color-mix(in srgb, var(--warning-text) 14%, transparent)",
                     },
                     {
                       label: "Overtime",
                       value: calc.overtime > 0 ? `+${fmtDuration(calc.overtime)}` : "—",
                       color: calc.overtime > 0 ? "var(--green)" : "var(--text4)",
                       icon:  TrendingUp,
-                      bg:    calc.overtime > 0 ? "rgba(34,211,160,0.14)" : "var(--surface2)",
+                      bg:    calc.overtime > 0 ? "color-mix(in srgb, var(--success) 14%, transparent)" : "var(--surface2)",
                     },
                   ].map(({ label, value, color, icon: Icon, bg }) => (
                     <div key={label} className="rounded-2xl p-4 flex flex-col gap-2"
@@ -1513,7 +1507,7 @@ export default function TodayTrackPage() {
                       <div className="h-full rounded-full transition-all duration-700"
                         style={{
                           width:      `${Math.min(100, calc.pct)}%`,
-                          background: calc.pct >= 100 ? "#22d3a0" : calc.pct >= 60 ? "#7c6ef3" : "#f59e0b",
+                          background: calc.pct >= 100 ? "var(--success)" : calc.pct >= 60 ? "var(--primary)" : "var(--warning-text)",
                         }} />
                     </div>
 
@@ -1527,7 +1521,7 @@ export default function TodayTrackPage() {
                       {calc.remaining > 0 && (
                         <div className="flex items-center justify-between">
                           <span className="font-mono text-[12px] sm:text-[13px]" style={{ color: "var(--text3)" }}>Still needed</span>
-                          <span className="font-syne text-[15px] font-extrabold tabular-nums sm:text-[16px]" style={{ color: "#fbbf24" }}>
+                          <span className="font-syne text-[15px] font-extrabold tabular-nums sm:text-[16px]" style={{ color: "var(--warning-text)" }}>
                             {fmtDuration(calc.remaining)}
                           </span>
                         </div>
@@ -1535,7 +1529,7 @@ export default function TodayTrackPage() {
                       {calc.overtime > 0 && (
                         <div className="flex items-center justify-between">
                           <span className="font-mono text-[11px]" style={{ color: "var(--text3)" }}>Overtime</span>
-                          <span className="font-mono text-[11px] font-semibold" style={{ color: "#22d3a0" }}>
+                          <span className="font-mono text-[11px] font-semibold" style={{ color: "var(--success)" }}>
                             +{fmtDuration(calc.overtime)}
                           </span>
                         </div>
@@ -1592,10 +1586,10 @@ export default function TodayTrackPage() {
                     className="flex items-center gap-2.5 px-8 py-3.5 rounded-xl font-mono font-medium text-[14px] transition-all border-none"
                     style={{
                       background: isDirty ? "var(--accent)" : "var(--border2)",
-                      boxShadow:  isDirty ? "0 0 24px rgba(124,110,243,0.35)" : "none",
+                      boxShadow:  isDirty ? "0 0 24px color-mix(in srgb, var(--primary) 35%, transparent)" : "none",
                       cursor:     isDirty ? "pointer" : "not-allowed",
                       opacity:    isDirty ? 1 : 0.55,
-                      color:      isDirty ? "#fff" : "var(--text3)",
+                      color:      isDirty ? "var(--on-primary)" : "var(--text3)",
                     }}
                     onMouseEnter={e => { if (isDirty) (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)"; }}
                     onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = "none"; }}>
@@ -1611,6 +1605,15 @@ export default function TodayTrackPage() {
           </>
         )}
       </div>
+      <ConfirmDialog
+        open={showClockOutConfirm}
+        title="Clock out now?"
+        description={`Record your exit time as ${to12h(nowHHMM())}? You can still edit your log before saving.`}
+        confirmLabel="Clock out"
+        cancelLabel="Cancel"
+        onConfirm={confirmClockOutNow}
+        onClose={() => setShowClockOutConfirm(false)}
+      />
     </>
   );
 }

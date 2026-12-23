@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { buildTodoDeleteUrl } from "@/app/lib/todo-utils.mjs";
+import { DestructiveDialog } from "@/app/components/ui/Dialog";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -149,13 +150,13 @@ function MotivationalToast({ message, onDone }: { message: string; onDone: () =>
   return (
     <div
       className="fixed bottom-6 right-4 z-[999] w-[calc(100vw-2rem)] max-w-sm"
-      style={{ filter: "drop-shadow(0 8px 40px rgba(124,110,243,0.40))" }}
+      style={{ filter: "drop-shadow(0 8px 40px color-mix(in srgb, var(--primary) 40%, transparent))" }}
     >
       <div
         className="rounded-2xl overflow-hidden"
         style={{
-          background:     "linear-gradient(135deg, rgba(30,27,50,0.97) 0%, rgba(20,30,40,0.97) 100%)",
-          border:         "1px solid rgba(124,110,243,0.45)",
+          background:     "linear-gradient(135deg, color-mix(in srgb, var(--primary) 97%, transparent) 0%, color-mix(in srgb, var(--muted) 97%, transparent) 100%)",
+          border:         "1px solid color-mix(in srgb, var(--primary) 45%, transparent)",
           backdropFilter: "blur(20px)",
         }}
       >
@@ -163,37 +164,37 @@ function MotivationalToast({ message, onDone }: { message: string; onDone: () =>
           <div
             className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
             style={{
-              background: "linear-gradient(135deg, rgba(124,110,243,0.35), rgba(34,211,160,0.35))",
-              border:     "1px solid rgba(124,110,243,0.3)",
+              background: "linear-gradient(135deg, color-mix(in srgb, var(--primary) 35%, transparent), color-mix(in srgb, var(--success) 35%, transparent))",
+              border:     "1px solid color-mix(in srgb, var(--primary) 30%, transparent)",
             }}
           >
-            <Sparkles size={18} style={{ color: "#a78bfa" }} />
+            <Sparkles size={18} style={{ color: "var(--primary)" }} />
           </div>
           <div className="flex-1 min-w-0">
             <p
               className="text-[10px] font-bold uppercase tracking-widest mb-1"
-              style={{ color: "#22d3a0" }}
+              style={{ color: "var(--success)" }}
             >
               🎉 All Done!
             </p>
-            <p className="text-[13px] font-medium leading-snug" style={{ color: "#e8e8f0" }}>
+            <p className="text-[13px] font-medium leading-snug" style={{ color: "var(--foreground)" }}>
               {message}
             </p>
           </div>
           <button
             onClick={() => { setVisible(false); onDone(); }}
             className="border-none bg-transparent cursor-pointer p-1 rounded-lg"
-            style={{ color: "#7a8499" }}
+            style={{ color: "var(--muted)" }}
           >
             <X size={13} />
           </button>
         </div>
-        <div className="mx-4 mb-4 mt-2 rounded-full overflow-hidden" style={{ height: 3, background: "rgba(255,255,255,0.08)" }}>
+        <div className="mx-4 mb-4 mt-2 rounded-full overflow-hidden" style={{ height: 3, background: "color-mix(in srgb, var(--surface) 8%, transparent)" }}>
           <div
             className="h-full rounded-full transition-all duration-100"
             style={{
               width:      `${progress}%`,
-              background: "linear-gradient(90deg, #7c6ef3, #22d3a0)",
+              background: "linear-gradient(90deg, var(--primary), var(--success))",
             }}
           />
         </div>
@@ -221,6 +222,7 @@ function TaskItem({
   const [draft, setDraft]       = useState(task.text);
   const [saving, setSaving]     = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const inputRef                = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -246,43 +248,44 @@ function TaskItem({
     }
   };
 
-  const handleDelete = async () => {
-    const confirmed = window.confirm(`Delete this task?\n\n"${task.text}"\n\nThis action cannot be undone.`);
-    if (!confirmed) return;
+  const handleDelete = () => setConfirmDeleteOpen(true);
 
+  const confirmDelete = async () => {
     setDeleting(true);
     try {
       await onDelete(task.id);
+      setConfirmDeleteOpen(false);
     } finally {
       setDeleting(false);
     }
   };
 
   return (
+    <>
     <div
       className="group flex items-start gap-3 rounded-xl px-4 py-3 transition-all duration-200"
       style={{
-        background: `color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "#60a5fa" : "#a78bfa"} 12%, var(--surface))`,
-        border: `1px solid color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "#60a5fa" : "#a78bfa"} ${task.completed ? "28%" : "20%"}, var(--border2))`,
+        background: `color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "var(--primary)" : "var(--primary)"} 12%, var(--surface))`,
+        border: `1px solid color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "var(--primary)" : "var(--primary)"} ${task.completed ? "28%" : "20%"}, var(--border2))`,
         opacity: deleting ? 0.5 : 1,
       }}
     >
       {!readOnly ? (
         <button
           onClick={() => !editing && onToggle(task.id)}
-          className="shrink-0 w-10 h-10 -ml-1 rounded-xl flex items-center justify-center border-none bg-transparent cursor-pointer transition-all active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          className="shrink-0 w-10 h-10 -ml-1 rounded-xl flex items-center justify-center border-none bg-transparent cursor-pointer transition-all active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label={task.completed ? "Mark incomplete" : "Mark complete"}
           aria-pressed={task.completed}
           title={task.completed ? "Mark as not done" : "Mark as done"}
         >
           {task.completed
-            ? <CheckCircle2 size={20} style={{ color: "#22d3a0" }} />
+            ? <CheckCircle2 size={20} style={{ color: "var(--success)" }} />
             : <Circle size={20} style={{ color: "var(--text4)" }} />}
         </button>
       ) : (
         <span className="shrink-0 mt-0.5">
           {task.completed
-            ? <CheckCircle2 size={18} style={{ color: "#22d3a0" }} />
+            ? <CheckCircle2 size={18} style={{ color: "var(--success)" }} />
             : <Circle size={18} style={{ color: "var(--text4)" }} />}
         </span>
       )}
@@ -302,9 +305,9 @@ function TaskItem({
               className="flex-1 rounded-lg px-3 py-1.5 text-sm outline-none transition-all min-w-0"
               style={{
                 background: "var(--surface2)",
-                border:     "1px solid rgba(124,110,243,0.5)",
+                border:     "1px solid color-mix(in srgb, var(--primary) 50%, transparent)",
                 color:      "var(--text)",
-                boxShadow:  "0 0 0 3px rgba(124,110,243,0.10)",
+                boxShadow:  "0 0 0 3px color-mix(in srgb, var(--primary) 10%, transparent)",
               }}
             />
             <span className="text-[11px] shrink-0" style={{ color: "var(--text4)" }}>
@@ -314,7 +317,7 @@ function TaskItem({
               onClick={handleSave}
               disabled={saving}
               className="w-7 h-7 rounded-lg flex items-center justify-center border-none cursor-pointer shrink-0 disabled:opacity-50"
-              style={{ background: "rgba(34,211,160,0.15)", color: "#22d3a0" }}
+              style={{ background: "color-mix(in srgb, var(--success) 15%, transparent)", color: "var(--success)" }}
             >
               {saving ? <Loader2 size={12} className="animate-spin" /> : <Check size={13} />}
             </button>
@@ -338,14 +341,14 @@ function TaskItem({
             >
               {task.text}
             </p>
-            <span className="inline-flex mt-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-md" style={{ color: (task.category ?? "personal") === "work" ? "color-mix(in srgb, #60a5fa 85%, var(--foreground))" : "color-mix(in srgb, #a78bfa 85%, var(--foreground))", background: `color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "#60a5fa" : "#a78bfa"} 18%, var(--surface))`, border: `1px solid color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "#60a5fa" : "#a78bfa"} 24%, var(--border2))` }}>
+            <span className="inline-flex mt-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-md" style={{ color: (task.category ?? "personal") === "work" ? "color-mix(in srgb, var(--primary) 85%, var(--foreground))" : "color-mix(in srgb, var(--primary) 85%, var(--foreground))", background: `color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "var(--primary)" : "var(--primary)"} 18%, var(--surface))`, border: `1px solid color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "var(--primary)" : "var(--primary)"} 24%, var(--border2))` }}>
               {(task.category ?? "personal") === "work" ? "Work" : "Personal"}
             </span>
           </>
         )}
 
         {task.completedAt && task.completed && (
-          <p className="text-[11px] mt-0.5" style={{ color: "#22d3a0" }}>
+          <p className="text-[11px] mt-0.5" style={{ color: "var(--success)" }}>
             ✓ Completed at {new Date(task.completedAt).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}
           </p>
         )}
@@ -356,11 +359,11 @@ function TaskItem({
           {!task.completed && (
             <button
               onClick={() => { setDraft(task.text); setEditing(true); }}
-              className="w-9 h-9 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all hover:bg-[var(--surface2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="w-9 h-9 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all hover:bg-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label={`Edit task: ${task.text}`}
               style={{ background: "transparent", color: "var(--text4)" }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.background = "rgba(124,110,243,0.12)";
+                (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--primary) 12%, transparent)";
                 (e.currentTarget as HTMLElement).style.color = "var(--accent)";
               }}
               onMouseLeave={(e) => {
@@ -375,12 +378,12 @@ function TaskItem({
           <button
             onClick={handleDelete}
             disabled={deleting}
-            className="w-9 h-9 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all disabled:opacity-40 hover:bg-red-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+            className="w-9 h-9 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all disabled:opacity-40 hover:bg-danger-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label={`Delete task: ${task.text}`}
             style={{ background: "transparent", color: "var(--text4)" }}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.background = "rgba(248,113,113,0.12)";
-              (e.currentTarget as HTMLElement).style.color = "#f87171";
+              (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--danger-text) 12%, transparent)";
+              (e.currentTarget as HTMLElement).style.color = "var(--danger-text)";
             }}
             onMouseLeave={(e) => {
               (e.currentTarget as HTMLElement).style.background = "transparent";
@@ -393,6 +396,17 @@ function TaskItem({
         </div>
       )}
     </div>
+    <DestructiveDialog
+      open={confirmDeleteOpen}
+      title="Delete this task?"
+      description={`“${task.text}” will be permanently deleted. This action cannot be undone.`}
+      confirmLabel="Delete"
+      keepLabel="Cancel"
+      onClose={() => { if (!deleting) setConfirmDeleteOpen(false); }}
+      onConfirm={() => void confirmDelete()}
+      loading={deleting}
+    />
+    </>
   );
 }
 
@@ -401,7 +415,7 @@ function TaskItem({
 function HistoryDayCard({ day }: { day: HistoryDay }) {
   const [expanded, setExpanded] = useState(false);
   const pct    = day.totalTasks > 0 ? Math.round((day.completed / day.totalTasks) * 100) : 0;
-  const color  = pct === 100 ? "#22d3a0" : pct >= 50 ? "#f59e0b" : "#f87171";
+  const color  = pct === 100 ? "var(--success)" : pct >= 50 ? "var(--warning-text)" : "var(--danger-text)";
   const isYest = isYesterday(day.date);
 
   return (
@@ -413,7 +427,7 @@ function HistoryDayCard({ day }: { day: HistoryDay }) {
         onClick={() => setExpanded((p) => !p)}
         aria-expanded={expanded}
         aria-label={`${expanded ? "Collapse" : "View"} tasks for ${fmtDate(day.date)}`}
-        className="w-full flex items-center gap-4 px-4 sm:px-5 py-4 border-none bg-transparent cursor-pointer text-left hover:bg-[var(--surface2)]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
+        className="w-full flex items-center gap-4 px-4 sm:px-5 py-4 border-none bg-transparent cursor-pointer text-left hover:bg-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
@@ -423,7 +437,7 @@ function HistoryDayCard({ day }: { day: HistoryDay }) {
             {isYest && (
               <span
                 className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full"
-                style={{ background: "rgba(124,110,243,0.12)", color: "var(--accent)", border: "1px solid rgba(124,110,243,0.2)" }}
+                style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", color: "var(--accent)", border: "1px solid color-mix(in srgb, var(--primary) 20%, transparent)" }}
               >
                 Yesterday
               </span>
@@ -527,7 +541,7 @@ function TodayTab({ userName }: { userName: string }) {
   const completedCount = tasks.filter((t) => t.completed).length;
   const allDone        = tasks.length > 0 && completedCount === tasks.length;
   const progress       = tasks.length > 0 ? Math.round((completedCount / tasks.length) * 100) : 0;
-  const progressColor  = allDone ? "#22d3a0" : progress >= 50 ? "#f59e0b" : "var(--accent)";
+  const progressColor  = allDone ? "var(--success)" : progress >= 50 ? "var(--warning-text)" : "var(--accent)";
 
   const handleAdd = async () => {
     const text = inputVal.trim();
@@ -687,16 +701,16 @@ function TodayTab({ userName }: { userName: string }) {
             </span>
             <span
               className="text-[11px] font-mono px-2.5 py-1 rounded-lg"
-              style={{ background: "rgba(34,211,160,0.08)", color: "#22d3a0", border: "1px solid rgba(34,211,160,0.15)" }}
+              style={{ background: "color-mix(in srgb, var(--success) 8%, transparent)", color: "var(--success)", border: "1px solid color-mix(in srgb, var(--success) 15%, transparent)" }}
             >
               {completedCount} done
             </span>
             <span
               className="text-[11px] font-mono px-2.5 py-1 rounded-lg"
               style={{
-                background: tasks.length - completedCount > 0 ? "rgba(245,158,11,0.08)" : "rgba(34,211,160,0.08)",
-                color:      tasks.length - completedCount > 0 ? "#f59e0b" : "#22d3a0",
-                border:     tasks.length - completedCount > 0 ? "1px solid rgba(245,158,11,0.15)" : "1px solid rgba(34,211,160,0.15)",
+                background: tasks.length - completedCount > 0 ? "color-mix(in srgb, var(--warning-text) 8%, transparent)" : "color-mix(in srgb, var(--success) 8%, transparent)",
+                color:      tasks.length - completedCount > 0 ? "var(--warning-text)" : "var(--success)",
+                border:     tasks.length - completedCount > 0 ? "1px solid color-mix(in srgb, var(--warning-text) 15%, transparent)" : "1px solid color-mix(in srgb, var(--success) 15%, transparent)",
               }}
             >
               {tasks.length - completedCount} left
@@ -731,7 +745,7 @@ function TodayTab({ userName }: { userName: string }) {
               {(["personal", "work"] as const).map((value) => (
                 <button key={value} type="button" onClick={() => setCategory(value)} aria-pressed={category === value}
                   className="px-2 py-1 rounded-lg text-[10px] font-semibold border cursor-pointer transition-colors"
-                  style={{ color: category === value ? "var(--accent)" : "var(--text4)", background: category === value ? "rgba(124,110,243,0.10)" : "transparent", borderColor: category === value ? "rgba(124,110,243,0.30)" : "var(--border2)" }}>
+                  style={{ color: category === value ? "var(--accent)" : "var(--text4)", background: category === value ? "color-mix(in srgb, var(--primary) 10%, transparent)" : "transparent", borderColor: category === value ? "color-mix(in srgb, var(--primary) 30%, transparent)" : "var(--border2)" }}>
                   {value === "personal" ? "Personal" : "Work"}
                 </button>
               ))}
@@ -760,8 +774,8 @@ function TodayTab({ userName }: { userName: string }) {
                 boxSizing:    "border-box",
               }}
               onFocus={(e) => {
-                e.currentTarget.style.borderColor = "rgba(124,110,243,0.5)";
-                e.currentTarget.style.boxShadow   = "0 0 0 3px rgba(124,110,243,0.08)";
+                e.currentTarget.style.borderColor = "color-mix(in srgb, var(--primary) 50%, transparent)";
+                e.currentTarget.style.boxShadow   = "0 0 0 3px color-mix(in srgb, var(--primary) 8%, transparent)";
               }}
               onBlur={(e) => {
                 e.currentTarget.style.borderColor = "var(--border2)";
@@ -773,11 +787,11 @@ function TodayTab({ userName }: { userName: string }) {
           <button
             onClick={handleAdd}
             disabled={adding || !inputVal.trim() || tasks.length >= MAX_TASKS}
-            className="flex items-center gap-1.5 px-3 sm:px-4 py-3 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent)]"
+            className="flex items-center gap-1.5 px-3 sm:px-4 py-3 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring"
             style={{
               background: "var(--accent)",
-              color:      "#fff",
-              boxShadow:  "0 0 20px rgba(124,110,243,0.25)",
+              color:      "var(--on-primary)",
+              boxShadow:  "0 0 20px color-mix(in srgb, var(--primary) 25%, transparent)",
               minWidth:   "80px",
               justifyContent: "center",
             }}
@@ -789,8 +803,8 @@ function TodayTab({ userName }: { userName: string }) {
 
         {tasks.length >= MAX_TASKS && (
           <div className="flex items-center gap-2 mt-2">
-            <AlertCircle size={13} style={{ color: "#f87171" }} />
-            <p className="text-[12px]" style={{ color: "#f87171" }}>
+            <AlertCircle size={13} style={{ color: "var(--danger-text)" }} />
+            <p className="text-[12px]" style={{ color: "var(--danger-text)" }}>
               Daily limit of {MAX_TASKS} tasks reached.
             </p>
           </div>
@@ -812,7 +826,7 @@ function TodayTab({ userName }: { userName: string }) {
             </p>
             <span
               className="text-[11px] font-mono px-2 py-0.5 rounded-full shrink-0"
-              style={{ background: "rgba(124,110,243,0.10)", color: "var(--accent)" }}
+              style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", color: "var(--accent)" }}
             >
               {fmtDate(todayISO()).split(",")[0]}
             </span>
@@ -823,12 +837,12 @@ function TodayTab({ userName }: { userName: string }) {
               onClick={handleMarkAll}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12px] font-semibold border-none cursor-pointer transition-all shrink-0"
               style={{
-                background: "rgba(34,211,160,0.10)",
-                color:      "#22d3a0",
-                border:     "1px solid rgba(34,211,160,0.22)",
+                background: "color-mix(in srgb, var(--success) 10%, transparent)",
+                color:      "var(--success)",
+                border:     "1px solid color-mix(in srgb, var(--success) 22%, transparent)",
               }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(34,211,160,0.20)"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(34,211,160,0.10)"; }}
+              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--success) 20%, transparent)"; }}
+              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--success) 10%, transparent)"; }}
             >
               <CheckCheck size={13} />
               Mark All Done
@@ -1056,7 +1070,7 @@ function TomorrowTab({ userName }: { userName: string }) {
   const incompleteTasks = tasks.filter((t) => !t.completed);
   const completedTasks  = tasks.filter((t) => t.completed);
   const allDone = tasks.length > 0 && completedCount === tasks.length;
-  const progressColor  = allDone ? "#22d3a0" : progress >= 50 ? "#f59e0b" : "var(--accent)";
+  const progressColor  = allDone ? "var(--success)" : progress >= 50 ? "var(--warning-text)" : "var(--accent)";
 
   return (
     <div className="flex flex-col gap-4 w-full">
@@ -1083,16 +1097,16 @@ function TomorrowTab({ userName }: { userName: string }) {
             </span>
             <span
               className="text-[11px] font-mono px-2.5 py-1 rounded-lg"
-              style={{ background: "rgba(34,211,160,0.08)", color: "#22d3a0", border: "1px solid rgba(34,211,160,0.15)" }}
+              style={{ background: "color-mix(in srgb, var(--success) 8%, transparent)", color: "var(--success)", border: "1px solid color-mix(in srgb, var(--success) 15%, transparent)" }}
             >
               {completedCount} done
             </span>
             <span
               className="text-[11px] font-mono px-2.5 py-1 rounded-lg"
               style={{
-                background: tasks.length - completedCount > 0 ? "rgba(245,158,11,0.08)" : "rgba(34,211,160,0.08)",
-                color:      tasks.length - completedCount > 0 ? "#f59e0b" : "#22d3a0",
-                border:     tasks.length - completedCount > 0 ? "1px solid rgba(245,158,11,0.15)" : "1px solid rgba(34,211,160,0.15)",
+                background: tasks.length - completedCount > 0 ? "color-mix(in srgb, var(--warning-text) 8%, transparent)" : "color-mix(in srgb, var(--success) 8%, transparent)",
+                color:      tasks.length - completedCount > 0 ? "var(--warning-text)" : "var(--success)",
+                border:     tasks.length - completedCount > 0 ? "1px solid color-mix(in srgb, var(--warning-text) 15%, transparent)" : "1px solid color-mix(in srgb, var(--success) 15%, transparent)",
               }}
             >
               {tasks.length - completedCount} pending
@@ -1127,7 +1141,7 @@ function TomorrowTab({ userName }: { userName: string }) {
               {(["personal", "work"] as const).map((value) => (
                 <button key={value} type="button" onClick={() => setCategory(value)} aria-pressed={category === value}
                   className="px-2 py-1 rounded-lg text-[10px] font-semibold border cursor-pointer transition-colors"
-                  style={{ color: category === value ? "var(--accent)" : "var(--text4)", background: category === value ? "rgba(124,110,243,0.10)" : "transparent", borderColor: category === value ? "rgba(124,110,243,0.30)" : "var(--border2)" }}>
+                  style={{ color: category === value ? "var(--accent)" : "var(--text4)", background: category === value ? "color-mix(in srgb, var(--primary) 10%, transparent)" : "transparent", borderColor: category === value ? "color-mix(in srgb, var(--primary) 30%, transparent)" : "var(--border2)" }}>
                   {value === "personal" ? "Personal" : "Work"}
                 </button>
               ))}
@@ -1136,7 +1150,7 @@ function TomorrowTab({ userName }: { userName: string }) {
           <span
             className="ml-auto text-[11px] font-mono"
             aria-live="polite"
-            style={{ color: tasks.length >= MAX_TASKS ? "#f87171" : "var(--text4)" }}
+            style={{ color: tasks.length >= MAX_TASKS ? "var(--danger-text)" : "var(--text4)" }}
           >
             {tasks.length} of {MAX_TASKS}
           </span>
@@ -1163,8 +1177,8 @@ function TomorrowTab({ userName }: { userName: string }) {
                 boxSizing:    "border-box",
               }}
               onFocus={(e) => {
-                e.currentTarget.style.borderColor = "rgba(124,110,243,0.5)";
-                e.currentTarget.style.boxShadow   = "0 0 0 3px rgba(124,110,243,0.08)";
+                e.currentTarget.style.borderColor = "color-mix(in srgb, var(--primary) 50%, transparent)";
+                e.currentTarget.style.boxShadow   = "0 0 0 3px color-mix(in srgb, var(--primary) 8%, transparent)";
               }}
               onBlur={(e) => {
                 e.currentTarget.style.borderColor = "var(--border2)";
@@ -1176,11 +1190,11 @@ function TomorrowTab({ userName }: { userName: string }) {
           <button
             onClick={handleAdd}
             disabled={adding || !inputVal.trim() || tasks.length >= MAX_TASKS}
-            className="flex items-center gap-1.5 px-3 sm:px-4 py-3 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent)]"
+            className="flex items-center gap-1.5 px-3 sm:px-4 py-3 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring"
             style={{
               background: "var(--accent)",
-              color:      "#fff",
-              boxShadow:  "0 0 20px rgba(124,110,243,0.25)",
+              color:      "var(--on-primary)",
+              boxShadow:  "0 0 20px color-mix(in srgb, var(--primary) 25%, transparent)",
               minWidth:   "80px",
               justifyContent: "center",
             }}
@@ -1192,8 +1206,8 @@ function TomorrowTab({ userName }: { userName: string }) {
 
         {tasks.length >= MAX_TASKS && (
           <div className="flex items-center gap-2 mt-2">
-            <AlertCircle size={13} style={{ color: "#f87171" }} />
-            <p className="text-[12px]" style={{ color: "#f87171" }}>
+            <AlertCircle size={13} style={{ color: "var(--danger-text)" }} />
+            <p className="text-[12px]" style={{ color: "var(--danger-text)" }}>
               Daily limit of {MAX_TASKS} tasks reached.
             </p>
           </div>
@@ -1215,7 +1229,7 @@ function TomorrowTab({ userName }: { userName: string }) {
             </p>
             <span
               className="text-[11px] font-mono px-2 py-0.5 rounded-full shrink-0"
-              style={{ background: "rgba(124,110,243,0.10)", color: "var(--accent)" }}
+              style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", color: "var(--accent)" }}
             >
               {fmtDate(tomorrowISO()).split(",")[0]}
             </span>
@@ -1226,12 +1240,12 @@ function TomorrowTab({ userName }: { userName: string }) {
               onClick={handleMarkAll}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12px] font-semibold border-none cursor-pointer transition-all shrink-0"
               style={{
-                background: "rgba(34,211,160,0.10)",
-                color:      "#22d3a0",
-                border:     "1px solid rgba(34,211,160,0.22)",
+                background: "color-mix(in srgb, var(--success) 10%, transparent)",
+                color:      "var(--success)",
+                border:     "1px solid color-mix(in srgb, var(--success) 22%, transparent)",
               }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(34,211,160,0.20)"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(34,211,160,0.10)"; }}
+              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--success) 20%, transparent)"; }}
+              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--success) 10%, transparent)"; }}
             >
               <CheckCheck size={13} />
               Mark All Done
@@ -1345,9 +1359,9 @@ function HistoryTab() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
           { label: "Days Tracked", value: totalDays,        color: "var(--accent)" },
-          { label: "Perfect Days", value: perfectDays,      color: "#22d3a0" },
-          { label: "Tasks Done",   value: totalCompleted,   color: "#f59e0b" },
-          { label: "Completion %", value: `${overallPct}%`, color: overallPct >= 70 ? "#22d3a0" : overallPct >= 40 ? "#f59e0b" : "#f87171" },
+          { label: "Perfect Days", value: perfectDays,      color: "var(--success)" },
+          { label: "Tasks Done",   value: totalCompleted,   color: "var(--warning-text)" },
+          { label: "Completion %", value: `${overallPct}%`, color: overallPct >= 70 ? "var(--success)" : overallPct >= 40 ? "var(--warning-text)" : "var(--danger-text)" },
         ].map(({ label, value, color }) => (
           <div
             key={label}
@@ -1396,8 +1410,8 @@ export default function TodoPage() {
           <div
             className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
             style={{
-              background: "linear-gradient(135deg, rgba(124,110,243,0.20), rgba(34,211,160,0.15))",
-              border:     "1px solid rgba(124,110,243,0.25)",
+              background: "linear-gradient(135deg, color-mix(in srgb, var(--primary) 20%, transparent), color-mix(in srgb, var(--success) 15%, transparent))",
+              border:     "1px solid color-mix(in srgb, var(--primary) 25%, transparent)",
             }}
           >
             <ListTodo size={16} style={{ color: "var(--accent)" }} />
@@ -1423,11 +1437,11 @@ export default function TodoPage() {
               key={key}
               onClick={() => setTab(key)}
               aria-pressed={tab === key}
-              className="flex items-center justify-center gap-1.5 px-1.5 sm:px-3.5 py-2.5 rounded-xl text-[11px] sm:text-[12px] font-semibold border-none cursor-pointer transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="flex items-center justify-center gap-1.5 px-1.5 sm:px-3.5 py-2.5 rounded-xl text-[11px] sm:text-[12px] font-semibold border-none cursor-pointer transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               style={{
                 background: tab === key ? "var(--accent)" : "transparent",
-                color:      tab === key ? "#fff" : "var(--text3)",
-                boxShadow:  tab === key ? "0 2px 12px rgba(124,110,243,0.25)" : "none",
+                color:      tab === key ? "var(--on-primary)" : "var(--text3)",
+                boxShadow:  tab === key ? "0 2px 12px color-mix(in srgb, var(--primary) 25%, transparent)" : "none",
               }}
             >
               <Icon size={13} />

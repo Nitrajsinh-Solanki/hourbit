@@ -22,6 +22,8 @@ import {
   ChevronDown as SelectArrow,
   FolderOpen,
 } from "lucide-react";
+import { DestructiveDialog, Dialog } from "@/app/components/ui/Dialog";
+import Button from "@/app/components/ui/Button";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // TYPES
@@ -78,9 +80,9 @@ const labelStyle: React.CSSProperties = {
 
 function StatusBadge({ status }: { status: Subcategory["status"] }) {
   const map = {
-    active:   { color: "var(--green)",  bg: "rgba(34,211,160,0.10)",  label: "Active"   },
-    archived: { color: "var(--amber)",  bg: "rgba(245,158,11,0.10)",  label: "Archived" },
-    deleted:  { color: "var(--danger)", bg: "rgba(248,113,113,0.10)", label: "Deleted"  },
+    active:   { color: "var(--green)",  bg: "color-mix(in srgb, var(--success) 10%, transparent)",  label: "Active"   },
+    archived: { color: "var(--amber)",  bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)",  label: "Archived" },
+    deleted:  { color: "var(--danger)", bg: "color-mix(in srgb, var(--danger) 10%, transparent)", label: "Deleted"  },
   };
   const s = map[status] ?? map.active;
   return (
@@ -114,90 +116,20 @@ function StatusBadge({ status }: { status: Subcategory["status"] }) {
 // DELETE MODAL
 // ─────────────────────────────────────────────────────────────────────────────
 
-function DeleteModal({
-  sub,
-  onConfirm,
-  onCancel,
-  loading,
-}: {
-  sub:       Subcategory;
-  onConfirm: () => void;
-  onCancel:  () => void;
-  loading:   boolean;
-}) {
+function DeleteModal({ sub, onConfirm, onCancel, loading }: { sub: Subcategory; onConfirm: () => void; onCancel: () => void; loading: boolean }) {
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.70)", backdropFilter: "blur(4px)" }}
-      onClick={e => { if (e.target === e.currentTarget) onCancel(); }}
-    >
-      <div
-        className="w-full max-w-md rounded-2xl p-6 flex flex-col gap-5"
-        style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
-      >
-        {/* Icon + title */}
-        <div className="flex items-start gap-4">
-          <div
-            className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-            style={{ background: "rgba(248,113,113,0.13)" }}
-          >
-            <AlertTriangle size={22} style={{ color: "var(--danger)" }} />
-          </div>
-          <div>
-            <h2 className="text-[16px] font-bold" style={{ color: "var(--text)" }}>
-              Delete Subcategory
-            </h2>
-            <p className="text-[13px] mt-1" style={{ color: "var(--text3)" }}>
-              You are about to delete{" "}
-              <span className="font-semibold" style={{ color: "var(--text)" }}>
-                &quot;{sub.name}&quot;
-              </span>
-            </p>
-          </div>
-        </div>
-
-        {/* Warning */}
-        <div
-          className="rounded-xl p-4 text-[13px] leading-relaxed"
-          style={{
-            background: "rgba(248,113,113,0.07)",
-            border:     "1px solid rgba(248,113,113,0.22)",
-            color:      "var(--danger)",
-          }}
-        >
-          ⚠️{" "}
-          <strong>This action is permanent and cannot be undone.</strong> Deleting this subcategory
-          will automatically remove all related levels and questions from the system.
-        </div>
-
-        {/* Buttons */}
-        <div className="flex gap-3 justify-end flex-wrap">
-          <button
-            onClick={onCancel}
-            disabled={loading}
-            className="px-5 py-2 rounded-xl text-[13.5px] font-medium cursor-pointer border-none"
-            style={{ background: "var(--surface2)", color: "var(--text2)" }}
-          >
-            Cancel
-          </button>
-          <button
-            onClick={onConfirm}
-            disabled={loading}
-            className="px-5 py-2 rounded-xl text-[13.5px] font-semibold cursor-pointer border-none flex items-center gap-2"
-            style={{ background: "var(--danger)", color: "#fff", opacity: loading ? 0.7 : 1 }}
-          >
-            {loading && <Loader2 size={14} className="animate-spin" />}
-            {loading ? "Deleting…" : "Yes, Delete Permanently"}
-          </button>
-        </div>
-      </div>
-    </div>
+    <DestructiveDialog
+      open={true}
+      title="Delete subcategory?"
+      description={'You are about to permanently delete “' + sub.name + '”. All related levels and questions will also be removed.'}
+      confirmLabel="Delete subcategory"
+      keepLabel="Cancel"
+      onConfirm={onConfirm}
+      onClose={onCancel}
+      loading={loading}
+    />
   );
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
-// EDIT MODAL
-// ─────────────────────────────────────────────────────────────────────────────
 
 function EditModal({
   sub,
@@ -231,46 +163,13 @@ function EditModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.70)", backdropFilter: "blur(4px)" }}
-      onClick={e => { if (e.target === e.currentTarget) onClose(); }}
+    <Dialog
+      open={true}
+      title={"Edit Subcategory"}
+      onClose={onClose}
+      loading={loading}
+      className="!p-0 max-w-lg max-h-[90vh] overflow-y-auto"
     >
-      <div
-        className="w-full max-w-lg rounded-2xl flex flex-col"
-        style={{
-          background: "var(--surface)",
-          border:     "1px solid var(--border2)",
-          maxHeight:  "90vh",
-          overflowY:  "auto",
-        }}
-      >
-        {/* Header */}
-        <div
-          className="flex items-center justify-between px-6 py-4 sticky top-0"
-          style={{ borderBottom: "1px solid var(--border)", background: "var(--surface)", zIndex: 1 }}
-        >
-          <div className="flex items-center gap-3">
-            <div
-              className="w-8 h-8 rounded-lg flex items-center justify-center"
-              style={{ background: "rgba(232,67,147,0.13)" }}
-            >
-              <Pencil size={15} style={{ color: "var(--accent)" }} />
-            </div>
-            <h2 className="text-[15px] font-bold" style={{ color: "var(--text)" }}>
-              Edit Subcategory
-            </h2>
-          </div>
-          <button
-            onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-            style={{ background: "var(--surface2)", color: "var(--text3)" }}
-          >
-            <X size={15} />
-          </button>
-        </div>
-
-        {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-4">
 
           {/* Slug read-only */}
@@ -359,28 +258,11 @@ function EditModal({
 
           {/* Buttons */}
           <div className="flex gap-3 justify-end pt-2 flex-wrap">
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={loading}
-              className="px-5 py-2 rounded-xl text-[13.5px] font-medium cursor-pointer border-none"
-              style={{ background: "var(--surface2)", color: "var(--text2)" }}
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={loading}
-              className="px-5 py-2 rounded-xl text-[13.5px] font-semibold cursor-pointer border-none flex items-center gap-2"
-              style={{ background: "var(--accent)", color: "#fff", opacity: loading ? 0.7 : 1 }}
-            >
-              {loading && <Loader2 size={14} className="animate-spin" />}
-              {loading ? "Saving…" : "Save Changes"}
-            </button>
+            <Button type="button" variant="outline" onClick={onClose} disabled={loading}>Cancel</Button>
+            <Button type="submit" variant="primary" loading={loading}>{loading ? "Saving…" : "Save Changes"}</Button>
           </div>
         </form>
-      </div>
-    </div>
+    </Dialog>
   );
 }
 
@@ -458,7 +340,7 @@ function SubcategoryCard({
           onClick={() => onQuickStatusToggle(sub)}
           className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
           style={{
-            background: sub.status === "active" ? "rgba(245,158,11,0.10)" : "rgba(34,211,160,0.10)",
+            background: sub.status === "active" ? "color-mix(in srgb, var(--warning-text) 10%, transparent)" : "color-mix(in srgb, var(--success) 10%, transparent)",
             color:      sub.status === "active" ? "var(--amber)"          : "var(--green)",
           }}
         >
@@ -469,14 +351,14 @@ function SubcategoryCard({
         <button
           onClick={() => onEdit(sub)}
           className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
-          style={{ background: "rgba(232,67,147,0.10)", color: "var(--accent)" }}
+          style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--accent)" }}
         >
           <Pencil size={13} /> Edit
         </button>
         <button
           onClick={() => onDelete(sub)}
           className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
-          style={{ background: "rgba(248,113,113,0.10)", color: "var(--danger)" }}
+          style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--danger)" }}
         >
           <Trash2 size={13} /> Delete
         </button>
@@ -826,7 +708,7 @@ export default function SubcategoriesPage() {
             <div className="flex items-center gap-2 mb-1">
               <div
                 className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                style={{ background: "rgba(232,67,147,0.13)" }}
+                style={{ background: "color-mix(in srgb, var(--danger) 13%, transparent)" }}
               >
                 <Layers size={16} style={{ color: "var(--accent)" }} />
               </div>
@@ -852,7 +734,7 @@ export default function SubcategoriesPage() {
             <button
               onClick={() => setAddOpen(o => !o)}
               className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13.5px] font-semibold border-none cursor-pointer"
-              style={{ background: "var(--accent)", color: "#fff" }}
+              style={{ background: "var(--accent)", color: "var(--on-primary)" }}
             >
               {addOpen ? <X size={15} /> : <Plus size={15} />}
               <span>{addOpen ? "Cancel" : "Add Subcategory"}</span>
@@ -907,8 +789,8 @@ export default function SubcategoriesPage() {
             <div
               className="flex items-center gap-2 px-3 py-1.5 rounded-full text-[12.5px] font-semibold shrink-0"
               style={{
-                background: "rgba(232,67,147,0.10)",
-                border:     "1px solid rgba(232,67,147,0.25)",
+                background: "color-mix(in srgb, var(--danger) 10%, transparent)",
+                border:     "1px solid color-mix(in srgb, var(--danger) 25%, transparent)",
                 color:      "var(--accent)",
               }}
             >
@@ -1014,7 +896,7 @@ export default function SubcategoriesPage() {
                     type="submit"
                     disabled={addLoading}
                     className="w-full py-[9px] rounded-xl text-[13.5px] font-semibold border-none cursor-pointer flex items-center justify-center gap-2"
-                    style={{ background: "var(--accent)", color: "#fff", opacity: addLoading ? 0.7 : 1 }}
+                    style={{ background: "var(--accent)", color: "var(--on-primary)", opacity: addLoading ? 0.7 : 1 }}
                   >
                     {addLoading && <Loader2 size={14} className="animate-spin" />}
                     {addLoading ? "Creating…" : "Create Subcategory"}
@@ -1083,7 +965,7 @@ export default function SubcategoriesPage() {
                     className="px-3 py-1.5 rounded-lg text-[12.5px] font-medium border-none cursor-pointer whitespace-nowrap"
                     style={{
                       background: statusFilter === tab.key ? "var(--accent)" : "transparent",
-                      color:      statusFilter === tab.key ? "#fff"          : "var(--text3)",
+                      color:      statusFilter === tab.key ? "var(--on-primary)"          : "var(--text3)",
                     }}
                   >
                     {tab.label}
@@ -1299,8 +1181,8 @@ export default function SubcategoriesPage() {
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
                     style={{
                       background: sub.status === "active"
-                        ? "rgba(245,158,11,0.10)"
-                        : "rgba(34,211,160,0.10)",
+                        ? "color-mix(in srgb, var(--warning-text) 10%, transparent)"
+                        : "color-mix(in srgb, var(--success) 10%, transparent)",
                       color: sub.status === "active"
                         ? "var(--amber)"
                         : "var(--green)",
@@ -1316,7 +1198,7 @@ export default function SubcategoriesPage() {
                     onClick={() => setEditTarget(sub)}
                     title="Edit"
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-                    style={{ background: "rgba(232,67,147,0.10)", color: "var(--accent)" }}
+                    style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--accent)" }}
                   >
                     <Pencil size={14} />
                   </button>
@@ -1326,7 +1208,7 @@ export default function SubcategoriesPage() {
                     onClick={() => setDeleteTarget(sub)}
                     title="Delete"
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-                    style={{ background: "rgba(248,113,113,0.10)", color: "var(--danger)" }}
+                    style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--danger)" }}
                   >
                     <Trash2 size={14} />
                   </button>
@@ -1356,7 +1238,7 @@ export default function SubcategoriesPage() {
                   className="w-9 h-9 rounded-xl text-[13px] font-medium border-none cursor-pointer"
                   style={{
                     background: page === p ? "var(--accent)" : "var(--surface)",
-                    color:      page === p ? "#fff"          : "var(--text2)",
+                    color:      page === p ? "var(--on-primary)"          : "var(--text2)",
                     border:     "1px solid var(--border2)",
                   }}
                 >

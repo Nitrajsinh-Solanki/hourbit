@@ -33,7 +33,7 @@ export default function ComingSoon({
       >
         <div
           className="w-16 h-16 rounded-2xl flex items-center justify-center"
-          style={{ background: "rgba(232,67,147,0.12)" }}
+          style={{ background: "color-mix(in srgb, var(--danger) 12%, transparent)" }}
         >
           <Construction size={30} style={{ color: "var(--accent)" }} />
         </div>
@@ -49,8 +49,8 @@ export default function ComingSoon({
           className="text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-full"
           style={{
             color:      "var(--accent)",
-            background: "rgba(232,67,147,0.10)",
-            border:     "1px solid rgba(232,67,147,0.25)",
+            background: "color-mix(in srgb, var(--danger) 10%, transparent)",
+            border:     "1px solid color-mix(in srgb, var(--danger) 25%, transparent)",
           }}
         >
           🚧 In Progress

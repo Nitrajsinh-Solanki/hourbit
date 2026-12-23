@@ -55,8 +55,8 @@ export default function SubcategoryPage() {
 
         <div className="rounded-2xl px-6 py-5"
           style={{
-            background: "linear-gradient(135deg, rgba(124,110,243,0.10), rgba(34,211,160,0.06))",
-            border:     "1px solid rgba(124,110,243,0.22)",
+            background: "linear-gradient(135deg, color-mix(in srgb, var(--primary) 10%, transparent), color-mix(in srgb, var(--success) 6%, transparent))",
+            border:     "1px solid color-mix(in srgb, var(--primary) 22%, transparent)",
           }}>
           <h1 className="text-[20px] font-bold" style={{ color: "var(--text)" }}>
             {categoryName || "Subcategories"}
@@ -98,7 +98,7 @@ export default function SubcategoryPage() {
                 className="rounded-2xl p-5 text-left flex flex-col gap-4 transition-all hover:-translate-y-0.5 cursor-pointer border-none"
                 style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
                 onMouseEnter={e => {
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(124,110,243,0.40)";
+                  (e.currentTarget as HTMLElement).style.borderColor = "color-mix(in srgb, var(--primary) 40%, transparent)";
                   (e.currentTarget as HTMLElement).style.background   = "var(--surface2)";
                 }}
                 onMouseLeave={e => {
@@ -119,7 +119,7 @@ export default function SubcategoryPage() {
                   </div>
                   {isFinished ? (
                     <span className="text-[10px] font-bold px-2 py-1 rounded-lg"
-                      style={{ background: "rgba(34,211,160,0.15)", color: "var(--green)" }}>
+                      style={{ background: "color-mix(in srgb, var(--success) 15%, transparent)", color: "var(--green)" }}>
                       DONE
                     </span>
                   ) : (

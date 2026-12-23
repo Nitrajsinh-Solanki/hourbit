@@ -1,10 +1,13 @@
 "use client";
+// TODO(theme): The PDF export keeps its own ink and paper palette so saved diary formatting is preserved in exported documents.
 // app/components/DiaryExportButton.tsx
 // Beautiful PDF export for diary entries — client-side generation via jsPDF
 // Max 3 downloads per date per user (enforced server-side)
 // FIX: Removed all emojis from PDF-rendered text — jsPDF built-in fonts don't support them
 
 import React, { useState, useEffect, useCallback } from "react";
+import { Dialog } from "@/app/components/ui/Dialog";
+import Button from "@/app/components/ui/Button";
 
 interface DiaryExportButtonProps {
   currentDate: string;          // YYYY-MM-DD
@@ -442,18 +445,6 @@ export default function DiaryExportButton({
         }
         .export-badge.warn { background: #ef4444; }
 
-        .export-confirm-overlay {
-          position: fixed; inset: 0; z-index: 70;
-          background: rgba(0,0,0,.55); backdrop-filter: blur(6px);
-          display: flex; align-items: center; justify-content: center; padding: 16px;
-        }
-        .export-confirm-modal {
-          background: var(--d-modal, #fdf5e6);
-          border: 2px solid var(--d-border2, #c4a882);
-          border-radius: 20px; padding: 28px 22px; max-width: 340px; width: 100%;
-          box-shadow: 0 20px 60px rgba(80,40,10,.35);
-        }
-
         @keyframes exportSpin { to { transform: rotate(360deg); } }
         .export-spinner {
           display: inline-block; width: 11px; height: 11px;
@@ -463,98 +454,23 @@ export default function DiaryExportButton({
         }
       `}</style>
 
-      {/* ── Confirm Modal ── */}
-      {showConfirm && (
-        <div className="export-confirm-overlay" onClick={() => setShowConfirm(false)}>
-          <div className="export-confirm-modal" onClick={e => e.stopPropagation()}>
-            <div className="text-center mb-5">
-              <div style={{ fontSize: 40, marginBottom: 10 }}>📄</div>
-              <h2 style={{
-                fontFamily: "'Lora', Georgia, serif", fontStyle: "italic",
-                fontSize: 17, fontWeight: 700,
-                color: "var(--d-text, #2c1a08)", marginBottom: 8,
-              }}>
-                Export This Page?
-              </h2>
-              <p style={{ fontSize: 13, color: "var(--d-text2, #4a3520)", lineHeight: 1.5 }}>
-                A beautiful PDF of <strong>{fmtFull(currentDate)}</strong> will be downloaded.
-              </p>
-              <div style={{
-                marginTop: 12, padding: "8px 14px", borderRadius: 12,
-                background: "var(--d-stamp, #eedfc0)",
-                border: "1px solid var(--d-border2, #c4a882)",
-              }}>
-                <p style={{
-                  fontSize: 12, fontWeight: 700,
-                  color: exportsLeft === 1 ? "#ef4444" : "var(--d-accent, #8b5e3c)",
-                }}>
-                  ⚠️ {exportCount}/3 exports used — {exportsLeft} remaining for this date
-                </p>
-              </div>
-            </div>
-            <div style={{ display: "flex", gap: 10 }}>
-              <button
-                onClick={() => setShowConfirm(false)}
-                style={{
-                  flex: 1, padding: "10px 0", borderRadius: 12, fontSize: 13,
-                  fontWeight: 600, border: "1px solid var(--d-border2, #c4a882)",
-                  background: "var(--d-hover, #eedabf)",
-                  color: "var(--d-text2, #4a3520)", cursor: "pointer",
-                }}>
-                Cancel
-              </button>
-              <button
-                onClick={generatePDF}
-                style={{
-                  flex: 1, padding: "10px 0", borderRadius: 12, fontSize: 13,
-                  fontWeight: 700, border: "none", cursor: "pointer",
-                  background: "linear-gradient(135deg, #8b5e3c, #6b4a2e)", color: "#fff",
-                }}>
-                Download PDF
-              </button>
-            </div>
-          </div>
+      <Dialog
+        open={showConfirm}
+        title="Export this diary page?"
+        description={"A PDF of " + fmtFull(currentDate) + " will be downloaded."}
+        onClose={() => setShowConfirm(false)}
+        className="max-w-sm"
+        footer={<>
+          <Button type="button" variant="outline" onClick={() => setShowConfirm(false)}>Cancel</Button>
+          <Button type="button" variant="primary" onClick={generatePDF}>Download PDF</Button>
+        </>}
+      >
+        <div className="rounded-xl bg-warning-soft px-3 py-2.5 text-center">
+          <p className="text-xs font-semibold text-warning-text">
+            {exportCount}/3 exports used — {exportsLeft} remaining for this date
+          </p>
         </div>
-      )}
-
-      {/* ── Button Row ── */}
-      <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
-        {msg && (
-          <span style={{
-            fontSize: 11, fontWeight: 600,
-            color: msg.startsWith("Export failed") ? "#ef4444" : "#22c55e",
-          }}>
-            {msg}
-          </span>
-        )}
-
-        <button
-          className="export-btn"
-          disabled={buttonDisabled}
-          onClick={() => { if (!canDownload) return; setShowConfirm(true); }}
-          title={
-            !hasContent        ? "No content to export" :
-            exportsLeft === 0  ? "Export limit reached (3/3)" :
-            `Export as PDF (${exportsLeft} remaining)`
-          }
-        >
-          {isLoading ? (
-            <><span className="export-spinner" /> Generating…</>
-          ) : isChecking ? (
-            <><span className="export-spinner" /></>
-          ) : (
-            <>
-              📥
-              <span className="hidden sm:inline">Export PDF</span>
-              {exportsLeft !== null && (
-                <span className={`export-badge${exportsLeft <= 1 ? " warn" : ""}`}>
-                  {exportsLeft}
-                </span>
-              )}
-            </>
-          )}
-        </button>
-      </div>
+      </Dialog>
     </>
   );
 }

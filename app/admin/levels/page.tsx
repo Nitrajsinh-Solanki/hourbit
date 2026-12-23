@@ -27,6 +27,8 @@ import {
   HelpCircle,
   Shield,
 } from "lucide-react";
+import { DestructiveDialog, Dialog } from "@/app/components/ui/Dialog";
+import Button from "@/app/components/ui/Button";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // TYPES
@@ -96,10 +98,10 @@ const labelStyle: React.CSSProperties = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 const DIFF_MAP: Record<Difficulty, { color: string; bg: string; label: string }> = {
-  easy:   { color: "var(--green)",  bg: "rgba(34,211,160,0.10)",  label: "Easy"   },
-  medium: { color: "var(--amber)",  bg: "rgba(245,158,11,0.10)",  label: "Medium" },
-  hard:   { color: "#f472b6",       bg: "rgba(244,114,182,0.10)", label: "Hard"   },
-  expert: { color: "var(--danger)", bg: "rgba(248,113,113,0.10)", label: "Expert" },
+  easy:   { color: "var(--green)",  bg: "color-mix(in srgb, var(--success) 10%, transparent)",  label: "Easy"   },
+  medium: { color: "var(--amber)",  bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)",  label: "Medium" },
+  hard:   { color: "var(--primary)",       bg: "color-mix(in srgb, var(--danger) 10%, transparent)", label: "Hard"   },
+  expert: { color: "var(--danger)", bg: "color-mix(in srgb, var(--danger) 10%, transparent)", label: "Expert" },
 };
 
 function DifficultyBadge({ difficulty }: { difficulty: Difficulty }) {
@@ -132,9 +134,9 @@ function DifficultyBadge({ difficulty }: { difficulty: Difficulty }) {
 
 function StatusBadge({ status }: { status: Level["status"] }) {
   const map = {
-    active:   { color: "var(--green)",  bg: "rgba(34,211,160,0.10)",  label: "Active"   },
-    archived: { color: "var(--amber)",  bg: "rgba(245,158,11,0.10)",  label: "Archived" },
-    deleted:  { color: "var(--danger)", bg: "rgba(248,113,113,0.10)", label: "Deleted"  },
+    active:   { color: "var(--green)",  bg: "color-mix(in srgb, var(--success) 10%, transparent)",  label: "Active"   },
+    archived: { color: "var(--amber)",  bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)",  label: "Archived" },
+    deleted:  { color: "var(--danger)", bg: "color-mix(in srgb, var(--danger) 10%, transparent)", label: "Deleted"  },
   };
   const s = map[status] ?? map.active;
   return (
@@ -172,9 +174,9 @@ function XpBadge({ xp }: { xp: number }) {
         borderRadius: "999px",
         fontSize:     "12px",
         fontWeight:   700,
-        color:        "#a78bfa",
-        background:   "rgba(167,139,250,0.12)",
-        border:       "1px solid rgba(167,139,250,0.25)",
+        color:        "var(--primary)",
+        background:   "color-mix(in srgb, var(--primary) 12%, transparent)",
+        border:       "1px solid color-mix(in srgb, var(--primary) 25%, transparent)",
         whiteSpace:   "nowrap",
       }}
     >
@@ -188,87 +190,20 @@ function XpBadge({ xp }: { xp: number }) {
 // DELETE MODAL
 // ─────────────────────────────────────────────────────────────────────────────
 
-function DeleteModal({
-  level,
-  onConfirm,
-  onCancel,
-  loading,
-}: {
-  level:     Level;
-  onConfirm: () => void;
-  onCancel:  () => void;
-  loading:   boolean;
-}) {
+function DeleteModal({ level, onConfirm, onCancel, loading }: { level: Level; onConfirm: () => void; onCancel: () => void; loading: boolean }) {
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.70)", backdropFilter: "blur(4px)" }}
-      onClick={e => { if (e.target === e.currentTarget) onCancel(); }}
-    >
-      <div
-        className="w-full max-w-md rounded-2xl p-6 flex flex-col gap-5"
-        style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
-      >
-        <div className="flex items-start gap-4">
-          <div
-            className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-            style={{ background: "rgba(248,113,113,0.13)" }}
-          >
-            <AlertTriangle size={22} style={{ color: "var(--danger)" }} />
-          </div>
-          <div>
-            <h2 className="text-[16px] font-bold" style={{ color: "var(--text)" }}>
-              Delete Level
-            </h2>
-            <p className="text-[13px] mt-1" style={{ color: "var(--text3)" }}>
-              You are about to delete{" "}
-              <span className="font-semibold" style={{ color: "var(--text)" }}>
-                Level {level.levelNumber}
-                {level.name ? ` — ${level.name}` : ""}
-              </span>
-            </p>
-          </div>
-        </div>
-
-        <div
-          className="rounded-xl p-4 text-[13px] leading-relaxed"
-          style={{
-            background: "rgba(248,113,113,0.07)",
-            border:     "1px solid rgba(248,113,113,0.22)",
-            color:      "var(--danger)",
-          }}
-        >
-          ⚠️ <strong>This action is permanent and cannot be undone.</strong>{" "}
-          Deleting this level will permanently remove all questions assigned to it from the system.
-        </div>
-
-        <div className="flex gap-3 justify-end flex-wrap">
-          <button
-            onClick={onCancel}
-            disabled={loading}
-            className="px-5 py-2 rounded-xl text-[13.5px] font-medium cursor-pointer border-none"
-            style={{ background: "var(--surface2)", color: "var(--text2)" }}
-          >
-            Cancel
-          </button>
-          <button
-            onClick={onConfirm}
-            disabled={loading}
-            className="px-5 py-2 rounded-xl text-[13.5px] font-semibold cursor-pointer border-none flex items-center gap-2"
-            style={{ background: "var(--danger)", color: "#fff", opacity: loading ? 0.7 : 1 }}
-          >
-            {loading && <Loader2 size={14} className="animate-spin" />}
-            {loading ? "Deleting…" : "Yes, Delete Permanently"}
-          </button>
-        </div>
-      </div>
-    </div>
+    <DestructiveDialog
+      open={true}
+      title="Delete level?"
+      description={'You are about to permanently delete Level ' + level.levelNumber + (level.name ? ' — ' + level.name : '') + '. All questions assigned to it will also be removed.'}
+      confirmLabel="Delete level"
+      keepLabel="Cancel"
+      onConfirm={onConfirm}
+      onClose={onCancel}
+      loading={loading}
+    />
   );
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
-// EDIT MODAL
-// ─────────────────────────────────────────────────────────────────────────────
 
 function EditModal({
   level,
@@ -315,51 +250,13 @@ function EditModal({
   const fieldRow = "grid grid-cols-2 gap-4";
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.70)", backdropFilter: "blur(4px)" }}
-      onClick={e => { if (e.target === e.currentTarget) onClose(); }}
+    <Dialog
+      open={true}
+      title={"Edit Level " + level.levelNumber}
+      onClose={onClose}
+      loading={loading}
+      className="!p-0 max-w-xl max-h-[92vh] overflow-y-auto"
     >
-      <div
-        className="w-full max-w-xl rounded-2xl flex flex-col"
-        style={{
-          background: "var(--surface)",
-          border:     "1px solid var(--border2)",
-          maxHeight:  "92vh",
-          overflowY:  "auto",
-        }}
-      >
-        {/* Header */}
-        <div
-          className="flex items-center justify-between px-6 py-4 sticky top-0"
-          style={{ borderBottom: "1px solid var(--border)", background: "var(--surface)", zIndex: 1 }}
-        >
-          <div className="flex items-center gap-3">
-            <div
-              className="w-8 h-8 rounded-lg flex items-center justify-center"
-              style={{ background: "rgba(232,67,147,0.13)" }}
-            >
-              <Pencil size={15} style={{ color: "var(--accent)" }} />
-            </div>
-            <div>
-              <h2 className="text-[15px] font-bold" style={{ color: "var(--text)" }}>
-                Edit Level {level.levelNumber}
-              </h2>
-              <p className="text-[11px]" style={{ color: "var(--text3)" }}>
-                Changes apply immediately after saving
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-            style={{ background: "var(--surface2)", color: "var(--text3)" }}
-          >
-            <X size={15} />
-          </button>
-        </div>
-
-        {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-5">
 
           {/* ── Identity ── */}
@@ -530,28 +427,11 @@ function EditModal({
 
           {/* Buttons */}
           <div className="flex gap-3 justify-end pt-1 flex-wrap">
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={loading}
-              className="px-5 py-2 rounded-xl text-[13.5px] font-medium cursor-pointer border-none"
-              style={{ background: "var(--surface2)", color: "var(--text2)" }}
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={loading}
-              className="px-5 py-2 rounded-xl text-[13.5px] font-semibold cursor-pointer border-none flex items-center gap-2"
-              style={{ background: "var(--accent)", color: "#fff", opacity: loading ? 0.7 : 1 }}
-            >
-              {loading && <Loader2 size={14} className="animate-spin" />}
-              {loading ? "Saving…" : "Save Changes"}
-            </button>
+            <Button type="button" variant="outline" onClick={onClose} disabled={loading}>Cancel</Button>
+            <Button type="submit" variant="primary" loading={loading}>{loading ? "Saving…" : "Save Changes"}</Button>
           </div>
         </form>
-      </div>
-    </div>
+    </Dialog>
   );
 }
 
@@ -662,7 +542,7 @@ function LevelCard({
           onClick={() => onQuickStatusToggle(level)}
           className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
           style={{
-            background: level.status === "active" ? "rgba(245,158,11,0.10)" : "rgba(34,211,160,0.10)",
+            background: level.status === "active" ? "color-mix(in srgb, var(--warning-text) 10%, transparent)" : "color-mix(in srgb, var(--success) 10%, transparent)",
             color:      level.status === "active" ? "var(--amber)"          : "var(--green)",
           }}
         >
@@ -673,14 +553,14 @@ function LevelCard({
         <button
           onClick={() => onEdit(level)}
           className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
-          style={{ background: "rgba(232,67,147,0.10)", color: "var(--accent)" }}
+          style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--accent)" }}
         >
           <Pencil size={13} /> Edit
         </button>
         <button
           onClick={() => onDelete(level)}
           className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
-          style={{ background: "rgba(248,113,113,0.10)", color: "var(--danger)" }}
+          style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--danger)" }}
         >
           <Trash2 size={13} /> Delete
         </button>
@@ -1025,7 +905,7 @@ export default function LevelsPage() {
             <div className="flex items-center gap-2 mb-1">
               <div
                 className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                style={{ background: "rgba(232,67,147,0.13)" }}
+                style={{ background: "color-mix(in srgb, var(--danger) 13%, transparent)" }}
               >
                 <BarChart3 size={16} style={{ color: "var(--accent)" }} />
               </div>
@@ -1051,7 +931,7 @@ export default function LevelsPage() {
             <button
               onClick={() => setAddOpen(o => !o)}
               className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13.5px] font-semibold border-none cursor-pointer"
-              style={{ background: "var(--accent)", color: "#fff" }}
+              style={{ background: "var(--accent)", color: "var(--on-primary)" }}
             >
               {addOpen ? <X size={15} /> : <Plus size={15} />}
               <span>{addOpen ? "Cancel" : "Add Level"}</span>
@@ -1151,8 +1031,8 @@ export default function LevelsPage() {
                 <span
                   className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold"
                   style={{
-                    background: "rgba(232,67,147,0.10)",
-                    border:     "1px solid rgba(232,67,147,0.25)",
+                    background: "color-mix(in srgb, var(--danger) 10%, transparent)",
+                    border:     "1px solid color-mix(in srgb, var(--danger) 25%, transparent)",
                     color:      "var(--accent)",
                   }}
                 >
@@ -1166,9 +1046,9 @@ export default function LevelsPage() {
                 <span
                   className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold"
                   style={{
-                    background: "rgba(167,139,250,0.10)",
-                    border:     "1px solid rgba(167,139,250,0.25)",
-                    color:      "#a78bfa",
+                    background: "color-mix(in srgb, var(--primary) 10%, transparent)",
+                    border:     "1px solid color-mix(in srgb, var(--primary) 25%, transparent)",
+                    color:      "var(--primary)",
                   }}
                 >
                   <Layers size={11} /> {selectedSub.name}
@@ -1323,7 +1203,7 @@ export default function LevelsPage() {
                       type="submit"
                       disabled={addLoading}
                       className="w-full py-[9px] rounded-xl text-[13.5px] font-semibold border-none cursor-pointer flex items-center justify-center gap-2"
-                      style={{ background: "var(--accent)", color: "#fff", opacity: addLoading ? 0.7 : 1 }}
+                      style={{ background: "var(--accent)", color: "var(--on-primary)", opacity: addLoading ? 0.7 : 1 }}
                     >
                       {addLoading && <Loader2 size={14} className="animate-spin" />}
                       {addLoading ? "Creating…" : "Create Level"}
@@ -1390,7 +1270,7 @@ export default function LevelsPage() {
                     className="px-3 py-1.5 rounded-lg text-[12.5px] font-medium border-none cursor-pointer whitespace-nowrap"
                     style={{
                       background: statusFilter === tab.key ? "var(--accent)" : "transparent",
-                      color:      statusFilter === tab.key ? "#fff"          : "var(--text3)",
+                      color:      statusFilter === tab.key ? "var(--on-primary)"          : "var(--text3)",
                     }}
                   >
                     {tab.label}
@@ -1625,7 +1505,7 @@ export default function LevelsPage() {
                     title={level.status === "active" ? "Archive" : "Activate"}
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
                     style={{
-                      background: level.status === "active" ? "rgba(245,158,11,0.10)" : "rgba(34,211,160,0.10)",
+                      background: level.status === "active" ? "color-mix(in srgb, var(--warning-text) 10%, transparent)" : "color-mix(in srgb, var(--success) 10%, transparent)",
                       color:      level.status === "active" ? "var(--amber)"          : "var(--green)",
                     }}
                   >
@@ -1635,7 +1515,7 @@ export default function LevelsPage() {
                     onClick={() => setEditTarget(level)}
                     title="Edit"
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-                    style={{ background: "rgba(232,67,147,0.10)", color: "var(--accent)" }}
+                    style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--accent)" }}
                   >
                     <Pencil size={14} />
                   </button>
@@ -1643,7 +1523,7 @@ export default function LevelsPage() {
                     onClick={() => setDeleteTarget(level)}
                     title="Delete"
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-                    style={{ background: "rgba(248,113,113,0.10)", color: "var(--danger)" }}
+                    style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--danger)" }}
                   >
                     <Trash2 size={14} />
                   </button>
@@ -1673,7 +1553,7 @@ export default function LevelsPage() {
                   className="w-9 h-9 rounded-xl text-[13px] font-medium border-none cursor-pointer"
                   style={{
                     background: page === p ? "var(--accent)" : "var(--surface)",
-                    color:      page === p ? "#fff"          : "var(--text2)",
+                    color:      page === p ? "var(--on-primary)"          : "var(--text2)",
                     border:     "1px solid var(--border2)",
                   }}
                 >

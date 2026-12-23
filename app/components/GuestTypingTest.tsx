@@ -52,7 +52,7 @@ export default function GuestTypingTest() {
     }
     const elapsedSeconds = startedAt === null
       ? 0
-      : Math.max(1, Math.min(duration, (Date.now() - startedAt) / 1000));
+      : Math.max(1, Math.min(duration, duration - secondsLeft));
     const wpm = elapsedSeconds > 0
       ? Math.round(correct / 5 / (elapsedSeconds / 60))
       : 0;
@@ -99,29 +99,29 @@ export default function GuestTypingTest() {
   const timeLabel = `${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, "0")}`;
 
   return (
-    <section aria-labelledby="guest-typing-title" className="my-10 rounded-3xl border border-[#2a2a3d] bg-[#111118] p-5 sm:p-8">
+    <section aria-labelledby="guest-typing-title" className="my-10 rounded-3xl border border-border bg-surface p-5 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#a78bfa]">Guest test · not saved</p>
-          <h2 id="guest-typing-title" className="mt-2 text-2xl font-bold text-white">Test your typing speed</h2>
-          <p className="mt-1 text-xs text-[#85839b]">Passage {passageIndex + 1} of {PASSAGES.length}</p>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Guest test · not saved</p>
+          <h2 id="guest-typing-title" className="mt-2 text-2xl font-bold text-foreground">Test your typing speed</h2>
+          <p className="mt-1 text-xs text-muted">Passage {passageIndex + 1} of {PASSAGES.length}</p>
         </div>
-        <p className="rounded-xl bg-[#17172a] px-4 py-2 font-mono text-2xl font-semibold text-[#22d3a0]" aria-live="polite">{timeLabel}</p>
+        <p className="rounded-xl bg-surface px-4 py-2 font-mono text-2xl font-semibold text-success" aria-live="polite">{timeLabel}</p>
       </div>
 
       <div className="mt-6 flex flex-wrap gap-2" aria-label="Test duration">
         {DURATIONS.map((seconds) => (
-          <button key={seconds} type="button" onClick={() => reset(seconds)} aria-pressed={duration === seconds} className={`rounded-full border px-4 py-2 text-sm transition ${duration === seconds ? "border-[#8b7cf6] bg-[#29234c] text-white" : "border-[#35344a] text-[#aaa8c0] hover:text-white"}`}>
+          <button key={seconds} type="button" onClick={() => reset(seconds)} aria-pressed={duration === seconds} className={`rounded-full border px-4 py-2 text-sm transition ${duration === seconds ? "border-primary bg-soft text-soft-foreground" : "border-border-strong text-muted hover:text-foreground"}`}>
             {seconds / 60} min
           </button>
         ))}
       </div>
 
-      <div className="mt-5 rounded-2xl border border-[#29283c] bg-[#09090e] p-4 text-sm leading-7 text-[#bcb9cf] sm:p-5">
+      <div className="mt-5 rounded-2xl border border-border bg-background p-4 text-sm leading-7 text-foreground sm:p-5">
         {passage}
       </div>
 
-      <label className="mt-4 block text-sm text-[#c3c0d6]">
+      <label className="mt-4 block text-sm text-foreground">
         Type the passage above
         <textarea
           value={typed}
@@ -132,23 +132,23 @@ export default function GuestTypingTest() {
           autoCapitalize="off"
           autoComplete="off"
           placeholder="The timer starts when you begin typing…"
-          className="mt-2 w-full resize-y rounded-xl border border-[#35344a] bg-[#09090e] p-4 text-base leading-7 text-white outline-none transition placeholder:text-[#68657c] focus:border-[#8b7cf6] focus:ring-2 focus:ring-[#8b7cf6]/20 disabled:opacity-60"
+          className="mt-2 w-full resize-y rounded-xl border border-border-strong bg-background p-4 text-base leading-7 text-foreground outline-none transition placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-ring/20 disabled:opacity-60"
         />
       </label>
 
       <div className="mt-4 grid grid-cols-3 gap-3">
-        <div className="rounded-xl bg-[#17172a] p-3"><p className="text-xs text-[#8d8aa4]">WPM</p><p className="mt-1 text-2xl font-bold text-white">{stats.wpm}</p></div>
-        <div className="rounded-xl bg-[#17172a] p-3"><p className="text-xs text-[#8d8aa4]">Accuracy</p><p className="mt-1 text-2xl font-bold text-[#22d3a0]">{stats.accuracy}%</p></div>
-        <div className="rounded-xl bg-[#17172a] p-3"><p className="text-xs text-[#8d8aa4]">Errors</p><p className="mt-1 text-2xl font-bold text-[#fbbf24]">{stats.errors}</p></div>
+        <div className="rounded-xl bg-surface p-3"><p className="text-xs text-muted">WPM</p><p className="mt-1 text-2xl font-bold text-foreground">{stats.wpm}</p></div>
+        <div className="rounded-xl bg-surface p-3"><p className="text-xs text-muted">Accuracy</p><p className="mt-1 text-2xl font-bold text-success">{stats.accuracy}%</p></div>
+        <div className="rounded-xl bg-surface p-3"><p className="text-xs text-muted">Errors</p><p className="mt-1 text-2xl font-bold text-warning-text">{stats.errors}</p></div>
       </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs leading-5 text-[#85839b]" aria-live="polite">
+        <p className="text-xs leading-5 text-muted" aria-live="polite">
           {finished ? "Test complete. Your result has not been saved." : started ? "Keep typing until the timer ends or you finish the passage." : "Choose a duration, then type the passage to start the timer."}
         </p>
         <div className="flex flex-wrap gap-2">
-          {finished && <button type="button" onClick={copyResult} className="rounded-lg border border-[#3a3850] px-4 py-2 text-sm text-[#d4d0eb] transition hover:border-[#8b7cf6] hover:text-white">{copied ? "Copied result" : "Copy my WPM"}</button>}
-          <button type="button" onClick={() => reset()} className="rounded-lg border border-[#3a3850] px-4 py-2 text-sm text-[#d4d0eb] transition hover:border-[#8b7cf6] hover:text-white">New passage</button>
+          {finished && <button type="button" onClick={copyResult} className="rounded-lg border border-border-strong px-4 py-2 text-sm text-foreground transition hover:border-primary hover:text-foreground">{copied ? "Copied result" : "Copy my WPM"}</button>}
+          <button type="button" onClick={() => reset()} className="rounded-lg border border-border-strong px-4 py-2 text-sm text-foreground transition hover:border-primary hover:text-foreground">New passage</button>
         </div>
       </div>
     </section>

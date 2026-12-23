@@ -15,7 +15,7 @@
 //   completedLevels:  number;
 // };
 
-// const DIFF_COLORS = ["#7c6ef3", "#22d3a0", "#f59e0b", "#f87171"];
+// const DIFF_COLORS = ["var(--primary)", "var(--success)", "var(--warning-text)", "var(--danger-text)"];
 
 // export default function QuizPage() {
 //   const router = useRouter();
@@ -39,8 +39,8 @@
 //       {/* Header */}
 //       <div className="rounded-2xl px-6 py-5"
 //         style={{
-//           background: "linear-gradient(135deg, rgba(124,110,243,0.12), rgba(34,211,160,0.08))",
-//           border:     "1px solid rgba(124,110,243,0.25)",
+//           background: "linear-gradient(135deg, color-mix(in srgb, var(--primary) 12%, transparent), color-mix(in srgb, var(--success) 8%, transparent))",
+//           border:     "1px solid color-mix(in srgb, var(--primary) 25%, transparent)",
 //         }}>
 //         <div className="flex items-center gap-2 mb-1">
 //           <Brain size={18} style={{ color: "var(--accent)" }} />
@@ -224,10 +224,10 @@ export default function QuizPage() {
             height:   `${p.size}px`,
             borderRadius: "50%",
             background: p.id % 3 === 0
-              ? "rgba(124,110,243,0.35)"
+              ? "color-mix(in srgb, var(--primary) 35%, transparent)"
               : p.id % 3 === 1
-              ? "rgba(245,158,11,0.25)"
-              : "rgba(34,211,160,0.20)",
+              ? "color-mix(in srgb, var(--warning-text) 25%, transparent)"
+              : "color-mix(in srgb, var(--success) 20%, transparent)",
             animation: `float-${p.id % 3} ${p.duration}s ease-in-out ${p.delay}s infinite`,
             pointerEvents: "none",
           }}
@@ -262,7 +262,7 @@ export default function QuizPage() {
           style={{
             borderRadius: "24px",
             overflow: "hidden",
-            border: "1px solid rgba(124,110,243,0.28)",
+            border: "1px solid color-mix(in srgb, var(--primary) 28%, transparent)",
             background: "var(--surface)",
           }}
         >
@@ -272,8 +272,8 @@ export default function QuizPage() {
               padding: "36px 32px 28px",
               textAlign: "center",
               background:
-                "linear-gradient(135deg, rgba(124,110,243,0.14) 0%, rgba(34,211,160,0.07) 60%, rgba(245,158,11,0.06) 100%)",
-              borderBottom: "1px solid rgba(124,110,243,0.16)",
+                "linear-gradient(135deg, color-mix(in srgb, var(--primary) 14%, transparent) 0%, color-mix(in srgb, var(--success) 7%, transparent) 60%, color-mix(in srgb, var(--warning-text) 6%, transparent) 100%)",
+              borderBottom: "1px solid color-mix(in srgb, var(--primary) 16%, transparent)",
               position: "relative",
             }}
           >
@@ -294,7 +294,7 @@ export default function QuizPage() {
                   width: "84px",
                   height: "84px",
                   borderRadius: "50%",
-                  border: "2px dashed rgba(124,110,243,0.30)",
+                  border: "2px dashed color-mix(in srgb, var(--primary) 30%, transparent)",
                   animation: "spin-slow 10s linear infinite",
                 }}
               />
@@ -305,7 +305,7 @@ export default function QuizPage() {
                   width: "68px",
                   height: "68px",
                   borderRadius: "50%",
-                  background: "rgba(124,110,243,0.10)",
+                  background: "color-mix(in srgb, var(--primary) 10%, transparent)",
                   animation: "pulse-ring 2.4s ease-in-out infinite",
                 }}
               />
@@ -315,8 +315,8 @@ export default function QuizPage() {
                   width: "56px",
                   height: "56px",
                   borderRadius: "16px",
-                  background: "rgba(124,110,243,0.18)",
-                  border: "1.5px solid rgba(124,110,243,0.38)",
+                  background: "color-mix(in srgb, var(--primary) 18%, transparent)",
+                  border: "1.5px solid color-mix(in srgb, var(--primary) 38%, transparent)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -340,7 +340,7 @@ export default function QuizPage() {
                     border: "2px solid var(--surface)",
                   }}
                 >
-                  <Wrench size={11} style={{ color: "#fff" }} />
+                  <Wrench size={11} style={{ color: "var(--on-primary)" }} />
                 </div>
               </div>
             </div>
@@ -354,8 +354,8 @@ export default function QuizPage() {
                   gap: "6px",
                   padding: "4px 12px",
                   borderRadius: "999px",
-                  background: "rgba(245,158,11,0.14)",
-                  border: "1px solid rgba(245,158,11,0.30)",
+                  background: "color-mix(in srgb, var(--warning-text) 14%, transparent)",
+                  border: "1px solid color-mix(in srgb, var(--warning-text) 30%, transparent)",
                   color: "var(--amber)",
                   fontSize: "10px",
                   fontWeight: 700,
@@ -510,7 +510,7 @@ export default function QuizPage() {
                       position: "absolute",
                       inset: 0,
                       background:
-                        "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.28) 50%, transparent 100%)",
+                        "linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--surface) 28%, transparent) 50%, transparent 100%)",
                       animation: "spin-slow 2s linear infinite",
                     }}
                   />
@@ -526,8 +526,8 @@ export default function QuizPage() {
                 gap: "10px",
                 padding: "12px 14px",
                 borderRadius: "12px",
-                background: "rgba(245,158,11,0.07)",
-                border: "1px solid rgba(245,158,11,0.20)",
+                background: "color-mix(in srgb, var(--warning-text) 7%, transparent)",
+                border: "1px solid color-mix(in srgb, var(--warning-text) 20%, transparent)",
               }}
             >
               <Zap size={14} style={{ color: "var(--amber)", flexShrink: 0 }} />
@@ -567,9 +567,9 @@ export default function QuizPage() {
                 transition: "all 0.18s ease",
               }}
               onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.background = "rgba(124,110,243,0.14)";
+                (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--primary) 14%, transparent)";
                 (e.currentTarget as HTMLElement).style.color      = "var(--accent)";
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(124,110,243,0.30)";
+                (e.currentTarget as HTMLElement).style.borderColor = "color-mix(in srgb, var(--primary) 30%, transparent)";
               }}
               onMouseLeave={e => {
                 (e.currentTarget as HTMLElement).style.background = "var(--surface2)";
