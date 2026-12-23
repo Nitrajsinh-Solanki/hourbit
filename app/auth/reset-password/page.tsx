@@ -115,9 +115,9 @@ function ResetPasswordForm() {
             <div className="flex items-center gap-1.5">
               <div className={`w-7 h-7 rounded-full flex items-center justify-center font-syne font-bold text-[12px] transition-all ${
                 s.n < 3
-                  ? "bg-[var(--success)] text-[var(--background)]"
+                  ? "bg-success-soft text-success"
                   : done
-                  ? "bg-[var(--success)] text-[var(--background)]"
+                  ? "bg-success-soft text-success"
                   : "bg-primary text-on-primary shadow-[0_0_14px_color-mix(in srgb, var(--primary) 50%, transparent)]"
               }`}>
                 {s.n < 3 ? "✓" : done ? "✓" : "3"}
@@ -126,15 +126,15 @@ function ResetPasswordForm() {
                 {s.label}
               </span>
             </div>
-            {i < 2 && <div className="w-8 h-px bg-[var(--border-strong)]" />}
+            {i < 2 && <div className="w-8 h-px bg-soft" />}
           </div>
         ))}
       </div>
 
       {/* success state */}
       {done ? (
-        <div className="relative z-10 w-full max-w-[420px] bg-surface border border-[var(--success)]/30 rounded-2xl p-8 text-center">
-          <div className="w-16 h-16 rounded-full bg-[var(--success)]/10 border border-[var(--success)]/30 flex items-center justify-center text-[32px] mx-auto mb-5">
+        <div className="relative z-10 w-full max-w-[420px] bg-surface border border-success rounded-2xl p-8 text-center">
+          <div className="w-16 h-16 rounded-full bg-success-soft border border-success flex items-center justify-center text-[32px] mx-auto mb-5">
             ✓
           </div>
           <p className="font-syne font-semibold text-[18px] text-[var(--success)] mb-2">Password Changed!</p>
@@ -204,7 +204,7 @@ function ResetPasswordForm() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   className={`w-full bg-background border rounded-xl px-4 py-3 pr-11 font-mono text-[14px] text-foreground placeholder:text-muted focus:outline-none transition-colors ${
                     confirmPassword && password !== confirmPassword
-                      ? "border-[var(--danger-text)]"
+                      ? "border-danger"
                       : confirmPassword && password === confirmPassword
                       ? "border-[var(--success)]"
                       : "border-border-strong focus:border-primary"

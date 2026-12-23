@@ -273,9 +273,9 @@ export default function RegisterPage() {
                 onChange={(e) => updateField("confirmPassword", e.target.value)}
                 className={`w-full bg-background border rounded-xl px-4 py-3 pr-11 font-mono text-[14px] text-foreground placeholder:text-muted focus:outline-none transition-colors ${
                   form.confirmPassword && form.password !== form.confirmPassword
-                    ? "border-[var(--danger-text)] focus:border-[var(--danger-text)]"
+                    ? "border-danger focus:border-danger"
                     : form.confirmPassword && form.password === form.confirmPassword
-                    ? "border-[var(--success)] focus:border-[var(--success)]"
+                    ? "border-[var(--success)] focus:border-success"
                     : "border-border-strong focus:border-primary"
                 }`}
               />

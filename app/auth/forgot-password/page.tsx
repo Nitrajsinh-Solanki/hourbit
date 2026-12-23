@@ -127,7 +127,7 @@ export default function ForgotPasswordPage() {
       {/* header */}
       <div className="relative z-10 text-center mb-8">
         <div className="inline-flex items-center gap-2 bg-surface border border-border-strong rounded-full px-4 py-1.5 mb-5">
-          <span className="w-2 h-2 rounded-full bg-[var(--warning-text)] block" />
+          <span className="w-2 h-2 rounded-full bg-warning-soft block" />
           <span className="font-mono text-[12px] text-muted">
             Step {step} of 3 — {step === 1 ? "Enter email" : "Verify OTP"}
           </span>
@@ -153,7 +153,7 @@ export default function ForgotPasswordPage() {
             <div className={`flex items-center gap-1.5`}>
               <div className={`w-7 h-7 rounded-full flex items-center justify-center font-syne font-bold text-[12px] transition-all ${
                 s.n < step
-                  ? "bg-[var(--success)] text-[var(--background)]"
+                  ? "bg-success-soft text-success"
                   : s.n === step
                   ? "bg-primary text-on-primary shadow-[0_0_14px_color-mix(in srgb, var(--primary) 50%, transparent)]"
                   : "bg-soft text-muted"
@@ -164,7 +164,7 @@ export default function ForgotPasswordPage() {
                 {s.label}
               </span>
             </div>
-            {i < 2 && <div className="w-8 h-px bg-[var(--border-strong)]" />}
+            {i < 2 && <div className="w-8 h-px bg-soft" />}
           </div>
         ))}
       </div>

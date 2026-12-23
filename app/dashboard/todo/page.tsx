@@ -272,7 +272,7 @@ function TaskItem({
       {!readOnly ? (
         <button
           onClick={() => !editing && onToggle(task.id)}
-          className="shrink-0 w-10 h-10 -ml-1 rounded-xl flex items-center justify-center border-none bg-transparent cursor-pointer transition-all active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          className="shrink-0 w-10 h-10 -ml-1 rounded-xl flex items-center justify-center border-none bg-transparent cursor-pointer transition-all active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label={task.completed ? "Mark incomplete" : "Mark complete"}
           aria-pressed={task.completed}
           title={task.completed ? "Mark as not done" : "Mark as done"}
@@ -358,7 +358,7 @@ function TaskItem({
           {!task.completed && (
             <button
               onClick={() => { setDraft(task.text); setEditing(true); }}
-              className="w-9 h-9 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all hover:bg-[var(--surface2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="w-9 h-9 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all hover:bg-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label={`Edit task: ${task.text}`}
               style={{ background: "transparent", color: "var(--text4)" }}
               onMouseEnter={(e) => {
@@ -426,7 +426,7 @@ function HistoryDayCard({ day }: { day: HistoryDay }) {
         onClick={() => setExpanded((p) => !p)}
         aria-expanded={expanded}
         aria-label={`${expanded ? "Collapse" : "View"} tasks for ${fmtDate(day.date)}`}
-        className="w-full flex items-center gap-4 px-4 sm:px-5 py-4 border-none bg-transparent cursor-pointer text-left hover:bg-[var(--surface2)]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
+        className="w-full flex items-center gap-4 px-4 sm:px-5 py-4 border-none bg-transparent cursor-pointer text-left hover:bg-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
@@ -786,7 +786,7 @@ function TodayTab({ userName }: { userName: string }) {
           <button
             onClick={handleAdd}
             disabled={adding || !inputVal.trim() || tasks.length >= MAX_TASKS}
-            className="flex items-center gap-1.5 px-3 sm:px-4 py-3 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent)]"
+            className="flex items-center gap-1.5 px-3 sm:px-4 py-3 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring"
             style={{
               background: "var(--accent)",
               color:      "var(--on-primary)",
@@ -1189,7 +1189,7 @@ function TomorrowTab({ userName }: { userName: string }) {
           <button
             onClick={handleAdd}
             disabled={adding || !inputVal.trim() || tasks.length >= MAX_TASKS}
-            className="flex items-center gap-1.5 px-3 sm:px-4 py-3 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent)]"
+            className="flex items-center gap-1.5 px-3 sm:px-4 py-3 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring"
             style={{
               background: "var(--accent)",
               color:      "var(--on-primary)",
@@ -1436,7 +1436,7 @@ export default function TodoPage() {
               key={key}
               onClick={() => setTab(key)}
               aria-pressed={tab === key}
-              className="flex items-center justify-center gap-1.5 px-1.5 sm:px-3.5 py-2.5 rounded-xl text-[11px] sm:text-[12px] font-semibold border-none cursor-pointer transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="flex items-center justify-center gap-1.5 px-1.5 sm:px-3.5 py-2.5 rounded-xl text-[11px] sm:text-[12px] font-semibold border-none cursor-pointer transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               style={{
                 background: tab === key ? "var(--accent)" : "transparent",
                 color:      tab === key ? "var(--on-primary)" : "var(--text3)",

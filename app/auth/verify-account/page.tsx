@@ -124,7 +124,7 @@ export default function VerifyAccountPage() {
       {/* header */}
       <div className="relative z-10 text-center mb-8">
         <div className="inline-flex items-center gap-2 bg-surface border border-border-strong rounded-full px-4 py-1.5 mb-5">
-          <span className="w-2 h-2 rounded-full bg-[var(--warning-text)] block" />
+          <span className="w-2 h-2 rounded-full bg-warning-soft block" />
           <span className="font-mono text-[12px] text-muted">Account verification</span>
         </div>
         <h1 className="font-syne font-extrabold text-[32px] text-foreground tracking-tight mb-2">
@@ -198,7 +198,7 @@ export default function VerifyAccountPage() {
             <button
               onClick={verifyOTP}
               disabled={loading || otp.join("").length !== 6}
-              className="w-full font-mono font-medium text-[14px] text-on-primary py-3.5 rounded-xl bg-[var(--success)]/90 hover:bg-[var(--success)] disabled:opacity-40 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_color-mix(in srgb, var(--success) 25%, transparent)] hover:shadow-[0_0_36px_color-mix(in srgb, var(--success) 40%, transparent)] transition-all"
+              className="w-full font-mono font-medium text-[14px] text-on-primary py-3.5 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-40 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_color-mix(in srgb, var(--success) 25%, transparent)] hover:shadow-[0_0_36px_color-mix(in srgb, var(--success) 40%, transparent)] transition-all"
             >
               {loading ? "Verifying..." : "Verify Account →"}
             </button>

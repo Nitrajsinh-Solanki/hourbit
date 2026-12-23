@@ -56,7 +56,7 @@ export default function GuestQuiz() {
               {item.options.map((option, optionIndex) => {
                 const selected = answers[index] === optionIndex;
                 const correct = item.answer === optionIndex;
-                const resultClass = submitted && correct ? "border-success bg-success-soft text-foreground" : submitted && selected ? "border-[var(--danger-text)] bg-danger-soft text-danger-text" : selected ? "border-primary bg-soft text-soft-foreground" : "border-border-strong text-muted hover:border-[var(--muted)] hover:text-foreground";
+                const resultClass = submitted && correct ? "border-success bg-success-soft text-foreground" : submitted && selected ? "border-danger bg-danger-soft text-danger-text" : selected ? "border-primary bg-soft text-soft-foreground" : "border-border-strong text-muted hover:border-border-strong hover:text-foreground";
                 return (
                   <button key={option} type="button" disabled={submitted} aria-pressed={selected} onClick={() => setAnswers((previous) => ({ ...previous, [index]: optionIndex }))} className={`rounded-xl border px-4 py-3 text-left text-sm transition ${resultClass}`}>
                     {option}

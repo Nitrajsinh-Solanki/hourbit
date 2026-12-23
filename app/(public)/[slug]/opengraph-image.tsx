@@ -41,7 +41,7 @@ export default async function OpenGraphImage({ params }: ImageProps) {
             right: "-180px",
             top: "-300px",
             borderRadius: "50%",
-            background: "color-mix(in srgb, #818CF8 20%, transparent)",
+            background: "rgba(129, 140, 248, 0.2)",
           }}
         />
         <div style={{ display: "flex", alignItems: "center", gap: "18px", zIndex: 1 }}>

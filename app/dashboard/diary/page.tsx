@@ -575,7 +575,7 @@ export default function DiaryPage() {
           className={[
             "relative flex items-center justify-center w-8 h-8 rounded-full text-xs font-medium transition-all select-none",
             dis ? "opacity-25 cursor-not-allowed" : "cursor-pointer",
-            !dis && !cur ? "hover:bg-[var(--d-hover)]" : "",
+            !dis && !cur ? "hover:bg-soft" : "",
           ].join(" ")}
           aria-label={ds}
         >
