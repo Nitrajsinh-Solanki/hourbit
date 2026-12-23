@@ -688,6 +688,48 @@ const GLOBAL_CSS = `
     }
     .exp-root dialog.exp-modal .inp { font-size: 16px; }
   }
+  /* Compact mobile layout prioritizes the transaction list. */
+  @media (max-width: 640px) {
+    .exp-page { padding: 12px 0 28px; }
+    .page-header { gap: 9px; margin-bottom: 12px; }
+    .page-title { font-size: 19px; }
+    .page-header-actions { gap: 7px; }
+    .page-header-actions .btn { min-height: 38px; padding-top: 8px; padding-bottom: 8px; font-size: 12px; }
+    .wallet-grid {
+      display: flex; gap: 8px; overflow-x: auto;
+      overscroll-behavior-x: contain; padding: 0 0 5px;
+      margin-bottom: 10px !important; scrollbar-width: thin;
+    }
+    .wallet-card, .wallet-card-total, .wallet-card:not(.wallet-card-total) {
+      display: flex; flex: 0 0 142px; min-width: 142px;
+      grid-column: auto; padding: 10px 11px; gap: 7px;
+    }
+    .wallet-card > div:first-child { display: flex !important; }
+    .wallet-card-details { display: block !important; }
+    .wallet-card-value, .wallet-card-total .wallet-card-value { font-size: 18px !important; line-height: 1.2; }
+    .wallet-card-sub { font-size: 10px !important; }
+    .tab-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+    .tab-btn { min-width: 0; justify-content: center; padding: 9px 5px; font-size: 11px; }
+    .filter-row {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px; margin-bottom: 10px;
+    }
+    .filter-row > div:first-child {
+      grid-column: 1 / -1; min-height: 38px; padding: 7px 10px !important;
+    }
+    .filter-row > .filter-select {
+      width: 100%; min-width: 0; height: 38px;
+      padding: 7px 8px; font-size: 12px;
+    }
+    .txn-mobile { gap: 7px; }
+    .txn-card { padding: 10px 11px; }
+    .pagination { margin-top: 10px; }
+  }
+  @media (max-width: 360px) {
+    .wallet-card, .wallet-card-total, .wallet-card:not(.wallet-card-total) { flex-basis: 130px; min-width: 130px; }
+    .page-header-actions .btn { font-size: 11px; gap: 5px; }
+  }
+
   @media (max-width: 360px) {
     .exp-root dialog.exp-modal { padding-left: 12px; padding-right: 12px; }
     .exp-root dialog.exp-modal .toggle-pill { padding: 9px 6px; font-size: 12px; }
@@ -1470,116 +1512,6 @@ function WalletCards({ wallet, loading }: { wallet: WalletData | null; loading: 
   );
 }
 
-// ─── Overview Tab ─────────────────────────────────────────────────────────────
-
-function OverviewTab({
-  wallet,
-  onGoToTransactions,
-}: {
-  wallet: WalletData | null;
-  onGoToTransactions: () => void;
-}) {
-  const [recentTxns, setRecentTxns] = useState<Transaction[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [filterMonth, setFilterMonth] = useState(monthStr());
-
-  const fetchRecent = useCallback(async () => {
-    setLoading(true);
-    try {
-      const res = await fetch(`/api/expenses/transactions?limit=8&month=${filterMonth}`);
-      const data = await res.json();
-      if (data.success) setRecentTxns(data.transactions);
-    } catch {}
-    finally { setLoading(false); }
-  }, [filterMonth]);
-
-  useEffect(() => { fetchRecent(); }, [fetchRecent]);
-  useEffect(() => {
-    const refreshRecent = () => { void fetchRecent(); };
-    window.addEventListener("expenses:changed", refreshRecent);
-    return () => window.removeEventListener("expenses:changed", refreshRecent);
-  }, [fetchRecent]);
-
-  const monthExpenses = recentTxns.filter((t) => t.type === "expense").reduce((s, t) => s + t.amount, 0);
-  const monthIncome = recentTxns.filter((t) => t.type === "add_money").reduce((s, t) => s + t.amount, 0);
-
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
-        <input
-          className="filter-select"
-          type="month"
-          value={filterMonth}
-          onChange={(e) => setFilterMonth(e.target.value)}
-        />
-        <div style={{ display: "flex", gap: 6, padding: "6px 12px", borderRadius: 8, background: "color-mix(in srgb, var(--danger-text) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--danger-text) 16%, transparent)", color: "var(--red)", fontSize: 13, fontWeight: 500, alignItems: "center" }}>
-          <TrendingDown size={12} />
-          ₹{fmt(monthExpenses)} spent
-        </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 8, background: "color-mix(in srgb, var(--success) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 16%, transparent)", color: "var(--success)", fontSize: 13, fontWeight: 500 }}>
-          <TrendingUp size={12} />
-          ₹{fmt(monthIncome)} added
-        </div>
-      </div>
-
-      <div className="surface" style={{ padding: "18px 20px" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
-          <p className="section-title" style={{ marginBottom: 0 }}>
-            <Activity size={14} color="var(--ac)" />
-            Recent Transactions
-          </p>
-          <button className="btn btn-ghost btn-sm" onClick={onGoToTransactions}>
-            View all →
-          </button>
-        </div>
-
-        {loading ? (
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="skeleton" style={{ height: 52, borderRadius: 10 }} />
-            ))}
-          </div>
-        ) : recentTxns.length === 0 ? (
-          <div className="empty-state" style={{ padding: "40px 20px" }}>
-            <Tag size={28} />
-            <p>No transactions for this month yet.</p>
-            
-          </div>
-        ) : (
-          <div>
-            {recentTxns.map((txn) => {
-              const isExp = txn.type === "expense";
-              return (
-                <div key={txn._id} className="txn-list-item">
-                  <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                    <span style={{ width: 36, height: 36, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", background: isExp ? "color-mix(in srgb, var(--danger-text) 10%, transparent)" : "color-mix(in srgb, var(--success) 10%, transparent)", color: isExp ? "var(--red)" : "var(--success)", flexShrink: 0 }}>
-                      {isExp ? <ArrowDownRight size={15} /> : <ArrowUpRight size={15} />}
-                    </span>
-                    <div>
-                      <p style={{ fontSize: 13, fontWeight: 500, color: "var(--tx)" }}>
-                        {txn.category || "Money Added"}
-                      </p>
-                      <p style={{ fontSize: 11, color: "var(--tx4)", marginTop: 2 }}>
-                        {txn.paymentMethod === "cash" ? "Cash" : "Online"}
-                        {txn.note ? ` · ${txn.note}` : ""}
-                        {" · "}
-                        {formatDisplayDate(txn.date)}
-                      </p>
-                    </div>
-                  </div>
-                  <p style={{ fontSize: 14, fontWeight: 700, color: isExp ? "var(--red)" : "var(--success)", letterSpacing: "-0.3px" }}>
-                    {isExp ? "−" : "+"}₹{fmt(txn.amount)}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
 // ─── Transactions Tab ─────────────────────────────────────────────────────────
 
 function TransactionsTab({
@@ -2225,7 +2157,7 @@ export default function ExpensesPage() {
   const [wallet, setWallet] = useState<WalletData | null>(null);
   const [walletLoading, setWalletLoading] = useState(true);
   const [categories, setCategories] = useState<string[]>(DEFAULT_CATEGORIES);
-  const [activeTab, setActiveTab] = useState<"overview" | "transactions" | "analysis" | "manage">("overview");
+  const [activeTab, setActiveTab] = useState<"transactions" | "analysis" | "manage">("transactions");
   const [addMoneyOpen, setAddMoneyOpen] = useState(false);
   const [addExpenseOpen, setAddExpenseOpen] = useState(false);
 
@@ -2257,7 +2189,6 @@ export default function ExpensesPage() {
   }, [fetchWallet]);
 
   const TABS = [
-    { key: "overview" as const, label: "Overview", icon: Wallet },
     { key: "transactions" as const, label: "Transactions", icon: BarChart3 },
     { key: "analysis" as const, label: "Analysis", icon: TrendingUp },
     { key: "manage" as const, label: "Categories", icon: Tag },
@@ -2319,7 +2250,6 @@ export default function ExpensesPage() {
           </div>
 
           <div className="fade-in" key={activeTab}>
-            {activeTab === "overview" && <OverviewTab wallet={wallet} onGoToTransactions={() => setActiveTab("transactions")} />}
             {activeTab === "transactions" && <TransactionsTab categories={categories} wallet={wallet} onWalletUpdate={setWallet} />}
             {activeTab === "analysis" && <AnalysisTab />}
             {activeTab === "manage" && <ManageTab categories={categories} onCategoriesUpdate={fetchCategories} />}
