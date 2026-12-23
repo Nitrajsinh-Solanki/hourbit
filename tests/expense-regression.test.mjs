@@ -51,7 +51,7 @@ test("successful transaction additions refresh mounted history views", async () 
 });
 test("mobile footer is compact and content clears it", async () => {
   const source = await read("app/dashboard/layout.tsx");
-  assert.match(source, /@media \(max-width: 767px\)/);
+  assert.match(source, /@media \(max-width: 1023px\)/);
   assert.match(source, /height: 50px !important/);
   assert.match(source, /padding-bottom: 72px !important/);
 });
