@@ -108,7 +108,7 @@ export default function LoginPage() {
       {/* header */}
       <div className="relative z-10 text-center mb-8">
         <div className="inline-flex items-center gap-2 bg-surface border border-border-strong rounded-full px-4 py-1.5 mb-5">
-          <span className="w-2 h-2 rounded-full bg-[var(--success)] block animate-pulse-glow" />
+          <span className="w-2 h-2 rounded-full bg-success-soft block animate-pulse-glow" />
           <span className="font-mono text-[12px] text-muted">Secure sign-in</span>
         </div>
         <h1 className="font-syne font-extrabold text-[32px] text-foreground tracking-tight mb-2">

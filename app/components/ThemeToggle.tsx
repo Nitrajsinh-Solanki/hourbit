@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun, SunMoon } from "lucide-react";
 import Button from "./ui/Button";
 
 export function useHourbitTheme() {
@@ -40,7 +40,7 @@ export default function ThemeToggle() {
       title={dark === null ? "Toggle theme" : dark ? "Switch to Light mode" : "Switch to Dark mode"}
       className="h-10 w-10 rounded-xl"
     >
-      {dark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+      {dark === null ? <SunMoon size={17} aria-hidden="true" /> : dark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
     </Button>
   );
 }

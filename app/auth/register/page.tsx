@@ -109,7 +109,7 @@ export default function RegisterPage() {
       {/* header */}
       <div className="relative z-10 text-center mb-8">
         <div className="inline-flex items-center gap-2 bg-surface border border-border-strong rounded-full px-4 py-1.5 mb-5">
-          <span className="w-2 h-2 rounded-full bg-[var(--success)] block animate-pulse-glow" />
+          <span className="w-2 h-2 rounded-full bg-success-soft block animate-pulse-glow" />
           <span className="font-mono text-[12px] text-muted">
             Free forever · No credit card
           </span>
@@ -275,7 +275,7 @@ export default function RegisterPage() {
                   form.confirmPassword && form.password !== form.confirmPassword
                     ? "border-danger focus:border-danger"
                     : form.confirmPassword && form.password === form.confirmPassword
-                    ? "border-[var(--success)] focus:border-success"
+                    ? "border-success focus:border-success"
                     : "border-border-strong focus:border-primary"
                 }`}
               />
@@ -291,7 +291,7 @@ export default function RegisterPage() {
             </div>
 
             {form.confirmPassword && form.password !== form.confirmPassword && (
-              <p className="font-mono text-[11px] text-[var(--danger-text)]">
+              <p className="font-mono text-[11px] text-danger-text">
                 Passwords do not match
               </p>
             )}
@@ -299,7 +299,7 @@ export default function RegisterPage() {
             {form.confirmPassword &&
               form.password === form.confirmPassword &&
               form.password.length >= 6 && (
-                <p className="font-mono text-[11px] text-[var(--success)]">
+                <p className="font-mono text-[11px] text-success">
                   Passwords match
                 </p>
               )}

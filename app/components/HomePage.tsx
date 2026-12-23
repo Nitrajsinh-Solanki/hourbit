@@ -960,7 +960,7 @@ export default function HomePage() {
             ))}
           </div>
           <div className="mt-8 text-center">
-            <Link href="/leave-time-calculator" className="inline-flex rounded-xl border border-[var(--soft-foreground)] px-5 py-3 font-mono text-sm text-soft-foreground transition hover:border-primary hover:text-primary">Try the free leave-time calculator →</Link>
+            <Link href="/leave-time-calculator" className="inline-flex rounded-xl border border-primary px-5 py-3 font-mono text-sm text-soft-foreground transition hover:border-primary hover:text-primary">Try the free leave-time calculator →</Link>
           </div>
         </div>
       </section>

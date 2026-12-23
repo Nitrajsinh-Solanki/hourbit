@@ -137,7 +137,7 @@ function ResetPasswordForm() {
           <div className="w-16 h-16 rounded-full bg-success-soft border border-success flex items-center justify-center text-[32px] mx-auto mb-5">
             ✓
           </div>
-          <p className="font-syne font-semibold text-[18px] text-[var(--success)] mb-2">Password Changed!</p>
+          <p className="font-syne font-semibold text-[18px] text-success mb-2">Password Changed!</p>
           <p className="font-mono text-[13px] text-muted">
             You&apos;ll be redirected to login automatically...
           </p>
@@ -206,7 +206,7 @@ function ResetPasswordForm() {
                     confirmPassword && password !== confirmPassword
                       ? "border-danger"
                       : confirmPassword && password === confirmPassword
-                      ? "border-[var(--success)]"
+                      ? "border-success"
                       : "border-border-strong focus:border-primary"
                   }`}
                 />
@@ -219,7 +219,7 @@ function ResetPasswordForm() {
                 </button>
               </div>
               {confirmPassword && password !== confirmPassword && (
-                <p className="font-mono text-[11px] text-[var(--danger-text)]">Passwords do not match</p>
+                <p className="font-mono text-[11px] text-danger-text">Passwords do not match</p>
               )}
             </div>
 
