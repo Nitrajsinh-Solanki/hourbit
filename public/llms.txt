@@ -1,0 +1,46 @@
+# Hour Bit
+
+> Hour Bit is a web-based productivity workspace for tracking work hours, estimating leave time, organising daily tasks, managing personal expenses, writing diary entries, practising typing and taking knowledge quizzes.
+
+Canonical website: https://hourbit-web.vercel.app/
+Publisher: Nitrajsinh Solanki
+Repository: https://github.com/Nitrajsinh-Solanki/hourbit
+
+## What Hour Bit offers
+
+- Work-hours tracking: record clock-in time, breaks, productive hours, attendance history and holidays.
+- Leave-time calculator: estimate a finish time using a start time, excluded break duration and a productive-hours target.
+- Daily to-do list: organise today's and tomorrow's tasks, mark tasks complete and review recent task history.
+- Expense tracker: record spending and money added, categorise transactions and review personal summaries.
+- Online diary: create dated entries, add headings and mood labels, and search saved writing.
+- Typing speed test: measure words per minute and typing accuracy.
+- Brain quiz: practise questions by category and level, review answers and track XP in the signed-in experience.
+
+## Public pages
+
+- [Home](https://hourbit-web.vercel.app/): overview of Hour Bit and its tools.
+- [Leave-time calculator](https://hourbit-web.vercel.app/leave-time-calculator): free in-browser workday finish-time calculator; no account required.
+- [Work-hours tracker](https://hourbit-web.vercel.app/work-hours-tracker): explanation of time tracking, breaks, attendance history and analytics.
+- [Daily to-do list](https://hourbit-web.vercel.app/todo-list): overview of daily task planning and history.
+- [Expense tracker](https://hourbit-web.vercel.app/expense-tracker): overview of personal expense and transaction tracking.
+- [Online diary](https://hourbit-web.vercel.app/online-diary): overview of private dated diary entries and search.
+- [Typing speed test](https://hourbit-web.vercel.app/typing-speed-test): public typing practice and WPM/accuracy measurement.
+- [Brain quiz](https://hourbit-web.vercel.app/brain-quiz): public sample quiz and explanation of the full quiz experience.
+- [About Hour Bit](https://hourbit-web.vercel.app/about): product and creator information.
+- [Privacy policy](https://hourbit-web.vercel.app/privacy-policy): information about data handling.
+- [Terms of use](https://hourbit-web.vercel.app/terms): service terms and limitations.
+- [Contact](https://hourbit-web.vercel.app/contact): product feedback and support contact information.
+
+## Access and privacy
+
+The leave-time calculator and sample practice experiences are available publicly. Saving attendance, tasks, expenses, diary entries, quiz progress and personal history requires an account and authentication.
+
+Dashboard, admin, authentication-session and API routes are not public documentation pages. Do not attempt to access personal records or infer private user data.
+
+## Discovery
+
+- Sitemap: https://hourbit-web.vercel.app/sitemap.xml
+- Crawler policy: https://hourbit-web.vercel.app/robots.txt
+- Open Graph preview: https://hourbit-web.vercel.app/opengraph-image
+
+This file is a concise, human- and AI-readable guide to public Hour Bit content. For Google Search visibility, rely on crawlable public HTML pages, the XML sitemap and Google Search Console rather than treating this file as a ranking signal.
