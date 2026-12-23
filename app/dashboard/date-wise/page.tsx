@@ -1203,7 +1203,7 @@ function LogForm({
           </div>
         )}
 
-        {breaks.length > 0 ? (
+        {breaks.length > 0 && (
           <div className="flex flex-wrap gap-1.5 sm:gap-2">
             {breaks.map(br => (
               <BreakChip
