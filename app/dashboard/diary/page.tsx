@@ -7,7 +7,8 @@ import React, {
   useState, useEffect, useRef, useCallback, useMemo,
 } from "react";
 import DiaryExportButton from "@/app/components/DiaryExportButton";
-import { DestructiveDialog } from "@/app/components/ui/Dialog";
+import { DestructiveDialog, Dialog } from "@/app/components/ui/Dialog";
+import Button from "@/app/components/ui/Button";
 
 // ─────────────────────────────────────────────────────────────
 // TYPES
@@ -808,9 +809,12 @@ export default function DiaryPage() {
 
           {/* ───────── HEADINGS SETTINGS MODAL ───────── */}
           {showSettings && (
-            <div className="d-overlay" onClick={() => setShowSettings(false)}>
-              <div className="d-modal" onClick={e => e.stopPropagation()}>
-                <h2 className="text-base font-bold mb-1 d-serif" style={{ color: "var(--d-text)" }}>📖 Diary Headings</h2>
+            <Dialog
+              open={showSettings}
+              title="Diary Headings"
+              onClose={() => setShowSettings(false)}
+              className="max-w-md"
+            >
                 
                 <div className="space-y-2 mb-3 max-h-44 overflow-y-auto d-scroll">
                   {headings.length === 0 && (
@@ -852,22 +856,20 @@ export default function DiaryPage() {
                           setNewHText("");
                         }
                       }} />
-                    <button
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="primary"
                       onClick={() => {
                         if (!newHeadingText.trim()) return;
                         persistHeadings([...headings, { text: newHeadingText.trim(), isDefault: false }]);
                         setNewHText("");
                       }}
-                      className="d-btn text-sm px-3 py-2 rounded-xl">Add</button>
+                    >Add</Button>
                   </div>
                 )}
-                <button onClick={() => setShowSettings(false)}
-                  className="w-full py-2.5 rounded-xl text-sm font-medium transition-colors"
-                  style={{ background: "var(--d-hover)", color: "var(--d-text2)", border: "1px solid var(--d-border2)" }}>
-                  Done
-                </button>
-              </div>
-            </div>
+                <Button type="button" variant="outline" fullWidth onClick={() => setShowSettings(false)}>Done</Button>
+            </Dialog>
           )}
 
           {/* ───────── DELETE CONFIRM DIALOG ───────── */}
