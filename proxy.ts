@@ -11,10 +11,18 @@ function noIndex(response: NextResponse) {
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // The homepage performs a full server-side requireAuth() check before rendering.
-  // Do not redirect on JWT signature alone here: that would skip account/device bans
-  // and tokenVersion revocation checks.
-  if (pathname === "/") return NextResponse.next();
+  // If a token cookie exists, leave the public homepage immediately.
+  // The dashboard route below still verifies the JWT signature before allowing access;
+  // full account/device/token-version checks remain in the authenticated app/API layer.
+  if (pathname === "/") {
+    const token = req.cookies.get("token")?.value;
+    if (!token) return NextResponse.next();
+
+    const url = req.nextUrl.clone();
+    url.pathname = "/dashboard";
+    url.search = "";
+    return noIndex(NextResponse.redirect(url));
+  }
 
   const isAuthPage = pathname === "/auth" || pathname.startsWith("/auth/");
   if (isAuthPage) return noIndex(NextResponse.next());
