@@ -1126,9 +1126,7 @@ export default function DiaryPage() {
                         <button onClick={() => { setHeading(""); setShowHPicker(false); }}
                           className="w-full text-left px-4 py-2 text-xs italic transition-opacity hover:opacity-70"
                           style={{ color: "var(--d-muted)" }}>— No heading —</button>
-                        {headings.length === 0 && (
-                          
-                        )}
+                        
                         {headings.map((h, i) => (
                           <button key={i}
                             onClick={() => { setHeading(h.text); setShowHPicker(false); triggerAutoSave(); }}
