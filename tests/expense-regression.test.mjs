@@ -22,9 +22,9 @@ test("clear history requires auth and atomically scopes deletion and resets both
   const route = await read("app/api/expenses/transactions/clear-history/route.ts");
   assert.match(route, /requireAuth\(\)/);
   assert.match(route, /withTransaction/);
-  assert.match(route, /Transaction\.deleteMany\(\{ userId \}\)/);
+  assert.match(route, /Transaction\.deleteMany\(\{ userId: auth\.payload\.userId \}\)/);
   assert.match(route, /cashBalance: 0, onlineBalance: 0/);
-  assert.match(route, /Wallet\.updateOne\(\s*\{ userId \}/);
+  assert.match(route, /Wallet\.updateOne\(\s*\{ userId: auth\.payload\.userId \}/);\n  assert.match(route, /verifiedAt: \{ \$gte:/);\n  assert.match(route, /usedAt: null/);\n  assert.match(route, /\{ \$set: \{ usedAt: now \} \}/);
 });
 test("transaction date validation uses strict date-only parsing and client timezone offset", async () => {
   const money = await read("app/api/expenses/add-money/route.ts");
