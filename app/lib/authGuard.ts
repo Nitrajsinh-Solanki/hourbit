@@ -10,6 +10,7 @@ export interface AuthPayload {
   email:    string;
   role:     string;
   deviceId: string;
+  tokenVersion?: number;
 }
 
 export type AuthResult =
@@ -38,11 +39,16 @@ export async function requireAuth(): Promise<AuthResult> {
     await connectDB();
 
     const user = await User.findById(decoded.userId).select(
-      "status isBlocked blockedUntil devices role"
+      "status isBlocked blockedUntil devices role tokenVersion"
     );
 
     if (!user) {
       return { ok: false, status: 401, message: "User not found" };
+    }
+
+    // Password changes increment tokenVersion, invalidating every older JWT.
+    if ((decoded.tokenVersion ?? 0) !== (user.tokenVersion ?? 0)) {
+      return { ok: false, status: 401, message: "Session expired. Please sign in again." };
     }
 
     // Check account-level ban
@@ -67,7 +73,7 @@ export async function requireAuth(): Promise<AuthResult> {
       }
     }
 
-    return { ok: true, payload: decoded };
+    // Role claims in an otherwise-valid JWT can become stale after an admin\n    // is demoted. Always return the current database role, not the token role.\n    return { ok: true, payload: { ...decoded, role: user.role } };
 
   } catch {
     return { ok: false, status: 401, message: "Invalid or expired token" };

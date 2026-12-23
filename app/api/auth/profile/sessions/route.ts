@@ -11,8 +11,7 @@
 // Ban = immediately log out + permanently ban that device from accessing the account
 
 import { NextRequest, NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import jwt from "jsonwebtoken";
+import { requireAuth as requireSharedAuth } from "@/app/lib/authGuard";
 import { connectDB } from "@/app/lib/mongodb";
 import User from "@/app/models/User";
 
@@ -26,22 +25,12 @@ type DecodedToken = {
 async function requireEmployee(): Promise<
   { userId: string; currentDeviceId: string } | { error: string; status: number }
 > {
-  try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("token")?.value;
-    if (!token) return { error: "Not authenticated", status: 401 };
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as DecodedToken;
-    // Allow both employee and admin roles to access this
-    if (!decoded.role) return { error: "Invalid token", status: 401 };
-
-    return {
-      userId:          decoded.userId,
-      currentDeviceId: decoded.deviceId ?? "",
-    };
-  } catch {
-    return { error: "Invalid or expired token", status: 401 };
-  }
+  const auth = await requireSharedAuth();
+  if (!auth.ok) return { error: auth.message, status: auth.status };
+  return {
+    userId: auth.payload.userId,
+    currentDeviceId: auth.payload.deviceId ?? "",
+  };
 }
 
 // ── GET — list all sessions ──────────────────────────────────────────────────

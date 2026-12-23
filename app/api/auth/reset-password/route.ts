@@ -21,6 +21,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { NextRequest, NextResponse } from "next/server";
+import bcrypt from "bcryptjs";
 import { connectDB }        from "@/app/lib/mongodb";
 import User                 from "@/app/models/User";
 import { limitResetPassword } from "@/app/lib/rateLimiter";
@@ -141,23 +142,47 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // ── 6. All checks passed — update password ────────────────────────────────
-    // The pre-save bcrypt hook in User.ts will hash this automatically.
-    user.password           = password;
+    // ── 6. Atomically consume the verified OTP proof and change password ────
+    // A conditional update makes the proof one-time even when two reset
+    // requests race. findOneAndUpdate bypasses the User pre-save hook, so
+    // hash explicitly before writing.
+    const now = new Date();
+    const passwordHash = await bcrypt.hash(password, 10);
+    const consumed = await User.updateOne(
+      {
+        _id: user._id,
+        otp: user.otp,
+        otpExpiry: { $gt: now },
+        resetOtpVerified: true,
+        resetOtpVerifiedAt: {
+          $gte: new Date(now.getTime() - VERIFIED_STATE_EXPIRY_MS),
+          $lte: now,
+        },
+        status: { $ne: "banned" },
+      },
+      {
+        $set: {
+          password: passwordHash,
+          isBlocked: false,
+          loginAttempts: 0,
+        },
+        $unset: {
+          otp: 1,
+          otpExpiry: 1,
+          resetOtpVerified: 1,
+          resetOtpVerifiedAt: 1,
+          blockedUntil: 1,
+        },
+        $inc: { tokenVersion: 1 },
+      }
+    );
 
-    // Clear all OTP + verification state (one-time use)
-    user.otp                = null;
-    user.otpExpiry          = null;
-    user.resetOtpVerified   = false;
-    user.resetOtpVerifiedAt = null;
-
-    // Also clear any brute-force login lockout — a successful reset
-    // means the user is the real owner
-    user.isBlocked     = false;
-    user.loginAttempts = 0;
-    user.blockedUntil  = null;
-
-    await user.save();
+    if (consumed.modifiedCount !== 1) {
+      return NextResponse.json(
+        { success: false, message: "OTP verification expired or already used. Please restart the reset flow." },
+        { status: 403 }
+      );
+    }
 
     return NextResponse.json({
       success: true,

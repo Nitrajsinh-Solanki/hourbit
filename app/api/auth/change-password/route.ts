@@ -18,71 +18,25 @@
 // app/api/auth/change-password/route.ts
 
 import { NextRequest, NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import jwt from "jsonwebtoken";
+import { requireAuth } from "@/app/lib/authGuard";
+import { randomInt } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { connectDB } from "@/app/lib/mongodb";
 import User from "@/app/models/User";
+import { hashOtp, verifyOtp } from "@/app/lib/otp";
 import { sendOTPEmail } from "@/app/lib/mailer";
 
-type DecodedToken = {
-  userId: string;
-  email: string;
-  role: string;
-  deviceId?: string;
-};
-
 async function getAuthedUser() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("token")?.value;
-
-  if (!token) {
-    return { error: "Not authenticated", status: 401 };
-  }
-
-  let decoded: DecodedToken;
-
-  try {
-    decoded = jwt.verify(token, process.env.JWT_SECRET!) as DecodedToken;
-  } catch {
-    return { error: "Invalid or expired token", status: 401 };
+  const auth = await requireAuth();
+  if (!auth.ok) {
+    return { error: auth.message, status: auth.status };
   }
 
   await connectDB();
-
-  const user = await User.findById(decoded.userId).select(
-    "email password otp otpExpiry status banReason blockedUntil devices"
+  const user = await User.findById(auth.payload.userId).select(
+    "email password otp otpExpiry tokenVersion"
   );
-
-  if (!user) {
-    return { error: "User not found", status: 404 };
-  }
-
-  if (user.status === "banned") {
-    return { error: "Account permanently banned", status: 403 };
-  }
-
-  if (user.status === "suspended") {
-    if (!user.blockedUntil || user.blockedUntil > new Date()) {
-      return { error: "Account suspended", status: 403 };
-    }
-
-    user.status = "active";
-    user.banReason = "";
-    user.blockedUntil = null;
-    await user.save();
-  }
-
-  if (decoded.deviceId) {
-    const device = user.devices?.find((d: any) => d.deviceId === decoded.deviceId);
-    if (device?.isBanned) {
-      return {
-        error: device.banReason || "This device has been banned",
-        status: 403,
-      };
-    }
-  }
-
+  if (!user) return { error: "User not found", status: 404 };
   return { user };
 }
 
@@ -157,9 +111,9 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    const otp = randomInt(100000, 1000000).toString();
 
-    user.otp = otp;
+    user.otp = hashOtp(otp);
     user.otpExpiry = new Date(Date.now() + 10 * 60 * 1000);
     await user.save();
 
@@ -185,7 +139,7 @@ export async function POST(req: NextRequest) {
       return fail("No OTP found. Please request a new one.");
     }
 
-    if (user.otp !== otp) {
+    if (!verifyOtp(otp, user.otp)) {
       return fail("Invalid OTP. Please check and try again.");
     }
 
@@ -224,7 +178,7 @@ export async function POST(req: NextRequest) {
       return fail("No OTP found. Please request a new one.");
     }
 
-    if (user.otp !== otp) {
+    if (!verifyOtp(otp, user.otp)) {
       return fail("Invalid OTP.");
     }
 
@@ -238,6 +192,7 @@ export async function POST(req: NextRequest) {
     }
 
     user.password = newPassword;
+    user.tokenVersion = (user.tokenVersion ?? 0) + 1;
     user.otp = null;
     user.otpExpiry = null;
     await user.save();

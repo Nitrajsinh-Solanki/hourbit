@@ -3,25 +3,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/app/lib/mongodb";
 import { Category } from "@/app/models/brain/Category";
-import { cookies } from "next/headers";
-import jwt from "jsonwebtoken";
+import { requireAdmin as requireSharedAdmin } from "@/app/lib/authGuard";
 
 // ── Admin auth guard ──────────────────────────────────────────────────────────
 
 async function requireAdmin(): Promise<{ userId: string } | null> {
-  try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("token")?.value;
-    if (!token) return null;
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as {
-      userId: string;
-      role: string;
-    };
-    if (decoded.role !== "admin") return null;
-    return { userId: decoded.userId };
-  } catch {
-    return null;
-  }
+  const auth = await requireSharedAdmin();
+  return auth.ok ? { userId: auth.payload.userId } : null;
 }
 
 // ── GET /api/admin/categories ─────────────────────────────────────────────────

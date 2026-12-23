@@ -1,5 +1,6 @@
 // app/api/expenses/transactions/[id]/route.ts
 import { NextResponse } from "next/server";
+import mongoose from "mongoose";
 import { connectDB } from "@/app/lib/mongodb";
 import Transaction from "@/app/models/Transaction";
 import Wallet from "@/app/models/Wallet";
@@ -31,102 +32,159 @@ export async function GET(
   }
 }
 
-// ─── PATCH: edit a transaction (no rate limit) ────────────────────────────────
+// ─── PATCH: edit a transaction atomically ────────────────────────────────────
 export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  try {
-    const authResult = await requireAuth();
-    if (!authResult.ok) {
-      return NextResponse.json({ error: authResult.message }, { status: authResult.status });
-    }
-
-    const { id }   = await params;
-    const userId   = authResult.payload.userId;
-    const body     = await request.json();
-    const { amount, paymentMethod, category, note, date } = body;
-
-    await connectDB();
-
-    const transaction = await Transaction.findOne({ _id: id, userId });
-    if (!transaction) {
-      return NextResponse.json({ error: "Transaction not found" }, { status: 404 });
-    }
-
-    const wallet = await Wallet.findOne({ userId });
-    if (!wallet) {
-      return NextResponse.json({ error: "Wallet not found" }, { status: 404 });
-    }
-
-    // Reverse old wallet effect
-    if (transaction.type === "add_money") {
-      if (transaction.paymentMethod === "cash") wallet.cashBalance -= transaction.amount;
-      else wallet.onlineBalance -= transaction.amount;
-    } else {
-      if (transaction.paymentMethod === "cash") wallet.cashBalance += transaction.amount;
-      else wallet.onlineBalance += transaction.amount;
-    }
-
-    const newAmount = amount !== undefined ? parseFloat(amount) : transaction.amount;
-    const newMethod = paymentMethod || transaction.paymentMethod;
-    const newDate   = date ? new Date(date) : transaction.date;
-
-    if (newAmount <= 0) {
-      return NextResponse.json({ error: "Amount must be positive" }, { status: 400 });
-    }
-
-    const now = new Date();
-    now.setHours(23, 59, 59, 999);
-    if (newDate > now) {
-      return NextResponse.json({ error: "Cannot set future date" }, { status: 400 });
-    }
-
-    const ninetyDaysAgo = new Date();
-    ninetyDaysAgo.setDate(ninetyDaysAgo.getDate() - 90);
-    ninetyDaysAgo.setHours(0, 0, 0, 0);
-    if (newDate < ninetyDaysAgo) {
-      return NextResponse.json({ error: "Date cannot be older than 90 days" }, { status: 400 });
-    }
-
-    // Apply new wallet effect
-    if (transaction.type === "add_money") {
-      if (newMethod === "cash") wallet.cashBalance += newAmount;
-      else wallet.onlineBalance += newAmount;
-    } else {
-      const available = newMethod === "cash" ? wallet.cashBalance : wallet.onlineBalance;
-      if (available < newAmount) {
-        return NextResponse.json(
-          { error: `Insufficient ${newMethod} balance. Available: ₹${available}` },
-          { status: 400 }
-        );
-      }
-      if (newMethod === "cash") wallet.cashBalance -= newAmount;
-      else wallet.onlineBalance -= newAmount;
-    }
-
-    transaction.amount       = newAmount;
-    transaction.paymentMethod = newMethod;
-    if (category !== undefined) transaction.category = category;
-    if (note     !== undefined) transaction.note     = note;
-    transaction.date         = newDate;
-
-    await Promise.all([wallet.save(), transaction.save()]);
-
-    return NextResponse.json({
-      success: true,
-      message: "Transaction updated",
-      transaction,
-      wallet: {
-        cashBalance:   wallet.cashBalance,
-        onlineBalance: wallet.onlineBalance,
-        totalBalance:  wallet.cashBalance + wallet.onlineBalance,
-      },
-    });
-  } catch (error: any) {
-    console.error("Error editing transaction:", error);
-    return NextResponse.json({ error: "Failed to update transaction" }, { status: 500 });
+  const authResult = await requireAuth();
+  if (!authResult.ok) {
+    return NextResponse.json({ error: authResult.message }, { status: authResult.status });
   }
+
+  let body: any;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+  }
+
+  const { id } = await params;
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return NextResponse.json({ error: "Invalid transaction ID" }, { status: 400 });
+  }
+
+  const userId = authResult.payload.userId;
+  const { amount, paymentMethod, category, note, date } = body ?? {};
+  if (amount !== undefined && (
+    (typeof amount !== "number" && typeof amount !== "string") ||
+    !Number.isFinite(Number(amount)) ||
+    Number(amount) <= 0
+  )) {
+    return NextResponse.json({ error: "Amount must be a valid positive number" }, { status: 400 });
+  }
+  if (paymentMethod !== undefined && !["cash", "online"].includes(paymentMethod)) {
+    return NextResponse.json({ error: "Invalid payment method" }, { status: 400 });
+  }
+  if (category !== undefined && (typeof category !== "string" || category.length > 100)) {
+    return NextResponse.json({ error: "Invalid category" }, { status: 400 });
+  }
+  if (note !== undefined && (typeof note !== "string" || note.length > 1000)) {
+    return NextResponse.json({ error: "Invalid note" }, { status: 400 });
+  }
+  if (date !== undefined && (typeof date !== "string" || !Number.isFinite(Date.parse(date)))) {
+    return NextResponse.json({ error: "Invalid transaction date" }, { status: 400 });
+  }
+
+  await connectDB();
+  const session = await mongoose.startSession();
+  let response: { status: number; body: any } = {
+    status: 500,
+    body: { error: "Failed to update transaction" },
+  };
+
+  try {
+    await session.withTransaction(async () => {
+      const transaction = await Transaction.findOne({ _id: id, userId }).session(session);
+      if (!transaction) {
+        response = { status: 404, body: { error: "Transaction not found" } };
+        return;
+      }
+
+      const wallet = await Wallet.findOne({ userId }).session(session);
+      if (!wallet) {
+        response = { status: 404, body: { error: "Wallet not found" } };
+        return;
+      }
+
+      const newAmount = amount !== undefined ? Number(amount) : transaction.amount;
+      const newMethod = paymentMethod ?? transaction.paymentMethod;
+      const requestedDate = date !== undefined ? new Date(date) : transaction.date;
+      if (!Number.isFinite(newAmount) || newAmount <= 0 || !["cash", "online"].includes(newMethod)) {
+        response = { status: 400, body: { error: "Invalid amount or payment method" } };
+        return;
+      }
+      if (!Number.isFinite(requestedDate.getTime())) {
+        response = { status: 400, body: { error: "Invalid transaction date" } };
+        return;
+      }
+
+      // Transaction dates are calendar dates, not instants. Compare date keys
+      // in the app's business timezone so a UTC server cannot shift the day.
+      const newDateKey = requestedDate.toISOString().slice(0, 10);
+      const todayKey = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kolkata",
+      }).format(new Date());
+      const oldest = new Date(todayKey + "T00:00:00.000Z");
+      oldest.setUTCDate(oldest.getUTCDate() - 90);
+      const oldestKey = oldest.toISOString().slice(0, 10);
+      if (newDateKey > todayKey) {
+        response = { status: 400, body: { error: "Cannot set future date" } };
+        return;
+      }
+      if (newDateKey < oldestKey) {
+        response = { status: 400, body: { error: "Date cannot be older than 90 days" } };
+        return;
+      }
+      const newDate = new Date(newDateKey + "T00:00:00.000Z");
+
+      // Calculate the net change per wallet bucket before writing anything.
+      let nextCash = wallet.cashBalance;
+      let nextOnline = wallet.onlineBalance;
+      if (transaction.type === "add_money") {
+        if (transaction.paymentMethod === "cash") nextCash -= transaction.amount;
+        else nextOnline -= transaction.amount;
+        if (newMethod === "cash") nextCash += newAmount;
+        else nextOnline += newAmount;
+      } else if (transaction.type === "expense") {
+        if (transaction.paymentMethod === "cash") nextCash += transaction.amount;
+        else nextOnline += transaction.amount;
+        if (newMethod === "cash") nextCash -= newAmount;
+        else nextOnline -= newAmount;
+      } else {
+        response = { status: 409, body: { error: "Unsupported transaction type" } };
+        return;
+      }
+
+      if (nextCash < 0 || nextOnline < 0) {
+        response = {
+          status: 400,
+          body: { error: "Insufficient balance for this change" },
+        };
+        return;
+      }
+
+      wallet.cashBalance = nextCash;
+      wallet.onlineBalance = nextOnline;
+      transaction.amount = newAmount;
+      transaction.paymentMethod = newMethod;
+      if (category !== undefined) transaction.category = category;
+      if (note !== undefined) transaction.note = note;
+      transaction.date = newDate;
+
+      await wallet.save({ session });
+      await transaction.save({ session });
+      response = {
+        status: 200,
+        body: {
+          success: true,
+          message: "Transaction updated",
+          transaction,
+          wallet: {
+            cashBalance: wallet.cashBalance,
+            onlineBalance: wallet.onlineBalance,
+            totalBalance: wallet.cashBalance + wallet.onlineBalance,
+          },
+        },
+      };
+    });
+  } catch (error) {
+    console.error("Error editing transaction:", error);
+  } finally {
+    await session.endSession();
+  }
+
+  return NextResponse.json(response.body, { status: response.status });
 }
 
 // ─── PUT: alias for PATCH ─────────────────────────────────────────────────────
@@ -137,56 +195,95 @@ export async function PUT(
   return PATCH(request, context);
 }
 
-// ─── DELETE: delete a transaction (no rate limit) ─────────────────────────────
+// ─── DELETE: delete a transaction atomically ─────────────────────────────────
 export async function DELETE(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const authResult = await requireAuth();
+  if (!authResult.ok) {
+    return NextResponse.json({ error: authResult.message }, { status: authResult.status });
+  }
+
+  const { id } = await params;
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return NextResponse.json({ error: "Invalid transaction ID" }, { status: 400 });
+  }
+
+  await connectDB();
+  const userId = authResult.payload.userId;
+  const session = await mongoose.startSession();
+  let response: { status: number; body: any } = {
+    status: 500,
+    body: { error: "Failed to delete transaction" },
+  };
+
   try {
-    const authResult = await requireAuth();
-    if (!authResult.ok) {
-      return NextResponse.json({ error: authResult.message }, { status: authResult.status });
-    }
-
-    const { id } = await params;
-    const userId = authResult.payload.userId;
-
-    await connectDB();
-
-    const transaction = await Transaction.findOne({ _id: id, userId });
-    if (!transaction) {
-      return NextResponse.json({ error: "Transaction not found" }, { status: 404 });
-    }
-
-    const wallet = await Wallet.findOne({ userId });
-    if (wallet) {
-      if (transaction.type === "add_money") {
-        if (transaction.paymentMethod === "cash") wallet.cashBalance -= transaction.amount;
-        else wallet.onlineBalance -= transaction.amount;
-      } else {
-        if (transaction.paymentMethod === "cash") wallet.cashBalance += transaction.amount;
-        else wallet.onlineBalance += transaction.amount;
+    await session.withTransaction(async () => {
+      const transaction = await Transaction.findOne({ _id: id, userId }).session(session);
+      if (!transaction) {
+        response = { status: 404, body: { error: "Transaction not found" } };
+        return;
       }
-      wallet.cashBalance   = Math.max(0, wallet.cashBalance);
-      wallet.onlineBalance = Math.max(0, wallet.onlineBalance);
-      await wallet.save();
-    }
 
-    await transaction.deleteOne();
+      const wallet = await Wallet.findOne({ userId }).session(session);
+      if (!wallet) {
+        response = { status: 404, body: { error: "Wallet not found" } };
+        return;
+      }
 
-    return NextResponse.json({
-      success: true,
-      message: "Transaction deleted",
-      wallet: wallet
-        ? {
-            cashBalance:   wallet.cashBalance,
+      let nextCash = wallet.cashBalance;
+      let nextOnline = wallet.onlineBalance;
+      if (transaction.type === "add_money") {
+        if (transaction.paymentMethod === "cash") nextCash -= transaction.amount;
+        else if (transaction.paymentMethod === "online") nextOnline -= transaction.amount;
+        else {
+          response = { status: 409, body: { error: "Unsupported payment method" } };
+          return;
+        }
+      } else if (transaction.type === "expense") {
+        if (transaction.paymentMethod === "cash") nextCash += transaction.amount;
+        else if (transaction.paymentMethod === "online") nextOnline += transaction.amount;
+        else {
+          response = { status: 409, body: { error: "Unsupported payment method" } };
+          return;
+        }
+      } else {
+        response = { status: 409, body: { error: "Unsupported transaction type" } };
+        return;
+      }
+
+      if (nextCash < 0 || nextOnline < 0) {
+        response = {
+          status: 409,
+          body: { error: "This transaction cannot be deleted because its funds have already been spent." },
+        };
+        return;
+      }
+
+      wallet.cashBalance = nextCash;
+      wallet.onlineBalance = nextOnline;
+      await wallet.save({ session });
+      await transaction.deleteOne({ session });
+
+      response = {
+        status: 200,
+        body: {
+          success: true,
+          message: "Transaction deleted",
+          wallet: {
+            cashBalance: wallet.cashBalance,
             onlineBalance: wallet.onlineBalance,
-            totalBalance:  wallet.cashBalance + wallet.onlineBalance,
-          }
-        : null,
+            totalBalance: wallet.cashBalance + wallet.onlineBalance,
+          },
+        },
+      };
     });
   } catch (error) {
     console.error("Error deleting transaction:", error);
-    return NextResponse.json({ error: "Failed to delete transaction" }, { status: 500 });
+  } finally {
+    await session.endSession();
   }
+
+  return NextResponse.json(response.body, { status: response.status });
 }

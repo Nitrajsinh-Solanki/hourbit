@@ -3,20 +3,9 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/app/lib/mongodb";
 import { TypingResult, TypingStats } from "@/app/models/TypingModels";
-import jwt from "jsonwebtoken";
-import { cookies } from "next/headers";
+import { requireAuth } from "@/app/lib/authGuard";
 
-async function getAuthUserId(): Promise<string | null> {
-  try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("token")?.value;
-    if (!token) return null;
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as { userId: string };
-    return decoded.userId;
-  } catch {
-    return null;
-  }
-}
+
 
 // Helper: atomically upsert a stats document for a given (userId, timerDuration).
 // Step 1 — increment counters (safe to run always, upsert creates doc if missing).
@@ -58,17 +47,32 @@ async function upsertStats(
 // POST /api/typing/result
 export async function POST(req: Request) {
   try {
-    const userId = await getAuthUserId();
-    if (!userId) {
-      return NextResponse.json({ success: false, message: "Not authenticated" }, { status: 401 });
+    const auth = await requireAuth();
+    if (!auth.ok) {
+      return NextResponse.json(
+        { success: false, message: auth.message },
+        { status: auth.status }
+      );
     }
+    const userId = auth.payload.userId;
 
-    const body = await req.json();
+    let body: any;
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json({ success: false, message: "Invalid request body" }, { status: 400 });
+    }
     const { timerDuration, typingMode, wpm, accuracy, errors, charactersTyped } = body;
 
-    if (timerDuration == null || !typingMode || wpm == null ||
-        accuracy == null || errors == null || charactersTyped == null) {
-      return NextResponse.json({ success: false, message: "Missing fields" }, { status: 400 });
+    if (
+      !Number.isInteger(timerDuration) || timerDuration < 0 || timerDuration > 3600 ||
+      typeof typingMode !== "string" || typingMode.trim().length === 0 || typingMode.length > 40 ||
+      !Number.isFinite(wpm) || wpm < 0 || wpm > 1000 ||
+      !Number.isFinite(accuracy) || accuracy < 0 || accuracy > 100 ||
+      !Number.isInteger(errors) || errors < 0 || errors > 100000 ||
+      !Number.isInteger(charactersTyped) || charactersTyped < 0 || charactersTyped > 1000000
+    ) {
+      return NextResponse.json({ success: false, message: "Invalid typing result values" }, { status: 400 });
     }
 
     await connectDB();

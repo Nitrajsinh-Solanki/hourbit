@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import jwt from "jsonwebtoken";
+import { requireAuth } from "@/app/lib/authGuard";
 import { connectDB } from "@/app/lib/mongodb";
 import WorkLog from "@/app/models/WorkLog";
 import User from "@/app/models/User";
@@ -24,11 +23,14 @@ function dateKey(p: { year: number; month: number; day: number }) {
 
 export async function GET() {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("token")?.value;
-    if (!token) return NextResponse.json({ success: false, message: "Not authenticated" }, { status: 401 });
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as { userId: string };
+    const auth = await requireAuth();
+    if (!auth.ok) {
+      return NextResponse.json(
+        { success: false, message: auth.message },
+        { status: auth.status }
+      );
+    }
+    const decoded = auth.payload;
     await connectDB();
 
     const today = istDateParts(new Date());

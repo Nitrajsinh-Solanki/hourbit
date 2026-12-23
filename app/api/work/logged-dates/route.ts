@@ -1,8 +1,7 @@
 // app/api/work/logged-dates/route.ts
 
 import { NextResponse } from "next/server";
-import { cookies }      from "next/headers";
-import jwt              from "jsonwebtoken";
+import { requireAuth } from "@/app/lib/authGuard";
 import { connectDB }    from "@/app/lib/mongodb";
 import WorkLog          from "@/app/models/WorkLog";
 
@@ -10,13 +9,14 @@ import WorkLog          from "@/app/models/WorkLog";
 // Returns { success: true, days: [1, 3, 7, ...] }  — day numbers that have an entry
 export async function GET(req: Request) {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("token")?.value;
-    if (!token) {
-      return NextResponse.json({ success: false, message: "Not authenticated" }, { status: 401 });
+    const auth = await requireAuth();
+    if (!auth.ok) {
+      return NextResponse.json(
+        { success: false, message: auth.message },
+        { status: auth.status }
+      );
     }
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as { userId: string };
+    const decoded = auth.payload;
 
     const { searchParams } = new URL(req.url);
     const year  = parseInt(searchParams.get("year")  ?? "");

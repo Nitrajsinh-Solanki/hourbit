@@ -17,6 +17,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB }       from "@/app/lib/mongodb";
 import User                from "@/app/models/User";
 import { sendOTPEmail }    from "@/app/lib/mailer";
+import { hashOtp } from "@/app/lib/otp";
 import { limitRegister }   from "@/app/lib/rateLimiter";
 
 // ── Input limits ──────────────────────────────────────────────────────────────
@@ -166,7 +167,7 @@ export async function POST(req: NextRequest) {
       password,
       companyName,
       defaultWorkHours,
-      otp,
+      otp: hashOtp(otp),
       otpExpiry: new Date(Date.now() + 10 * 60 * 1000), // 10 minutes
     });
 

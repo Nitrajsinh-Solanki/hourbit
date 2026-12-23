@@ -1,8 +1,7 @@
 // app/api/work/date/route.ts
 
 import { NextResponse } from "next/server";
-import { cookies }      from "next/headers";
-import jwt              from "jsonwebtoken";
+import { requireAuth } from "@/app/lib/authGuard";
 import { connectDB }    from "@/app/lib/mongodb";
 import WorkLog          from "@/app/models/WorkLog";
 
@@ -17,13 +16,14 @@ function parseMidnight(dateStr: string): Date | null {
 // GET /api/work/date?date=YYYY-MM-DD
 export async function GET(req: Request) {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("token")?.value;
-    if (!token) {
-      return NextResponse.json({ success: false, message: "Not authenticated" }, { status: 401 });
+    const auth = await requireAuth();
+    if (!auth.ok) {
+      return NextResponse.json(
+        { success: false, message: auth.message },
+        { status: auth.status }
+      );
     }
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as { userId: string };
+    const decoded = auth.payload;
 
     const { searchParams } = new URL(req.url);
     const dateStr = searchParams.get("date"); // "YYYY-MM-DD"
@@ -82,13 +82,14 @@ export async function GET(req: Request) {
 // 90 days are rejected.
 export async function DELETE(req: Request) {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("token")?.value;
-    if (!token) {
-      return NextResponse.json({ success: false, message: "Not authenticated" }, { status: 401 });
+    const auth = await requireAuth();
+    if (!auth.ok) {
+      return NextResponse.json(
+        { success: false, message: auth.message },
+        { status: auth.status }
+      );
     }
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as { userId: string };
+    const decoded = auth.payload;
 
     const { searchParams } = new URL(req.url);
     const dateStr = searchParams.get("date");
