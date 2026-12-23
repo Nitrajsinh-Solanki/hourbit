@@ -1,8 +1,7 @@
 // app/(public)/page.tsx
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import jwt from "jsonwebtoken";
+import { requireAuth } from "@/app/lib/authGuard";
 import HomePage, { HOME_FAQS } from "@/app/components/HomePage";
 import { AUTHOR, absoluteUrl } from "@/app/lib/seo";
 
@@ -100,21 +99,12 @@ const structuredData = {
 };
 
 export default async function Page() {
-  // A valid session cookie should skip the public landing page entirely.
-  const token = (await cookies()).get("token")?.value;
-  if (token) {
-    try {
-      const decoded = jwt.verify(token, process.env.JWT_SECRET!) as {
-        role?: string;
-      };
-      redirect(decoded.role === "admin" ? "/admin" : "/dashboard");
-    } catch (error) {
-      // Next.js redirect() throws internally; rethrow it rather than swallowing it.
-      if (error && typeof error === "object" && "digest" in error && String((error as { digest?: unknown }).digest).startsWith("NEXT_REDIRECT")) {
-        throw error;
-      }
-      // Expired/invalid token: render the public landing page normally.
-    }
+  // Validate the full session (including account status, device ban and token version)
+  // before showing the public landing page. This runs server-side, so there is no
+  // client-side sign-in flash or click required for an existing session.
+  const auth = await requireAuth();
+  if (auth.ok) {
+    redirect(auth.payload.role === "admin" ? "/admin" : "/dashboard");
   }
 
   return (
