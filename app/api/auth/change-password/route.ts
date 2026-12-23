@@ -15,7 +15,6 @@
 //  POST  { action: "change-password", otp: string, newPassword: string }
 //        → re-validates the OTP (prevents replay if user skips step 2),
 //          applies the new bcrypt-hashed password, and clears otp/otpExpiry.
-// app/api/auth/change-password/route.ts
 
 import { NextRequest, NextResponse } from "next/server";
 import { requireAuth } from "@/app/lib/authGuard";
@@ -50,7 +49,7 @@ function fail(message: string, status = 400, extra?: Record<string, unknown>) {
 export async function POST(req: NextRequest) {
   const result = await getAuthedUser();
   if ("error" in result) {
-    return fail(result.error, result.status);
+    return fail(result.error ?? "Authentication failed", result.status);
   }
 
   const { user } = result;
@@ -64,34 +63,21 @@ export async function POST(req: NextRequest) {
 
   const action = body.action as string | undefined;
 
-  // ─────────────────────────────────────────────
-  // 1) SEND OTP
-  // ─────────────────────────────────────────────
   if (action === "send-otp") {
     const currentPassword =
       typeof body.currentPassword === "string" ? body.currentPassword : "";
-
     const newPassword =
       typeof body.newPassword === "string" ? body.newPassword : "";
 
-    if (!currentPassword) {
-      return fail("Current password is required.");
-    }
-
-    if (!newPassword) {
-      return fail("New password is required.");
-    }
-
+    if (!currentPassword) return fail("Current password is required.");
+    if (!newPassword) return fail("New password is required.");
     if (newPassword.length < 8 || newPassword.length > 128) {
       return fail("New password must be between 8 and 128 characters.");
     }
 
     const isMatch = await bcrypt.compare(currentPassword, user.password);
-    if (!isMatch) {
-      return fail("Current password is incorrect.");
-    }
+    if (!isMatch) return fail("Current password is incorrect.");
 
-    // 🔥 Prevent same password BEFORE sending OTP
     const isSame = await bcrypt.compare(newPassword, user.password);
     if (isSame) {
       return fail("New password must be different from the current password.");
@@ -101,22 +87,17 @@ export async function POST(req: NextRequest) {
       const issuedAt = user.otpExpiry.getTime() - 10 * 60 * 1000;
       const elapsedSec = Math.floor((Date.now() - issuedAt) / 1000);
       const COOLDOWN = 60;
-
       if (elapsedSec < COOLDOWN) {
-        return fail(
-          "Please wait before requesting a new OTP.",
-          429,
-          { cooldownRemaining: COOLDOWN - elapsedSec }
-        );
+        return fail("Please wait before requesting a new OTP.", 429, {
+          cooldownRemaining: COOLDOWN - elapsedSec,
+        });
       }
     }
 
     const otp = randomInt(100000, 1000000).toString();
-
     user.otp = hashOtp(otp);
     user.otpExpiry = new Date(Date.now() + 10 * 60 * 1000);
     await user.save();
-
     await sendOTPEmail(user.email, otp);
 
     return NextResponse.json({
@@ -125,24 +106,13 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  // ─────────────────────────────────────────────
-  // 2) VERIFY OTP
-  // ─────────────────────────────────────────────
   if (action === "verify-otp") {
     const otp = typeof body.otp === "string" ? body.otp.trim() : "";
-
-    if (!otp) {
-      return fail("OTP is required.");
-    }
-
-    if (!user.otp) {
-      return fail("No OTP found. Please request a new one.");
-    }
-
+    if (!otp) return fail("OTP is required.");
+    if (!user.otp) return fail("No OTP found. Please request a new one.");
     if (!verifyOtp(otp, user.otp)) {
       return fail("Invalid OTP. Please check and try again.");
     }
-
     if (!user.otpExpiry || user.otpExpiry < new Date()) {
       return fail("OTP has expired. Please request a new one.");
     }
@@ -154,34 +124,18 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  // ─────────────────────────────────────────────
-  // 3) CHANGE PASSWORD
-  // ─────────────────────────────────────────────
   if (action === "change-password") {
     const otp = typeof body.otp === "string" ? body.otp.trim() : "";
     const newPassword =
       typeof body.newPassword === "string" ? body.newPassword : "";
 
-    if (!otp) {
-      return fail("OTP is required.");
-    }
-
-    if (!newPassword) {
-      return fail("New password is required.");
-    }
-
+    if (!otp) return fail("OTP is required.");
+    if (!newPassword) return fail("New password is required.");
     if (newPassword.length < 8 || newPassword.length > 128) {
       return fail("New password must be between 8 and 128 characters.");
     }
-
-    if (!user.otp) {
-      return fail("No OTP found. Please request a new one.");
-    }
-
-    if (!verifyOtp(otp, user.otp)) {
-      return fail("Invalid OTP.");
-    }
-
+    if (!user.otp) return fail("No OTP found. Please request a new one.");
+    if (!verifyOtp(otp, user.otp)) return fail("Invalid OTP.");
     if (!user.otpExpiry || user.otpExpiry < new Date()) {
       return fail("OTP has expired. Please request a new one.");
     }
