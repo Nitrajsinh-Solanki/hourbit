@@ -43,3 +43,34 @@ export async function sendOTPEmail(email: string, otp: string) {
 </html>`.replace("__OTP__", otp).replace("__VERIFY_URL__", verifyUrl),
   });
 }
+
+
+export async function sendExpenseHistoryDeletionOTPEmail(email: string, otp: string) {
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },
+  });
+  await transporter.sendMail({
+    from: '"Hour Bit" <' + process.env.EMAIL_USER + '>',
+    to: email,
+    subject: "Confirm deletion of your Hour Bit expense history",
+    text: [
+      "You requested to permanently delete your complete Hour Bit expense history.",
+      "",
+      "Your verification code is: " + otp,
+      "This code expires in 10 minutes and can be used only once.",
+      "",
+      "If you did not request this, ignore this email. Your expense history will remain unchanged.",
+    ].join("\\n"),
+    html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:24px auto;padding:28px;border:1px solid #e5e7eb;border-radius:12px;color:#171717">
+      <h2 style="margin:0 0 12px">Confirm expense history deletion</h2>
+      <p>You requested to permanently delete your complete Hour Bit expense history.</p>
+      <div style="margin:24px 0;padding:20px;text-align:center;background:#f4f4f5;border-radius:10px">
+        <div style="font-size:12px;color:#52525b">Your one-time verification code</div>
+        <div style="font:700 34px/1.5 monospace;letter-spacing:8px">${otp}</div>
+        <div style="font-size:12px;color:#52525b">Expires in 10 minutes</div>
+      </div>
+      <p style="font-size:13px;color:#52525b">Your data will not be deleted unless you enter this code and confirm deletion in Hour Bit. If you did not request this, ignore this email.</p>
+    </div>`,
+  });
+}
