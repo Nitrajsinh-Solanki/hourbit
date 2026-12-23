@@ -14,7 +14,7 @@ import {
 import Link from "next/link";
 import { useDiaryReminder } from "@/app/hooks/useDiaryReminder";
 import Button from "@/app/components/ui/Button";
-import { ConfirmDialog } from "@/app/components/ui/Dialog";
+import { ConfirmDialog, Dialog } from "@/app/components/ui/Dialog";
 
 // ─────────────────────────────────────────────────────────────────
 // CONSTANTS
@@ -261,20 +261,13 @@ function ClockPicker({
     : (minute / 60) * 360 - 90;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center"
-      style={{ background: "color-mix(in srgb, var(--overlay) 65%, transparent)", backdropFilter: "blur(4px)" }}>
-      <div ref={clockRef} className="relative rounded-3xl p-6 w-[300px]"
-        style={{ background: "var(--surface)", border: "1px solid var(--border2)", boxShadow: "0 0 60px color-mix(in srgb, var(--primary) 20%, transparent)" }}>
-
-        <div className="flex items-center justify-between mb-4">
-          <span className="font-mono text-[11px] uppercase tracking-widest" style={{ color: "var(--text3)" }}>
-            {mode === "hour" ? "Select hour" : "Select minute"}
-          </span>
-          <button onClick={onClose} className="bg-transparent border-none cursor-pointer p-0" style={{ color: "var(--text3)" }}>
-            <X size={14} />
-          </button>
-        </div>
-
+    <Dialog
+      open={true}
+      title={mode === "hour" ? "Select hour" : "Select minute"}
+      onClose={onClose}
+      className="!p-0 w-[340px] max-w-[calc(100%-2rem)]"
+    >
+      <div ref={clockRef} className="relative p-6">
         <div className="flex items-center justify-center gap-3 mb-5">
           <div className="flex items-center rounded-2xl px-4 py-2 gap-1.5"
             style={{ background: "var(--bg)", border: "1px solid var(--border2)" }}>
@@ -351,7 +344,7 @@ function ClockPicker({
           </button>
         </div>
       </div>
-    </div>
+    </Dialog>
   );
 }
 
