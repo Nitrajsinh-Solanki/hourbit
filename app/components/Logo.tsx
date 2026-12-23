@@ -74,12 +74,12 @@ const Logo = memo(() => {
         }
 
         .hb-svg {
-          filter: drop-shadow(0 2px 8px rgba(124, 110, 243, 0.15));
+          filter: drop-shadow(0 2px 8px color-mix(in srgb, var(--primary) 15%, transparent));
           transition: filter 0.3s ease;
         }
 
         .hb-container:hover .hb-svg {
-          filter: drop-shadow(0 4px 12px rgba(124, 110, 243, 0.25));
+          filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--primary) 25%, transparent));
         }
 
         .hb-label {
@@ -87,8 +87,8 @@ const Logo = memo(() => {
           font-size: 1.25rem;
           font-weight: 800;
           letter-spacing: -0.03em;
-          color: #22d3a0;
-          background: linear-gradient(135deg, #22d3a0 0%, #16b989 100%);
+          color: var(--success);
+          background: linear-gradient(135deg, var(--success) 0%, var(--success) 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
@@ -96,30 +96,30 @@ const Logo = memo(() => {
         }
 
         .hb-accent {
-          background: linear-gradient(135deg, #7c6ef3 0%, #5b4fe0 100%);
+          background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
         }
 
         .hb-bg {
-          fill: #0f0f17;
-          stroke: #2a2a35;
+          fill: var(--surface);
+          stroke: var(--border);
           stroke-width: 1;
           transition: all 0.3s ease;
         }
 
         .hb-container:hover .hb-bg {
-          stroke: #3a3a45;
+          stroke: var(--border-strong);
         }
 
         .hb-tick-minor {
-          stroke: #3a3a55;
+          stroke: var(--border-strong);
           transition: stroke 0.3s ease;
         }
 
         .hb-container:hover .hb-tick-minor {
-          stroke: #4a4a65;
+          stroke: var(--border-strong);
         }
 
         .hb-tick-major {
@@ -161,16 +161,16 @@ const Logo = memo(() => {
         @keyframes hbCenterPulse {
           0%, 100% {
             transform: scale(1);
-            filter: drop-shadow(0 0 3px rgba(34, 211, 160, 0.3));
+            filter: drop-shadow(0 0 3px color-mix(in srgb, var(--success) 30%, transparent));
           }
           50% {
             transform: scale(1.16);
-            filter: drop-shadow(0 0 6px rgba(34, 211, 160, 0.55));
+            filter: drop-shadow(0 0 6px color-mix(in srgb, var(--success) 55%, transparent));
           }
         }
 
         .hb-center-dot {
-          filter: drop-shadow(0 0 4px rgba(34, 211, 160, 0.4));
+          filter: drop-shadow(0 0 4px color-mix(in srgb, var(--success) 40%, transparent));
           transform-box: fill-box;
           transform-origin: center;
           animation: hbCenterPulse 5s ease-in-out infinite;
@@ -178,40 +178,40 @@ const Logo = memo(() => {
         }
 
         .hb-container:hover .hb-center-dot {
-          filter: drop-shadow(0 0 6px rgba(34, 211, 160, 0.6));
+          filter: drop-shadow(0 0 6px color-mix(in srgb, var(--success) 60%, transparent));
         }
 
         /* Light theme */
         @media (prefers-color-scheme: light) {
           .hb-label {
-            background: linear-gradient(135deg, #16b989 0%, #0d9970 100%);
+            background: linear-gradient(135deg, var(--success) 0%, #0d9970 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
           }
 
           .hb-accent {
-            background: linear-gradient(135deg, #5b4fe0 0%, #4a3fcf 100%);
+            background: linear-gradient(135deg, var(--primary-hover) 0%, #4a3fcf 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
           }
 
           .hb-bg {
-            fill: #ffffff;
-            stroke: #d4d0f5;
+            fill: var(--surface);
+            stroke: var(--border);
           }
 
           .hb-container:hover .hb-bg {
-            stroke: #c4c0e5;
+            stroke: var(--border-strong);
           }
 
           .hb-tick-minor {
-            stroke: #c5c2e8;
+            stroke: var(--border);
           }
 
           .hb-container:hover .hb-tick-minor {
-            stroke: #b5b2d8;
+            stroke: var(--border-strong);
           }
 
           .hb-glow-circle {
@@ -224,18 +224,18 @@ const Logo = memo(() => {
           }
 
           .hb-svg {
-            filter: drop-shadow(0 2px 8px rgba(91, 79, 224, 0.12));
+            filter: drop-shadow(0 2px 8px color-mix(in srgb, var(--primary) 12%, transparent));
           }
 
           .hb-container:hover .hb-svg {
-            filter: drop-shadow(0 4px 12px rgba(91, 79, 224, 0.2));
+            filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--primary) 20%, transparent));
           }
         }
 
         .light .hb-label,
         html.light .hb-label,
         body.light .hb-label {
-          background: linear-gradient(135deg, #16b989 0%, #0d9970 100%);
+          background: linear-gradient(135deg, var(--success) 0%, #0d9970 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
@@ -244,7 +244,7 @@ const Logo = memo(() => {
         .light .hb-accent,
         html.light .hb-accent,
         body.light .hb-accent {
-          background: linear-gradient(135deg, #5b4fe0 0%, #4a3fcf 100%);
+          background: linear-gradient(135deg, var(--primary-hover) 0%, #4a3fcf 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
@@ -253,26 +253,26 @@ const Logo = memo(() => {
         .light .hb-bg,
         html.light .hb-bg,
         body.light .hb-bg {
-          fill: #ffffff;
-          stroke: #d4d0f5;
+          fill: var(--surface);
+          stroke: var(--border);
         }
 
         .light.hb-container:hover .hb-bg,
         html.light .hb-container:hover .hb-bg,
         body.light .hb-container:hover .hb-bg {
-          stroke: #c4c0e5;
+          stroke: var(--border-strong);
         }
 
         .light .hb-tick-minor,
         html.light .hb-tick-minor,
         body.light .hb-tick-minor {
-          stroke: #c5c2e8;
+          stroke: var(--border);
         }
 
         .light.hb-container:hover .hb-tick-minor,
         html.light .hb-container:hover .hb-tick-minor,
         body.light .hb-container:hover .hb-tick-minor {
-          stroke: #b5b2d8;
+          stroke: var(--border-strong);
         }
 
         .light .hb-glow-circle,
@@ -291,13 +291,13 @@ const Logo = memo(() => {
         .light .hb-svg,
         html.light .hb-svg,
         body.light .hb-svg {
-          filter: drop-shadow(0 2px 8px rgba(91, 79, 224, 0.12));
+          filter: drop-shadow(0 2px 8px color-mix(in srgb, var(--primary) 12%, transparent));
         }
 
         .light.hb-container:hover .hb-svg,
         html.light .hb-container:hover .hb-svg,
         body.light .hb-container:hover .hb-svg {
-          filter: drop-shadow(0 4px 12px rgba(91, 79, 224, 0.2));
+          filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--primary) 20%, transparent));
         }
       `}</style>
 
@@ -322,9 +322,9 @@ const Logo = memo(() => {
               y2="25"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#7c6ef3" />
-              <stop offset="50%" stopColor="#6d5ff0" />
-              <stop offset="100%" stopColor="#5b4fe0" />
+              <stop offset="0%" stopColor="var(--primary)" />
+              <stop offset="50%" stopColor="var(--primary)" />
+              <stop offset="100%" stopColor="var(--primary-hover)" />
             </linearGradient>
 
             <linearGradient
@@ -335,8 +335,8 @@ const Logo = memo(() => {
               y2="17"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#2ce3af" />
-              <stop offset="100%" stopColor="#16b989" />
+              <stop offset="0%" stopColor="var(--success)" />
+              <stop offset="100%" stopColor="var(--success)" />
             </linearGradient>
 
             <linearGradient
@@ -347,25 +347,25 @@ const Logo = memo(() => {
               y2="25"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#7c6ef3" />
-              <stop offset="100%" stopColor="#5b4fe0" />
+              <stop offset="0%" stopColor="var(--primary)" />
+              <stop offset="100%" stopColor="var(--primary-hover)" />
             </linearGradient>
 
             <radialGradient id="hb-inner-dark" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#7c6ef3" stopOpacity="0.3" />
-              <stop offset="70%" stopColor="#7c6ef3" stopOpacity="0.1" />
-              <stop offset="100%" stopColor="#7c6ef3" stopOpacity="0" />
+              <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.3" />
+              <stop offset="70%" stopColor="var(--primary)" stopOpacity="0.1" />
+              <stop offset="100%" stopColor="var(--primary)" stopOpacity="0" />
             </radialGradient>
 
             <radialGradient id="hb-inner-light" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#5b4fe0" stopOpacity="0.35" />
-              <stop offset="70%" stopColor="#5b4fe0" stopOpacity="0.15" />
-              <stop offset="100%" stopColor="#5b4fe0" stopOpacity="0" />
+              <stop offset="0%" stopColor="var(--primary-hover)" stopOpacity="0.35" />
+              <stop offset="70%" stopColor="var(--primary-hover)" stopOpacity="0.15" />
+              <stop offset="100%" stopColor="var(--primary-hover)" stopOpacity="0" />
             </radialGradient>
 
             <radialGradient id="hb-center-glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#22d3a0" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#22d3a0" stopOpacity="0" />
+              <stop offset="0%" stopColor="var(--success)" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="var(--success)" stopOpacity="0" />
             </radialGradient>
           </defs>
 
@@ -430,7 +430,7 @@ const Logo = memo(() => {
           <circle cx="17" cy="17" r="3.5" fill="url(#hb-center-glow)" />
 
           {/* Center dot with enhanced presence */}
-          <circle cx="17" cy="17" r="2.2" fill="#22d3a0" className="hb-center-dot" />
+          <circle cx="17" cy="17" r="2.2" fill="var(--success)" className="hb-center-dot" />
         </svg>
 
         <span className="hb-label">

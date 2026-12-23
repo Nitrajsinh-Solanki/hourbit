@@ -18,7 +18,7 @@
   --bg:var(--background); --surface2:var(--soft); --surface3:var(--soft);
   --border2:var(--border-strong); --text:var(--foreground); --text2:var(--foreground);
   --text3:var(--muted); --text4:var(--muted); --accent:var(--primary);
-  --accent2:var(--soft-foreground); --green:var(--success); --amber:var(--warning-text);
+  --accent2:var(--soft-foreground); --green:var(--success); --amber:var(--warning-text); --danger:var(--danger-text);
 }
 .dark {
   color-scheme: dark;
@@ -31,6 +31,7 @@
   --danger:#F87171; --danger-hover:#FCA5A5; --danger-soft:#3A1618; --danger-text:#FCA5A5; --on-danger:#2A0A0A;
   --warning-soft:#3A2D0C; --warning-text:#FBBF24;
   --ring:#818CF8;
+  --danger:var(--danger-text);
 }
 @theme inline {
   --color-background:var(--background); --color-surface:var(--surface);
