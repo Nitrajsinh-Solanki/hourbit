@@ -6,15 +6,15 @@ import { connectDB } from "@/app/lib/mongodb";
 import User from "@/app/models/User";
 
 export interface AuthPayload {
-  userId:   string;
-  email:    string;
-  role:     string;
+  userId: string;
+  email: string;
+  role: string;
   deviceId: string;
   tokenVersion?: number;
 }
 
 export type AuthResult =
-  | { ok: true;  payload: AuthPayload }
+  | { ok: true; payload: AuthPayload }
   | { ok: false; status: number; message: string };
 
 /**
@@ -51,7 +51,7 @@ export async function requireAuth(): Promise<AuthResult> {
       return { ok: false, status: 401, message: "Session expired. Please sign in again." };
     }
 
-    // Check account-level ban
+    // Check account-level ban.
     if (user.status === "banned") {
       return { ok: false, status: 403, message: "Account permanently banned" };
     }
@@ -60,12 +60,12 @@ export async function requireAuth(): Promise<AuthResult> {
       if (!user.blockedUntil || user.blockedUntil > new Date()) {
         return { ok: false, status: 403, message: "Account suspended" };
       }
-      // Suspension expired — auto-restore
+      // Suspension expired — auto-restore.
       user.status = "active";
       await user.save();
     }
 
-    // Check device-level ban (only if deviceId is in the JWT)
+    // Check device-level ban (only if deviceId is in the JWT).
     if (decoded.deviceId) {
       const device = user.devices.find((d: any) => d.deviceId === decoded.deviceId);
       if (device?.isBanned) {
@@ -73,15 +73,16 @@ export async function requireAuth(): Promise<AuthResult> {
       }
     }
 
-    // Role claims in an otherwise-valid JWT can become stale after an admin\n    // is demoted. Always return the current database role, not the token role.\n    return { ok: true, payload: { ...decoded, role: user.role } };
-
+    // Role claims in a valid JWT can become stale after an admin is demoted.
+    // Always return the current database role, not the token role.
+    return { ok: true, payload: { ...decoded, role: user.role } };
   } catch {
     return { ok: false, status: 401, message: "Invalid or expired token" };
   }
 }
 
 /**
- * Same as requireAuth but also requires role === "admin"
+ * Same as requireAuth but also requires role === "admin".
  */
 export async function requireAdmin(): Promise<AuthResult> {
   const result = await requireAuth();
