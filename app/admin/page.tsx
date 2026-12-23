@@ -52,9 +52,9 @@ function fmtTime(iso: string | null | undefined): string {
 }
 
 const STATUS_COLORS: Record<string, { text: string; bg: string; border: string }> = {
-  active:    { text: "var(--success)", bg: "rgba(34,211,160,0.12)",  border: "rgba(34,211,160,0.30)"  },
-  suspended: { text: "var(--warning-text)", bg: "rgba(251,191,36,0.12)",  border: "rgba(251,191,36,0.30)"  },
-  banned:    { text: "var(--danger-text)", bg: "rgba(248,113,113,0.12)", border: "rgba(248,113,113,0.30)" },
+  active:    { text: "var(--success)", bg: "color-mix(in srgb, var(--success) 12%, transparent)",  border: "color-mix(in srgb, var(--success) 30%, transparent)"  },
+  suspended: { text: "var(--warning-text)", bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)",  border: "color-mix(in srgb, var(--warning-text) 30%, transparent)"  },
+  banned:    { text: "var(--danger-text)", bg: "color-mix(in srgb, var(--danger-text) 12%, transparent)", border: "color-mix(in srgb, var(--danger-text) 30%, transparent)" },
 };
 
 // ─── Pagination Controls ──────────────────────────────────────────────────────
@@ -124,7 +124,7 @@ function UserCard({ user }: { user: UserRow }) {
         <div className="flex items-center gap-3">
           <div
             className="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-[15px] shrink-0"
-            style={{ background: "rgba(232,67,147,0.13)", color: "var(--accent)" }}
+            style={{ background: "color-mix(in srgb, var(--danger-text) 13%, transparent)", color: "var(--accent)" }}
           >
             {initials}
           </div>
@@ -170,15 +170,15 @@ function UserCard({ user }: { user: UserRow }) {
         onClick={e => { e.stopPropagation(); handleView(); }}
         className="mt-1 w-full flex items-center justify-center gap-2 rounded-xl py-2 text-[13px] font-semibold border-none cursor-pointer transition-all"
         style={{
-          background: "rgba(232,67,147,0.10)",
+          background: "color-mix(in srgb, var(--danger-text) 10%, transparent)",
           color:      "var(--accent)",
-          border:     "1px solid rgba(232,67,147,0.20)",
+          border:     "1px solid color-mix(in srgb, var(--danger-text) 20%, transparent)",
         }}
         onMouseEnter={e => {
-          (e.currentTarget as HTMLElement).style.background = "rgba(232,67,147,0.20)";
+          (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--danger-text) 20%, transparent)";
         }}
         onMouseLeave={e => {
-          (e.currentTarget as HTMLElement).style.background = "rgba(232,67,147,0.10)";
+          (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--danger-text) 10%, transparent)";
         }}
       >
         <Eye size={13} />
@@ -249,8 +249,8 @@ export default function AdminDashboardPage() {
       <div
         className="rounded-2xl px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
         style={{
-          background: "linear-gradient(135deg, rgba(232,67,147,0.13) 0%, rgba(124,110,243,0.10) 100%)",
-          border:     "1px solid rgba(232,67,147,0.22)",
+          background: "linear-gradient(135deg, color-mix(in srgb, var(--danger-text) 13%, transparent) 0%, color-mix(in srgb, var(--primary) 10%, transparent) 100%)",
+          border:     "1px solid color-mix(in srgb, var(--danger-text) 22%, transparent)",
         }}
       >
         <div>
@@ -270,8 +270,8 @@ export default function AdminDashboardPage() {
         <div
           className="flex items-center gap-2 px-4 py-2 rounded-full text-[12px] font-semibold"
           style={{
-            background: "rgba(34,211,160,0.12)",
-            border:     "1px solid rgba(34,211,160,0.25)",
+            background: "color-mix(in srgb, var(--success) 12%, transparent)",
+            border:     "1px solid color-mix(in srgb, var(--success) 25%, transparent)",
             color:      "var(--green)",
             whiteSpace: "nowrap",
           }}
@@ -335,13 +335,13 @@ export default function AdminDashboardPage() {
               className="px-4 py-2 rounded-xl text-[12px] font-semibold border-none cursor-pointer transition-all capitalize"
               style={{
                 background: statusFilter === s
-                  ? s === "all" ? "rgba(232,67,147,0.15)" : STATUS_COLORS[s]?.bg
+                  ? s === "all" ? "color-mix(in srgb, var(--danger-text) 15%, transparent)" : STATUS_COLORS[s]?.bg
                   : "var(--surface2)",
                 color: statusFilter === s
                   ? s === "all" ? "var(--accent)" : STATUS_COLORS[s]?.text
                   : "var(--text4)",
                 border: statusFilter === s
-                  ? s === "all" ? "1px solid rgba(232,67,147,0.30)" : `1px solid ${STATUS_COLORS[s]?.border}`
+                  ? s === "all" ? "1px solid color-mix(in srgb, var(--danger-text) 30%, transparent)" : `1px solid ${STATUS_COLORS[s]?.border}`
                   : "1px solid transparent",
               }}
             >
@@ -436,7 +436,7 @@ export default function AdminDashboardPage() {
       {/* ── Info Banner ── */}
       <div
         className="rounded-2xl px-6 py-4 flex items-start gap-3"
-        style={{ background: "rgba(96,165,250,0.07)", border: "1px solid rgba(96,165,250,0.18)" }}
+        style={{ background: "color-mix(in srgb, var(--primary) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 18%, transparent)" }}
       >
         <AlertCircle size={16} style={{ color: "var(--primary)", marginTop: 2, flexShrink: 0 }} />
         <div>

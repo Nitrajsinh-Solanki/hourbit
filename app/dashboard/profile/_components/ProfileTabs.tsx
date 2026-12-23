@@ -37,11 +37,11 @@ export default function ProfileTabs({ activeTab, setActiveTab }: Props) {
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-150 cursor-pointer`}
               style={{
                 background: active
-                  ? "linear-gradient(135deg, rgba(124,110,243,0.22), rgba(124,110,243,0.10))"
+                  ? "linear-gradient(135deg, color-mix(in srgb, var(--primary) 22%, transparent), color-mix(in srgb, var(--primary) 10%, transparent))"
                   : "transparent",
                 color: active ? "var(--text)" : "var(--text3)",
                 border: active
-                  ? "1px solid rgba(124,110,243,0.35)"
+                  ? "1px solid color-mix(in srgb, var(--primary) 35%, transparent)"
                   : "1px solid transparent",
               }}
             >

@@ -198,7 +198,7 @@ export default function VerifyAccountPage() {
             <button
               onClick={verifyOTP}
               disabled={loading || otp.join("").length !== 6}
-              className="w-full font-mono font-medium text-[14px] text-on-primary py-3.5 rounded-xl bg-[var(--success)]/90 hover:bg-[var(--success)] disabled:opacity-40 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_rgba(34,211,160,0.25)] hover:shadow-[0_0_36px_rgba(34,211,160,0.4)] transition-all"
+              className="w-full font-mono font-medium text-[14px] text-on-primary py-3.5 rounded-xl bg-[var(--success)]/90 hover:bg-[var(--success)] disabled:opacity-40 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_color-mix(in srgb, var(--success) 25%, transparent)] hover:shadow-[0_0_36px_color-mix(in srgb, var(--success) 40%, transparent)] transition-all"
             >
               {loading ? "Verifying..." : "Verify Account →"}
             </button>

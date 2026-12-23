@@ -162,7 +162,7 @@ function DeleteConfirmModal({
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.70)", backdropFilter: "blur(4px)" }}
+      style={{ background: "color-mix(in srgb, var(--overlay) 70%, transparent)", backdropFilter: "blur(4px)" }}
     >
       <div
         className="rounded-3xl p-6 w-full"
@@ -508,7 +508,7 @@ function ClockPicker({ value, onChange, onClose }: {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(4px)" }}
+      style={{ background: "color-mix(in srgb, var(--overlay) 65%, transparent)", backdropFilter: "blur(4px)" }}
     >
       <div
         ref={ref}
@@ -1388,7 +1388,7 @@ function LogForm({
               className="flex items-center gap-2 px-5 sm:px-8 py-3 sm:py-3.5 rounded-xl font-mono font-medium text-[12px] sm:text-[14px] border-none transition-all"
               style={{
                 background: isDirty ? (isOneTime ? "var(--warning-text)" : "var(--accent)") : "var(--border2)",
-                boxShadow:  isDirty ? `0 0 24px ${isOneTime ? "rgba(217,119,6,0.35)" : "color-mix(in srgb, var(--primary) 35%, transparent)"}` : "none",
+                boxShadow:  isDirty ? `0 0 24px ${isOneTime ? "color-mix(in srgb, var(--danger-text) 35%, transparent)" : "color-mix(in srgb, var(--primary) 35%, transparent)"}` : "none",
                 cursor:     isDirty ? "pointer" : "not-allowed",
                 opacity:    isDirty ? 1 : 0.55,
                 color:      isDirty ? "var(--on-primary)" : "var(--text3)",

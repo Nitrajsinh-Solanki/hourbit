@@ -386,7 +386,7 @@ function ChartTooltip({ active, payload, label, formatter }: any) {
     <div className="rounded-xl px-3 py-2.5" style={{
       background: "var(--surface)",
       border: "1px solid var(--border2)",
-      boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
+      boxShadow: "0 8px 32px color-mix(in srgb, var(--overlay) 40%, transparent)",
     }}>
       {label && <p className="font-mono text-[11px] mb-1.5 font-semibold" style={{ color: "var(--text3)" }}>{label}</p>}
       {payload.map((p: any, i: number) => (
@@ -499,7 +499,7 @@ function HeatmapCalendar({
   function cellBg(d: DayData): string {
     if (d.isHoliday) return "color-mix(in srgb, var(--warning-text) 55%, transparent)";
     if (d.isWeekend) return "var(--surface2)";
-    if (d.isFuture)  return "rgba(255,255,255,0.04)";
+    if (d.isFuture)  return "color-mix(in srgb, var(--surface) 4%, transparent)";
     if (!d.hasEntry) return "color-mix(in srgb, var(--danger-text) 25%, transparent)";
     const r = maxH > 0 ? d.productiveH / maxH : 0;
     if (r >= 0.9) return ACCENT;
@@ -543,7 +543,7 @@ function HeatmapCalendar({
               </span>
               {isHov && (
                 <div className="absolute z-30 bottom-full mb-2 left-1/2 -translate-x-1/2 px-3 py-2 rounded-xl pointer-events-none"
-                  style={{ background: "var(--surface)", border: "1px solid var(--border2)", boxShadow: "0 12px 32px rgba(0,0,0,0.4)", minWidth: 148, whiteSpace: "nowrap" }}>
+                  style={{ background: "var(--surface)", border: "1px solid var(--border2)", boxShadow: "0 12px 32px color-mix(in srgb, var(--overlay) 40%, transparent)", minWidth: 148, whiteSpace: "nowrap" }}>
                   <p className="font-mono text-[11px] font-bold" style={{ color: "var(--text)" }}>
                     {DOW_SHORT[d.dow]}, {MONTHS[month-1].slice(0,3)} {d.day}
                   </p>
@@ -673,9 +673,9 @@ function DailyLogTable({ days, year, month }: { days: DayData[]; year: number; m
                   .toLocaleDateString("en-IN", { day: "2-digit", month: "short", weekday: "short" });
                 return (
                   <tr key={d.day}
-                    style={{ borderBottom: "1px solid var(--border)", background: idx % 2 ? "rgba(255,255,255,0.015)" : "transparent" }}
+                    style={{ borderBottom: "1px solid var(--border)", background: idx % 2 ? "color-mix(in srgb, var(--surface) 2%, transparent)" : "transparent" }}
                     onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--primary) 6%, transparent)"; }}
-                    onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = idx % 2 ? "rgba(255,255,255,0.015)" : "transparent"; }}>
+                    onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = idx % 2 ? "color-mix(in srgb, var(--surface) 2%, transparent)" : "transparent"; }}>
                     <td className="px-4 py-3">
                       <p className="font-mono text-[12px] font-semibold" style={{ color: "var(--text)" }}>{dateStr}</p>
                       {d.isHoliday && <span className="font-mono text-[9px]" style={{ color: AMBER }}>Holiday</span>}
@@ -1046,7 +1046,7 @@ export default function AnalysisPage() {
                     <stop offset="95%" stopColor={GREEN} stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="color-mix(in srgb, var(--surface) 4%, transparent)" vertical={false} />
                 <XAxis dataKey="name" tick={{ fill:"var(--text4)", fontSize:9, fontFamily:"monospace" }}
                   axisLine={false} tickLine={false} interval={Math.max(0, Math.floor(dailyChartData.length/8))} />
                 <YAxis tick={{ fill:"var(--text4)", fontSize:9, fontFamily:"monospace" }}
@@ -1084,7 +1084,7 @@ export default function AnalysisPage() {
                 <>
                   <ResponsiveContainer width="100%" height={180}>
                     <BarChart data={weeklyChartData} margin={{ top:5, right:5, left:-24, bottom:0 }} barGap={3}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" vertical={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="color-mix(in srgb, var(--surface) 4%, transparent)" vertical={false} />
                       <XAxis dataKey="name" tick={{ fill:"var(--text4)", fontSize:10, fontFamily:"monospace" }} axisLine={false} tickLine={false} />
                       <YAxis tick={{ fill:"var(--text4)", fontSize:9, fontFamily:"monospace" }} axisLine={false} tickLine={false} tickFormatter={v=>`${v}h`} />
                       <Tooltip
@@ -1094,7 +1094,7 @@ export default function AnalysisPage() {
                           return (
                             <div className="rounded-xl px-3 py-2.5" style={{
                               background:"var(--surface)", border:"1px solid var(--border2)",
-                              boxShadow:"0 8px 32px rgba(0,0,0,0.4)",
+                              boxShadow:"0 8px 32px color-mix(in srgb, var(--overlay) 40%, transparent)",
                             }}>
                               <p className="font-mono text-[11px] font-bold mb-1" style={{ color:"var(--text)" }}>{label}</p>
                               {wk && <p className="font-mono text-[9px] mb-1.5" style={{ color:"var(--text4)" }}>{wk.label}</p>}
@@ -1111,7 +1111,7 @@ export default function AnalysisPage() {
                           );
                         }}
                       />
-                      <Bar dataKey="required" name="Required" fill="rgba(255,255,255,0.05)" radius={[4,4,0,0]} />
+                      <Bar dataKey="required" name="Required" fill="color-mix(in srgb, var(--surface) 5%, transparent)" radius={[4,4,0,0]} />
                       <Bar dataKey="productive" name="Productive" radius={[4,4,0,0]}>
                         {weeklyChartData.map((entry,i)=>(
                           <Cell
@@ -1220,7 +1220,7 @@ export default function AnalysisPage() {
                 <>
                   <ResponsiveContainer width="100%" height={180}>
                     <LineChart data={timingData} margin={{ top:5, right:8, left:-20, bottom:0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" vertical={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="color-mix(in srgb, var(--surface) 4%, transparent)" vertical={false} />
                       <XAxis dataKey="name" tick={{ fill:"var(--text4)", fontSize:8, fontFamily:"monospace" }}
                         axisLine={false} tickLine={false} interval={Math.max(0, Math.floor(timingData.length/6))} />
                       <YAxis tick={{ fill:"var(--text4)", fontSize:9, fontFamily:"monospace" }}

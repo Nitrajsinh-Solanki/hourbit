@@ -527,7 +527,7 @@ export default function MarkHoliday() {
               {/* Status badge */}
               {isDeepPast && !isWeekend && (
                 <span className="shrink-0 flex items-center gap-1 font-mono text-[11px] px-2.5 py-1 rounded-full whitespace-nowrap"
-                  style={{ background: "rgba(90,90,114,0.12)", color: "var(--text4)", border: "1px solid var(--border2)" }}>
+                  style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", color: "var(--text4)", border: "1px solid var(--border2)" }}>
                   <Lock size={10} /> Locked
                 </span>
               )}
@@ -551,7 +551,7 @@ export default function MarkHoliday() {
               )}
               {isWeekend && (
                 <span className="shrink-0 font-mono text-[11px] px-2.5 py-1 rounded-full whitespace-nowrap"
-                  style={{ background: "rgba(90,90,114,0.12)", color: "var(--text3)", border: "1px solid var(--border2)" }}>
+                  style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", color: "var(--text3)", border: "1px solid var(--border2)" }}>
                   Weekend
                 </span>
               )}
@@ -560,7 +560,7 @@ export default function MarkHoliday() {
             {/* ── DEEP PAST: view-only notice ───────────────── */}
             {isDeepPast && !isWeekend && (
               <div className="flex items-start gap-3 px-4 py-3 rounded-xl"
-                style={{ background: "rgba(90,90,114,0.08)", border: "1px solid var(--border2)" }}>
+                style={{ background: "color-mix(in srgb, var(--primary) 8%, transparent)", border: "1px solid var(--border2)" }}>
                 <Lock size={14} className="mt-0.5 shrink-0" style={{ color: "var(--text4)" }} />
                 <div>
                   <p className="font-mono text-[12px] font-semibold" style={{ color: "var(--text3)" }}>
