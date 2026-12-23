@@ -171,24 +171,13 @@ function clearDraft() {
 // THEME STYLE INJECTION
 // ─────────────────────────────────────────────────────────────────
 const themeStyles = `
-  :root, [data-theme="dark"], .dark {
-    --bg: #0f1117; --surface: #181b24; --surface2: #1e2130;
-    --border: rgba(255,255,255,0.09); --border2: rgba(255,255,255,0.16);
-    --text: #f0f2f8; --text2: #c2c8d8; --text3: #8892a4; --text4: #556070;
-    --accent: #7c6ef3; --accent2: #a78bfa; --green: #22d3a0;
-    --amber: #f59e0b; --danger: #f87171;
+  :root {
+    --bg: var(--background); --surface2: var(--soft);
+    --border2: var(--border-strong); --text: var(--foreground);
+    --text2: var(--foreground); --text3: var(--muted); --text4: var(--muted);
+    --accent: var(--primary); --accent2: var(--soft-foreground);
+    --green: var(--success); --amber: var(--warning-text); --danger: var(--danger-text);
   }
-  [data-theme="light"], .light {
-    --bg: #f4f6fb; --surface: #ffffff; --surface2: #f0f3fa;
-    --border: rgba(0,0,0,0.08); --border2: rgba(0,0,0,0.14);
-    --text: #111827; --text2: #374151; --text3: #6b7280; --text4: #9ca3af;
-    --accent: #6152e8; --accent2: #7c6ef3; --green: #059669;
-    --amber: #d97706; --danger: #dc2626;
-  }
-  * { box-sizing: border-box; }
-  input[type="number"]::-webkit-inner-spin-button,
-  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-  input[type="number"] { -moz-appearance: textfield; }
 `;
 
 function ThemeStyleInjector() {
