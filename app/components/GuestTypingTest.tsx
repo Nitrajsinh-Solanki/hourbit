@@ -52,7 +52,7 @@ export default function GuestTypingTest() {
     }
     const elapsedSeconds = startedAt === null
       ? 0
-      : Math.max(1, Math.min(duration, (Date.now() - startedAt) / 1000));
+      : Math.max(1, Math.min(duration, duration - secondsLeft));
     const wpm = elapsedSeconds > 0
       ? Math.round(correct / 5 / (elapsedSeconds / 60))
       : 0;

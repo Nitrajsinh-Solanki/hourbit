@@ -81,7 +81,7 @@ export default function LeaveTimeCalculator() {
         ) : null}
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <p className="max-w-xl text-xs leading-5 text-muted">Assumes break minutes are outside your productive-hours target. Your employer's paid-break, overtime and shift policies may differ.</p>
+        <p className="max-w-xl text-xs leading-5 text-muted">Assumes break minutes are outside your productive-hours target. Your employer&apos;s paid-break, overtime and shift policies may differ.</p>
         <button type="button" onClick={reset} className="rounded-lg border border-border-strong px-4 py-2 text-sm text-foreground transition hover:border-primary hover:text-foreground">Reset</button>
       </div>
     </section>
