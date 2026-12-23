@@ -14,6 +14,7 @@ import {
   ToggleLeft, ToggleRight, Type, List, Upload,
 } from "lucide-react";
 import { Dialog } from "@/app/components/ui/Dialog";
+import Button from "@/app/components/ui/Button";
 import { DestructiveDialog } from "@/app/components/ui/Dialog";
 
 // ─────────────────────────────────────────────────────────────────────────────
