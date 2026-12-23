@@ -64,3 +64,5 @@ Feedback and project questions: nrsolanki2005@gmail.com.
 The signed-in dashboard includes **Hourbit AI** at `/dashboard/ai`. Its Node.js route (`POST /api/ai/chat`) uses the existing JWT-cookie authentication and queries only the authenticated user's recent MongoDB records. Diary entries are loaded only when the latest question is about diary or journal content. Configure `GROQ_API_KEY` in the deployment's server environment; never expose it to browser code. Requests are sent to Groq's OpenAI-compatible chat-completions API. The endpoint allows 60 authenticated requests per client IP in each fixed one-hour window, enforced with an atomic MongoDB counter and a TTL index so the limit is shared across serverless instances. Relevant account data is sent to Groq to generate answers; send only information you are comfortable processing through the AI provider.
 
 Run the focused input-safety tests with `npm test`.
+
+<!-- Trigger Vercel production deployment -->
