@@ -18,7 +18,7 @@ export async function sendOTPEmail(email: string, otp: string) {
       "Open the verification page: " + verifyUrl, "",
       "Hour Bit will never ask for your password by email. If you did not create this account, you can ignore this message.",
     ].join("\n"),
-    html: \`<!DOCTYPE html>
+    html: `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Verify your Hour Bit account</title></head>
 <body style="margin:0;padding:32px 16px;background-color:#F8F9FC;font-family:Arial,Helvetica,sans-serif;color:#14162B;">
@@ -40,6 +40,6 @@ export async function sendOTPEmail(email: string, otp: string) {
     <tr><td style="padding:20px 8px;text-align:center;font-size:12px;line-height:18px;color:#5B6078;">Hour Bit · Your daily workspace</td></tr>
   </table>
 </body>
-</html>\`.replace("__OTP__", otp).replace("__VERIFY_URL__", verifyUrl),
+</html>`.replace("__OTP__", otp).replace("__VERIFY_URL__", verifyUrl),
   });
 }
