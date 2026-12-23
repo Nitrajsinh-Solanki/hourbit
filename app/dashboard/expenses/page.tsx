@@ -638,6 +638,60 @@ const GLOBAL_CSS = `
     .page-header-actions { grid-template-columns: minmax(0, 1fr); }
     .summary-4col { grid-template-columns: minmax(0, 1fr); }
   }
+
+  /* Keep expense dialogs usable on phones and short viewports. The page-level
+     reset above also targets the shared dialog, so restore its spacing here. */
+  .exp-root dialog.exp-modal {
+    box-sizing: border-box;
+    width: min(calc(100vw - 32px), 440px);
+    max-width: 440px;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .exp-root dialog.exp-modal > div + div { margin-top: 16px; }
+  .exp-root dialog.exp-modal > div:first-child > button { margin-left: auto; }
+  .exp-root dialog.exp-modal .field { min-width: 0; }
+  .exp-root dialog.exp-modal .inp {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .exp-root dialog.exp-modal .toggle-group { min-width: 0; }
+  .exp-root dialog.exp-modal .toggle-pill {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .exp-root dialog.exp-modal .modal-actions {
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 10px;
+  }
+  .exp-root dialog.exp-modal .modal-actions > .btn {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    white-space: normal;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  @media (max-width: 640px) {
+    .exp-root dialog.exp-modal {
+      width: 100%;
+      max-width: none;
+      max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 8px);
+      margin: auto 0 0;
+      padding: 18px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+      border-radius: 16px 16px 0 0;
+    }
+    .exp-root dialog.exp-modal .inp { font-size: 16px; }
+  }
+  @media (max-width: 360px) {
+    .exp-root dialog.exp-modal { padding-left: 12px; padding-right: 12px; }
+    .exp-root dialog.exp-modal .toggle-pill { padding: 9px 6px; font-size: 12px; }
+  }
 `;
 
 // ─── Style Injector ───────────────────────────────────────────────────────────
@@ -701,7 +755,7 @@ function Modal({ open, onClose, title, children }: { open: boolean; onClose: () 
       open={open}
       title={title}
       onClose={onClose}
-      className="max-w-md max-h-[90vh] overflow-y-auto"
+      className="exp-modal"
     >
       {children}
     </Dialog>
@@ -847,7 +901,7 @@ function AddMoneyModal({
 
         {error && <div className="err-box">{error}</div>}
 
-        <div style={{ display: "flex", gap: 10, marginTop: 4 }}>
+        <div className="modal-actions" style={{ marginTop: 4 }}>
           <button className="btn btn-ghost" onClick={handleClose}>
             Cancel
           </button>
@@ -1013,7 +1067,7 @@ function AddExpenseModal({
 
         {error && <div className="err-box">{error}</div>}
 
-        <div style={{ display: "flex", gap: 10, marginTop: 4 }}>
+        <div className="modal-actions" style={{ marginTop: 4 }}>
           <button className="btn btn-ghost" onClick={handleClose}>
             Cancel
           </button>
