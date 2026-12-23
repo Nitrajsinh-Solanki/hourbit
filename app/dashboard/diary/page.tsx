@@ -36,7 +36,7 @@ const MOODS = [
   { key: "grateful",   emoji: "🙏", label: "Grateful"   },
 ];
 
-const INK_COLORS = [
+// TODO(theme): Keep these explicit colors as user-selectable diary ink/paper palettes; they are document styling, not app chrome.\nconst INK_COLORS = [
   { hex: "#1c1410", label: "Ink Black"  },
   { hex: "#1d4ed8", label: "Royal Blue" },
   { hex: "#b91c1c", label: "Crimson"    },
@@ -567,7 +567,7 @@ export default function DiaryPage() {
           disabled={dis}
           onClick={() => { if (!dis) { navigateTo(ds); setShowCal(false); } }}
           style={cur
-            ? { background: "var(--d-accent)", color: "#fff" }
+            ? { background: "var(--d-accent)", color: "var(--on-primary)" }
             : tod && !cur
             ? { outline: "2px solid var(--d-accent)", outlineOffset: "1px" }
             : undefined}
@@ -754,7 +754,7 @@ export default function DiaryPage() {
         .tbtn:active { opacity: .7; }
 
         .d-btn {
-          background: var(--d-accent); color: #fff; border: none;
+          background: var(--d-accent); color: var(--on-primary); border: none;
           border-radius: 10px; font-weight: 700; cursor: pointer;
           transition: background .15s, transform .1s;
         }
@@ -844,7 +844,7 @@ export default function DiaryPage() {
                         onClick={() => persistHeadings(headings.map((hh, j) => ({ ...hh, isDefault: j === i })))}
                         className="text-xs px-2 py-0.5 rounded-full border font-medium transition-colors"
                         style={h.isDefault
-                          ? { background: "var(--d-accent)", color: "#fff", borderColor: "var(--d-accent)" }
+                          ? { background: "var(--d-accent)", color: "var(--on-primary)", borderColor: "var(--d-accent)" }
                           : { borderColor: "var(--d-border2)", color: "var(--d-muted)" }}>
                         {h.isDefault ? "✓ Default" : "Set"}
                       </button>
@@ -915,7 +915,7 @@ export default function DiaryPage() {
                   </button>
                   <button onClick={handleDeleteContent} disabled={isDeleting}
                     className="flex-1 py-2.5 rounded-xl text-sm font-bold text-white disabled:opacity-50 transition-colors"
-                    style={{ background: "#dc2626" }}>
+                    style={{ background: "var(--danger-text)" }}>
                     {isDeleting ? "Deleting…" : `Delete (${deletesLeft} left)`}
                   </button>
                 </div>
@@ -948,7 +948,7 @@ export default function DiaryPage() {
                     position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)",
                     width: 20, height: 20, borderRadius: "50%", flexShrink: 0,
                     display: "flex", alignItems: "center", justifyContent: "center",
-                    background: "var(--d-accent)", color: "#fff", fontSize: 10,
+                    background: "var(--d-accent)", color: "var(--on-primary)", fontSize: 10,
                     border: "none", cursor: "pointer", opacity: 0.9,
                   }}>✕</button>
               )}
@@ -1004,7 +1004,7 @@ export default function DiaryPage() {
                       position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)",
                       width: 20, height: 20, borderRadius: "50%", flexShrink: 0,
                       display: "flex", alignItems: "center", justifyContent: "center",
-                      background: "var(--d-accent)", color: "#fff", fontSize: 10,
+                      background: "var(--d-accent)", color: "var(--on-primary)", fontSize: 10,
                       border: "none", cursor: "pointer",
                     }}>✕</button>
                 )}
@@ -1326,7 +1326,7 @@ export default function DiaryPage() {
 
                   <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap shrink-0">
                     <span className={`text-xs font-medium min-w-[52px] text-right transition-opacity ${saveMsg || saving ? "opacity-100" : "opacity-0"}`}
-                      style={{ color: saving ? "var(--d-accent)" : "#22c55e" }}>
+                      style={{ color: saving ? "var(--d-accent)" : "var(--success)" }}>
                       {saving ? "Saving…" : saveMsg}
                     </span>
 
@@ -1341,11 +1341,11 @@ export default function DiaryPage() {
                         <button onClick={() => setShowDelConfirm(true)}
                           disabled={isDeleting || !canDelete}
                           className="flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-xl transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-                          style={{ border: "1px solid #fca5a5", color: "#dc2626", background: "rgba(220,38,38,.08)" }}>
+                          style={{ border: "1px solid var(--danger-text)", color: "var(--danger-text)", background: "color-mix(in srgb, var(--danger-text) 8%, transparent)" }}>
                           🗑️
                           <span className="hidden sm:inline">Delete</span>
                           <span className="px-1.5 py-0.5 text-[9px] rounded-full font-bold"
-                            style={{ background: "rgba(220,38,38,.12)", color: "#dc2626" }}>
+                            style={{ background: "color-mix(in srgb, var(--danger-text) 12%, transparent)", color: "var(--danger-text)" }}>
                             {deletesLeft}/{MAX_DELETES}
                           </span>
                         </button>

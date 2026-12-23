@@ -54,7 +54,7 @@ type Level = {
 const DIFF_META = {
   easy:   { color: "var(--green)",  bg: "rgba(34,211,160,0.12)",  label: "Easy"   },
   medium: { color: "var(--amber)",  bg: "rgba(245,158,11,0.12)",  label: "Medium" },
-  hard:   { color: "#f472b6",       bg: "rgba(244,114,182,0.12)", label: "Hard"   },
+  hard:   { color: "var(--primary)",       bg: "rgba(244,114,182,0.12)", label: "Hard"   },
   expert: { color: "var(--danger)", bg: "rgba(248,113,113,0.12)", label: "Expert" },
 };
 
@@ -506,9 +506,9 @@ export default function LevelSelectionPage() {
                         className="px-5 py-2 rounded-xl text-[12px] font-semibold border-none cursor-pointer transition-all hover:-translate-y-0.5"
                         style={{
                           background: level.attemptsRemaining === 1
-                            ? "linear-gradient(135deg, #f87171, #ef4444)"
+                            ? "linear-gradient(135deg, var(--danger-text), var(--danger-text))"
                             : "var(--accent)",
-                          color:     "#fff",
+                          color:     "var(--on-primary)",
                           boxShadow: level.attemptsRemaining === 1
                             ? "0 0 14px rgba(248,113,113,0.30)"
                             : "0 0 14px rgba(124,110,243,0.28)",

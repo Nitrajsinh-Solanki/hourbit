@@ -584,7 +584,7 @@ export default function QuizPage() {
           </button>
           <button onClick={() => window.location.reload()}
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-[13px] font-semibold border-none cursor-pointer"
-            style={{ background: "var(--accent)", color: "#fff" }}>
+            style={{ background: "var(--accent)", color: "var(--on-primary)" }}>
             <RefreshCw size={14} /> Retry
           </button>
         </div>
@@ -703,8 +703,8 @@ export default function QuizPage() {
             <button onClick={handleStartQuiz}
               className="w-full py-3.5 rounded-xl text-[14px] font-semibold border-none cursor-pointer transition-all hover:-translate-y-0.5 active:translate-y-0"
               style={{
-                background: isLastAttempt ? "linear-gradient(135deg, #f87171, #ef4444)" : "var(--accent)",
-                color:      "#fff",
+                background: isLastAttempt ? "linear-gradient(135deg, var(--danger-text), var(--danger-text))" : "var(--accent)",
+                color:      "var(--on-primary)",
                 boxShadow:  isLastAttempt ? "0 0 24px rgba(248,113,113,0.35)" : "0 0 24px rgba(124,110,243,0.35)",
               }}>
               {isRetry
@@ -841,7 +841,7 @@ export default function QuizPage() {
                     }}
                   >
                     <span className="w-7 h-7 rounded-lg flex items-center justify-center text-[12px] font-bold shrink-0 transition-all"
-                      style={{ background: selected ? "var(--accent)" : "var(--surface)", color: selected ? "#fff" : "var(--text3)" }}>
+                      style={{ background: selected ? "var(--accent)" : "var(--surface)", color: selected ? "var(--on-primary)" : "var(--text3)" }}>
                       {opt.key}
                     </span>
                     <span className="text-[14px]">{text}</span>
@@ -961,7 +961,7 @@ export default function QuizPage() {
               className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-[13px] font-semibold border-none cursor-pointer disabled:opacity-50 transition-all hover:-translate-y-0.5"
               style={{
                 background: unansweredCount > 0 ? "var(--amber)" : "var(--green)",
-                color:      "#fff",
+                color:      "var(--on-primary)",
                 boxShadow:  unansweredCount > 0 ? "0 0 16px rgba(245,158,11,0.30)" : "0 0 16px rgba(34,211,160,0.30)",
               }}>
               {isSubmitting ? "Submitting…" : unansweredCount > 0 ? `Submit (${unansweredCount} skipped)` : "Submit Quiz ✓"}
@@ -969,7 +969,7 @@ export default function QuizPage() {
           ) : (
             <button onClick={() => recordTimeAndGo("next")}
               className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all hover:-translate-y-0.5"
-              style={{ background: "var(--accent)", color: "#fff" }}>
+              style={{ background: "var(--accent)", color: "var(--on-primary)" }}>
               Next <ChevronRight size={15} />
             </button>
           )}
@@ -1004,7 +1004,7 @@ export default function QuizPage() {
                 </button>
                 <button onClick={() => handleSubmit(false)}
                   className="flex-1 py-2.5 rounded-xl text-[13px] font-semibold border-none cursor-pointer"
-                  style={{ background: "var(--amber)", color: "#fff" }}>
+                  style={{ background: "var(--amber)", color: "var(--on-primary)" }}>
                   Submit Anyway
                 </button>
               </div>
@@ -1191,7 +1191,7 @@ export default function QuizPage() {
               }
             }}
             className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all hover:-translate-y-0.5"
-            style={{ background: "var(--accent)", color: "#fff", boxShadow: "0 0 16px rgba(124,110,243,0.25)" }}>
+            style={{ background: "var(--accent)", color: "var(--on-primary)", boxShadow: "0 0 16px rgba(124,110,243,0.25)" }}>
             {actionLabel}
           </button>
         </div>
@@ -1281,7 +1281,7 @@ export default function QuizPage() {
                       border:     isCorrect ? "1.5px solid rgba(34,211,160,0.35)" : isWrong ? "1.5px solid rgba(248,113,113,0.28)" : "1.5px solid var(--border)",
                     }}>
                     <span className="w-7 h-7 rounded-lg flex items-center justify-center text-[12px] font-bold shrink-0"
-                      style={{ background: isCorrect ? "var(--green)" : isWrong ? "var(--danger)" : "var(--surface)", color: (isCorrect || isWrong) ? "#fff" : "var(--text3)" }}>
+                      style={{ background: isCorrect ? "var(--green)" : isWrong ? "var(--danger)" : "var(--surface)", color: (isCorrect || isWrong) ? "var(--on-primary)" : "var(--text3)" }}>
                       {opt.key}
                     </span>
                     <span className="text-[13px] flex-1" style={{ color: "var(--text)" }}>{text}</span>
@@ -1339,13 +1339,13 @@ export default function QuizPage() {
           {reviewIdx < review.length - 1 ? (
             <button onClick={() => setReviewIdx(i => i + 1)}
               className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all hover:-translate-y-0.5"
-              style={{ background: "var(--accent)", color: "#fff" }}>
+              style={{ background: "var(--accent)", color: "var(--on-primary)" }}>
               Next <ChevronRight size={15} />
             </button>
           ) : (
             <button onClick={() => router.push(`/dashboard/quiz/${categoryId}/${subcategoryId}`)}
               className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all hover:-translate-y-0.5"
-              style={{ background: "var(--green)", color: "#fff" }}>
+              style={{ background: "var(--green)", color: "var(--on-primary)" }}>
               Done ✓
             </button>
           )}
