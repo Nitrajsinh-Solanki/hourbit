@@ -157,7 +157,7 @@ function DeleteModal({
             onClick={onConfirm}
             disabled={loading}
             className="px-5 py-2 rounded-xl text-[13.5px] font-semibold cursor-pointer border-none flex items-center gap-2"
-            style={{ background: "var(--danger)", color: "#fff", opacity: loading ? 0.7 : 1 }}
+            style={{ background: "var(--danger)", color: "var(--on-primary)", opacity: loading ? 0.7 : 1 }}
           >
             {loading && <Loader2 size={14} className="animate-spin" />}
             {loading ? "Deleting…" : "Yes, Delete Permanently"}
@@ -333,7 +333,7 @@ function EditModal({
               type="submit"
               disabled={loading}
               className="px-5 py-2 rounded-xl text-[13.5px] font-semibold cursor-pointer border-none flex items-center gap-2"
-              style={{ background: "var(--accent)", color: "#fff", opacity: loading ? 0.7 : 1 }}
+              style={{ background: "var(--accent)", color: "var(--on-primary)", opacity: loading ? 0.7 : 1 }}
             >
               {loading && <Loader2 size={14} className="animate-spin" />}
               {loading ? "Saving…" : "Save Changes"}
@@ -783,7 +783,7 @@ export default function CategoriesPage() {
             <button
               onClick={() => setAddOpen(o => !o)}
               className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13.5px] font-semibold border-none cursor-pointer"
-              style={{ background: "var(--accent)", color: "#fff" }}
+              style={{ background: "var(--accent)", color: "var(--on-primary)" }}
             >
               {addOpen ? <X size={15} /> : <Plus size={15} />}
               <span>{addOpen ? "Cancel" : "Add Category"}</span>
@@ -881,7 +881,7 @@ export default function CategoriesPage() {
                     type="submit"
                     disabled={addLoading}
                     className="w-full py-[9px] rounded-xl text-[13.5px] font-semibold border-none cursor-pointer flex items-center justify-center gap-2"
-                    style={{ background: "var(--accent)", color: "#fff", opacity: addLoading ? 0.7 : 1 }}
+                    style={{ background: "var(--accent)", color: "var(--on-primary)", opacity: addLoading ? 0.7 : 1 }}
                   >
                     {addLoading && <Loader2 size={14} className="animate-spin" />}
                     {addLoading ? "Creating…" : "Create Category"}
@@ -930,7 +930,7 @@ export default function CategoriesPage() {
                 className="px-3 py-1.5 rounded-lg text-[12.5px] font-medium border-none cursor-pointer whitespace-nowrap"
                 style={{
                   background: statusFilter === tab.key ? "var(--accent)" : "transparent",
-                  color:      statusFilter === tab.key ? "#fff"          : "var(--text3)",
+                  color:      statusFilter === tab.key ? "var(--on-primary)"          : "var(--text3)",
                 }}
               >
                 {tab.label}
@@ -1198,7 +1198,7 @@ export default function CategoriesPage() {
                   className="w-9 h-9 rounded-xl text-[13px] font-medium border-none cursor-pointer"
                   style={{
                     background: page === p ? "var(--accent)" : "var(--surface)",
-                    color:      page === p ? "#fff"          : "var(--text2)",
+                    color:      page === p ? "var(--on-primary)"          : "var(--text2)",
                     border:     "1px solid var(--border2)",
                   }}
                 >

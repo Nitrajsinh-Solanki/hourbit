@@ -52,9 +52,9 @@ function fmtTime(iso: string | null | undefined): string {
 }
 
 const STATUS_COLORS: Record<string, { text: string; bg: string; border: string }> = {
-  active:    { text: "#22d3a0", bg: "rgba(34,211,160,0.12)",  border: "rgba(34,211,160,0.30)"  },
-  suspended: { text: "#fbbf24", bg: "rgba(251,191,36,0.12)",  border: "rgba(251,191,36,0.30)"  },
-  banned:    { text: "#f87171", bg: "rgba(248,113,113,0.12)", border: "rgba(248,113,113,0.30)" },
+  active:    { text: "var(--success)", bg: "rgba(34,211,160,0.12)",  border: "rgba(34,211,160,0.30)"  },
+  suspended: { text: "var(--warning-text)", bg: "rgba(251,191,36,0.12)",  border: "rgba(251,191,36,0.30)"  },
+  banned:    { text: "var(--danger-text)", bg: "rgba(248,113,113,0.12)", border: "rgba(248,113,113,0.30)" },
 };
 
 // ─── Pagination Controls ──────────────────────────────────────────────────────
@@ -82,7 +82,7 @@ function Pagination({ page, totalPages, onPage }: {
             className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all text-[13px] font-mono"
             style={{
               background: p === page ? "var(--accent)" : "var(--surface2)",
-              color:      p === page ? "#fff" : "var(--text3)",
+              color:      p === page ? "var(--on-primary)" : "var(--text3)",
               fontWeight: p === page ? 700 : 400,
             }}
           >
@@ -409,7 +409,7 @@ export default function AdminDashboardPage() {
                         className="w-9 h-9 rounded-xl flex items-center justify-center border-none cursor-pointer font-mono text-[13px] transition-all"
                         style={{
                           background: p === page ? "var(--accent)" : "var(--surface2)",
-                          color:      p === page ? "#fff" : "var(--text3)",
+                          color:      p === page ? "var(--on-primary)" : "var(--text3)",
                           fontWeight: p === page ? 700 : 400,
                         }}
                       >
@@ -438,9 +438,9 @@ export default function AdminDashboardPage() {
         className="rounded-2xl px-6 py-4 flex items-start gap-3"
         style={{ background: "rgba(96,165,250,0.07)", border: "1px solid rgba(96,165,250,0.18)" }}
       >
-        <AlertCircle size={16} style={{ color: "#60a5fa", marginTop: 2, flexShrink: 0 }} />
+        <AlertCircle size={16} style={{ color: "var(--primary)", marginTop: 2, flexShrink: 0 }} />
         <div>
-          <div className="text-[13px] font-semibold" style={{ color: "#60a5fa" }}>
+          <div className="text-[13px] font-semibold" style={{ color: "var(--primary)" }}>
             What you can monitor per employee
           </div>
           <div className="text-[12px] mt-1 leading-relaxed" style={{ color: "var(--text3)" }}>

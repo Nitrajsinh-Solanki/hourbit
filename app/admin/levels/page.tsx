@@ -98,7 +98,7 @@ const labelStyle: React.CSSProperties = {
 const DIFF_MAP: Record<Difficulty, { color: string; bg: string; label: string }> = {
   easy:   { color: "var(--green)",  bg: "rgba(34,211,160,0.10)",  label: "Easy"   },
   medium: { color: "var(--amber)",  bg: "rgba(245,158,11,0.10)",  label: "Medium" },
-  hard:   { color: "#f472b6",       bg: "rgba(244,114,182,0.10)", label: "Hard"   },
+  hard:   { color: "var(--primary)",       bg: "rgba(244,114,182,0.10)", label: "Hard"   },
   expert: { color: "var(--danger)", bg: "rgba(248,113,113,0.10)", label: "Expert" },
 };
 
@@ -172,7 +172,7 @@ function XpBadge({ xp }: { xp: number }) {
         borderRadius: "999px",
         fontSize:     "12px",
         fontWeight:   700,
-        color:        "#a78bfa",
+        color:        "var(--primary)",
         background:   "rgba(167,139,250,0.12)",
         border:       "1px solid rgba(167,139,250,0.25)",
         whiteSpace:   "nowrap",
@@ -255,7 +255,7 @@ function DeleteModal({
             onClick={onConfirm}
             disabled={loading}
             className="px-5 py-2 rounded-xl text-[13.5px] font-semibold cursor-pointer border-none flex items-center gap-2"
-            style={{ background: "var(--danger)", color: "#fff", opacity: loading ? 0.7 : 1 }}
+            style={{ background: "var(--danger)", color: "var(--on-primary)", opacity: loading ? 0.7 : 1 }}
           >
             {loading && <Loader2 size={14} className="animate-spin" />}
             {loading ? "Deleting…" : "Yes, Delete Permanently"}
@@ -543,7 +543,7 @@ function EditModal({
               type="submit"
               disabled={loading}
               className="px-5 py-2 rounded-xl text-[13.5px] font-semibold cursor-pointer border-none flex items-center gap-2"
-              style={{ background: "var(--accent)", color: "#fff", opacity: loading ? 0.7 : 1 }}
+              style={{ background: "var(--accent)", color: "var(--on-primary)", opacity: loading ? 0.7 : 1 }}
             >
               {loading && <Loader2 size={14} className="animate-spin" />}
               {loading ? "Saving…" : "Save Changes"}
@@ -1051,7 +1051,7 @@ export default function LevelsPage() {
             <button
               onClick={() => setAddOpen(o => !o)}
               className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13.5px] font-semibold border-none cursor-pointer"
-              style={{ background: "var(--accent)", color: "#fff" }}
+              style={{ background: "var(--accent)", color: "var(--on-primary)" }}
             >
               {addOpen ? <X size={15} /> : <Plus size={15} />}
               <span>{addOpen ? "Cancel" : "Add Level"}</span>
@@ -1168,7 +1168,7 @@ export default function LevelsPage() {
                   style={{
                     background: "rgba(167,139,250,0.10)",
                     border:     "1px solid rgba(167,139,250,0.25)",
-                    color:      "#a78bfa",
+                    color:      "var(--primary)",
                   }}
                 >
                   <Layers size={11} /> {selectedSub.name}
@@ -1323,7 +1323,7 @@ export default function LevelsPage() {
                       type="submit"
                       disabled={addLoading}
                       className="w-full py-[9px] rounded-xl text-[13.5px] font-semibold border-none cursor-pointer flex items-center justify-center gap-2"
-                      style={{ background: "var(--accent)", color: "#fff", opacity: addLoading ? 0.7 : 1 }}
+                      style={{ background: "var(--accent)", color: "var(--on-primary)", opacity: addLoading ? 0.7 : 1 }}
                     >
                       {addLoading && <Loader2 size={14} className="animate-spin" />}
                       {addLoading ? "Creating…" : "Create Level"}
@@ -1390,7 +1390,7 @@ export default function LevelsPage() {
                     className="px-3 py-1.5 rounded-lg text-[12.5px] font-medium border-none cursor-pointer whitespace-nowrap"
                     style={{
                       background: statusFilter === tab.key ? "var(--accent)" : "transparent",
-                      color:      statusFilter === tab.key ? "#fff"          : "var(--text3)",
+                      color:      statusFilter === tab.key ? "var(--on-primary)"          : "var(--text3)",
                     }}
                   >
                     {tab.label}
@@ -1673,7 +1673,7 @@ export default function LevelsPage() {
                   className="w-9 h-9 rounded-xl text-[13px] font-medium border-none cursor-pointer"
                   style={{
                     background: page === p ? "var(--accent)" : "var(--surface)",
-                    color:      page === p ? "#fff"          : "var(--text2)",
+                    color:      page === p ? "var(--on-primary)"          : "var(--text2)",
                     border:     "1px solid var(--border2)",
                   }}
                 >

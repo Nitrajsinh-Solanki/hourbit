@@ -339,7 +339,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
               onClick={handleDeleteAll}
               disabled={actionId === "all"}
               className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[12px] font-semibold border-none cursor-pointer transition-all disabled:opacity-50"
-              style={{ background: "rgba(248,113,113,0.12)", color: "#f87171" }}
+              style={{ background: "rgba(248,113,113,0.12)", color: "var(--danger-text)" }}
             >
               <LogOut size={13} />
               Remove All Other Sessions
@@ -387,7 +387,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                 <div className="flex items-start gap-3">
                   <div
                     className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: "rgba(34,211,160,0.15)", color: "#22d3a0" }}
+                    style={{ background: "rgba(34,211,160,0.15)", color: "var(--success)" }}
                   >
                     {getDeviceIcon(currentSession.userAgent)}
                   </div>
@@ -398,7 +398,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                       </span>
                       <span
                         className="text-[10px] font-bold px-2 py-0.5 rounded-full"
-                        style={{ background: "rgba(34,211,160,0.15)", color: "#22d3a0" }}
+                        style={{ background: "rgba(34,211,160,0.15)", color: "var(--success)" }}
                       >
                         ● This Session
                       </span>
@@ -446,7 +446,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                           background: session.isBanned
                             ? "rgba(248,113,113,0.12)"
                             : "var(--surface2)",
-                          color: session.isBanned ? "#f87171" : "var(--text3)",
+                          color: session.isBanned ? "var(--danger-text)" : "var(--text3)",
                         }}
                       >
                         {getDeviceIcon(session.userAgent)}
@@ -459,7 +459,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                           {session.isBanned && (
                             <span
                               className="text-[10px] font-bold px-2 py-0.5 rounded-full"
-                              style={{ background: "rgba(248,113,113,0.15)", color: "#f87171" }}
+                              style={{ background: "rgba(248,113,113,0.15)", color: "var(--danger-text)" }}
                             >
                               🚫 Banned
                             </span>
@@ -476,7 +476,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                           )}
                         </div>
                         {session.isBanned && session.banReason && (
-                          <p className="text-[11px] font-mono mt-1" style={{ color: "#f87171" }}>
+                          <p className="text-[11px] font-mono mt-1" style={{ color: "var(--danger-text)" }}>
                             Reason: {session.banReason}
                           </p>
                         )}
@@ -498,7 +498,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                           onClick={() => handleBan(session.deviceId, false)}
                           disabled={actionId === session.deviceId + "_ban"}
                           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold border-none cursor-pointer transition-all disabled:opacity-50"
-                          style={{ background: "rgba(34,211,160,0.12)", color: "#22d3a0" }}
+                          style={{ background: "rgba(34,211,160,0.12)", color: "var(--success)" }}
                         >
                           {actionId === session.deviceId + "_ban"
                             ? <Loader2 size={11} className="animate-spin" />
@@ -510,7 +510,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                           onClick={() => handleBan(session.deviceId, true)}
                           disabled={actionId === session.deviceId + "_ban"}
                           className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold border-none cursor-pointer transition-all disabled:opacity-50"
-                          style={{ background: "rgba(248,113,113,0.12)", color: "#f87171" }}
+                          style={{ background: "rgba(248,113,113,0.12)", color: "var(--danger-text)" }}
                         >
                           {actionId === session.deviceId + "_ban"
                             ? <Loader2 size={11} className="animate-spin" />
@@ -528,7 +528,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                         title="Remove session"
                         onMouseEnter={(e) => {
                           (e.currentTarget as HTMLElement).style.background = "rgba(248,113,113,0.12)";
-                          (e.currentTarget as HTMLElement).style.color = "#f87171";
+                          (e.currentTarget as HTMLElement).style.color = "var(--danger-text)";
                         }}
                         onMouseLeave={(e) => {
                           (e.currentTarget as HTMLElement).style.background = "var(--surface2)";
@@ -592,7 +592,7 @@ function ChangePasswordTab() {
   })();
 
   const strengthLabel = ["", "Weak", "Fair", "Good", "Strong", "Very Strong"][strength];
-  const strengthColor = ["", "#f87171", "#fbbf24", "#fbbf24", "#22d3a0", "#22d3a0"][strength];
+  const strengthColor = ["", "var(--danger-text)", "var(--warning-text)", "var(--warning-text)", "var(--success)", "var(--success)"][strength];
 
   const handleSendOtp = async () => {
     if (!currentPassword.trim()) { toast.error("Enter your current password."); return; }
@@ -755,7 +755,7 @@ function ChangePasswordTab() {
           className="w-full py-3 rounded-xl text-[14px] font-semibold border-none cursor-pointer transition-all disabled:opacity-50"
           style={{
             background: "var(--accent)",
-            color:      "#fff",
+            color:      "var(--on-primary)",
             boxShadow:  "0 0 18px rgba(232,67,147,0.28)",
           }}
         >
@@ -884,7 +884,7 @@ function ChangePasswordTab() {
         className="w-full py-3 rounded-xl text-[14px] font-semibold border-none cursor-pointer transition-all disabled:opacity-50"
         style={{
           background: "var(--accent)",
-          color:      "#fff",
+          color:      "var(--on-primary)",
           boxShadow:  "0 0 18px rgba(232,67,147,0.25)",
         }}
       >
