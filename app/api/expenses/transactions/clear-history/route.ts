@@ -17,6 +17,7 @@ export async function POST() {
     let deletedCount = 0;
     let verificationMissing = false;
 
+    // Consume a recently verified email OTP atomically with the history deletion.
     await session.withTransaction(async () => {
       const now = new Date();
       const verification = await ExpenseHistoryDeletionOtp.findOneAndUpdate(
