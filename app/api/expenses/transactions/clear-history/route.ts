@@ -6,6 +6,8 @@ import Wallet from "@/app/models/Wallet";
 import ExpenseHistoryDeletionOtp from "@/app/models/ExpenseHistoryDeletionOtp";
 import { requireAuth } from "@/app/lib/authGuard";
 
+// Keep destructive history clearing behind verified email authorization.
+
 export async function POST() {
   let session: mongoose.ClientSession | undefined;
   try {
