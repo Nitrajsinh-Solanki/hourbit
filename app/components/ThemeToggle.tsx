@@ -5,7 +5,7 @@ import { Moon, Sun } from "lucide-react";
 import Button from "./ui/Button";
 
 export function useHourbitTheme() {
-  const [dark, setDark] = useState(true);
+  const [dark, setDark] = useState<boolean | null>(null);
 
   useEffect(() => {
     setDark(document.documentElement.classList.contains("dark"));
@@ -36,8 +36,8 @@ export default function ThemeToggle() {
       iconOnly
       onClick={toggle}
       aria-label="Toggle theme"
-      aria-pressed={dark}
-      title={dark ? "Switch to Light mode" : "Switch to Dark mode"}
+      aria-pressed={dark === true}
+      title={dark === null ? "Toggle theme" : dark ? "Switch to Light mode" : "Switch to Dark mode"}
       className="h-10 w-10 rounded-xl"
     >
       {dark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}

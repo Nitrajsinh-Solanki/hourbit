@@ -44,13 +44,13 @@ export default function GuestQuiz() {
   };
 
   return (
-    <section aria-labelledby="sample-quiz-title" className="my-10 rounded-3xl border border-[var(--surface)] bg-surface p-5 sm:p-8">
+    <section aria-labelledby="sample-quiz-title" className="my-10 rounded-3xl border border-border bg-surface p-5 sm:p-8">
       <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Ten-question sample · no account</p>
       <h2 id="sample-quiz-title" className="mt-2 text-2xl font-bold text-foreground">Try a sample brain quiz</h2>
       <p className="mt-2 text-sm leading-6 text-muted">Choose one answer for each question, then check your score and read the explanations. The questions are shuffled when you restart. This practice quiz runs in your browser and does not award XP or save results.</p>
       <div className="mt-6 space-y-5">
         {questions.map((item, index) => (
-          <fieldset key={item.question} className="rounded-2xl border border-[var(--surface)] bg-background p-4 sm:p-5">
+          <fieldset key={item.question} className="rounded-2xl border border-border bg-background p-4 sm:p-5">
             <legend className="px-1 text-sm font-semibold leading-6 text-foreground">{index + 1}. {item.question}</legend>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               {item.options.map((option, optionIndex) => {

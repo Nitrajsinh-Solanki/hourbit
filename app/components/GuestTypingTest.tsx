@@ -99,7 +99,7 @@ export default function GuestTypingTest() {
   const timeLabel = `${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, "0")}`;
 
   return (
-    <section aria-labelledby="guest-typing-title" className="my-10 rounded-3xl border border-[var(--surface)] bg-surface p-5 sm:p-8">
+    <section aria-labelledby="guest-typing-title" className="my-10 rounded-3xl border border-border bg-surface p-5 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Guest test · not saved</p>
@@ -117,7 +117,7 @@ export default function GuestTypingTest() {
         ))}
       </div>
 
-      <div className="mt-5 rounded-2xl border border-[var(--surface)] bg-background p-4 text-sm leading-7 text-foreground sm:p-5">
+      <div className="mt-5 rounded-2xl border border-border bg-background p-4 text-sm leading-7 text-foreground sm:p-5">
         {passage}
       </div>
 
