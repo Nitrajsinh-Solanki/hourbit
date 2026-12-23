@@ -13,6 +13,7 @@ import {
   Zap, Lightbulb, FileText, BookOpen,
   ToggleLeft, ToggleRight, Type, List, Upload,
 } from "lucide-react";
+import { Dialog } from "@/app/components/ui/Dialog";
 import { DestructiveDialog } from "@/app/components/ui/Dialog";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -512,41 +513,15 @@ function EditModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "color-mix(in srgb, var(--overlay) 72%, transparent)", backdropFilter: "blur(4px)" }}
-      onClick={e => { if (e.target === e.currentTarget) onClose(); }}
+    <Dialog
+      open={true}
+      title="Edit Question"
+      description={"Type: " + (question.questionType === "option" ? "Option-Based" : "Text Answer")}
+      onClose={onClose}
+      loading={loading}
+      className="!p-0 max-w-2xl max-h-[92vh] overflow-y-auto"
     >
-      <div
-        className="w-full max-w-2xl rounded-2xl flex flex-col"
-        style={{ background: "var(--surface)", border: "1px solid var(--border2)", maxHeight: "92vh", overflowY: "auto" }}
-      >
-        {/* Header */}
-        <div
-          className="flex items-center justify-between px-6 py-4 sticky top-0"
-          style={{ borderBottom: "1px solid var(--border)", background: "var(--surface)", zIndex: 1 }}
-        >
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "color-mix(in srgb, var(--danger) 13%, transparent)" }}>
-              <Pencil size={15} style={{ color: "var(--accent)" }} />
-            </div>
-            <div>
-              <h2 className="text-[15px] font-bold" style={{ color: "var(--text)" }}>Edit Question</h2>
-              <p className="text-[11px]" style={{ color: "var(--text3)" }}>
-                Type: {question.questionType === "option" ? "Option-Based" : "Text Answer"}
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-            style={{ background: "var(--surface2)", color: "var(--text3)" }}
-          >
-            <X size={15} />
-          </button>
-        </div>
-
-        <div className="p-6">
+       <div className="p-6">
           <QuestionFormFields
             form={form}
             setForm={setForm}
@@ -554,9 +529,8 @@ function EditModal({
             onSubmit={handleSubmit}
             loading={loading}
           />
-        </div>
       </div>
-    </div>
+    </Dialog>
   );
 }
 

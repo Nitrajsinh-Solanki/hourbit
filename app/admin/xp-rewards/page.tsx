@@ -12,6 +12,8 @@ import {
   Layers, BarChart3, HelpCircle, Lock,
   Tag, Target,
 } from "lucide-react";
+import { Dialog } from "@/app/components/ui/Dialog";
+import Button from "@/app/components/ui/Button";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // TYPES
@@ -158,44 +160,14 @@ function EditLevelXPModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "color-mix(in srgb, var(--overlay) 70%, transparent)", backdropFilter: "blur(4px)" }}
-      onClick={e => { if (e.target === e.currentTarget) onClose(); }}
+    <Dialog
+      open={true}
+      title={"Edit XP — Level " + level.levelNumber + (level.name ? " · " + level.name : "")}
+      description={level.categoryName + " → " + level.subcategoryName}
+      onClose={onClose}
+      loading={saving}
+      className="!p-0 max-w-lg max-h-[90vh] overflow-y-auto"
     >
-      <div
-        className="w-full max-w-lg rounded-2xl flex flex-col"
-        style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
-      >
-        {/* Header */}
-        <div
-          className="flex items-center justify-between px-6 py-4"
-          style={{ borderBottom: "1px solid var(--border)" }}
-        >
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "color-mix(in srgb, var(--warning-text) 13%, transparent)" }}>
-              <Zap size={15} style={{ color: "var(--amber)" }} />
-            </div>
-            <div>
-              <h3 className="text-[15px] font-bold" style={{ color: "var(--text)" }}>
-                Edit XP — Level {level.levelNumber}
-                {level.name ? ` · ${level.name}` : ""}
-              </h3>
-              <p className="text-[11.5px]" style={{ color: "var(--text3)" }}>
-                {level.categoryName} → {level.subcategoryName}
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-            style={{ background: "var(--surface2)", color: "var(--text3)" }}
-          >
-            <X size={15} />
-          </button>
-        </div>
-
-        {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-5">
 
           {/* XP Reward */}
@@ -273,28 +245,11 @@ function EditLevelXPModal({
 
           {/* Buttons */}
           <div className="flex gap-3 justify-end pt-1">
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={saving}
-              className="px-5 py-2 rounded-xl text-[13.5px] font-medium cursor-pointer border-none"
-              style={{ background: "var(--surface2)", color: "var(--text2)" }}
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={saving}
-              className="px-5 py-2 rounded-xl text-[13.5px] font-semibold cursor-pointer border-none flex items-center gap-2"
-              style={{ background: "var(--amber)", color: "var(--background)", opacity: saving ? 0.7 : 1 }}
-            >
-              {saving && <Loader2 size={14} className="animate-spin" />}
-              {saving ? "Saving…" : <><Save size={14} /> Save XP</>}
-            </button>
+            <Button type="button" variant="outline" onClick={onClose} disabled={saving}>Cancel</Button>
+            <Button type="submit" variant="primary" loading={saving}>{saving ? "Saving…" : <><Save size={14} /> Save XP</>}</Button>
           </div>
         </form>
-      </div>
-    </div>
+    </Dialog>
   );
 }
 
