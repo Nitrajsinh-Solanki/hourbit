@@ -1,12 +1,13 @@
 // app/layout.tsx
 import type { Metadata, Viewport } from "next";
 import { ReactNode } from "react";
-import { Manrope } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import { SITE_URL, AUTHOR } from "@/app/lib/seo";
 import "./globals.css";
 
-const manrope = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-manrope" });
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], display: "swap", variable: "--font-jetbrains-mono" });
 
 export const viewport: Viewport = {
   themeColor: "#4F46E5",
@@ -38,11 +39,11 @@ const themeBootstrap = `try{var t=localStorage.getItem("hourbit-theme");var d=t?
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={manrope.variable} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
       </head>
-      <body className="min-h-screen flex flex-col bg-background text-foreground">
+      <body className="min-h-screen flex flex-col bg-background text-foreground font-sans">
         {children}
         <Toaster position="top-right" />
       </body>

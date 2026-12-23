@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Clock,
+  Brain,
   CalendarDays,
   Palmtree,
   BarChart2,
@@ -29,29 +30,29 @@ import {
 
 import Logo from "../components/Logo";
 import Button from "../components/ui/Button";
-import ThemeToggle, { useHourbitTheme } from "../components/ThemeToggle";
-import MotivationalQuoteBanner from "../components/MotivationalQuoteBanner";
+import ThemeToggle from "../components/ThemeToggle";
 import LogoutConfirmDialog from "../components/LogoutConfirmDialog";
 
 // ─────────────────────────────────────────────────────────────
 // NAV ITEMS
 // ─────────────────────────────────────────────────────────────
 const NAV_ITEMS = [
-  { label: "Today's Track", href: "/dashboard/today", icon: Clock },
-  { label: "Go Date Wise", href: "/dashboard/date-wise", icon: CalendarDays },
-  { label: "Mark Holiday", href: "/dashboard/holiday", icon: Palmtree },
-  { label: "See Analysis", href: "/dashboard/analysis", icon: BarChart2 },
-  { label: "To-Do List", href: "/dashboard/todo", icon: ListChecks },
-  { label: "Diary", href: "/dashboard/diary", icon: BookOpen },
-  { label: "Typing Test", href: "/dashboard/typing", icon: Keyboard },
-  { label: "Expenses", href: "/dashboard/expenses", icon: Wallet },
+  { label: "Work hours", href: "/dashboard/today", icon: Clock },
+  { label: "Daily to-do", href: "/dashboard/todo", icon: ListChecks },
+  { label: "Expense tracker", href: "/dashboard/expenses", icon: Wallet },
+  { label: "Personal diary", href: "/dashboard/diary", icon: BookOpen },
+  { label: "Brain quiz", href: "/dashboard/quiz", icon: Brain },
+  { label: "Typing speed test", href: "/dashboard/typing", icon: Keyboard },
   { label: "Hourbit AI", href: "/dashboard/ai", icon: Sparkles },
-  { label: "Profile", href: "/dashboard/profile", icon: User },
+  { label: "Attendance history", href: "/dashboard/date-wise", icon: CalendarDays },
+  { label: "Holidays", href: "/dashboard/holiday", icon: Palmtree },
+  { label: "Work analysis", href: "/dashboard/analysis", icon: BarChart2 },
+  { label: "Profile and settings", href: "/dashboard/profile", icon: User },
 ];
 
 const SIDEBAR_WIDTH = 248;
 const SIDEBAR_COLLAPSED = 72;
-const NAVBAR_HEIGHT = 72;
+const NAVBAR_HEIGHT = 64;
 const FOOTER_HEIGHT = 68;
 
 // ─────────────────────────────────────────────────────────────
@@ -145,7 +146,7 @@ function Sidebar({
     <>
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-30 md:hidden"
+          className="fixed inset-0 z-30 lg:hidden"
           onClick={onMobileClose}
           style={{ backdropFilter: "blur(3px)" }}
         />
@@ -153,13 +154,13 @@ function Sidebar({
 
       {/* Mobile */}
       <aside
-        className={`fixed top-0 left-0 h-screen z-40 flex flex-col md:hidden transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 left-0 h-screen z-40 flex flex-col lg:hidden transition-transform duration-300 ease-in-out ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
         style={{
           width: `${SIDEBAR_WIDTH}px`,
-          background: "var(--background)",
-          borderRight: "1px solid var(--border-strong)",
+          background: "var(--surface)",
+          borderRight: "1px solid var(--border)",
           paddingTop: `${NAVBAR_HEIGHT}px`,
           paddingBottom: `${FOOTER_HEIGHT}px`,
         }}
@@ -178,7 +179,7 @@ function Sidebar({
 
       {/* Desktop */}
       <aside
-        className="hidden md:flex fixed top-0 left-0 h-screen z-40 flex-col transition-all duration-300 ease-in-out"
+        className="hidden lg:flex fixed top-0 left-0 h-screen z-40 flex-col transition-all duration-300 ease-in-out"
         style={{
           width: `${sidebarWidth}px`,
           background: "var(--background)",
@@ -327,15 +328,14 @@ function SidebarContent({
                 const fromHref = e.dataTransfer.getData("text/plain");
                 if (fromHref) onReorder(fromHref, href);
               }}
-              className="flex-1 min-w-0 flex items-center gap-3 rounded-2xl text-[13px] font-medium transition-all duration-150 no-underline"
+              className="flex-1 min-w-0 flex h-10 items-center gap-3 rounded-[10px] text-sm font-medium transition-colors duration-[120ms] no-underline"
               style={{
                 cursor: collapsed ? "pointer" : "grab",
-                background: active ? "color-mix(in srgb, var(--primary) 14%, transparent)" : "transparent",
-                border: active
-                  ? "1px solid color-mix(in srgb, var(--primary) 22%, transparent)"
-                  : "1px solid transparent",
-                color: active ? "var(--foreground)" : "var(--foreground)",
-                padding: collapsed ? "12px 0" : "12px 14px",
+                background: active ? "var(--soft)" : "transparent",
+                border: "1px solid transparent",
+                borderLeft: active ? "3px solid var(--primary)" : "3px solid transparent",
+                color: active ? "var(--soft-foreground)" : "var(--muted)",
+                padding: collapsed ? "8px 0" : "8px 12px",
                 justifyContent: collapsed ? "center" : "flex-start",
               }}
               onMouseEnter={(e) => {
@@ -354,7 +354,7 @@ function SidebarContent({
               }}
             >
               <Icon
-                size={17}
+                size={20}
                 style={{
                   color: active ? "var(--primary)" : "var(--muted)",
                   flexShrink: 0,
@@ -427,25 +427,25 @@ function SidebarContent({
 // TOP NAVBAR
 // ─────────────────────────────────────────────────────────────
 function DashNavbar({
-  dark,
   onMobileMenuToggle,
   mobileOpen,
   fullName,
 }: {
-  dark: boolean;
   onMobileMenuToggle: () => void;
   mobileOpen: boolean;
   fullName: string;
 }) {
+  const pathname = usePathname();
   const firstName = fullName.trim().split(/\s+/)[0] ?? "";
+  const currentLabel = NAV_ITEMS.find((item) => pathname === item.href || pathname.startsWith(item.href + "/"))?.label ?? "Workspace";
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-50"
+      className="fixed top-0 left-0 right-0 z-30"
       style={{
         height: `${NAVBAR_HEIGHT}px`,
-        background: "var(--background)",
-        borderBottom: "1px solid var(--border-strong)",
+        background: "var(--surface)",
+        borderBottom: "1px solid var(--border)",
         backdropFilter: "blur(14px)",
       }}
     >
@@ -454,7 +454,7 @@ function DashNavbar({
         <div className="flex items-center gap-3 shrink-0 min-w-fit">
           <button
             onClick={onMobileMenuToggle}
-            className="md:hidden p-2 rounded-xl transition-colors cursor-pointer border-none bg-transparent"
+            className="lg:hidden p-2 rounded-xl transition-colors cursor-pointer border-none bg-transparent"
             style={{ color: "var(--foreground)" }}
             aria-label="Toggle menu"
           >
@@ -466,11 +466,8 @@ function DashNavbar({
           </Link>
         </div>
 
-        {/* CENTER */}
-        <div className="hidden xl:flex flex-1 items-center justify-center min-w-0 px-6">
-          <div className="w-full max-w-[900px] min-w-0">
-            <MotivationalQuoteBanner firstName={firstName} isDark={dark} />
-          </div>
+        <div className="hidden lg:flex flex-1 items-center px-6">
+          <span className="text-sm font-medium text-muted">{currentLabel}</span>
         </div>
 
         {/* RIGHT */}
@@ -491,6 +488,10 @@ function DashNavbar({
           </a>
 
           <ThemeToggle />
+          <Link href="/dashboard/profile" aria-label="Open profile and settings" title={fullName || "Profile"}
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-soft text-sm font-medium text-soft-foreground no-underline">
+            {(firstName.slice(0, 1) || "U").toUpperCase()}
+          </Link>
         </div>
       </div>
     </header>
@@ -509,18 +510,18 @@ function DashFooter({ sidebarCollapsed }: { sidebarCollapsed: boolean }) {
       style={{
         left: "0",
         height: `${FOOTER_HEIGHT}px`,
-        background: "var(--background)",
-        borderTop: "1px solid var(--border-strong)",
+        background: "var(--surface)",
+        borderTop: "1px solid var(--border)",
         backdropFilter: "blur(12px)",
       }}
     >
       <style>{`
-        @media (min-width: 768px) {
+        @media (min-width: 1024px) {
           .dash-footer {
             left: ${leftOffset}px !important;
           }
         }
-        @media (max-width: 767px) {
+        @media (max-width: 1023px) {
           .dash-footer { height: 50px !important; padding-left: 12px !important; padding-right: 12px !important; gap: 8px; }
           .dash-footer > p { max-width: 48vw; overflow: hidden; text-overflow: ellipsis; font-size: 10px !important; }
           .dash-footer-links { gap: 12px !important; flex-shrink: 0; }
@@ -578,8 +579,6 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { dark } = useHourbitTheme();
-
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [fullName, setFullName] = useState("");
@@ -623,7 +622,7 @@ export default function DashboardLayout({
 
   useEffect(() => {
     const handle = () => {
-      if (window.innerWidth >= 768) setMobileOpen(false);
+      if (window.innerWidth >= 1024) setMobileOpen(false);
     };
 
     window.addEventListener("resize", handle);
@@ -641,7 +640,6 @@ export default function DashboardLayout({
       }}
     >
       <DashNavbar
-        dark={dark === true}
         onMobileMenuToggle={() => setMobileOpen((prev) => !prev)}
         mobileOpen={mobileOpen}
         fullName={fullName}
@@ -666,7 +664,7 @@ export default function DashboardLayout({
             transition: margin-left 0.3s ease;
           }
 
-          @media (min-width: 768px) {
+          @media (min-width: 1024px) {
             .hb-main-shell {
               margin-left: ${desktopLeft}px;
             }
@@ -674,32 +672,32 @@ export default function DashboardLayout({
 
           .hb-page-container {
             width: 100%;
-            max-width: 1560px;
+            max-width: 1100px;
             margin: 0 auto;
-            padding-left: 18px;
-            padding-right: 18px;
+            padding-left: 16px;
+            padding-right: 16px;
             padding-top: 8px;
             padding-bottom: 8px;
           }
 
           @media (min-width: 640px) {
             .hb-page-container {
-              padding-left: 22px;
-              padding-right: 22px;
+              padding-left: 24px;
+              padding-right: 24px;
             }
           }
 
           @media (min-width: 1024px) {
             .hb-page-container {
-              padding-left: 28px;
-              padding-right: 28px;
+              padding-left: 32px;
+              padding-right: 32px;
             }
           }
 
           @media (min-width: 1440px) {
             .hb-page-container {
-              padding-left: 34px;
-              padding-right: 34px;
+              padding-left: 32px;
+              padding-right: 32px;
             }
           }
         `}</style>
