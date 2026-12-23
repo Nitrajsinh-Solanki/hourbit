@@ -84,10 +84,10 @@ export default function LoginPage() {
   // Show nothing while checking token — prevents flash of login form
   if (checking) {
     return (
-      <div className="min-h-screen bg-[#0a0a0f] flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 rounded-full border-2 border-[#7c6ef3] border-t-transparent animate-spin" />
-          <p className="font-mono text-[13px] text-[#5a5a72]">Checking session...</p>
+          <div className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin" />
+          <p className="font-mono text-[13px] text-muted">Checking session...</p>
         </div>
       </div>
     );
@@ -95,38 +95,38 @@ export default function LoginPage() {
 
   return (
     <div
-      className="relative min-h-screen flex flex-col items-center justify-center px-4 py-20 bg-[#0a0a0f]"
+      className="relative min-h-screen flex flex-col items-center justify-center px-4 py-20 bg-background"
       style={{ paddingTop: "calc(64px + 40px)" }}
     >
       {/* background glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] rounded-full"
-        style={{ background: "rgba(124,110,243,0.10)", filter: "blur(110px)" }}
+        style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", filter: "blur(110px)" }}
       />
 
       {/* header */}
       <div className="relative z-10 text-center mb-8">
-        <div className="inline-flex items-center gap-2 bg-[#111118] border border-[#2a2a35] rounded-full px-4 py-1.5 mb-5">
-          <span className="w-2 h-2 rounded-full bg-[#22d3a0] block animate-pulse-glow" />
-          <span className="font-mono text-[12px] text-[#9898b0]">Secure sign-in</span>
+        <div className="inline-flex items-center gap-2 bg-surface border border-border-strong rounded-full px-4 py-1.5 mb-5">
+          <span className="w-2 h-2 rounded-full bg-[var(--success)] block animate-pulse-glow" />
+          <span className="font-mono text-[12px] text-muted">Secure sign-in</span>
         </div>
-        <h1 className="font-syne font-extrabold text-[32px] text-[#e8e8f0] tracking-tight mb-2">
+        <h1 className="font-syne font-extrabold text-[32px] text-foreground tracking-tight mb-2">
           Welcome back
         </h1>
-        <p className="font-mono text-[14px] text-[#9898b0]">
+        <p className="font-mono text-[14px] text-muted">
           Sign in to your Hour Bit account
         </p>
       </div>
 
       {/* card */}
-      <div className="relative z-10 w-full max-w-[420px] bg-[#111118] border border-[#1e1e2e] rounded-2xl p-8">
+      <div className="relative z-10 w-full max-w-[420px] bg-surface border border-border rounded-2xl p-8">
 
         <form onSubmit={handleLogin} className="flex flex-col gap-5">
 
           {/* email */}
           <div className="flex flex-col gap-2">
-            <label className="font-mono text-[12px] text-[#9898b0] tracking-wide uppercase">
+            <label className="font-mono text-[12px] text-muted tracking-wide uppercase">
               Email address
             </label>
             <input
@@ -136,19 +136,19 @@ export default function LoginPage() {
               placeholder="you@company.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-[#0a0a0f] border border-[#2a2a35] rounded-xl px-4 py-3 font-mono text-[14px] text-[#e8e8f0] placeholder-[#3a3a55] focus:outline-none focus:border-[#7c6ef3] transition-colors"
+              className="w-full bg-background border border-border-strong rounded-xl px-4 py-3 font-mono text-[14px] text-foreground placeholder:text-muted focus:outline-none focus:border-primary transition-colors"
             />
           </div>
 
           {/* password */}
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between">
-              <label className="font-mono text-[12px] text-[#9898b0] tracking-wide uppercase">
+              <label className="font-mono text-[12px] text-muted tracking-wide uppercase">
                 Password
               </label>
               <Link
                 href="/auth/forgot-password"
-                className="font-mono text-[12px] text-[#7c6ef3] hover:text-[#a78bfa] transition-colors no-underline"
+                className="font-mono text-[12px] text-primary hover:text-primary transition-colors no-underline"
               >
                 Forgot password?
               </Link>
@@ -161,12 +161,12 @@ export default function LoginPage() {
                 placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-[#0a0a0f] border border-[#2a2a35] rounded-xl px-4 py-3 pr-11 font-mono text-[14px] text-[#e8e8f0] placeholder-[#3a3a55] focus:outline-none focus:border-[#7c6ef3] transition-colors"
+                className="w-full bg-background border border-border-strong rounded-xl px-4 py-3 pr-11 font-mono text-[14px] text-foreground placeholder:text-muted focus:outline-none focus:border-primary transition-colors"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#5a5a72] hover:text-[#9898b0] transition-colors bg-transparent border-none cursor-pointer p-0"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted hover:text-muted transition-colors bg-transparent border-none cursor-pointer p-0"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -180,8 +180,8 @@ export default function LoginPage() {
               onClick={() => setRememberMe(!rememberMe)}
               className={`w-4 h-4 rounded border flex items-center justify-center transition-all shrink-0 ${
                 rememberMe
-                  ? "bg-[#7c6ef3] border-[#7c6ef3]"
-                  : "bg-[#0a0a0f] border-[#2a2a35] group-hover:border-[#7c6ef3]/50"
+                  ? "bg-primary border-primary"
+                  : "bg-background border-border-strong group-hover:border-primary/50"
               }`}
             >
               {rememberMe && (
@@ -190,7 +190,7 @@ export default function LoginPage() {
                 </svg>
               )}
             </div>
-            <span className="font-mono text-[13px] text-[#9898b0] group-hover:text-[#e8e8f0] transition-colors">
+            <span className="font-mono text-[13px] text-muted group-hover:text-foreground transition-colors">
               Remember me for 90 days
             </span>
           </label>
@@ -199,7 +199,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full font-mono font-medium text-[14px] text-white py-3.5 rounded-xl bg-[#7c6ef3] hover:bg-[#6c5ee3] disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_rgba(124,110,243,0.35)] hover:shadow-[0_0_36px_rgba(124,110,243,0.5)] transition-all mt-1"
+            className="w-full font-mono font-medium text-[14px] text-on-primary py-3.5 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_color-mix(in srgb, var(--primary) 35%, transparent)] hover:shadow-[0_0_36px_color-mix(in srgb, var(--primary) 50%, transparent)] transition-all mt-1"
           >
             {loading ? "Signing in..." : "Sign In →"}
           </button>
@@ -208,17 +208,17 @@ export default function LoginPage() {
 
         {/* divider */}
         <div className="flex items-center gap-3 my-6">
-          <div className="flex-1 h-px bg-[#1e1e2e]" />
-          <span className="font-mono text-[11px] text-[#3a3a55]">or</span>
-          <div className="flex-1 h-px bg-[#1e1e2e]" />
+          <div className="flex-1 h-px bg-soft" />
+          <span className="font-mono text-[11px] text-muted">or</span>
+          <div className="flex-1 h-px bg-soft" />
         </div>
 
         {/* register link */}
-        <p className="font-mono text-[13px] text-[#9898b0] text-center">
+        <p className="font-mono text-[13px] text-muted text-center">
           Don&apos;t have an account?{" "}
           <Link
             href="/auth/register"
-            className="text-[#a78bfa] hover:text-[#7c6ef3] transition-colors no-underline font-medium"
+            className="text-primary hover:text-primary transition-colors no-underline font-medium"
           >
             Create one free →
           </Link>
@@ -226,7 +226,7 @@ export default function LoginPage() {
       </div>
 
       {/* bottom note */}
-      <p className="relative z-10 font-mono text-[12px] text-[#3a3a55] text-center mt-6">
+      <p className="relative z-10 font-mono text-[12px] text-muted text-center mt-6">
         Free forever · No credit card · Setup in 60 seconds
       </p>
     </div>

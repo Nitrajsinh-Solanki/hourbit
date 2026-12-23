@@ -114,28 +114,28 @@ export default function ForgotPasswordPage() {
 
   return (
     <div
-      className="relative min-h-screen flex flex-col items-center justify-center px-4 py-20 bg-[#0a0a0f]"
+      className="relative min-h-screen flex flex-col items-center justify-center px-4 py-20 bg-background"
       style={{ paddingTop: "calc(64px + 40px)" }}
     >
       {/* glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] rounded-full"
-        style={{ background: "rgba(124,110,243,0.10)", filter: "blur(110px)" }}
+        style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", filter: "blur(110px)" }}
       />
 
       {/* header */}
       <div className="relative z-10 text-center mb-8">
-        <div className="inline-flex items-center gap-2 bg-[#111118] border border-[#2a2a35] rounded-full px-4 py-1.5 mb-5">
-          <span className="w-2 h-2 rounded-full bg-[#fbbf24] block" />
-          <span className="font-mono text-[12px] text-[#9898b0]">
+        <div className="inline-flex items-center gap-2 bg-surface border border-border-strong rounded-full px-4 py-1.5 mb-5">
+          <span className="w-2 h-2 rounded-full bg-[var(--warning-text)] block" />
+          <span className="font-mono text-[12px] text-muted">
             Step {step} of 3 — {step === 1 ? "Enter email" : "Verify OTP"}
           </span>
         </div>
-        <h1 className="font-syne font-extrabold text-[32px] text-[#e8e8f0] tracking-tight mb-2">
+        <h1 className="font-syne font-extrabold text-[32px] text-foreground tracking-tight mb-2">
           {otpSent ? "Enter verification code" : "Forgot your password?"}
         </h1>
-        <p className="font-mono text-[14px] text-[#9898b0]">
+        <p className="font-mono text-[14px] text-muted">
           {otpSent
             ? `We sent a 6-digit code to ${email}`
             : "We'll send a code to reset your password"}
@@ -153,28 +153,28 @@ export default function ForgotPasswordPage() {
             <div className={`flex items-center gap-1.5`}>
               <div className={`w-7 h-7 rounded-full flex items-center justify-center font-syne font-bold text-[12px] transition-all ${
                 s.n < step
-                  ? "bg-[#22d3a0] text-[#0a0a0f]"
+                  ? "bg-[var(--success)] text-[var(--background)]"
                   : s.n === step
-                  ? "bg-[#7c6ef3] text-white shadow-[0_0_14px_rgba(124,110,243,0.5)]"
-                  : "bg-[#1e1e2e] text-[#5a5a72]"
+                  ? "bg-primary text-on-primary shadow-[0_0_14px_color-mix(in srgb, var(--primary) 50%, transparent)]"
+                  : "bg-soft text-muted"
               }`}>
                 {s.n < step ? "✓" : s.n}
               </div>
-              <span className={`font-mono text-[11px] ${s.n === step ? "text-[#e8e8f0]" : "text-[#5a5a72]"}`}>
+              <span className={`font-mono text-[11px] ${s.n === step ? "text-foreground" : "text-muted"}`}>
                 {s.label}
               </span>
             </div>
-            {i < 2 && <div className="w-8 h-px bg-[#2a2a35]" />}
+            {i < 2 && <div className="w-8 h-px bg-[var(--border-strong)]" />}
           </div>
         ))}
       </div>
 
       {/* card */}
-      <div className="relative z-10 w-full max-w-[420px] bg-[#111118] border border-[#1e1e2e] rounded-2xl p-8">
+      <div className="relative z-10 w-full max-w-[420px] bg-surface border border-border rounded-2xl p-8">
 
         {/* email */}
         <div className="flex flex-col gap-2 mb-5">
-          <label className="font-mono text-[12px] text-[#9898b0] tracking-wide uppercase">
+          <label className="font-mono text-[12px] text-muted tracking-wide uppercase">
             Email Address
           </label>
           <input
@@ -184,7 +184,7 @@ export default function ForgotPasswordPage() {
             onChange={(e) => setEmail(e.target.value)}
             disabled={otpSent}
             onKeyDown={(e) => { if (e.key === "Enter" && !otpSent) sendOTP(); }}
-            className="w-full bg-[#0a0a0f] border border-[#2a2a35] rounded-xl px-4 py-3 font-mono text-[14px] text-[#e8e8f0] placeholder-[#3a3a55] focus:outline-none focus:border-[#7c6ef3] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="w-full bg-background border border-border-strong rounded-xl px-4 py-3 font-mono text-[14px] text-foreground placeholder:text-muted focus:outline-none focus:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           />
         </div>
 
@@ -192,7 +192,7 @@ export default function ForgotPasswordPage() {
           <button
             onClick={sendOTP}
             disabled={loading}
-            className="w-full font-mono font-medium text-[14px] text-white py-3.5 rounded-xl bg-[#7c6ef3] hover:bg-[#6c5ee3] disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_rgba(124,110,243,0.35)] hover:shadow-[0_0_36px_rgba(124,110,243,0.5)] transition-all"
+            className="w-full font-mono font-medium text-[14px] text-on-primary py-3.5 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_color-mix(in srgb, var(--primary) 35%, transparent)] hover:shadow-[0_0_36px_color-mix(in srgb, var(--primary) 50%, transparent)] transition-all"
           >
             {loading ? "Sending..." : "Send Reset OTP →"}
           </button>
@@ -201,7 +201,7 @@ export default function ForgotPasswordPage() {
 
             {/* 6 OTP boxes */}
             <div>
-              <label className="font-mono text-[12px] text-[#9898b0] tracking-wide uppercase mb-4 block text-center">
+              <label className="font-mono text-[12px] text-muted tracking-wide uppercase mb-4 block text-center">
                 Enter 6-digit code
               </label>
               <div className="flex items-center justify-between gap-2" onPaste={handlePaste}>
@@ -218,8 +218,8 @@ export default function ForgotPasswordPage() {
                     onKeyDown={(e) => handleKeyDown(e, i)}
                     className={`w-12 h-14 text-center font-syne font-bold text-[20px] rounded-xl border transition-all focus:outline-none ${
                       digit
-                        ? "bg-[#7c6ef3]/10 border-[#7c6ef3] text-[#a78bfa]"
-                        : "bg-[#0a0a0f] border-[#2a2a35] text-[#e8e8f0] focus:border-[#7c6ef3]"
+                        ? "bg-primary/10 border-primary text-primary"
+                        : "bg-background border-border-strong text-foreground focus:border-primary"
                     }`}
                   />
                 ))}
@@ -230,7 +230,7 @@ export default function ForgotPasswordPage() {
             <button
               onClick={verifyOTP}
               disabled={loading || otp.join("").length !== 6}
-              className="w-full font-mono font-medium text-[14px] text-white py-3.5 rounded-xl bg-[#7c6ef3] hover:bg-[#6c5ee3] disabled:opacity-40 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_rgba(124,110,243,0.35)] transition-all"
+              className="w-full font-mono font-medium text-[14px] text-on-primary py-3.5 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-40 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_color-mix(in srgb, var(--primary) 35%, transparent)] transition-all"
             >
               {loading ? "Verifying..." : "Verify OTP →"}
             </button>
@@ -241,7 +241,7 @@ export default function ForgotPasswordPage() {
                 onClick={sendOTP}
                 disabled={timer > 0 || loading}
                 className={`font-mono text-[13px] font-medium bg-transparent border-none cursor-pointer transition-colors ${
-                  timer > 0 ? "text-[#3a3a55] cursor-not-allowed" : "text-[#a78bfa] hover:text-[#7c6ef3]"
+                  timer > 0 ? "text-muted cursor-not-allowed" : "text-primary hover:text-primary"
                 }`}
               >
                 {timer > 0 ? `Resend OTP in ${timer}s` : "Resend OTP"}
@@ -252,13 +252,13 @@ export default function ForgotPasswordPage() {
 
         {/* bottom link */}
         <div className="flex items-center gap-3 my-6">
-          <div className="flex-1 h-px bg-[#1e1e2e]" />
+          <div className="flex-1 h-px bg-soft" />
         </div>
-        <p className="font-mono text-[13px] text-[#9898b0] text-center">
+        <p className="font-mono text-[13px] text-muted text-center">
           Remember your password?{" "}
           <Link
             href="/auth/login"
-            className="text-[#a78bfa] hover:text-[#7c6ef3] transition-colors no-underline font-medium"
+            className="text-primary hover:text-primary transition-colors no-underline font-medium"
           >
             Back to login →
           </Link>
