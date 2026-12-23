@@ -10,6 +10,8 @@ export interface DialogProps {
   children?: ReactNode;
   footer?: ReactNode;
   icon?: ReactNode;
+  iconVariant?: "neutral" | "danger" | "success";
+  role?: "dialog" | "alertdialog";
   loading?: boolean;
   onClose: () => void;
   className?: string;
@@ -22,6 +24,8 @@ export function Dialog({
   children,
   footer,
   icon,
+  iconVariant = "neutral",
+  role = "dialog",
   loading = false,
   onClose,
   className = "",
@@ -43,6 +47,8 @@ export function Dialog({
   return (
     <dialog
       ref={dialogRef}
+      role={role}
+      aria-modal="true"
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       className={[
@@ -62,7 +68,7 @@ export function Dialog({
       }}
     >
       <div className="flex items-start gap-3">
-        {icon ? <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-soft text-soft-foreground">{icon}</div> : null}
+        {icon ? <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${iconVariant === "danger" ? "bg-danger-soft text-danger-text" : iconVariant === "success" ? "bg-success-soft text-success" : "bg-soft text-soft-foreground"}`}>{icon}</div> : null}
         <div className="min-w-0 flex-1">
           <h2 id={titleId} className="text-base font-medium text-foreground">{title}</h2>
           {description ? <p id={descriptionId} className="mt-1 text-[13px] leading-5 text-muted">{description}</p> : null}
@@ -114,6 +120,8 @@ export function DestructiveDialog(props: ConfirmDialogProps & { confirmLabel?: s
       loading={dialogProps.loading}
       onClose={dialogProps.onClose}
       icon={<span aria-hidden="true">!</span>}
+      iconVariant="danger"
+      role="alertdialog"
       footer={<>
         <Button variant="outline" onClick={dialogProps.onClose} disabled={dialogProps.loading}>{keepLabel}</Button>
         <Button variant="danger" onClick={dialogProps.onConfirm} loading={dialogProps.loading}>{confirmLabel}</Button>
@@ -137,6 +145,7 @@ export function SuccessDialog({
       title={title}
       description={description}
       onClose={onClose}
+      iconVariant="success"
       className="text-center [&>div:first-child]:justify-center [&>div:first-child>div:last-child]:text-center"
       footer={<Button onClick={onClose}>{confirmLabel}</Button>}
     />
