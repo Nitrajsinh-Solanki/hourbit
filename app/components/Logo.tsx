@@ -158,8 +158,22 @@ const Logo = memo(() => {
           opacity: 0.85;
         }
 
+        @keyframes hbCenterPulse {
+          0%, 100% {
+            transform: scale(1);
+            filter: drop-shadow(0 0 3px rgba(34, 211, 160, 0.3));
+          }
+          50% {
+            transform: scale(1.16);
+            filter: drop-shadow(0 0 6px rgba(34, 211, 160, 0.55));
+          }
+        }
+
         .hb-center-dot {
           filter: drop-shadow(0 0 4px rgba(34, 211, 160, 0.4));
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: hbCenterPulse 5s ease-in-out infinite;
           transition: filter 0.3s ease;
         }
 
