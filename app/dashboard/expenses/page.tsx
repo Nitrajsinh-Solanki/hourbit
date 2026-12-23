@@ -147,7 +147,7 @@ const GLOBAL_CSS = `
     min-height: 100vh;
     transition: background 0.2s, color 0.2s;
   }
-  .exp-page { max-width: 1080px; margin: 0 auto; padding: 28px 16px 80px; }
+  .exp-page { width: 100%; min-width: 0; max-width: 1080px; margin: 0 auto; padding: 24px 0 48px; }
 
   /* Animations */
   @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -167,6 +167,7 @@ const GLOBAL_CSS = `
 
   /* Surface */
   .surface {
+    min-width: 0;
     background: var(--sf);
     border: 1px solid var(--b1);
     border-radius: var(--radius);
@@ -408,7 +409,7 @@ const GLOBAL_CSS = `
   }
 
   /* Filter row */
-  .filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .filter-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; min-width: 0; }
   .filter-select {
     background: var(--sf);
     border: 1.5px solid var(--b1);
@@ -455,7 +456,7 @@ const GLOBAL_CSS = `
 
   /* Mobile txn cards */
   .txn-mobile { display: none; flex-direction: column; gap: 8px; }
-  @media (max-width: 700px) {
+  @media (max-width: 820px) {
     .txn-table-wrap { display: none; }
     .txn-mobile { display: flex; }
   }
@@ -471,14 +472,14 @@ const GLOBAL_CSS = `
   .txn-card.selected { background: color-mix(in srgb, var(--primary) 5%, transparent); border-color: color-mix(in srgb, var(--primary) 20%, transparent); }
 
   /* Analysis */
-  .analysis-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  @media (max-width: 700px) { .analysis-2col { grid-template-columns: 1fr; } }
-  .summary-4col { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
-  @media (max-width: 700px) { .summary-4col { grid-template-columns: repeat(2,1fr); } }
+  .analysis-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 760px) { .analysis-2col { grid-template-columns: minmax(0, 1fr); } }
+  .summary-4col { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 700px) { .summary-4col { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   /* Bar chart */
-  .bar-chart { display: flex; align-items: flex-end; gap: 8px; height: 130px; padding-bottom: 4px; }
-  .bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 5px; flex: 1; height: 100%; }
+  .bar-chart { display: flex; align-items: flex-end; gap: 8px; height: 130px; min-width: 0; overflow-x: auto; padding: 0 0 8px; }
+  .bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 5px; flex: 1 0 44px; min-width: 44px; height: 100%; }
   .bar-col { width: 100%; display: flex; align-items: flex-end; flex: 1; }
   .bar { width: 100%; border-radius: 5px 5px 0 0; transition: height 0.8s cubic-bezier(.4,0,.2,1), opacity 0.2s; cursor: default; }
   .bar:hover { opacity: 0.8; }
@@ -503,6 +504,7 @@ const GLOBAL_CSS = `
     padding: 11px 0;
     border-bottom: 1px solid var(--b1);
     gap: 12px;
+    min-width: 0;
   }
   .txn-list-item:last-child { border-bottom: none; }
 
@@ -516,7 +518,7 @@ const GLOBAL_CSS = `
     display: flex; flex-wrap: wrap; align-items: flex-start;
     justify-content: space-between; gap: 14px; margin-bottom: 26px;
   }
-  .page-header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .page-header-actions { display: flex; gap: 10px; flex-wrap: wrap; min-width: 0; }
   .page-title { font-size: 22px; font-weight: 700; color: var(--tx); letter-spacing: -0.3px; }
   .page-sub { font-size: 13px; color: var(--tx4); margin-top: 3px; }
 
@@ -563,11 +565,78 @@ const GLOBAL_CSS = `
     margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
   }
 
-  /* Tabs mobile */
+  /* Responsive tabs: keep labels visible and stack them under icons on phones. */
   @media (max-width: 480px) {
-    .tab-btn span { display: none; }
-    .tab-nav { gap: 0; }
-    .tab-btn { padding: 8px 14px; }
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      width: 100%;
+      gap: 2px;
+    }
+    .tab-btn {
+      width: 100%;
+      min-width: 0;
+      white-space: normal;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 3px;
+      font-size: 10px;
+    }
+    .tab-btn span { display: block; }
+  }
+
+  /* Responsive refinements for phones and small tablets. */
+  .exp-root, .exp-page { min-width: 0; }
+  .filter-select { min-width: 0; max-width: 100%; }
+  .filter-row > div:first-child { flex: 1 1 220px; min-width: 0 !important; }
+  .filter-row > .filter-select { flex: 1 1 145px; min-width: 0; }
+  .txn-list-item > div { flex: 1; min-width: 0; }
+  .txn-list-item > div p { overflow-wrap: anywhere; }
+  .insight-item { min-width: 0; overflow-wrap: anywhere; }
+  .category-add-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .category-add-input { flex: 1 1 180px; min-width: 0; }
+  .category-chip { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+
+  @media (max-width: 760px) {
+    .page-header { align-items: stretch; }
+    .page-header-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+    }
+    .page-header-actions .btn {
+      width: 100%;
+      min-width: 0;
+      justify-content: center;
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+    .txn-list-item { align-items: flex-start; }
+  }
+
+  @media (max-width: 480px) {
+    .exp-page { padding-top: 20px; padding-bottom: 36px; }
+    .analysis-2col > .surface { padding: 16px !important; }
+    .summary-4col > .surface { padding: 12px !important; }
+    .summary-4col > .surface p:last-child {
+      font-size: clamp(15px, 4.8vw, 20px) !important;
+      overflow-wrap: anywhere;
+    }
+    .txn-card { padding: 12px; }
+    .txn-card > div > div { min-width: 0; }
+    .txn-card > div > div > div:last-child { flex-wrap: wrap; }
+    .txn-card > div > div > div:last-child > span {
+      flex: 1 1 120px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .surface .section-title { flex-wrap: wrap; }
+  }
+
+  @media (max-width: 360px) {
+    .page-header-actions { grid-template-columns: minmax(0, 1fr); }
+    .summary-4col { grid-template-columns: minmax(0, 1fr); }
   }
 `;
 
@@ -2020,9 +2089,9 @@ function ManageTab({
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       <div className="surface" style={{ padding: 20 }}>
         <p className="section-title"><Tag size={14} color="var(--ac)" />Add Custom Category</p>
-        <div style={{ display: "flex", gap: 10 }}>
+        <div className="category-add-row">
           <input
-            className="inp"
+            className="inp category-add-input"
             type="text"
             placeholder="e.g. Gym, Subscriptions, Investment…"
             value={newCat}
@@ -2048,7 +2117,7 @@ function ManageTab({
         <p className="section-title"><Layers size={14} color="var(--ac)" />All Categories ({categories.length})</p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
           {categories.map((cat, i) => (
-            <span key={cat} style={{ padding: "6px 9px 6px 12px", borderRadius: 7, fontSize: 12, fontWeight: 500, background: "var(--sf2)", border: "1px solid var(--b1)", color: "var(--tx2)", display: "inline-flex", alignItems: "center", gap: 7 }}>
+            <span key={cat} className="category-chip" style={{ padding: "6px 9px 6px 12px", borderRadius: 7, fontSize: 12, fontWeight: 500, background: "var(--sf2)", border: "1px solid var(--b1)", color: "var(--tx2)", display: "inline-flex", alignItems: "center", gap: 7 }}>
               <span style={{ width: 6, height: 6, borderRadius: "50%", background: CAT_COLORS[i % CAT_COLORS.length], flexShrink: 0 }} />
               {cat}
               <button type="button" aria-label={"Remove " + cat + " category"} title="Remove category" disabled={removingCategory === cat} onClick={() => setCategoryToRemove(cat)} style={{ border: 0, background: "transparent", color: "var(--tx3)", padding: 2, display: "inline-flex", cursor: "pointer", opacity: removingCategory === cat ? 0.5 : 1 }}>
@@ -2182,6 +2251,9 @@ export default function ExpensesPage() {
               {TABS.map(({ key, label, icon: Icon }) => (
                 <button
                   key={key}
+                  type="button"
+                  aria-label={label}
+                  title={label}
                   className={`tab-btn${activeTab === key ? " active" : ""}`}
                   onClick={() => setActiveTab(key)}
                 >
