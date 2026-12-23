@@ -19,6 +19,7 @@ import {
   CheckCircle,
   Archive,
 } from "lucide-react";
+import { DestructiveDialog } from "@/app/components/ui/Dialog";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -90,81 +91,18 @@ function StatusBadge({ status }: { status: Category["status"] }) {
 
 // ── Delete Confirm Modal ──────────────────────────────────────────────────────
 
-function DeleteModal({
-  category,
-  onConfirm,
-  onCancel,
-  loading,
-}: {
-  category: Category;
-  onConfirm: () => void;
-  onCancel:  () => void;
-  loading:   boolean;
-}) {
+function DeleteModal({ category, onConfirm, onCancel, loading }: { category: Category; onConfirm: () => void; onCancel: () => void; loading: boolean }) {
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "color-mix(in srgb, var(--overlay) 70%, transparent)", backdropFilter: "blur(4px)" }}
-      onClick={e => { if (e.target === e.currentTarget) onCancel(); }}
-    >
-      <div
-        className="w-full max-w-md rounded-2xl p-6 flex flex-col gap-5"
-        style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
-      >
-        <div className="flex items-start gap-4">
-          <div
-            className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-            style={{ background: "color-mix(in srgb, var(--danger) 13%, transparent)" }}
-          >
-            <AlertTriangle size={22} style={{ color: "var(--danger)" }} />
-          </div>
-          <div>
-            <h2 className="text-[16px] font-bold" style={{ color: "var(--text)" }}>
-              Delete Category
-            </h2>
-            <p className="text-[13px] mt-1" style={{ color: "var(--text3)" }}>
-              You are about to delete{" "}
-              <span className="font-semibold" style={{ color: "var(--text)" }}>
-                &quot;{category.name}&quot;
-              </span>
-            </p>
-          </div>
-        </div>
-
-        <div
-          className="rounded-xl p-4 text-[13px] leading-relaxed"
-          style={{
-            background: "color-mix(in srgb, var(--danger) 7%, transparent)",
-            border:     "1px solid color-mix(in srgb, var(--danger) 22%, transparent)",
-            color:      "var(--danger)",
-          }}
-        >
-          ⚠️{" "}
-          <strong>This action is permanent and cannot be undone.</strong> Deleting this category will
-          automatically remove all related subcategories, levels, and questions from the system.
-        </div>
-
-        <div className="flex gap-3 justify-end flex-wrap">
-          <button
-            onClick={onCancel}
-            disabled={loading}
-            className="px-5 py-2 rounded-xl text-[13.5px] font-medium cursor-pointer border-none"
-            style={{ background: "var(--surface2)", color: "var(--text2)" }}
-          >
-            Cancel
-          </button>
-          <button
-            onClick={onConfirm}
-            disabled={loading}
-            className="px-5 py-2 rounded-xl text-[13.5px] font-semibold cursor-pointer border-none flex items-center gap-2"
-            style={{ background: "var(--danger)", color: "var(--on-primary)", opacity: loading ? 0.7 : 1 }}
-          >
-            {loading && <Loader2 size={14} className="animate-spin" />}
-            {loading ? "Deleting…" : "Yes, Delete Permanently"}
-          </button>
-        </div>
-      </div>
-    </div>
+    <DestructiveDialog
+      open={true}
+      title="Delete category?"
+      description={'You are about to permanently delete “' + category.name + '”. All related subcategories, levels and questions will also be removed.'}
+      confirmLabel="Delete category"
+      keepLabel="Cancel"
+      onConfirm={onConfirm}
+      onClose={onCancel}
+      loading={loading}
+    />
   );
 }
 
