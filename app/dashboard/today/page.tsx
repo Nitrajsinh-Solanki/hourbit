@@ -1405,7 +1405,7 @@ export default function TodayTrackPage() {
                     </div>
                   )}
 
-                  {breaks.length > 0 ? (
+                  {breaks.length > 0 && (
                     <div className="flex flex-wrap gap-2">
                       {breaks.map(br => (
                         <BreakChip key={br.id} br={br}
