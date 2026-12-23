@@ -31,7 +31,7 @@ export function SegmentedControl<T extends string>({
             className={[
               "min-h-[34px] shrink-0 rounded-[8px] border px-3 text-[13px] font-medium transition-colors duration-[120ms]",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-              selected ? "border-border bg-surface text-foreground shadow-sm" : "border-transparent bg-transparent text-muted hover:text-foreground",
+              selected ? "border-border bg-surface text-foreground" : "border-transparent bg-transparent text-muted hover:text-foreground",
               disabled ? "cursor-not-allowed opacity-60" : "",
             ].join(" ")}
           >
