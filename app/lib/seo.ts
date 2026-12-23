@@ -12,6 +12,13 @@ export const AUTHOR = {
 export const absoluteUrl = (path = "/") =>
   `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
+const SOCIAL_IMAGE = {
+  url: absoluteUrl("/opengraph-image"),
+  width: 1200,
+  height: 630,
+  alt: "Hour Bit — Work smarter. Track your day.",
+};
+
 export function pageMetadata({
   title,
   description,
@@ -33,12 +40,14 @@ export function pageMetadata({
       title: `${title} | ${SITE_NAME}`,
       description,
       locale: "en_US",
+      images: [SOCIAL_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: `${title} | ${SITE_NAME}`,
       description,
       creator: "@Nitrajsinh_S",
+      images: [SOCIAL_IMAGE.url],
     },
   };
 }
