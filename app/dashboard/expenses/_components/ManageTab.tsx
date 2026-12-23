@@ -190,13 +190,13 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
   return (
     <div className="space-y-6">
       {/* Form Selector */}
-      <div className="flex gap-2 p-1 bg-zinc-900/50 rounded-lg border border-zinc-800 w-fit">
+      <div className="flex gap-2 p-1 bg-surface rounded-lg border border-border w-fit">
         <button
           onClick={() => setActiveForm("expense")}
           className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
             activeForm === "expense"
-              ? "bg-violet-600 text-white"
-              : "text-zinc-400 hover:text-white"
+              ? "bg-primary text-on-primary"
+              : "text-muted hover:text-foreground"
           }`}
         >
           Add Expense
@@ -205,8 +205,8 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
           onClick={() => setActiveForm("money")}
           className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
             activeForm === "money"
-              ? "bg-violet-600 text-white"
-              : "text-zinc-400 hover:text-white"
+              ? "bg-primary text-on-primary"
+              : "text-muted hover:text-foreground"
           }`}
         >
           Add Money
@@ -215,8 +215,8 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
           onClick={() => setActiveForm("category")}
           className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
             activeForm === "category"
-              ? "bg-violet-600 text-white"
-              : "text-zinc-400 hover:text-white"
+              ? "bg-primary text-on-primary"
+              : "text-muted hover:text-foreground"
           }`}
         >
           Manage Categories
@@ -225,18 +225,18 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
 
       {/* Add Expense Form */}
       {activeForm === "expense" && (
-        <div className="rounded-lg border border-zinc-800 bg-zinc-900/30 p-6">
-          <h3 className="text-lg font-semibold text-white mb-6">Add Expense</h3>
+        <div className="rounded-lg border border-border bg-surface p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-6">Add Expense</h3>
           <form onSubmit={handleAddExpense} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-2">
-                Category <span className="text-red-400">*</span>
+              <label className="block text-sm font-medium text-foreground mb-2">
+                Category <span className="text-danger-text">*</span>
               </label>
               <select
                 value={expenseCategory}
                 onChange={(e) => setExpenseCategory(e.target.value)}
                 required
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-violet-500"
+                className="w-full bg-surface border border-border rounded-lg px-4 py-2.5 text-foreground focus:outline-none focus:border-primary"
               >
                 <option value="">Select a category</option>
                 {categories.map((cat) => (
@@ -248,8 +248,8 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-2">
-                Amount <span className="text-red-400">*</span>
+              <label className="block text-sm font-medium text-foreground mb-2">
+                Amount <span className="text-danger-text">*</span>
               </label>
               <input
                 type="number"
@@ -259,13 +259,13 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
                 onChange={(e) => setExpenseAmount(e.target.value)}
                 required
                 placeholder="0.00"
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-violet-500"
+                className="w-full bg-surface border border-border rounded-lg px-4 py-2.5 text-foreground focus:outline-none focus:border-primary"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-2">
-                Payment Method <span className="text-red-400">*</span>
+              <label className="block text-sm font-medium text-foreground mb-2">
+                Payment Method <span className="text-danger-text">*</span>
               </label>
               <div className="flex gap-3">
                 <button
@@ -273,8 +273,8 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
                   onClick={() => setExpensePaymentMethod("cash")}
                   className={`flex-1 py-2.5 rounded-lg border font-medium transition-colors ${
                     expensePaymentMethod === "cash"
-                      ? "bg-violet-600 border-violet-600 text-white"
-                      : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700"
+                      ? "bg-primary border-primary text-on-primary"
+                      : "bg-surface border-border text-muted hover:border-border-strong"
                   }`}
                 >
                   Cash
@@ -284,8 +284,8 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
                   onClick={() => setExpensePaymentMethod("online")}
                   className={`flex-1 py-2.5 rounded-lg border font-medium transition-colors ${
                     expensePaymentMethod === "online"
-                      ? "bg-violet-600 border-violet-600 text-white"
-                      : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700"
+                      ? "bg-primary border-primary text-on-primary"
+                      : "bg-surface border-border text-muted hover:border-border-strong"
                   }`}
                 >
                   Online
@@ -294,8 +294,8 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-2">
-                Date <span className="text-red-400">*</span>
+              <label className="block text-sm font-medium text-foreground mb-2">
+                Date <span className="text-danger-text">*</span>
               </label>
               <input
                 type="date"
@@ -304,12 +304,12 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
                 max={getMaxDate()}
                 min={getMinDate()}
                 required
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-violet-500"
+                className="w-full bg-surface border border-border rounded-lg px-4 py-2.5 text-foreground focus:outline-none focus:border-primary"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 Note (Optional)
               </label>
               <textarea
@@ -318,14 +318,14 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
                 rows={3}
                 maxLength={500}
                 placeholder="Add a note..."
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-violet-500 resize-none"
+                className="w-full bg-surface border border-border rounded-lg px-4 py-2.5 text-foreground focus:outline-none focus:border-primary resize-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-violet-600 hover:bg-violet-700 disabled:bg-violet-600/50 text-white py-3 rounded-lg font-medium transition-colors"
+              className="w-full bg-primary hover:bg-primary-hover disabled:bg-soft text-on-primary py-3 rounded-lg font-medium transition-colors"
             >
               {loading ? "Adding..." : "Add Expense"}
             </button>
@@ -335,12 +335,12 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
 
       {/* Add Money Form */}
       {activeForm === "money" && (
-        <div className="rounded-lg border border-zinc-800 bg-zinc-900/30 p-6">
-          <h3 className="text-lg font-semibold text-white mb-6">Add Money</h3>
+        <div className="rounded-lg border border-border bg-surface p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-6">Add Money</h3>
           <form onSubmit={handleAddMoney} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-2">
-                Amount <span className="text-red-400">*</span>
+              <label className="block text-sm font-medium text-foreground mb-2">
+                Amount <span className="text-danger-text">*</span>
               </label>
               <input
                 type="number"
@@ -350,13 +350,13 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
                 onChange={(e) => setMoneyAmount(e.target.value)}
                 required
                 placeholder="0.00"
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-violet-500"
+                className="w-full bg-surface border border-border rounded-lg px-4 py-2.5 text-foreground focus:outline-none focus:border-primary"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-2">
-                Wallet Type <span className="text-red-400">*</span>
+              <label className="block text-sm font-medium text-foreground mb-2">
+                Wallet Type <span className="text-danger-text">*</span>
               </label>
               <div className="flex gap-3">
                 <button
@@ -364,8 +364,8 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
                   onClick={() => setMoneyPaymentMethod("cash")}
                   className={`flex-1 py-2.5 rounded-lg border font-medium transition-colors ${
                     moneyPaymentMethod === "cash"
-                      ? "bg-violet-600 border-violet-600 text-white"
-                      : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700"
+                      ? "bg-primary border-primary text-on-primary"
+                      : "bg-surface border-border text-muted hover:border-border-strong"
                   }`}
                 >
                   Cash
@@ -375,8 +375,8 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
                   onClick={() => setMoneyPaymentMethod("online")}
                   className={`flex-1 py-2.5 rounded-lg border font-medium transition-colors ${
                     moneyPaymentMethod === "online"
-                      ? "bg-violet-600 border-violet-600 text-white"
-                      : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700"
+                      ? "bg-primary border-primary text-on-primary"
+                      : "bg-surface border-border text-muted hover:border-border-strong"
                   }`}
                 >
                   Online
@@ -385,8 +385,8 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-2">
-                Date <span className="text-red-400">*</span>
+              <label className="block text-sm font-medium text-foreground mb-2">
+                Date <span className="text-danger-text">*</span>
               </label>
               <input
                 type="date"
@@ -395,12 +395,12 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
                 max={getMaxDate()}
                 min={getMinDate()}
                 required
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-violet-500"
+                className="w-full bg-surface border border-border rounded-lg px-4 py-2.5 text-foreground focus:outline-none focus:border-primary"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 Note (Optional)
               </label>
               <textarea
@@ -409,14 +409,14 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
                 rows={3}
                 maxLength={500}
                 placeholder="Add a note..."
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-violet-500 resize-none"
+                className="w-full bg-surface border border-border rounded-lg px-4 py-2.5 text-foreground focus:outline-none focus:border-primary resize-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-violet-600 hover:bg-violet-700 disabled:bg-violet-600/50 text-white py-3 rounded-lg font-medium transition-colors"
+              className="w-full bg-primary hover:bg-primary-hover disabled:bg-soft text-on-primary py-3 rounded-lg font-medium transition-colors"
             >
               {loading ? "Adding..." : "Add Money"}
             </button>
@@ -426,14 +426,14 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
 
       {/* Manage Categories */}
       {activeForm === "category" && (
-        <div className="rounded-lg border border-zinc-800 bg-zinc-900/30 p-6">
-          <h3 className="text-lg font-semibold text-white mb-6">
+        <div className="rounded-lg border border-border bg-surface p-6">
+          <h3 className="text-lg font-semibold text-foreground mb-6">
             Manage Categories
           </h3>
 
           <form onSubmit={handleAddCategory} className="space-y-4 mb-6">
             <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 Add Custom Category
               </label>
               <div className="flex gap-3">
@@ -443,12 +443,12 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
                   onChange={(e) => setNewCategoryName(e.target.value)}
                   maxLength={50}
                   placeholder="Enter category name"
-                  className="flex-1 bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-violet-500"
+                  className="flex-1 bg-surface border border-border rounded-lg px-4 py-2.5 text-foreground focus:outline-none focus:border-primary"
                 />
                 <button
                   type="submit"
                   disabled={loading}
-                  className="bg-violet-600 hover:bg-violet-700 disabled:bg-violet-600/50 text-white px-6 py-2.5 rounded-lg font-medium transition-colors"
+                  className="bg-primary hover:bg-primary-hover disabled:bg-soft text-on-primary px-6 py-2.5 rounded-lg font-medium transition-colors"
                 >
                   {loading ? "Adding..." : "Add"}
                 </button>
@@ -457,14 +457,14 @@ export default function ManageTab({ onUpdate }: { onUpdate: () => void }) {
           </form>
 
           <div>
-            <div className="text-sm font-medium text-zinc-400 mb-3">
+            <div className="text-sm font-medium text-muted mb-3">
               All Categories ({categories.length})
             </div>
             <div className="flex flex-wrap gap-2">
               {categories.map((cat) => (
                 <div
                   key={cat}
-                  className="px-3 py-1.5 bg-zinc-900 border border-zinc-800 rounded-md text-sm text-zinc-300"
+                  className="px-3 py-1.5 bg-surface border border-border rounded-md text-sm text-foreground"
                 >
                   {cat}
                 </div>

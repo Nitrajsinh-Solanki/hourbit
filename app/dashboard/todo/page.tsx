@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { buildTodoDeleteUrl } from "@/app/lib/todo-utils.mjs";
+import { DestructiveDialog } from "@/app/components/ui/Dialog";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -221,6 +222,7 @@ function TaskItem({
   const [draft, setDraft]       = useState(task.text);
   const [saving, setSaving]     = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const inputRef                = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -246,13 +248,13 @@ function TaskItem({
     }
   };
 
-  const handleDelete = async () => {
-    const confirmed = window.confirm(`Delete this task?\n\n"${task.text}"\n\nThis action cannot be undone.`);
-    if (!confirmed) return;
+  const handleDelete = () => setConfirmDeleteOpen(true);
 
+  const confirmDelete = async () => {
     setDeleting(true);
     try {
       await onDelete(task.id);
+      setConfirmDeleteOpen(false);
     } finally {
       setDeleting(false);
     }
@@ -375,7 +377,7 @@ function TaskItem({
           <button
             onClick={handleDelete}
             disabled={deleting}
-            className="w-9 h-9 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all disabled:opacity-40 hover:bg-red-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+            className="w-9 h-9 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all disabled:opacity-40 hover:bg-danger-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label={`Delete task: ${task.text}`}
             style={{ background: "transparent", color: "var(--text4)" }}
             onMouseEnter={(e) => {
@@ -393,6 +395,17 @@ function TaskItem({
         </div>
       )}
     </div>
+    <DestructiveDialog
+      open={confirmDeleteOpen}
+      title="Delete this task?"
+      description={`“${task.text}” will be permanently deleted. This action cannot be undone.`}
+      confirmLabel="Delete"
+      keepLabel="Cancel"
+      onClose={() => { if (!deleting) setConfirmDeleteOpen(false); }}
+      onConfirm={() => void confirmDelete()}
+      loading={deleting}
+    />
+    </>
   );
 }
 

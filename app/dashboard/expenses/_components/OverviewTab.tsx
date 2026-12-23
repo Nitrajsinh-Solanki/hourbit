@@ -92,23 +92,23 @@ export default function OverviewTab({
     <div className="space-y-6">
       {/* Wallet Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-6">
-          <div className="text-sm text-zinc-400 mb-2">Cash Balance</div>
-          <div className="text-2xl font-semibold text-white">
+        <div className="rounded-lg border border-border bg-surface p-6">
+          <div className="text-sm text-muted mb-2">Cash Balance</div>
+          <div className="text-2xl font-semibold text-foreground">
             {formatCurrency(wallet?.cashBalance || 0)}
           </div>
         </div>
 
-        <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-6">
-          <div className="text-sm text-zinc-400 mb-2">Online Balance</div>
-          <div className="text-2xl font-semibold text-white">
+        <div className="rounded-lg border border-border bg-surface p-6">
+          <div className="text-sm text-muted mb-2">Online Balance</div>
+          <div className="text-2xl font-semibold text-foreground">
             {formatCurrency(wallet?.onlineBalance || 0)}
           </div>
         </div>
 
-        <div className="rounded-lg border border-violet-800/50 bg-violet-900/20 p-6">
-          <div className="text-sm text-violet-300 mb-2">Total Balance</div>
-          <div className="text-2xl font-semibold text-violet-100">
+        <div className="rounded-lg border border-border bg-soft p-6">
+          <div className="text-sm text-soft-foreground mb-2">Total Balance</div>
+          <div className="text-2xl font-semibold text-soft-foreground">
             {formatCurrency(wallet?.totalBalance || 0)}
           </div>
         </div>
@@ -117,7 +117,7 @@ export default function OverviewTab({
       {/* Quick Actions */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="text-sm text-zinc-400">
+          <div className="text-sm text-muted">
             <label htmlFor="month-selector" className="mr-2">
               Month:
             </label>
@@ -126,55 +126,55 @@ export default function OverviewTab({
               type="month"
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
-              className="bg-zinc-900 border border-zinc-800 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-violet-500"
+              className="bg-surface border border-border rounded px-3 py-1.5 text-sm text-foreground focus:outline-none focus:border-primary"
             />
           </div>
         </div>
 
         <button
           onClick={onAddExpenseClick}
-          className="bg-violet-600 hover:bg-violet-700 text-white px-5 py-2.5 rounded-lg font-medium transition-colors"
+          className="bg-primary hover:bg-primary-hover text-on-primary px-5 py-2.5 rounded-lg font-medium transition-colors"
         >
           + Add Expense
         </button>
       </div>
 
       {/* Recent Transactions */}
-      <div className="rounded-lg border border-zinc-800 bg-zinc-900/30 overflow-hidden">
-        <div className="px-6 py-4 border-b border-zinc-800">
-          <h3 className="font-semibold text-white">Recent Transactions</h3>
+      <div className="rounded-lg border border-border bg-surface overflow-hidden">
+        <div className="px-6 py-4 border-b border-border">
+          <h3 className="font-semibold text-foreground">Recent Transactions</h3>
         </div>
 
         {recentTransactions.length === 0 ? (
           <div className="px-6 py-12 text-center">
-            <div className="text-zinc-500 text-sm">
+            <div className="text-muted text-sm">
               No transactions for this month yet
             </div>
           </div>
         ) : (
-          <div className="divide-y divide-zinc-800">
+          <div className="divide-y divide-border">
             {recentTransactions.map((transaction) => (
               <div
                 key={transaction._id}
-                className="px-6 py-4 flex items-center justify-between hover:bg-zinc-900/50 transition-colors"
+                className="px-6 py-4 flex items-center justify-between hover:bg-surface transition-colors"
               >
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-1">
                     {transaction.type === "expense" ? (
-                      <div className="w-2 h-2 rounded-full bg-red-500" />
+                      <div className="w-2 h-2 rounded-full bg-danger" />
                     ) : (
-                      <div className="w-2 h-2 rounded-full bg-green-500" />
+                      <div className="w-2 h-2 rounded-full bg-success" />
                     )}
-                    <span className="font-medium text-white">
+                    <span className="font-medium text-foreground">
                       {transaction.type === "expense"
                         ? transaction.category
                         : "Money Added"}
                     </span>
-                    <span className="text-xs text-zinc-500 uppercase">
+                    <span className="text-xs text-muted uppercase">
                       {transaction.paymentMethod}
                     </span>
                   </div>
-                  <div className="text-sm text-zinc-400 pl-5">
+                  <div className="text-sm text-muted pl-5">
                     {transaction.note && (
                       <div className="mb-1">{transaction.note}</div>
                     )}
@@ -185,8 +185,8 @@ export default function OverviewTab({
                 <div
                   className={`text-lg font-semibold ${
                     transaction.type === "expense"
-                      ? "text-red-400"
-                      : "text-green-400"
+                      ? "text-danger-text"
+                      : "text-success"
                   }`}
                 >
                   {transaction.type === "expense" ? "-" : "+"}
