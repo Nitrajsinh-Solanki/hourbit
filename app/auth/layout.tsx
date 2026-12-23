@@ -67,26 +67,26 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
             <div className="hidden md:flex items-center gap-1">
               <Link
                 href="/auth/login"
-                className="text-[var(--muted)] hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors no-underline"
+                className="text-[var(--muted)] hover:text-foreground px-4 py-2 rounded-lg text-sm font-medium transition-colors no-underline"
               >
                 Login
               </Link>
               <Link
                 href="/auth/verify-account"
-                className="text-[var(--muted)] hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors no-underline"
+                className="text-[var(--muted)] hover:text-foreground px-4 py-2 rounded-lg text-sm font-medium transition-colors no-underline"
               >
                 Verify Account
               </Link>
               <Link
                 href="/auth/forgot-password"
-                className="text-[var(--muted)] hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors no-underline"
+                className="text-[var(--muted)] hover:text-foreground px-4 py-2 rounded-lg text-sm font-medium transition-colors no-underline"
               >
                 Forgot Password
               </Link>
               {/* Register gets the purple CTA pill — same as public Navbar */}
               <Link
                 href="/auth/register"
-                className="text-white bg-[var(--primary)] hover:bg-[var(--primary-hover)] px-4 py-2 rounded-lg text-sm font-medium transition-colors no-underline ml-1"
+                className="text-on-primary bg-[var(--primary)] hover:bg-[var(--primary-hover)] px-4 py-2 rounded-lg text-sm font-medium transition-colors no-underline ml-1"
               >
                 Register
               </Link>
@@ -94,7 +94,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
 
             {/* Mobile hamburger — identical pattern to public Navbar */}
             <button
-              className="md:hidden text-[var(--muted)] hover:text-white focus:outline-none bg-transparent border-none cursor-pointer p-1"
+              className="md:hidden text-[var(--muted)] hover:text-foreground focus:outline-none bg-transparent border-none cursor-pointer p-1"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
             >
@@ -112,7 +112,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
               {/* Back to homepage */}
               <Link
                 href="/"
-                className="text-[var(--muted)] hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors no-underline"
+                className="text-[var(--muted)] hover:text-foreground px-3 py-2 rounded-md text-sm font-medium transition-colors no-underline"
                 onClick={() => setMenuOpen(false)}
               >
                 ← Back to Home
@@ -126,7 +126,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
                   <Link
                     key={href}
                     href={href}
-                    className="text-white bg-[var(--primary)] hover:bg-[var(--primary-hover)] px-3 py-2 rounded-md text-sm font-medium transition-colors no-underline"
+                    className="text-on-primary bg-[var(--primary)] hover:bg-[var(--primary-hover)] px-3 py-2 rounded-md text-sm font-medium transition-colors no-underline"
                     onClick={() => setMenuOpen(false)}
                   >
                     {label}
@@ -135,7 +135,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
                   <Link
                     key={href}
                     href={href}
-                    className="text-[var(--muted)] hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors no-underline"
+                    className="text-[var(--muted)] hover:text-foreground px-3 py-2 rounded-md text-sm font-medium transition-colors no-underline"
                     onClick={() => setMenuOpen(false)}
                   >
                     {label}

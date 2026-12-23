@@ -155,7 +155,7 @@ function MotivationalToast({ message, onDone }: { message: string; onDone: () =>
       <div
         className="rounded-2xl overflow-hidden"
         style={{
-          background:     "linear-gradient(135deg, rgba(30,27,50,0.97) 0%, rgba(20,30,40,0.97) 100%)",
+          background:     "linear-gradient(135deg, color-mix(in srgb, var(--primary) 97%, transparent) 0%, color-mix(in srgb, var(--muted) 97%, transparent) 100%)",
           border:         "1px solid color-mix(in srgb, var(--primary) 45%, transparent)",
           backdropFilter: "blur(20px)",
         }}
@@ -189,7 +189,7 @@ function MotivationalToast({ message, onDone }: { message: string; onDone: () =>
             <X size={13} />
           </button>
         </div>
-        <div className="mx-4 mb-4 mt-2 rounded-full overflow-hidden" style={{ height: 3, background: "rgba(255,255,255,0.08)" }}>
+        <div className="mx-4 mb-4 mt-2 rounded-full overflow-hidden" style={{ height: 3, background: "color-mix(in srgb, var(--surface) 8%, transparent)" }}>
           <div
             className="h-full rounded-full transition-all duration-100"
             style={{

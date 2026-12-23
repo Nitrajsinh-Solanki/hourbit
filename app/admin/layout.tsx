@@ -247,7 +247,7 @@ function Sidebar({
     <>
       {mobileOpen && (
         <div
-          className="fixed inset-0 bg-black/60 z-30 md:hidden"
+          className="fixed inset-0 z-30 md:hidden"
           onClick={onMobileClose}
           style={{ backdropFilter: "blur(2px)" }}
         />

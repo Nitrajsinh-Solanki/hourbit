@@ -46,7 +46,7 @@ export default function GuestQuiz() {
   return (
     <section aria-labelledby="sample-quiz-title" className="my-10 rounded-3xl border border-[var(--surface)] bg-[var(--surface)] p-5 sm:p-8">
       <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--primary)]">Ten-question sample · no account</p>
-      <h2 id="sample-quiz-title" className="mt-2 text-2xl font-bold text-white">Try a sample brain quiz</h2>
+      <h2 id="sample-quiz-title" className="mt-2 text-2xl font-bold text-foreground">Try a sample brain quiz</h2>
       <p className="mt-2 text-sm leading-6 text-[var(--muted)]">Choose one answer for each question, then check your score and read the explanations. The questions are shuffled when you restart. This practice quiz runs in your browser and does not award XP or save results.</p>
       <div className="mt-6 space-y-5">
         {questions.map((item, index) => (
@@ -56,7 +56,7 @@ export default function GuestQuiz() {
               {item.options.map((option, optionIndex) => {
                 const selected = answers[index] === optionIndex;
                 const correct = item.answer === optionIndex;
-                const resultClass = submitted && correct ? "border-[var(--success)] bg-[var(--success-soft)] text-[var(--foreground)]" : submitted && selected ? "border-[var(--danger-text)] bg-[var(--danger-soft)] text-[var(--danger-soft)]" : selected ? "border-[var(--primary)] bg-[var(--soft)] text-white" : "border-[var(--border-strong)] text-[var(--muted)] hover:border-[var(--muted)] hover:text-white";
+                const resultClass = submitted && correct ? "border-[var(--success)] bg-[var(--success-soft)] text-[var(--foreground)]" : submitted && selected ? "border-[var(--danger-text)] bg-[var(--danger-soft)] text-[var(--danger-soft)]" : selected ? "border-[var(--primary)] bg-[var(--soft)] text-soft-foreground" : "border-[var(--border-strong)] text-[var(--muted)] hover:border-[var(--muted)] hover:text-foreground";
                 return (
                   <button key={option} type="button" disabled={submitted} aria-pressed={selected} onClick={() => setAnswers((previous) => ({ ...previous, [index]: optionIndex }))} className={`rounded-xl border px-4 py-3 text-left text-sm transition ${resultClass}`}>
                     {option}
@@ -71,12 +71,12 @@ export default function GuestQuiz() {
       {submitted ? (
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[var(--surface)] p-5" aria-live="polite">
           <div><p className="text-sm text-[var(--muted)]">Your sample score</p><p className="mt-1 text-3xl font-bold text-[var(--success)]">{score} / {questions.length}</p></div>
-          <button type="button" onClick={restart} className="rounded-xl border border-[var(--border-strong)] px-4 py-2 text-sm text-white transition hover:border-[var(--primary)]">Try another set</button>
+          <button type="button" onClick={restart} className="rounded-xl border border-[var(--border-strong)] px-4 py-2 text-sm text-foreground transition hover:border-[var(--primary)]">Try another set</button>
         </div>
       ) : (
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs text-[var(--muted)]">{Object.keys(answers).length} of {questions.length} answered</p>
-          <button type="button" disabled={Object.keys(answers).length !== questions.length} onClick={() => setSubmitted(true)} className="rounded-xl bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-40">Check my answers</button>
+          <button type="button" disabled={Object.keys(answers).length !== questions.length} onClick={() => setSubmitted(true)} className="rounded-xl bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-on-primary transition hover:bg-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-40">Check my answers</button>
         </div>
       )}
     </section>

@@ -36,7 +36,7 @@ const MOODS = [
   { key: "grateful",   emoji: "🙏", label: "Grateful"   },
 ];
 
-// TODO(theme): Preserve these user-selectable diary ink/paper colors; they style document content, not the app chrome.
+// TODO(theme): Preserve these user-selectable ink colors; they style saved diary text, not the app chrome.
 const INK_COLORS = [
   { hex: "#1c1410", label: "Ink Black"  },
   { hex: "#1d4ed8", label: "Royal Blue" },
@@ -630,50 +630,28 @@ export default function DiaryPage() {
     <>
       <style>{`
         /* ── CSS VARIABLES — light & dark via JS class ── */
+        /* Indigo Focus aliases keep the diary canvas consistent with the app theme. */
         .diary-root {
-          --d-bg:      #ede4d4;
-          --d-page:    #faf3e4;
-          --d-accent:  #8b5e3c;
-          --d-accent2: #6b4a2e;
-          --d-text:    #2c1a08;
-          --d-text2:   #4a3520;
-          --d-muted:   #a8896a;
-          --d-border:  #d4b896;
-          --d-border2: #c4a882;
-          --d-panel:   #fdf5e6;
-          --d-hover:   #eedabf;
-          --d-line:    #e2cca8;
-          --d-rule:    #ddc9a8;
-          --d-stamp:   #eedfc0;
-          --d-heading: #8b2500;
-          --d-spine1:  #6b3d1e;
-          --d-spine2:  #4a2810;
-          --d-modal:   #fdf5e6;
-          --d-shadow:  rgba(80,40,10,.18);
-          --d-shadow2: rgba(80,40,10,.32);
-        }
-
-        .diary-root.diary-dark {
-          --d-bg:      #0d0804;
-          --d-page:    #181008;
-          --d-accent:  #c4895a;
-          --d-accent2: #a06a40;
-          --d-text:    #e8d5b0;
-          --d-text2:   #c4a882;
-          --d-muted:   #7a5a3a;
-          --d-border:  #3a2510;
-          --d-border2: #4a3020;
-          --d-panel:   #1c1208;
-          --d-hover:   #2a1a0e;
-          --d-line:    #261808;
-          --d-rule:    #2e1e0e;
-          --d-stamp:   #2a1a0e;
-          --d-heading: #d4845a;
-          --d-spine1:  #5c3414;
-          --d-spine2:  #3a2008;
-          --d-modal:   #1a1008;
-          --d-shadow:  rgba(0,0,0,.4);
-          --d-shadow2: rgba(0,0,0,.65);
+          --d-bg: var(--background);
+          --d-page: var(--surface);
+          --d-accent: var(--primary);
+          --d-accent2: var(--soft-foreground);
+          --d-text: var(--foreground);
+          --d-text2: var(--foreground);
+          --d-muted: var(--muted);
+          --d-border: var(--border);
+          --d-border2: var(--border-strong);
+          --d-panel: var(--surface);
+          --d-hover: var(--soft);
+          --d-line: var(--border);
+          --d-rule: var(--border);
+          --d-stamp: var(--soft);
+          --d-heading: var(--soft-foreground);
+          --d-spine1: var(--primary);
+          --d-spine2: var(--soft-foreground);
+          --d-modal: var(--surface);
+          --d-shadow: color-mix(in srgb, var(--overlay) 18%, transparent);
+          --d-shadow2: color-mix(in srgb, var(--overlay) 32%, transparent);
         }
 
         .diary-root { background: var(--d-bg); min-height: 100vh; transition: background .3s; }
@@ -685,13 +663,13 @@ export default function DiaryPage() {
             0 0 0 1px var(--d-border2),
             5px 0 12px var(--d-shadow),
             0 20px 56px var(--d-shadow2),
-            inset 0 1px 0 rgba(255,255,255,.1);
+            inset 0 1px 0 color-mix(in srgb, var(--surface) 10%, transparent);
           transition: background .3s, box-shadow .3s;
         }
 
         .d-spine {
           background: linear-gradient(180deg, var(--d-spine1) 0%, var(--d-spine2) 40%, var(--d-spine1) 70%, var(--d-spine2) 100%);
-          box-shadow: inset -2px 0 4px rgba(0,0,0,.22), inset 2px 0 2px rgba(255,255,255,.07);
+          box-shadow: inset -2px 0 4px color-mix(in srgb, var(--overlay) 22%, transparent), inset 2px 0 2px color-mix(in srgb, var(--surface) 7%, transparent);
           width: 20px; flex-shrink: 0;
         }
         @media(min-width:640px){ .d-spine { width: 26px; } }
@@ -742,7 +720,7 @@ export default function DiaryPage() {
           color: var(--d-text); transition: background .3s, border-color .3s, box-shadow .15s;
         }
         .d-input::placeholder { color: var(--d-muted); }
-        .d-input:focus { outline: none; border-color: var(--d-accent); box-shadow: 0 0 0 3px rgba(139,94,60,.18); }
+        .d-input:focus { outline: none; border-color: var(--d-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger-text) 18%, transparent); }
 
         .tbtn {
           display: inline-flex; align-items: center; justify-content: center;
@@ -801,7 +779,7 @@ export default function DiaryPage() {
 
         .d-overlay {
           position:fixed; inset:0; z-index:60;
-          background: rgba(0,0,0,.55); backdrop-filter: blur(6px);
+          background: color-mix(in srgb, var(--overlay) 55%, transparent); backdrop-filter: blur(6px);
           display:flex; align-items:center; justify-content:center; padding:16px;
         }
         .d-modal {
@@ -1100,7 +1078,7 @@ export default function DiaryPage() {
               <div className="d-spine flex flex-col items-center justify-around py-4 sm:py-6">
                 {[...Array(8)].map((_, i) => (
                   <div key={i} className="rounded-full"
-                    style={{ width: 7, height: 7, background: "rgba(0,0,0,.45)", border: "1px solid rgba(0,0,0,.22)" }} />
+                    style={{ width: 7, height: 7, background: "color-mix(in srgb, var(--overlay) 45%, transparent)", border: "1px solid color-mix(in srgb, var(--overlay) 22%, transparent)" }} />
                 ))}
               </div>
 

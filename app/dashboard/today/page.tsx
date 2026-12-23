@@ -260,7 +260,7 @@ function ClockPicker({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center"
-      style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(4px)" }}>
+      style={{ background: "color-mix(in srgb, var(--overlay) 65%, transparent)", backdropFilter: "blur(4px)" }}>
       <div ref={clockRef} className="relative rounded-3xl p-6 w-[300px]"
         style={{ background: "var(--surface)", border: "1px solid var(--border2)", boxShadow: "0 0 60px color-mix(in srgb, var(--primary) 20%, transparent)" }}>
 
