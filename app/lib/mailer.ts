@@ -61,7 +61,7 @@ export async function sendExpenseHistoryDeletionOTPEmail(email: string, otp: str
       "This code expires in 10 minutes and can be used only once.",
       "",
       "If you did not request this, ignore this email. Your expense history will remain unchanged.",
-    ].join("\\n"),
+    ].join("\n"),
     html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:24px auto;padding:28px;border:1px solid #e5e7eb;border-radius:12px;color:#171717">
       <h2 style="margin:0 0 12px">Confirm expense history deletion</h2>
       <p>You requested to permanently delete your complete Hour Bit expense history.</p>
