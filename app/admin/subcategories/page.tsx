@@ -22,7 +22,8 @@ import {
   ChevronDown as SelectArrow,
   FolderOpen,
 } from "lucide-react";
-import { DestructiveDialog } from "@/app/components/ui/Dialog";
+import { DestructiveDialog, Dialog } from "@/app/components/ui/Dialog";
+import Button from "@/app/components/ui/Button";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // TYPES
@@ -162,46 +163,13 @@ function EditModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "color-mix(in srgb, var(--overlay) 70%, transparent)", backdropFilter: "blur(4px)" }}
-      onClick={e => { if (e.target === e.currentTarget) onClose(); }}
+    <Dialog
+      open={true}
+      title={"Edit Subcategory"}
+      onClose={onClose}
+      loading={loading}
+      className="!p-0 max-w-lg max-h-[90vh] overflow-y-auto"
     >
-      <div
-        className="w-full max-w-lg rounded-2xl flex flex-col"
-        style={{
-          background: "var(--surface)",
-          border:     "1px solid var(--border2)",
-          maxHeight:  "90vh",
-          overflowY:  "auto",
-        }}
-      >
-        {/* Header */}
-        <div
-          className="flex items-center justify-between px-6 py-4 sticky top-0"
-          style={{ borderBottom: "1px solid var(--border)", background: "var(--surface)", zIndex: 1 }}
-        >
-          <div className="flex items-center gap-3">
-            <div
-              className="w-8 h-8 rounded-lg flex items-center justify-center"
-              style={{ background: "color-mix(in srgb, var(--danger) 13%, transparent)" }}
-            >
-              <Pencil size={15} style={{ color: "var(--accent)" }} />
-            </div>
-            <h2 className="text-[15px] font-bold" style={{ color: "var(--text)" }}>
-              Edit Subcategory
-            </h2>
-          </div>
-          <button
-            onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-            style={{ background: "var(--surface2)", color: "var(--text3)" }}
-          >
-            <X size={15} />
-          </button>
-        </div>
-
-        {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-4">
 
           {/* Slug read-only */}
@@ -290,28 +258,11 @@ function EditModal({
 
           {/* Buttons */}
           <div className="flex gap-3 justify-end pt-2 flex-wrap">
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={loading}
-              className="px-5 py-2 rounded-xl text-[13.5px] font-medium cursor-pointer border-none"
-              style={{ background: "var(--surface2)", color: "var(--text2)" }}
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={loading}
-              className="px-5 py-2 rounded-xl text-[13.5px] font-semibold cursor-pointer border-none flex items-center gap-2"
-              style={{ background: "var(--accent)", color: "var(--on-primary)", opacity: loading ? 0.7 : 1 }}
-            >
-              {loading && <Loader2 size={14} className="animate-spin" />}
-              {loading ? "Saving…" : "Save Changes"}
-            </button>
+            <Button type="button" variant="outline" onClick={onClose} disabled={loading}>Cancel</Button>
+            <Button type="submit" variant="primary" loading={loading}>{loading ? "Saving…" : "Save Changes"}</Button>
           </div>
         </form>
-      </div>
-    </div>
+    </Dialog>
   );
 }
 
