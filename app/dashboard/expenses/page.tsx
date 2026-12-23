@@ -704,8 +704,10 @@ const GLOBAL_CSS = `
       display: flex; flex: 0 0 142px; min-width: 142px;
       grid-column: auto; padding: 10px 11px; gap: 7px;
     }
-    .wallet-card > div:first-child { display: flex !important; }
-    .wallet-card-details { display: block !important; }
+    .wallet-card > div:first-child,
+    .wallet-card:not(.wallet-card-total) > div:first-child { display: flex !important; }
+    .wallet-card-details,
+    .wallet-card:not(.wallet-card-total) .wallet-card-details { display: block !important; }
     .wallet-card-value, .wallet-card-total .wallet-card-value { font-size: 18px !important; line-height: 1.2; }
     .wallet-card-sub { font-size: 10px !important; }
     .tab-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
