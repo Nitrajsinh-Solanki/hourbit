@@ -270,16 +270,16 @@ function ClockPicker({
       <div ref={clockRef} className="relative p-6">
         <div className="flex items-center justify-center gap-3 mb-5">
           <div className="flex items-center rounded-2xl px-4 py-2 gap-1.5"
-            style={{ background: "var(--bg)", border: "1px solid var(--border2)" }}>
+            style={{ background: "var(--background)", border: "1px solid var(--border-strong)" }}>
             <button onClick={() => setMode("hour")}
               className="font-syne font-bold text-[28px] bg-transparent border-none cursor-pointer p-0"
-              style={{ color: mode === "hour" ? "var(--accent)" : "var(--text2)" }}>
+              style={{ color: mode === "hour" ? "var(--primary)" : "var(--foreground)" }}>
               {pad2(display12h)}
             </button>
-            <span className="font-syne font-bold text-[28px]" style={{ color: "var(--text4)" }}>:</span>
+            <span className="font-syne font-bold text-[28px]" style={{ color: "var(--muted)" }}>:</span>
             <button onClick={() => setMode("minute")}
               className="font-syne font-bold text-[28px] bg-transparent border-none cursor-pointer p-0"
-              style={{ color: mode === "minute" ? "var(--accent)" : "var(--text2)" }}>
+              style={{ color: mode === "minute" ? "var(--primary)" : "var(--foreground)" }}>
               {pad2(minute)}
             </button>
           </div>
@@ -288,8 +288,8 @@ function ClockPicker({
               <button key={ap} onClick={() => toggleAmPm(ap)}
                 className="font-mono text-[12px] font-medium px-3 py-1 rounded-lg cursor-pointer border-none transition-all"
                 style={ampm === ap
-                  ? { background: "var(--accent)", color: "var(--on-primary)" }
-                  : { background: "transparent", border: "1px solid var(--border2)", color: "var(--text3)" }}>
+                  ? { background: "var(--primary)", color: "var(--on-primary)" }
+                  : { background: "transparent", border: "1px solid var(--border-strong)", color: "var(--muted)" }}>
                 {ap}
               </button>
             ))}
@@ -298,7 +298,7 @@ function ClockPicker({
 
         <div className="relative mx-auto mb-5" style={{ width: "200px", height: "200px" }}>
           <div className="absolute inset-0 rounded-full"
-            style={{ background: "var(--bg)", border: "2px solid var(--border2)" }} />
+            style={{ background: "var(--background)", border: "2px solid var(--border-strong)" }} />
           <div className="absolute rounded-full"
             style={{
               width: "2px", height: "38%", left: "calc(50% - 1px)", top: "12%",
@@ -308,7 +308,7 @@ function ClockPicker({
               background: "color-mix(in srgb, var(--primary) 55%, transparent)",
             }} />
           <div className="absolute w-3 h-3 rounded-full"
-            style={{ top: "calc(50% - 6px)", left: "calc(50% - 6px)", background: "var(--accent)" }} />
+            style={{ top: "calc(50% - 6px)", left: "calc(50% - 6px)", background: "var(--primary)" }} />
 
           {(mode === "hour" ? hours : minutes).map((num, i) => {
             const pos = clockPos(i);
@@ -319,8 +319,8 @@ function ClockPicker({
                 className="absolute w-9 h-9 -translate-x-1/2 -translate-y-1/2 rounded-full flex items-center justify-center font-mono text-[12px] font-medium transition-all cursor-pointer border-none"
                 style={{
                   left: pos.left, top: pos.top,
-                  background: isSelected ? "var(--accent)" : "transparent",
-                  color:      isSelected ? "var(--on-primary)" : "var(--text2)",
+                  background: isSelected ? "var(--primary)" : "transparent",
+                  color:      isSelected ? "var(--on-primary)" : "var(--foreground)",
                   boxShadow:  isSelected ? "0 0 12px color-mix(in srgb, var(--primary) 50%, transparent)" : "none",
                 }}>
                 {mode === "minute" ? pad2(num) : num}
@@ -333,13 +333,13 @@ function ClockPicker({
           {mode === "minute" && (
             <button onClick={() => setMode("hour")}
               className="flex items-center gap-1.5 px-3 py-2 rounded-xl font-mono text-[12px] cursor-pointer"
-              style={{ background: "var(--bg)", border: "1px solid var(--border2)", color: "var(--text2)" }}>
+              style={{ background: "var(--background)", border: "1px solid var(--border-strong)", color: "var(--foreground)" }}>
               <ChevronLeft size={13} /> Hours
             </button>
           )}
           <button onClick={confirmTime}
             className="flex-1 py-2.5 rounded-xl font-mono font-medium text-[13px] text-on-primary cursor-pointer border-none"
-            style={{ background: "var(--accent)", boxShadow: "0 0 18px color-mix(in srgb, var(--primary) 35%, transparent)" }}>
+            style={{ background: "var(--primary)", boxShadow: "0 0 18px color-mix(in srgb, var(--primary) 35%, transparent)" }}>
             Confirm {to12h(to24h(display12h, minute, ampm))}
           </button>
         </div>
@@ -361,12 +361,12 @@ function TimeButton({
     <div className="relative w-full">
       <button onClick={onClick}
         className="w-full group flex flex-col gap-3 rounded-2xl p-5 text-left transition-all hover:-translate-y-0.5 cursor-pointer"
-        style={{ background: "var(--surface2)", border: "1px solid var(--border)" }}
-        onMouseEnter={e => (e.currentTarget.style.borderColor = "var(--border2)")}
+        style={{ background: "var(--soft)", border: "1px solid var(--border)" }}
+        onMouseEnter={e => (e.currentTarget.style.borderColor = "var(--border-strong)")}
         onMouseLeave={e => (e.currentTarget.style.borderColor = "var(--border)")}>
 
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[11px] uppercase tracking-widest" style={{ color: "var(--text3)" }}>
+          <span className="font-mono text-[11px] uppercase tracking-widest" style={{ color: "var(--muted)" }}>
             {label}
           </span>
           <div className="w-8 h-8 rounded-xl flex items-center justify-center"
@@ -378,7 +378,7 @@ function TimeButton({
         {value ? (
           <div>
             <p className="font-syne font-extrabold text-[30px] leading-none tracking-tight"
-              style={{ color: "var(--text)" }}>
+              style={{ color: "var(--foreground)" }}>
               {to12h(value).split(" ")[0]}
             </p>
             <p className="font-mono text-[12px] mt-1 font-semibold" style={{ color: accentColor }}>
@@ -447,16 +447,16 @@ function RequiredHoursEditor({
       }}>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Settings2 size={13} style={{ color: hasOverride ? "var(--accent)" : "var(--text3)" }} />
+          <Settings2 size={13} style={{ color: hasOverride ? "var(--primary)" : "var(--muted)" }} />
           <span className="font-mono text-[11px] uppercase tracking-widest"
-            style={{ color: hasOverride ? "var(--accent)" : "var(--text3)" }}>
+            style={{ color: hasOverride ? "var(--primary)" : "var(--muted)" }}>
             Required Hours Today
           </span>
           {hasOverride && (
             <span className="font-mono text-[10px] px-2 py-0.5 rounded-md"
               style={{
                 background: "color-mix(in srgb, var(--primary) 15%, transparent)",
-                color: "var(--accent)",
+                color: "var(--primary)",
                 border: "1px solid color-mix(in srgb, var(--primary) 30%, transparent)",
               }}>
               Custom
@@ -482,8 +482,8 @@ function RequiredHoursEditor({
               <button key={p} onClick={() => { onChange(p); setEditing(false); }}
                 className="px-2.5 py-1 rounded-lg font-mono text-[11px] cursor-pointer border-none transition-all"
                 style={Math.abs(value - p) < 0.01
-                  ? { background: "var(--accent)", color: "var(--on-primary)" }
-                  : { background: "var(--surface2)", border: "1px solid var(--border2)", color: "var(--text2)" }}>
+                  ? { background: "var(--primary)", color: "var(--on-primary)" }
+                  : { background: "var(--soft)", border: "1px solid var(--border-strong)", color: "var(--foreground)" }}>
                 {fmtHoursLabel(p)}
               </button>
             ))}
@@ -498,37 +498,37 @@ function RequiredHoursEditor({
                 if (e.key === "Escape") setEditing(false);
               }}
               className="w-24 rounded-xl px-3 py-2 font-mono text-[13px] focus:outline-none text-center"
-              style={{ background: "var(--bg)", border: "1px solid var(--accent)", color: "var(--text)" }}
+              style={{ background: "var(--background)", border: "1px solid var(--primary)", color: "var(--foreground)" }}
               autoFocus
             />
-            <span className="font-mono text-[12px]" style={{ color: "var(--text3)" }}>hours</span>
+            <span className="font-mono text-[12px]" style={{ color: "var(--muted)" }}>hours</span>
             <button onClick={() => commit(inputVal)}
               className="px-4 py-2 rounded-xl text-on-primary font-mono text-[12px] font-medium cursor-pointer border-none"
-              style={{ background: "var(--accent)" }}>
+              style={{ background: "var(--primary)" }}>
               Set
             </button>
             <button onClick={() => setEditing(false)}
-              className="bg-transparent border-none cursor-pointer p-0" style={{ color: "var(--text3)" }}>
+              className="bg-transparent border-none cursor-pointer p-0" style={{ color: "var(--muted)" }}>
               <X size={14} />
             </button>
           </div>
-          <p className="font-mono text-[11px]" style={{ color: "var(--text4)" }}>
+          <p className="font-mono text-[11px]" style={{ color: "var(--muted)" }}>
             Only changes today. Your profile default stays {fmtHoursLabel(defaultValue)}.
           </p>
         </div>
       ) : (
         <div className="flex items-center justify-between">
           <div>
-            <p className="font-syne font-extrabold text-[32px] leading-none" style={{ color: "var(--text)" }}>
+            <p className="font-syne font-extrabold text-[32px] leading-none" style={{ color: "var(--foreground)" }}>
               {fmtHoursLabel(value)}
             </p>
             {!hasOverride && (
-              <p className="font-mono text-[11px] mt-1" style={{ color: "var(--text4)" }}>
+              <p className="font-mono text-[11px] mt-1" style={{ color: "var(--muted)" }}>
                 From your profile default
               </p>
             )}
             {hasOverride && (
-              <p className="font-mono text-[11px] mt-1" style={{ color: "var(--accent)" }}>
+              <p className="font-mono text-[11px] mt-1" style={{ color: "var(--primary)" }}>
                 Today only · Default is {fmtHoursLabel(defaultValue)}
               </p>
             )}
@@ -537,7 +537,7 @@ function RequiredHoursEditor({
             className="flex items-center gap-1.5 px-4 py-2 rounded-xl font-mono text-[12px] cursor-pointer border-none transition-all"
             style={{
               background: "color-mix(in srgb, var(--primary) 12%, transparent)",
-              color: "var(--accent)",
+              color: "var(--primary)",
               border: "1px solid color-mix(in srgb, var(--primary) 25%, transparent)",
             }}
             onMouseEnter={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--primary) 22%, transparent)")}
@@ -583,10 +583,10 @@ function LiveTimer({
 
   return (
     <div className="rounded-2xl p-5 space-y-3"
-      style={{ background: "var(--surface2)", border: "1px solid var(--border2)" }}>
+      style={{ background: "var(--soft)", border: "1px solid var(--border-strong)" }}>
       <div className="flex items-center gap-2">
-        <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: "var(--green)" }} />
-        <span className="font-mono text-[11px] uppercase tracking-widest" style={{ color: "var(--text3)" }}>
+        <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: "var(--success)" }} />
+        <span className="font-mono text-[11px] uppercase tracking-widest" style={{ color: "var(--muted)" }}>
           Live productive time
         </span>
       </div>
@@ -595,13 +595,13 @@ function LiveTimer({
         {fmtSecs(elapsed)}
       </p>
 
-      <div className="w-full h-1.5 rounded-full overflow-hidden" style={{ background: "var(--border2)" }}>
+      <div className="w-full h-1.5 rounded-full overflow-hidden" style={{ background: "var(--border-strong)" }}>
         <div className="h-full rounded-full transition-all duration-1000"
           style={{ width: `${pct}%`, background: rawColor }} />
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-mono text-[11px]" style={{ color: "var(--text3)" }}>
+        <p className="font-mono text-[11px]" style={{ color: "var(--muted)" }}>
           {Math.round(pct)}% of {fmtHoursLabel(requiredHours)} target
         </p>
         {pct < 100 ? (
@@ -641,13 +641,13 @@ function BreakChip({ br, onRemove }: { br: BreakEntry; onRemove: () => void }) {
     <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl"
       style={{ background: c.bg, border: `1px solid ${c.border}` }}>
       <span className="font-mono text-[13px] font-semibold" style={{ color: c.text }}>{br.label}</span>
-      <span className="font-mono text-[12px]" style={{ color: "var(--text3)" }}>·</span>
-      <span className="font-mono text-[12px] font-medium" style={{ color: "var(--text2)" }}>{br.minutes}m</span>
+      <span className="font-mono text-[12px]" style={{ color: "var(--muted)" }}>·</span>
+      <span className="font-mono text-[12px] font-medium" style={{ color: "var(--foreground)" }}>{br.minutes}m</span>
       <button onClick={onRemove}
         className="ml-1 bg-transparent border-none cursor-pointer p-0"
-        style={{ color: "var(--text4)" }}
+        style={{ color: "var(--muted)" }}
         onMouseEnter={e => (e.currentTarget.style.color = "var(--danger)")}
-        onMouseLeave={e => (e.currentTarget.style.color = "var(--text4)")}>
+        onMouseLeave={e => (e.currentTarget.style.color = "var(--muted)")}>
         <X size={13} />
       </button>
     </div>
@@ -672,7 +672,7 @@ function CardHeader({ icon: Icon, iconColor, title, right }: {
   return (
     <div className="flex items-center gap-2 pb-3 mb-4" style={{ borderBottom: "1px solid var(--border)" }}>
       <Icon size={14} style={{ color: iconColor }} />
-      <h2 className="font-syne font-semibold text-[14px]" style={{ color: "var(--text)" }}>{title}</h2>
+      <h2 className="font-syne font-semibold text-[14px]" style={{ color: "var(--foreground)" }}>{title}</h2>
       {right && <div className="ml-auto">{right}</div>}
     </div>
   );
@@ -693,8 +693,8 @@ function HolidayBanner({ notes }: { notes: string }) {
         <h2 className="font-syne font-bold text-[20px]" style={{ color: "var(--warning-text)" }}>
           Today is a Holiday 🌴
         </h2>
-        {notes && <p className="font-mono text-[13px]" style={{ color: "var(--text2)" }}>{notes}</p>}
-        <p className="font-mono text-[12px]" style={{ color: "var(--text3)" }}>
+        {notes && <p className="font-mono text-[13px]" style={{ color: "var(--foreground)" }}>{notes}</p>}
+        <p className="font-mono text-[12px]" style={{ color: "var(--muted)" }}>
           Work logging is disabled for holidays.<br />
           This day is excluded from all weekly &amp; monthly averages.
         </p>
@@ -1117,8 +1117,8 @@ export default function TodayTrackPage() {
         <div className="flex items-center justify-center py-20">
           <div className="flex flex-col items-center gap-4">
             <div className="w-8 h-8 rounded-full border-2 animate-spin"
-              style={{ borderColor: "var(--accent)", borderTopColor: "transparent" }} />
-            <p className="font-mono text-[13px]" style={{ color: "var(--text3)" }}>
+              style={{ borderColor: "var(--primary)", borderTopColor: "transparent" }} />
+            <p className="font-mono text-[13px]" style={{ color: "var(--muted)" }}>
               Loading today&apos;s log...
             </p>
           </div>
@@ -1149,23 +1149,23 @@ export default function TodayTrackPage() {
         {/* ── HEADER ──────────────────────────────────────── */}
         <div className="flex items-start justify-between">
           <div>
-            <h1 className="font-syne font-extrabold text-[22px] tracking-tight" style={{ color: "var(--text)" }}>
+            <h1 className="font-syne font-extrabold text-[22px] tracking-tight" style={{ color: "var(--foreground)" }}>
               Today&apos;s Work Log
             </h1>
-            <p className="font-mono text-[12px] mt-0.5 flex items-center gap-1.5" style={{ color: "var(--text3)" }}>
+            <p className="font-mono text-[12px] mt-0.5 flex items-center gap-1.5" style={{ color: "var(--muted)" }}>
               <CalendarDays size={11} /> {todayLabel()}
             </p>
           </div>
           <button onClick={loadTodayLog}
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl font-mono text-[11px] cursor-pointer"
-            style={{ background: "var(--surface)", border: "1px solid var(--border)", color: "var(--text2)" }}
+            style={{ background: "var(--surface)", border: "1px solid var(--border)", color: "var(--foreground)" }}
             onMouseEnter={e => {
               (e.currentTarget as HTMLElement).style.borderColor = "color-mix(in srgb, var(--primary) 40%, transparent)";
-              (e.currentTarget as HTMLElement).style.color = "var(--text)";
+              (e.currentTarget as HTMLElement).style.color = "var(--foreground)";
             }}
             onMouseLeave={e => {
               (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";
-              (e.currentTarget as HTMLElement).style.color = "var(--text2)";
+              (e.currentTarget as HTMLElement).style.color = "var(--foreground)";
             }}>
             <RefreshCw size={12} /> Refresh
           </button>
@@ -1181,24 +1181,24 @@ export default function TodayTrackPage() {
             <div className="flex flex-col gap-3 rounded-2xl px-4 py-4 sm:flex-row sm:items-center sm:justify-between"
               style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
               <div className="min-w-0">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-widest" style={{ color: "var(--text2)" }}>
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-widest" style={{ color: "var(--foreground)" }}>
                   Include overtime
                 </p>
-                <p className="mt-1 font-mono text-[11px]" style={{ color: "var(--text3)" }}>
-                  Earned this week: <span style={{ color: "var(--green)", fontWeight: 700 }}>{fmtDuration(weeklyOvertimeEarnedMinutes)}</span>
-                  {" · "}Available to use: <span style={{ color: "var(--text2)", fontWeight: 700 }}>{fmtDuration(weeklyOvertimeAvailableMinutes)}</span>
+                <p className="mt-1 font-mono text-[11px]" style={{ color: "var(--muted)" }}>
+                  Earned this week: <span style={{ color: "var(--success)", fontWeight: 700 }}>{fmtDuration(weeklyOvertimeEarnedMinutes)}</span>
+                  {" · "}Available to use: <span style={{ color: "var(--foreground)", fontWeight: 700 }}>{fmtDuration(weeklyOvertimeAvailableMinutes)}</span>
                 </p>
               </div>
               <button type="button" role="switch" aria-checked={includeWeeklyOvertime}
                 onClick={() => toggleWeeklyOvertime(!includeWeeklyOvertime)}
                 className="inline-flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 font-mono text-[12px] font-semibold transition-all"
                 style={{
-                  background: includeWeeklyOvertime ? "color-mix(in srgb, var(--success) 14%, transparent)" : "var(--surface2)",
-                  border: `1px solid ${includeWeeklyOvertime ? "color-mix(in srgb, var(--success) 45%, transparent)" : "var(--border2)"}`,
-                  color: includeWeeklyOvertime ? "var(--green)" : "var(--text3)",
+                  background: includeWeeklyOvertime ? "color-mix(in srgb, var(--success) 14%, transparent)" : "var(--soft)",
+                  border: `1px solid ${includeWeeklyOvertime ? "color-mix(in srgb, var(--success) 45%, transparent)" : "var(--border-strong)"}`,
+                  color: includeWeeklyOvertime ? "var(--success)" : "var(--muted)",
                 }}>
                 <span className="relative inline-flex h-5 w-9 items-center rounded-full"
-                  style={{ background: includeWeeklyOvertime ? "var(--green)" : "var(--border2)" }}>
+                  style={{ background: includeWeeklyOvertime ? "var(--success)" : "var(--border-strong)" }}>
                   <span className="inline-block h-4 w-4 rounded-full bg-surface transition-transform"
                     style={{ transform: includeWeeklyOvertime ? "translateX(18px)" : "translateX(2px)" }} />
                 </span>
@@ -1215,13 +1215,13 @@ export default function TodayTrackPage() {
                 <div className="flex min-w-0 items-center gap-3">
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl"
                     style={{ background: "color-mix(in srgb, var(--primary) 15%, transparent)" }}>
-                    <Clock size={15} style={{ color: "var(--accent)" }} />
+                    <Clock size={15} style={{ color: "var(--primary)" }} />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-mono text-[11px] uppercase tracking-widest" style={{ color: "var(--accent)" }}>
+                    <p className="font-mono text-[11px] uppercase tracking-widest" style={{ color: "var(--primary)" }}>
                       Predicted Leave
                     </p>
-                    <p className="font-syne text-[17px] font-bold leading-snug sm:text-[18px]" style={{ color: "var(--text)" }}>
+                    <p className="font-syne text-[17px] font-bold leading-snug sm:text-[18px]" style={{ color: "var(--foreground)" }}>
                       You can leave at {to12h(calc.predictedLeave)} 🎉
                     </p>
                   </div>
@@ -1247,9 +1247,9 @@ export default function TodayTrackPage() {
                 style={{ background: "color-mix(in srgb, var(--success) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 28%, transparent)" }}>
                 <div className="w-8 h-8 rounded-xl flex items-center justify-center"
                   style={{ background: "color-mix(in srgb, var(--success) 15%, transparent)" }}>
-                  <Zap size={15} style={{ color: "var(--green)" }} />
+                  <Zap size={15} style={{ color: "var(--success)" }} />
                 </div>
-                <p className="font-syne font-bold text-[18px]" style={{ color: "var(--green)" }}>
+                <p className="font-syne font-bold text-[18px]" style={{ color: "var(--success)" }}>
                   Work done! Full {fmtHoursLabel(requiredWorkHours)} completed ✓
                 </p>
               </div>
@@ -1264,9 +1264,9 @@ export default function TodayTrackPage() {
                 {/* TIME ENTRY */}
                 <Card>
                   <CardHeader
-                    icon={Clock} iconColor="var(--accent)" title="Work Hours"
+                    icon={Clock} iconColor="var(--primary)" title="Work Hours"
                     right={
-                      <span className="font-mono text-[10px]" style={{ color: "var(--text4)" }}>
+                      <span className="font-mono text-[10px]" style={{ color: "var(--muted)" }}>
                         tap card to change time
                       </span>
                     }
@@ -1326,11 +1326,11 @@ export default function TodayTrackPage() {
                 {/* BREAKS */}
                 <Card>
                   <CardHeader
-                    icon={Coffee} iconColor="var(--amber)" title="Breaks"
+                    icon={Coffee} iconColor="var(--warning-text)" title="Breaks"
                     right={
                       calc.totalBreak > 0 ? (
                         <span className="font-mono text-[11px] px-2 py-0.5 rounded-md font-medium"
-                          style={{ color: "var(--amber)", background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 30%, transparent)" }}>
+                          style={{ color: "var(--warning-text)", background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 30%, transparent)" }}>
                           Total: {fmtDuration(calc.totalBreak)}
                         </span>
                       ) : undefined
@@ -1340,23 +1340,23 @@ export default function TodayTrackPage() {
                   <div className="flex flex-wrap gap-2 mb-4">
                     <button onClick={() => addQuickBreak("tea", "Tea / Coffee", 15)}
                       className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-[12px] font-medium hover:-translate-y-0.5 transition-all cursor-pointer"
-                      style={{ background: "color-mix(in srgb, var(--warning-text) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 30%, transparent)", color: "var(--amber)" }}
+                      style={{ background: "color-mix(in srgb, var(--warning-text) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 30%, transparent)", color: "var(--warning-text)" }}
                       onMouseEnter={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--warning-text) 20%, transparent)")}
                       onMouseLeave={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--warning-text) 10%, transparent)")}>
                       <Coffee size={13} /> Tea / Coffee
-                      <span style={{ color: "var(--text3)", fontSize: "10px" }}>15m</span>
+                      <span style={{ color: "var(--muted)", fontSize: "10px" }}>15m</span>
                     </button>
                     <button onClick={() => addQuickBreak("lunch", "Lunch Break", 30)}
                       className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-[12px] font-medium hover:-translate-y-0.5 transition-all cursor-pointer"
-                      style={{ background: "color-mix(in srgb, var(--success) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 28%, transparent)", color: "var(--green)" }}
+                      style={{ background: "color-mix(in srgb, var(--success) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 28%, transparent)", color: "var(--success)" }}
                       onMouseEnter={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--success) 20%, transparent)")}
                       onMouseLeave={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--success) 10%, transparent)")}>
                       <UtensilsCrossed size={13} /> Lunch Break
-                      <span style={{ color: "var(--text3)", fontSize: "10px" }}>30m</span>
+                      <span style={{ color: "var(--muted)", fontSize: "10px" }}>30m</span>
                     </button>
                     <button onClick={() => setShowCustom(!showCustom)}
                       className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-[12px] font-medium hover:-translate-y-0.5 transition-all cursor-pointer"
-                      style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 28%, transparent)", color: "var(--accent2)" }}
+                      style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 28%, transparent)", color: "var(--soft-foreground)" }}
                       onMouseEnter={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--primary) 20%, transparent)")}
                       onMouseLeave={e => (e.currentTarget.style.background = "color-mix(in srgb, var(--primary) 10%, transparent)")}>
                       <Plus size={13} /> Custom
@@ -1365,16 +1365,16 @@ export default function TodayTrackPage() {
 
                   {showCustom && (
                     <div className="flex flex-col sm:flex-row gap-2 p-4 rounded-xl mb-4"
-                      style={{ background: "var(--bg)", border: "1px solid color-mix(in srgb, var(--primary) 25%, transparent)" }}>
+                      style={{ background: "var(--background)", border: "1px solid color-mix(in srgb, var(--primary) 25%, transparent)" }}>
                       <input
                         placeholder="Label (e.g. Prayer Break)"
                         value={customLabel}
                         onChange={e => setCustomLabel(e.target.value)}
                         onKeyDown={e => e.key === "Enter" && addCustomBreak()}
                         className="flex-1 rounded-xl px-3 py-2 font-mono text-[13px] focus:outline-none"
-                        style={{ background: "var(--surface)", border: "1px solid var(--border2)", color: "var(--text)" }}
-                        onFocus={e => (e.currentTarget.style.borderColor = "var(--accent2)")}
-                        onBlur={e  => (e.currentTarget.style.borderColor = "var(--border2)")} />
+                        style={{ background: "var(--surface)", border: "1px solid var(--border-strong)", color: "var(--foreground)" }}
+                        onFocus={e => (e.currentTarget.style.borderColor = "var(--soft-foreground)")}
+                        onBlur={e  => (e.currentTarget.style.borderColor = "var(--border-strong)")} />
                       <div className="flex items-center gap-2">
                         <input
                           type="number" min="1" max="480"
@@ -1382,17 +1382,17 @@ export default function TodayTrackPage() {
                           onChange={e => setCustomMins(e.target.value)}
                           onKeyDown={e => e.key === "Enter" && addCustomBreak()}
                           className="w-20 rounded-xl px-3 py-2 font-mono text-[13px] focus:outline-none text-center"
-                          style={{ background: "var(--surface)", border: "1px solid var(--border2)", color: "var(--text)" }}
-                          onFocus={e => (e.currentTarget.style.borderColor = "var(--accent2)")}
-                          onBlur={e  => (e.currentTarget.style.borderColor = "var(--border2)")} />
-                        <span className="font-mono text-[12px]" style={{ color: "var(--text3)" }}>min</span>
+                          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)", color: "var(--foreground)" }}
+                          onFocus={e => (e.currentTarget.style.borderColor = "var(--soft-foreground)")}
+                          onBlur={e  => (e.currentTarget.style.borderColor = "var(--border-strong)")} />
+                        <span className="font-mono text-[12px]" style={{ color: "var(--muted)" }}>min</span>
                         <button onClick={addCustomBreak}
                           className="px-4 py-2 rounded-xl text-on-primary font-mono text-[12px] font-medium cursor-pointer border-none"
-                          style={{ background: "var(--accent2)" }}>
+                          style={{ background: "var(--soft-foreground)" }}>
                           Add
                         </button>
                         <button onClick={() => { setShowCustom(false); setCustomMins("10"); setCustomLabel(""); }}
-                          className="bg-transparent border-none cursor-pointer p-0" style={{ color: "var(--text3)" }}>
+                          className="bg-transparent border-none cursor-pointer p-0" style={{ color: "var(--muted)" }}>
                           <X size={14} />
                         </button>
                       </div>
@@ -1412,7 +1412,7 @@ export default function TodayTrackPage() {
                 {/* NOTES */}
                 <Card>
                   <label className="font-mono text-[11px] uppercase tracking-widest block mb-3"
-                    style={{ color: "var(--text3)" }}>
+                    style={{ color: "var(--muted)" }}>
                     Notes (optional)
                   </label>
                   <textarea
@@ -1420,9 +1420,9 @@ export default function TodayTrackPage() {
                     onChange={e => setNotesAndSave(e.target.value)}
                     placeholder="What did you work on today?"
                     className="w-full rounded-xl px-4 py-3 font-mono text-[13px] resize-none focus:outline-none"
-                    style={{ background: "var(--bg)", border: "1px solid var(--border2)", color: "var(--text)" }}
-                    onFocus={e => (e.currentTarget.style.borderColor = "var(--accent)")}
-                    onBlur={e  => (e.currentTarget.style.borderColor = "var(--border2)")} />
+                    style={{ background: "var(--background)", border: "1px solid var(--border-strong)", color: "var(--foreground)" }}
+                    onFocus={e => (e.currentTarget.style.borderColor = "var(--primary)")}
+                    onBlur={e  => (e.currentTarget.style.borderColor = "var(--border-strong)")} />
                 </Card>
 
               </div>{/* end LEFT COLUMN */}
@@ -1445,40 +1445,40 @@ export default function TodayTrackPage() {
                     {
                       label: "Productive",
                       value: entryTime ? fmtDuration(calc.productive) + (calc.isLive ? " ↑" : "") : "—",
-                      color: entryTime ? "var(--accent)"  : "var(--text4)",
+                      color: entryTime ? "var(--primary)"  : "var(--muted)",
                       icon:  Zap, bg: "color-mix(in srgb, var(--primary) 14%, transparent)",
                     },
                     {
                       label: "Total in Company",
                       value: entryTime ? fmtDuration(calc.officeMins) + (calc.isLive ? " ↑" : "") : "—",
-                      color: entryTime ? "var(--text2)"   : "var(--text4)",
-                      icon:  Building2, bg: "var(--surface2)",
+                      color: entryTime ? "var(--foreground)"   : "var(--muted)",
+                      icon:  Building2, bg: "var(--soft)",
                     },
                     {
                       label: "Break Time",
                       value: fmtDuration(calc.totalBreak),
-                      color: calc.totalBreak > 0 ? "var(--amber)" : "var(--text4)",
+                      color: calc.totalBreak > 0 ? "var(--warning-text)" : "var(--muted)",
                       icon:  Coffee, bg: "color-mix(in srgb, var(--warning-text) 14%, transparent)",
                     },
                     {
                       label: calc.pct >= 100 ? "Completed!" : "Remaining",
                       value: !entryTime ? fmtDuration(calc.remaining) : calc.pct >= 100 ? "Done ✓" : fmtDuration(calc.remaining),
-                      color: calc.pct >= 100 ? "var(--green)" : "var(--warning-text)",
+                      color: calc.pct >= 100 ? "var(--success)" : "var(--warning-text)",
                       icon:  calc.pct >= 100 ? CheckCircle2 : Timer,
                       bg:    calc.pct >= 100 ? "color-mix(in srgb, var(--success) 14%, transparent)" : "color-mix(in srgb, var(--warning-text) 14%, transparent)",
                     },
                     {
                       label: "Overtime",
                       value: calc.overtime > 0 ? `+${fmtDuration(calc.overtime)}` : "—",
-                      color: calc.overtime > 0 ? "var(--green)" : "var(--text4)",
+                      color: calc.overtime > 0 ? "var(--success)" : "var(--muted)",
                       icon:  TrendingUp,
-                      bg:    calc.overtime > 0 ? "color-mix(in srgb, var(--success) 14%, transparent)" : "var(--surface2)",
+                      bg:    calc.overtime > 0 ? "color-mix(in srgb, var(--success) 14%, transparent)" : "var(--soft)",
                     },
                   ].map(({ label, value, color, icon: Icon, bg }) => (
                     <div key={label} className="rounded-2xl p-4 flex flex-col gap-2"
                       style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[10px] uppercase tracking-widest" style={{ color: "var(--text3)" }}>
+                        <span className="font-mono text-[10px] uppercase tracking-widest" style={{ color: "var(--muted)" }}>
                           {label}
                         </span>
                         <div className="w-6 h-6 rounded-lg flex items-center justify-center" style={{ background: bg }}>
@@ -1495,15 +1495,15 @@ export default function TodayTrackPage() {
                   <div className="rounded-2xl px-5 py-4 space-y-3"
                     style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[11px]" style={{ color: "var(--text3)" }}>
-                        Daily progress {calc.isLive && <span style={{ color: "var(--green)" }}>● live</span>}
+                      <span className="font-mono text-[11px]" style={{ color: "var(--muted)" }}>
+                        Daily progress {calc.isLive && <span style={{ color: "var(--success)" }}>● live</span>}
                       </span>
-                      <span className="font-mono text-[11px] font-semibold" style={{ color: "var(--text2)" }}>
+                      <span className="font-mono text-[11px] font-semibold" style={{ color: "var(--foreground)" }}>
                         {Math.min(100, Math.round(calc.pct))}%
                       </span>
                     </div>
 
-                    <div className="w-full h-2 rounded-full overflow-hidden" style={{ background: "var(--border2)" }}>
+                    <div className="w-full h-2 rounded-full overflow-hidden" style={{ background: "var(--border-strong)" }}>
                       <div className="h-full rounded-full transition-all duration-700"
                         style={{
                           width:      `${Math.min(100, calc.pct)}%`,
@@ -1513,14 +1513,14 @@ export default function TodayTrackPage() {
 
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[11px]" style={{ color: "var(--text3)" }}>Productive</span>
-                        <span className="font-mono text-[11px]" style={{ color: "var(--text2)" }}>
+                        <span className="font-mono text-[11px]" style={{ color: "var(--muted)" }}>Productive</span>
+                        <span className="font-mono text-[11px]" style={{ color: "var(--foreground)" }}>
                           {fmtDuration(calc.productive)} / {fmtHoursLabel(Math.max(0, requiredWorkHours - weeklyOvertimeAppliedMinutes / 60))}
                         </span>
                       </div>
                       {calc.remaining > 0 && (
                         <div className="flex items-center justify-between">
-                          <span className="font-mono text-[12px] sm:text-[13px]" style={{ color: "var(--text3)" }}>Still needed</span>
+                          <span className="font-mono text-[12px] sm:text-[13px]" style={{ color: "var(--muted)" }}>Still needed</span>
                           <span className="font-syne text-[15px] font-extrabold tabular-nums sm:text-[16px]" style={{ color: "var(--warning-text)" }}>
                             {fmtDuration(calc.remaining)}
                           </span>
@@ -1528,7 +1528,7 @@ export default function TodayTrackPage() {
                       )}
                       {calc.overtime > 0 && (
                         <div className="flex items-center justify-between">
-                          <span className="font-mono text-[11px]" style={{ color: "var(--text3)" }}>Overtime</span>
+                          <span className="font-mono text-[11px]" style={{ color: "var(--muted)" }}>Overtime</span>
                           <span className="font-mono text-[11px] font-semibold" style={{ color: "var(--success)" }}>
                             +{fmtDuration(calc.overtime)}
                           </span>
@@ -1538,25 +1538,25 @@ export default function TodayTrackPage() {
 
                     {calc.officeMins > 0 && (
                       <p className="font-mono text-[11px] pt-2"
-                        style={{ color: "var(--text3)", borderTop: "1px solid var(--border)" }}>
+                        style={{ color: "var(--muted)", borderTop: "1px solid var(--border)" }}>
                         <Building2 size={10} className="inline mr-1" style={{ verticalAlign: "middle" }} />
-                        In company: <span style={{ color: "var(--text2)" }}>{fmtDuration(calc.officeMins)}</span>
+                        In company: <span style={{ color: "var(--foreground)" }}>{fmtDuration(calc.officeMins)}</span>
                         {calc.totalBreak > 0 && (
                           <span> (incl. {fmtDuration(calc.totalBreak)} break)</span>
                         )}
                         {calc.isLive && (
-                          <span style={{ color: "var(--text4)" }}> · updates live</span>
+                          <span style={{ color: "var(--muted)" }}> · updates live</span>
                         )}
                       </p>
                     )}
 
-                    <p className="font-mono text-[10px]" style={{ color: "var(--text4)" }}>
+                    <p className="font-mono text-[10px]" style={{ color: "var(--muted)" }}>
                       Target: {fmtHoursLabel(Math.max(0, requiredWorkHours - weeklyOvertimeAppliedMinutes / 60))}
                       {weeklyOvertimeAppliedMinutes > 0 && (
-                        <span style={{ color: "var(--green)" }}> · {fmtDuration(weeklyOvertimeAppliedMinutes)} weekly overtime applied</span>
+                        <span style={{ color: "var(--success)" }}> · {fmtDuration(weeklyOvertimeAppliedMinutes)} weekly overtime applied</span>
                       )}
                       {requiredWorkHoursOverride !== null && (
-                        <span style={{ color: "var(--accent)" }}> · today only override</span>
+                        <span style={{ color: "var(--primary)" }}> · today only override</span>
                       )}
                     </p>
                   </div>
@@ -1566,17 +1566,17 @@ export default function TodayTrackPage() {
                 <div className="flex items-center justify-end gap-3 flex-wrap">
                   {everSaved && !isDirty && (
                     <div className="flex items-center gap-1.5">
-                      <CheckCircle2 size={14} style={{ color: "var(--green)" }} />
-                      <span className="font-mono text-[12px]" style={{ color: "var(--text3)" }}>All changes saved</span>
+                      <CheckCircle2 size={14} style={{ color: "var(--success)" }} />
+                      <span className="font-mono text-[12px]" style={{ color: "var(--muted)" }}>All changes saved</span>
                     </div>
                   )}
                   {isDirty && !everSaved && (
-                    <span className="font-mono text-[11px] font-medium" style={{ color: "var(--amber)" }}>
+                    <span className="font-mono text-[11px] font-medium" style={{ color: "var(--warning-text)" }}>
                       ● Unsaved draft
                     </span>
                   )}
                   {isDirty && everSaved && (
-                    <span className="font-mono text-[11px] font-medium" style={{ color: "var(--amber)" }}>
+                    <span className="font-mono text-[11px] font-medium" style={{ color: "var(--warning-text)" }}>
                       ● Unsaved changes
                     </span>
                   )}
@@ -1585,11 +1585,11 @@ export default function TodayTrackPage() {
                     disabled={saving || !isDirty}
                     className="flex items-center gap-2.5 px-8 py-3.5 rounded-xl font-mono font-medium text-[14px] transition-all border-none"
                     style={{
-                      background: isDirty ? "var(--accent)" : "var(--border2)",
+                      background: isDirty ? "var(--primary)" : "var(--border-strong)",
                       boxShadow:  isDirty ? "0 0 24px color-mix(in srgb, var(--primary) 35%, transparent)" : "none",
                       cursor:     isDirty ? "pointer" : "not-allowed",
                       opacity:    isDirty ? 1 : 0.55,
-                      color:      isDirty ? "var(--on-primary)" : "var(--text3)",
+                      color:      isDirty ? "var(--on-primary)" : "var(--muted)",
                     }}
                     onMouseEnter={e => { if (isDirty) (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)"; }}
                     onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = "none"; }}>

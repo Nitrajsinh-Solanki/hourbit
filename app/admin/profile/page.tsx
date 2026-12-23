@@ -75,9 +75,9 @@ function PasswordInput({
     <div>
       <label
         className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider mb-1.5"
-        style={{ color: "var(--text3)" }}
+        style={{ color: "var(--muted)" }}
       >
-        <KeyRound className="w-3 h-3" style={{ color: "var(--accent)" }} />
+        <KeyRound className="w-3 h-3" style={{ color: "var(--primary)" }} />
         {label}
       </label>
       <div className="relative">
@@ -89,16 +89,16 @@ function PasswordInput({
           placeholder={placeholder ?? "••••••••"}
           className="w-full rounded-xl py-2.5 pl-4 pr-10 text-sm outline-none transition-all disabled:opacity-60"
           style={{
-            background: "var(--surface2)",
-            border:     "1px solid var(--border2)",
-            color:      "var(--text)",
+            background: "var(--soft)",
+            border:     "1px solid var(--border-strong)",
+            color:      "var(--foreground)",
           }}
           onFocus={(e) => {
             e.currentTarget.style.borderColor = "color-mix(in srgb, var(--danger) 55%, transparent)";
             e.currentTarget.style.boxShadow   = "0 0 0 3px color-mix(in srgb, var(--danger) 8%, transparent)";
           }}
           onBlur={(e) => {
-            e.currentTarget.style.borderColor = "var(--border2)";
+            e.currentTarget.style.borderColor = "var(--border-strong)";
             e.currentTarget.style.boxShadow   = "none";
           }}
         />
@@ -108,7 +108,7 @@ function PasswordInput({
           disabled={disabled}
           tabIndex={-1}
           className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-0.5 border-none bg-transparent cursor-pointer disabled:opacity-40"
-          style={{ color: "var(--text3)" }}
+          style={{ color: "var(--muted)" }}
         >
           {show ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
         </button>
@@ -173,16 +173,16 @@ function OtpBoxes({ value, onChange, disabled }: {
           style={{
             width: "44px", height: "52px",
             borderRadius: "10px",
-            background:   d ? "color-mix(in srgb, var(--danger) 12%, transparent)" : "var(--surface2)",
-            border:       d ? "1.5px solid color-mix(in srgb, var(--danger) 45%, transparent)" : "1.5px solid var(--border2)",
-            color:        "var(--text)",
+            background:   d ? "color-mix(in srgb, var(--danger) 12%, transparent)" : "var(--soft)",
+            border:       d ? "1.5px solid color-mix(in srgb, var(--danger) 45%, transparent)" : "1.5px solid var(--border-strong)",
+            color:        "var(--foreground)",
           }}
           onFocus={(e) => {
             e.currentTarget.style.borderColor = "color-mix(in srgb, var(--danger) 60%, transparent)";
             e.currentTarget.style.boxShadow   = "0 0 0 3px color-mix(in srgb, var(--danger) 10%, transparent)";
           }}
           onBlur={(e) => {
-            e.currentTarget.style.borderColor = d ? "color-mix(in srgb, var(--danger) 45%, transparent)" : "var(--border2)";
+            e.currentTarget.style.borderColor = d ? "color-mix(in srgb, var(--danger) 45%, transparent)" : "var(--border-strong)";
             e.currentTarget.style.boxShadow   = "none";
           }}
         />
@@ -326,11 +326,11 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
       {/* Header row */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h2 className="text-[17px] font-bold" style={{ color: "var(--text)" }}>
+          <h2 className="text-[17px] font-bold" style={{ color: "var(--foreground)" }}>
             Active Sessions
           </h2>
-          <p className="text-[12px] mt-0.5" style={{ color: "var(--text3)" }}>
-            Logged-in devices for <span style={{ color: "var(--accent)" }}>{adminEmail}</span>
+          <p className="text-[12px] mt-0.5" style={{ color: "var(--muted)" }}>
+            Logged-in devices for <span style={{ color: "var(--primary)" }}>{adminEmail}</span>
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -349,7 +349,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
             onClick={fetchSessions}
             disabled={loading}
             className="w-8 h-8 rounded-xl flex items-center justify-center border-none cursor-pointer transition-all"
-            style={{ background: "var(--surface2)", color: "var(--text3)" }}
+            style={{ background: "var(--soft)", color: "var(--muted)" }}
           >
             <RefreshCw size={13} className={loading ? "animate-spin" : ""} />
           </button>
@@ -358,15 +358,15 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
 
       {loading ? (
         <div className="flex items-center justify-center py-16">
-          <Loader2 size={22} className="animate-spin" style={{ color: "var(--accent)" }} />
+          <Loader2 size={22} className="animate-spin" style={{ color: "var(--primary)" }} />
         </div>
       ) : sessions.length === 0 ? (
         <div
           className="rounded-2xl flex flex-col items-center justify-center py-14 gap-3"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
         >
-          <Monitor size={30} style={{ color: "var(--text4)" }} />
-          <p className="text-[13px]" style={{ color: "var(--text3)" }}>No sessions found.</p>
+          <Monitor size={30} style={{ color: "var(--muted)" }} />
+          <p className="text-[13px]" style={{ color: "var(--muted)" }}>No sessions found.</p>
         </div>
       ) : (
         <div className="flex flex-col gap-3">
@@ -374,7 +374,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
           {/* Current session */}
           {currentSession && (
             <div>
-              <p className="text-[10px] font-bold tracking-widest uppercase mb-2" style={{ color: "var(--text4)" }}>
+              <p className="text-[10px] font-bold tracking-widest uppercase mb-2" style={{ color: "var(--muted)" }}>
                 Current Session
               </p>
               <div
@@ -393,7 +393,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                   </div>
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[13px] font-semibold" style={{ color: "var(--text)" }}>
+                      <span className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
                         {getDeviceLabel(currentSession.userAgent)} · {getBrowserFromUA(currentSession.userAgent)}
                       </span>
                       <span
@@ -404,11 +404,11 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                       </span>
                     </div>
                     <div className="flex items-center gap-3 mt-1 flex-wrap">
-                      <span className="flex items-center gap-1 text-[11px] font-mono" style={{ color: "var(--text4)" }}>
+                      <span className="flex items-center gap-1 text-[11px] font-mono" style={{ color: "var(--muted)" }}>
                         <Globe size={10} /> {currentSession.ipAddress}
                       </span>
                       {currentSession.lastLogin && (
-                        <span className="text-[11px] font-mono" style={{ color: "var(--text4)" }}>
+                        <span className="text-[11px] font-mono" style={{ color: "var(--muted)" }}>
                           Last active: {new Date(currentSession.lastLogin).toLocaleString()}
                         </span>
                       )}
@@ -422,7 +422,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
           {/* Other sessions */}
           {otherSessions.length > 0 && (
             <div>
-              <p className="text-[10px] font-bold tracking-widest uppercase mb-2 mt-1" style={{ color: "var(--text4)" }}>
+              <p className="text-[10px] font-bold tracking-widest uppercase mb-2 mt-1" style={{ color: "var(--muted)" }}>
                 Other Sessions ({otherSessions.length})
               </p>
               <div className="flex flex-col gap-2.5">
@@ -436,7 +436,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                         : "var(--surface)",
                       border: session.isBanned
                         ? "1px solid color-mix(in srgb, var(--danger) 28%, transparent)"
-                        : "1px solid var(--border2)",
+                        : "1px solid var(--border-strong)",
                     }}
                   >
                     <div className="flex items-start gap-3 min-w-0 flex-1">
@@ -445,15 +445,15 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                         style={{
                           background: session.isBanned
                             ? "color-mix(in srgb, var(--danger) 12%, transparent)"
-                            : "var(--surface2)",
-                          color: session.isBanned ? "var(--danger-text)" : "var(--text3)",
+                            : "var(--soft)",
+                          color: session.isBanned ? "var(--danger-text)" : "var(--muted)",
                         }}
                       >
                         {getDeviceIcon(session.userAgent)}
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-[13px] font-semibold" style={{ color: "var(--text)" }}>
+                          <span className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
                             {getDeviceLabel(session.userAgent)} · {getBrowserFromUA(session.userAgent)}
                           </span>
                           {session.isBanned && (
@@ -466,11 +466,11 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                           )}
                         </div>
                         <div className="flex items-center gap-3 mt-1 flex-wrap">
-                          <span className="flex items-center gap-1 text-[11px] font-mono" style={{ color: "var(--text4)" }}>
+                          <span className="flex items-center gap-1 text-[11px] font-mono" style={{ color: "var(--muted)" }}>
                             <Globe size={10} /> {session.ipAddress}
                           </span>
                           {session.lastLogin && (
-                            <span className="text-[11px] font-mono" style={{ color: "var(--text4)" }}>
+                            <span className="text-[11px] font-mono" style={{ color: "var(--muted)" }}>
                               Last: {new Date(session.lastLogin).toLocaleString()}
                             </span>
                           )}
@@ -482,7 +482,7 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                         )}
                         <p
                           className="text-[10px] font-mono mt-1 truncate"
-                          style={{ color: "var(--text4)", maxWidth: "340px" }}
+                          style={{ color: "var(--muted)", maxWidth: "340px" }}
                           title={session.userAgent}
                         >
                           {session.userAgent?.slice(0, 80)}
@@ -524,15 +524,15 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
                         onClick={() => handleDelete(session.deviceId)}
                         disabled={actionId === session.deviceId}
                         className="w-8 h-8 rounded-xl flex items-center justify-center border-none cursor-pointer transition-all disabled:opacity-50"
-                        style={{ background: "var(--surface2)", color: "var(--text4)" }}
+                        style={{ background: "var(--soft)", color: "var(--muted)" }}
                         title="Remove session"
                         onMouseEnter={(e) => {
                           (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--danger) 12%, transparent)";
                           (e.currentTarget as HTMLElement).style.color = "var(--danger-text)";
                         }}
                         onMouseLeave={(e) => {
-                          (e.currentTarget as HTMLElement).style.background = "var(--surface2)";
-                          (e.currentTarget as HTMLElement).style.color = "var(--text4)";
+                          (e.currentTarget as HTMLElement).style.background = "var(--soft)";
+                          (e.currentTarget as HTMLElement).style.color = "var(--muted)";
                         }}
                       >
                         {actionId === session.deviceId
@@ -549,13 +549,13 @@ function SessionsTab({ adminEmail }: { adminEmail: string }) {
           {otherSessions.length === 0 && currentSession && (
             <div
               className="rounded-2xl flex flex-col items-center justify-center py-10 gap-2"
-              style={{ background: "var(--surface)", border: "1px dashed var(--border2)" }}
+              style={{ background: "var(--surface)", border: "1px dashed var(--border-strong)" }}
             >
-              <ShieldCheck size={24} style={{ color: "var(--green)" }} />
-              <p className="text-[13px] font-medium" style={{ color: "var(--text3)" }}>
+              <ShieldCheck size={24} style={{ color: "var(--success)" }} />
+              <p className="text-[13px] font-medium" style={{ color: "var(--muted)" }}>
                 No other active sessions
               </p>
-              <p className="text-[12px]" style={{ color: "var(--text4)" }}>
+              <p className="text-[12px]" style={{ color: "var(--muted)" }}>
                 You're only logged in from this device.
               </p>
             </div>
@@ -685,27 +685,27 @@ function ChangePasswordTab() {
           className="w-16 h-16 rounded-2xl flex items-center justify-center"
           style={{ background: "color-mix(in srgb, var(--success) 12%, transparent)" }}
         >
-          <CheckCircle2 size={30} style={{ color: "var(--green)" }} />
+          <CheckCircle2 size={30} style={{ color: "var(--success)" }} />
         </div>
         <div>
-          <h3 className="text-[18px] font-bold" style={{ color: "var(--text)" }}>
+          <h3 className="text-[18px] font-bold" style={{ color: "var(--foreground)" }}>
             Password Changed!
           </h3>
-          <p className="text-[13px] mt-1.5" style={{ color: "var(--text3)" }}>
+          <p className="text-[13px] mt-1.5" style={{ color: "var(--muted)" }}>
             Your admin password has been updated successfully. All other sessions remain active.
           </p>
         </div>
         <button
           onClick={reset}
           className="px-5 py-2.5 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all"
-          style={{ background: "var(--surface2)", color: "var(--text2)" }}
+          style={{ background: "var(--soft)", color: "var(--foreground)" }}
           onMouseEnter={(e) => {
             (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--danger) 12%, transparent)";
-            (e.currentTarget as HTMLElement).style.color      = "var(--accent)";
+            (e.currentTarget as HTMLElement).style.color      = "var(--primary)";
           }}
           onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.background = "var(--surface2)";
-            (e.currentTarget as HTMLElement).style.color      = "var(--text2)";
+            (e.currentTarget as HTMLElement).style.background = "var(--soft)";
+            (e.currentTarget as HTMLElement).style.color      = "var(--foreground)";
           }}
         >
           Change Password Again
@@ -724,13 +724,13 @@ function ChangePasswordTab() {
             className="w-14 h-14 rounded-2xl flex items-center justify-center"
             style={{ background: "color-mix(in srgb, var(--danger) 12%, transparent)" }}
           >
-            <MailCheck size={26} style={{ color: "var(--accent)" }} />
+            <MailCheck size={26} style={{ color: "var(--primary)" }} />
           </div>
           <div>
-            <h3 className="text-[17px] font-bold" style={{ color: "var(--text)" }}>
+            <h3 className="text-[17px] font-bold" style={{ color: "var(--foreground)" }}>
               Verify Your Email
             </h3>
-            <p className="text-[12px] mt-1" style={{ color: "var(--text3)" }}>
+            <p className="text-[12px] mt-1" style={{ color: "var(--muted)" }}>
               A 6-digit OTP was sent to your registered admin email. Enter it below to confirm the password change.
             </p>
           </div>
@@ -742,7 +742,7 @@ function ChangePasswordTab() {
         {/* Expiry info */}
         <div
           className="flex items-center justify-center gap-1.5 text-[12px] font-mono"
-          style={{ color: "var(--text4)" }}
+          style={{ color: "var(--muted)" }}
         >
           <Timer size={12} />
           OTP valid for 10 minutes
@@ -754,7 +754,7 @@ function ChangePasswordTab() {
           disabled={loading || otp.length < 6}
           className="w-full py-3 rounded-xl text-[14px] font-semibold border-none cursor-pointer transition-all disabled:opacity-50"
           style={{
-            background: "var(--accent)",
+            background: "var(--primary)",
             color:      "var(--on-primary)",
             boxShadow:  "0 0 18px color-mix(in srgb, var(--danger) 28%, transparent)",
           }}
@@ -772,14 +772,14 @@ function ChangePasswordTab() {
             onClick={handleResend}
             disabled={loading || cooldown.remaining > 0}
             className="font-medium border-none bg-transparent cursor-pointer disabled:opacity-50 transition-all"
-            style={{ color: "var(--accent)" }}
+            style={{ color: "var(--primary)" }}
           >
             {cooldown.remaining > 0 ? `Resend in ${cooldown.remaining}s` : "Resend OTP"}
           </button>
           <button
             onClick={() => { setStep("form"); setOtp(""); }}
             className="border-none bg-transparent cursor-pointer transition-all"
-            style={{ color: "var(--text3)" }}
+            style={{ color: "var(--muted)" }}
           >
             ← Back
           </button>
@@ -793,10 +793,10 @@ function ChangePasswordTab() {
     <div className="flex flex-col gap-6 max-w-md">
 
       <div>
-        <h2 className="text-[17px] font-bold" style={{ color: "var(--text)" }}>
+        <h2 className="text-[17px] font-bold" style={{ color: "var(--foreground)" }}>
           Change Password
         </h2>
-        <p className="text-[12px] mt-0.5" style={{ color: "var(--text3)" }}>
+        <p className="text-[12px] mt-0.5" style={{ color: "var(--muted)" }}>
           Verify your current password, then set a new one. An OTP will be sent to your email.
         </p>
       </div>
@@ -809,10 +809,10 @@ function ChangePasswordTab() {
           border:     "1px solid color-mix(in srgb, var(--warning-text) 20%, transparent)",
         }}
       >
-        <AlertCircle size={14} style={{ color: "var(--amber)", flexShrink: 0, marginTop: 1 }} />
-        <p className="text-[12px] leading-relaxed" style={{ color: "var(--text3)" }}>
+        <AlertCircle size={14} style={{ color: "var(--warning-text)", flexShrink: 0, marginTop: 1 }} />
+        <p className="text-[12px] leading-relaxed" style={{ color: "var(--muted)" }}>
           After verifying your identity with an OTP, your password will be updated immediately.
-          Other active sessions are <strong style={{ color: "var(--text)" }}>not</strong> logged out — manage them in the Sessions tab.
+          Other active sessions are <strong style={{ color: "var(--foreground)" }}>not</strong> logged out — manage them in the Sessions tab.
         </p>
       </div>
 
@@ -840,7 +840,7 @@ function ChangePasswordTab() {
         {newPassword.length > 0 && (
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2">
-              <div className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ background: "var(--border2)" }}>
+              <div className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ background: "var(--border-strong)" }}>
                 <div
                   className="h-full rounded-full transition-all duration-300"
                   style={{
@@ -871,7 +871,7 @@ function ChangePasswordTab() {
           </p>
         )}
         {confirmPassword.length > 0 && newPassword === confirmPassword && newPassword.length > 0 && (
-          <p className="text-[11px]" style={{ color: "var(--green)" }}>
+          <p className="text-[11px]" style={{ color: "var(--success)" }}>
             ✓ Passwords match
           </p>
         )}
@@ -883,7 +883,7 @@ function ChangePasswordTab() {
         disabled={loading || !currentPassword || !newPassword || newPassword !== confirmPassword}
         className="w-full py-3 rounded-xl text-[14px] font-semibold border-none cursor-pointer transition-all disabled:opacity-50"
         style={{
-          background: "var(--accent)",
+          background: "var(--primary)",
           color:      "var(--on-primary)",
           boxShadow:  "0 0 18px color-mix(in srgb, var(--danger) 25%, transparent)",
         }}
@@ -932,10 +932,10 @@ export default function AdminProfilePage() {
 
       {/* Page header */}
       <div className="flex flex-col gap-1">
-        <h1 className="text-[22px] font-bold" style={{ color: "var(--text)" }}>
+        <h1 className="text-[22px] font-bold" style={{ color: "var(--foreground)" }}>
           My Profile
         </h1>
-        <p className="text-[13px]" style={{ color: "var(--text3)" }}>
+        <p className="text-[13px]" style={{ color: "var(--muted)" }}>
           Manage your active sessions and account security settings.
         </p>
       </div>
@@ -945,27 +945,27 @@ export default function AdminProfilePage() {
         className="rounded-2xl px-5 py-4 flex items-center gap-4"
         style={{
           background: "linear-gradient(135deg, color-mix(in srgb, var(--danger) 10%, transparent) 0%, color-mix(in srgb, var(--primary) 7%, transparent) 100%)",
-          border:     "1px solid var(--border2)",
+          border:     "1px solid var(--border-strong)",
         }}
       >
         <div
           className="w-12 h-12 rounded-xl flex items-center justify-center font-bold text-xl shrink-0"
-          style={{ background: "color-mix(in srgb, var(--danger) 15%, transparent)", color: "var(--accent)" }}
+          style={{ background: "color-mix(in srgb, var(--danger) 15%, transparent)", color: "var(--primary)" }}
         >
           {loadingUser ? "…" : (adminName.charAt(0).toUpperCase() || "A")}
         </div>
         <div>
-          <p className="text-[15px] font-bold" style={{ color: "var(--text)" }}>
+          <p className="text-[15px] font-bold" style={{ color: "var(--foreground)" }}>
             {loadingUser ? "Loading…" : adminName}
           </p>
-          <p className="text-[12px] font-mono" style={{ color: "var(--text3)" }}>
+          <p className="text-[12px] font-mono" style={{ color: "var(--muted)" }}>
             {adminEmail}
           </p>
           <span
             className="text-[10px] font-bold px-2 py-0.5 rounded-full mt-1 inline-block"
             style={{
               background: "color-mix(in srgb, var(--danger) 12%, transparent)",
-              color:      "var(--accent)",
+              color:      "var(--primary)",
               border:     "1px solid color-mix(in srgb, var(--danger) 25%, transparent)",
             }}
           >
@@ -979,7 +979,7 @@ export default function AdminProfilePage() {
         className="flex gap-1.5 p-1.5 rounded-2xl"
         style={{
           background: "var(--surface)",
-          border:     "1px solid var(--border2)",
+          border:     "1px solid var(--border-strong)",
           width:      "fit-content",
         }}
       >
@@ -994,13 +994,13 @@ export default function AdminProfilePage() {
                 background: active
                   ? "color-mix(in srgb, var(--danger) 13%, transparent)"
                   : "transparent",
-                color:  active ? "var(--accent)" : "var(--text3)",
+                color:  active ? "var(--primary)" : "var(--muted)",
                 border: active
                   ? "1px solid color-mix(in srgb, var(--danger) 30%, transparent)"
                   : "1px solid transparent",
               }}
             >
-              <span style={{ color: active ? "var(--accent)" : "var(--text4)" }}>{icon}</span>
+              <span style={{ color: active ? "var(--primary)" : "var(--muted)" }}>{icon}</span>
               <span className="hidden sm:inline">{label}</span>
             </button>
           );
@@ -1012,7 +1012,7 @@ export default function AdminProfilePage() {
         className="rounded-2xl p-6"
         style={{
           background: "var(--surface)",
-          border:     "1px solid var(--border2)",
+          border:     "1px solid var(--border-strong)",
         }}
       >
         {activeTab === "sessions" && <SessionsTab adminEmail={adminEmail} />}

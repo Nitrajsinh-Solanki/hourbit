@@ -71,12 +71,12 @@ function SidebarContent({
           style={{ borderBottom: "1px solid var(--border)" }}
         >
           <div className="flex flex-col min-w-0">
-            <p className="text-[11px] font-semibold tracking-widest uppercase" style={{ color: "var(--accent)" }}>
+            <p className="text-[11px] font-semibold tracking-widest uppercase" style={{ color: "var(--primary)" }}>
               Admin Panel
             </p>
-            <p className="text-[13px] font-medium truncate mt-0.5" style={{ color: "var(--text2)" }}>
+            <p className="text-[13px] font-medium truncate mt-0.5" style={{ color: "var(--foreground)" }}>
               Hi,{" "}
-              <span className="font-semibold" style={{ color: "var(--text)" }}>
+              <span className="font-semibold" style={{ color: "var(--foreground)" }}>
                 {fullName || "Admin"}
               </span>{" "}
               👋
@@ -87,14 +87,14 @@ function SidebarContent({
               onClick={onToggleCollapse}
               title="Collapse sidebar"
               className="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center transition-all cursor-pointer border-none"
-              style={{ background: "var(--surface2)", color: "var(--text3)" }}
+              style={{ background: "var(--soft)", color: "var(--muted)" }}
               onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.color = "var(--accent)";
+                (e.currentTarget as HTMLElement).style.color = "var(--primary)";
                 (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--primary) 12%, transparent)";
               }}
               onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.color = "var(--text3)";
-                (e.currentTarget as HTMLElement).style.background = "var(--surface2)";
+                (e.currentTarget as HTMLElement).style.color = "var(--muted)";
+                (e.currentTarget as HTMLElement).style.background = "var(--soft)";
               }}
             >
               <ChevronLeft size={15} />
@@ -109,14 +109,14 @@ function SidebarContent({
             onClick={onToggleCollapse}
             title="Expand sidebar"
             className="w-8 h-8 rounded-lg flex items-center justify-center transition-all cursor-pointer border-none"
-            style={{ background: "var(--surface2)", color: "var(--text3)" }}
+            style={{ background: "var(--soft)", color: "var(--muted)" }}
             onMouseEnter={e => {
-              (e.currentTarget as HTMLElement).style.color = "var(--accent)";
+              (e.currentTarget as HTMLElement).style.color = "var(--primary)";
               (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--primary) 12%, transparent)";
             }}
             onMouseLeave={e => {
-              (e.currentTarget as HTMLElement).style.color = "var(--text3)";
-              (e.currentTarget as HTMLElement).style.background = "var(--surface2)";
+              (e.currentTarget as HTMLElement).style.color = "var(--muted)";
+              (e.currentTarget as HTMLElement).style.background = "var(--soft)";
             }}
           >
             <ChevronRight size={15} />
@@ -139,21 +139,21 @@ function SidebarContent({
                 padding:        collapsed ? "10px 0" : "9px 12px",
                 justifyContent: collapsed ? "center" : "flex-start",
                 background:     isActive ? "color-mix(in srgb, var(--primary) 13%, transparent)" : "transparent",
-                color:          isActive ? "var(--accent)" : "var(--text3)",
+                color:          isActive ? "var(--primary)" : "var(--muted)",
                 fontWeight:     isActive ? 600 : 400,
                 fontSize:       "13.5px",
-                borderLeft:     isActive ? "2px solid var(--accent)" : "2px solid transparent",
+                borderLeft:     isActive ? "2px solid var(--primary)" : "2px solid transparent",
               }}
               onMouseEnter={e => {
                 if (!isActive) {
                   (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--primary) 7%, transparent)";
-                  (e.currentTarget as HTMLElement).style.color = "var(--text)";
+                  (e.currentTarget as HTMLElement).style.color = "var(--foreground)";
                 }
               }}
               onMouseLeave={e => {
                 if (!isActive) {
                   (e.currentTarget as HTMLElement).style.background = "transparent";
-                  (e.currentTarget as HTMLElement).style.color = "var(--text3)";
+                  (e.currentTarget as HTMLElement).style.color = "var(--muted)";
                 }
               }}
             >
@@ -259,8 +259,8 @@ function Sidebar({
         }`}
         style={{
           width:         `${SIDEBAR_WIDTH}px`,
-          background:    "var(--bg)",
-          borderRight:   "1px solid var(--border2)",
+          background:    "var(--background)",
+          borderRight:   "1px solid var(--border-strong)",
           paddingTop:    "64px",
           paddingBottom: "44px",
         }}
@@ -280,8 +280,8 @@ function Sidebar({
         className="hidden md:flex fixed top-0 left-0 h-screen z-40 flex-col transition-all duration-300 ease-in-out"
         style={{
           width:         `${sidebarWidth}px`,
-          background:    "var(--bg)",
-          borderRight:   "1px solid var(--border2)",
+          background:    "var(--background)",
+          borderRight:   "1px solid var(--border-strong)",
           paddingTop:    "64px",
           paddingBottom: "44px",
           overflow:      "hidden",
@@ -347,13 +347,13 @@ useEffect(() => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: "var(--bg)" }}>
+      <div className="min-h-screen flex items-center justify-center" style={{ background: "var(--background)" }}>
         <div className="flex flex-col items-center gap-4">
           <div
             className="w-8 h-8 rounded-full border-2 border-t-transparent animate-spin"
-            style={{ borderColor: "var(--accent)", borderTopColor: "transparent" }}
+            style={{ borderColor: "var(--primary)", borderTopColor: "transparent" }}
           />
-          <p className="font-mono text-sm" style={{ color: "var(--text3)" }}>Loading Admin Panel…</p>
+          <p className="font-mono text-sm" style={{ color: "var(--muted)" }}>Loading Admin Panel…</p>
         </div>
       </div>
     );
@@ -362,15 +362,15 @@ useEffect(() => {
   const sidebarWidth = collapsed ? SIDEBAR_COLLAPSED : SIDEBAR_WIDTH;
 
   return (
-    <div style={{ minHeight: "100vh", background: "var(--bg)", color: "var(--text)" }}>
+    <div style={{ minHeight: "100vh", background: "var(--background)", color: "var(--foreground)" }}>
 
       {/* ── TOP NAVBAR ── */}
       <header
         className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4"
         style={{
           height:         "64px",
-          background:     "var(--bg)",
-          borderBottom:   "1px solid var(--border2)",
+          background:     "var(--background)",
+          borderBottom:   "1px solid var(--border-strong)",
           backdropFilter: "blur(12px)",
         }}
       >
@@ -378,7 +378,7 @@ useEffect(() => {
         <div className="flex items-center gap-3">
           <button
             className="md:hidden w-9 h-9 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all"
-            style={{ background: "var(--surface2)", color: "var(--text3)" }}
+            style={{ background: "var(--soft)", color: "var(--muted)" }}
             onClick={() => setMobileOpen(o => !o)}
           >
             {mobileOpen ? <X size={18} /> : <Menu size={18} />}
@@ -393,7 +393,7 @@ useEffect(() => {
           <span
             className="font-mono font-bold text-[15px] tracking-wider uppercase px-3 py-1 rounded-full"
             style={{
-              color:      "var(--accent)",
+              color:      "var(--primary)",
               background: "color-mix(in srgb, var(--primary) 10%, transparent)",
               border:     "1px solid color-mix(in srgb, var(--primary) 25%, transparent)",
             }}
@@ -441,19 +441,19 @@ useEffect(() => {
           left:       `${sidebarWidth}px`,
           right:      0,
           height:     "44px",
-          background: "var(--bg)",
-          borderTop:  "1px solid var(--border2)",
+          background: "var(--background)",
+          borderTop:  "1px solid var(--border-strong)",
           transition: "left 0.3s ease",
         }}
       >
-        <p className="text-xs" style={{ color: "var(--text4)", whiteSpace: "nowrap" }}>
+        <p className="text-xs" style={{ color: "var(--muted)", whiteSpace: "nowrap" }}>
           Made with <span style={{ color: "var(--danger)" }}>♥</span> by{" "}
           <a
             href="https://nitrajsinh-solanki.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: "var(--text3)" }}
-            className="hover:text-[--accent] transition-colors"
+            style={{ color: "var(--muted)" }}
+            className="hover:text-primary transition-colors"
           >
             Nitrajsinh (Nikul) Solanki
           </a>
@@ -463,7 +463,7 @@ useEffect(() => {
             href="https://www.linkedin.com/in/nitrajsinh-solanki-647b11293"
             target="_blank" rel="noopener noreferrer"
             className="flex items-center gap-1.5 text-xs transition-colors"
-            style={{ color: "var(--text4)" }}
+            style={{ color: "var(--muted)" }}
           >
             <Linkedin size={13} /><span className="hidden sm:inline">LinkedIn</span>
           </a>
@@ -471,7 +471,7 @@ useEffect(() => {
             href="https://github.com/Nitrajsinh-Solanki"
             target="_blank" rel="noopener noreferrer"
             className="flex items-center gap-1.5 text-xs transition-colors"
-            style={{ color: "var(--text4)" }}
+            style={{ color: "var(--muted)" }}
           >
             <Github size={13} /><span className="hidden sm:inline">GitHub</span>
           </a>
@@ -479,7 +479,7 @@ useEffect(() => {
             href="https://nitrajsinh-solanki.vercel.app/"
             target="_blank" rel="noopener noreferrer"
             className="flex items-center gap-1.5 text-xs transition-colors"
-            style={{ color: "var(--text4)" }}
+            style={{ color: "var(--muted)" }}
           >
             <Globe size={13} /><span className="hidden sm:inline">Portfolio</span>
           </a>

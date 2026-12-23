@@ -387,18 +387,18 @@ function StatsCard({ title, primary, sub1, sub2, accent, loading }: {
   if (loading)
     return (
       <div className="rounded-2xl p-4 sm:p-5 animate-pulse"
-        style={{ background: "var(--surface)", border: "1px solid var(--border2)", minHeight: 88 }} />
+        style={{ background: "var(--surface)", border: "1px solid var(--border-strong)", minHeight: 88 }} />
     );
   return (
     <div className="rounded-2xl p-4 sm:p-5 flex flex-col gap-1"
-      style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
+      style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
       <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest"
-        style={{ color: "var(--text3)" }}>{title}</div>
+        style={{ color: "var(--muted)" }}>{title}</div>
       <div className="text-xl sm:text-2xl font-bold font-mono leading-tight" style={{ color: accent }}>
         {primary}
       </div>
-      <div className="text-xs" style={{ color: "var(--text2)" }}>{sub1}</div>
-      {sub2 && <div className="text-[11px]" style={{ color: "var(--text3)" }}>{sub2}</div>}
+      <div className="text-xs" style={{ color: "var(--foreground)" }}>{sub1}</div>
+      {sub2 && <div className="text-[11px]" style={{ color: "var(--muted)" }}>{sub2}</div>}
     </div>
   );
 }
@@ -498,7 +498,7 @@ const TextDisplay = forwardRef<TextDisplayHandle, TextDisplayProps>(
       const cursorEl = refs[len];
       if (cursorEl) {
         cursorEl.style.position = "relative";
-        cursorEl.style.color    = "var(--text)";
+        cursorEl.style.color    = "var(--foreground)";
         cursorEl.insertBefore(caret, cursorEl.firstChild);
       }
     });
@@ -515,7 +515,7 @@ const TextDisplay = forwardRef<TextDisplayHandle, TextDisplayProps>(
         const newCursorEl = refs[newLen];
         if (newCursorEl && caret.parentElement !== newCursorEl) {
           newCursorEl.style.position = "relative";
-          newCursorEl.style.color    = "var(--text)";
+          newCursorEl.style.color    = "var(--foreground)";
           newCursorEl.insertBefore(caret, newCursorEl.firstChild);
         }
 
@@ -1020,7 +1020,7 @@ export default function TypingPage() {
 
   return (
     <div className="min-h-screen flex flex-col gap-4 sm:gap-6 pb-10"
-      style={{ background: "var(--bg)", color: "var(--text)" }}>
+      style={{ background: "var(--background)", color: "var(--foreground)" }}>
 
       <style>{`
         @keyframes expenses-toast-progress {
@@ -1381,7 +1381,7 @@ export default function TypingPage() {
         .cs-row   { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
         .cs-label {
           font-size:10px; font-weight:700; letter-spacing:.08em;
-          text-transform:uppercase; color:var(--text3); flex-shrink:0; min-width:46px;
+          text-transform:uppercase; color:var(--muted); flex-shrink:0; min-width:46px;
         }
         .cs-pills { display:flex; flex-wrap:wrap; gap:4px; }
         .cs-pill  {
@@ -1389,14 +1389,14 @@ export default function TypingPage() {
           padding:3px 9px 3px 7px; border-radius:7px;
           font-size:10.5px; font-weight:600; letter-spacing:.015em;
           cursor:pointer; white-space:nowrap;
-          border:1px solid var(--border2);
-          background:transparent; color:var(--text3);
+          border:1px solid var(--border-strong);
+          background:transparent; color:var(--muted);
           user-select:none; -webkit-tap-highlight-color:transparent;
           transition:background 130ms ease, color 130ms ease,
                      border-color 130ms ease, box-shadow 130ms ease;
           line-height:1;
         }
-        .cs-pill:hover:not(.cs-pill--active) { color:var(--text2); background:var(--surface2); }
+        .cs-pill:hover:not(.cs-pill--active) { color:var(--foreground); background:var(--soft); }
         .cs-icon { font-size:10px; opacity:.82; }
         .cs-pill--minimal.cs-pill--active   { background:color-mix(in srgb, var(--primary) 14%, transparent); border-color:color-mix(in srgb, var(--primary) 45%, transparent); color:var(--accent2,var(--soft-foreground)); }
         .cs-pill--laser.cs-pill--active     { background:color-mix(in srgb, var(--primary) 18%, transparent);  border-color:color-mix(in srgb, var(--primary) 55%, transparent); color:var(--soft-foreground); box-shadow:0 0 8px color-mix(in srgb, var(--primary) 22%, transparent); }
@@ -1462,10 +1462,10 @@ export default function TypingPage() {
 
       {/* ── Header ── */}
       <div className="flex items-center gap-2 pt-1 flex-wrap">
-        <span style={{ color: "var(--accent)", fontSize: 22 }}>⌨</span>
-        <h1 className="text-lg sm:text-xl font-bold" style={{ color: "var(--text)" }}>Typing Practice</h1>
+        <span style={{ color: "var(--primary)", fontSize: 22 }}>⌨</span>
+        <h1 className="text-lg sm:text-xl font-bold" style={{ color: "var(--foreground)" }}>Typing Practice</h1>
         <span className="text-xs font-semibold px-2 py-0.5 rounded-full font-mono"
-          style={{ background: "color-mix(in srgb, var(--primary) 15%, transparent)", color: "var(--accent2)", border: "1px solid color-mix(in srgb, var(--primary) 25%, transparent)" }}>
+          style={{ background: "color-mix(in srgb, var(--primary) 15%, transparent)", color: "var(--soft-foreground)", border: "1px solid color-mix(in srgb, var(--primary) 25%, transparent)" }}>
           {timerLabel}
         </span>
 
@@ -1476,9 +1476,9 @@ export default function TypingPage() {
         </Link>
 
         <div className="ml-auto flex items-center gap-1.5 text-[10px] sm:text-xs font-mono"
-          style={{ color: "var(--text3)" }}>
+          style={{ color: "var(--muted)" }}>
           <kbd className="px-1.5 py-0.5 rounded"
-            style={{ background: "var(--surface2)", border: "1px solid var(--border2)" }}>Tab</kbd>
+            style={{ background: "var(--soft)", border: "1px solid var(--border-strong)" }}>Tab</kbd>
           restart
         </div>
       </div>
@@ -1486,12 +1486,12 @@ export default function TypingPage() {
       {/* ── Stats cards ── */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
         <StatsCard title={`Best Speed · ${timerLabel}`} primary={`${s.highestWpm} WPM`}
-          sub1={`${s.accuracyAtHighestWpm}% accuracy`} accent="var(--accent2)" loading={statsLoading} />
+          sub1={`${s.accuracyAtHighestWpm}% accuracy`} accent="var(--soft-foreground)" loading={statsLoading} />
         <StatsCard title={`Best Accuracy · ${timerLabel}`} primary={`${s.highestAccuracy}%`}
-          sub1={`${s.wpmAtHighestAccuracy} WPM`} accent="var(--green)" loading={statsLoading} />
+          sub1={`${s.wpmAtHighestAccuracy} WPM`} accent="var(--success)" loading={statsLoading} />
         <StatsCard title="Tests Completed" primary={`${globalTotal}`}
           sub1={`${s.totalTests} on ${timerLabel}`} sub2="all timers · all time"
-          accent="var(--amber)" loading={statsLoading} />
+          accent="var(--warning-text)" loading={statsLoading} />
         <StatsCard title={`Avg WPM · ${timerLabel}`} primary={`${s.averageWpm}`}
           sub1={`${s.totalTests} test${s.totalTests !== 1 ? "s" : ""}`}
           accent="var(--primary)" loading={statsLoading} />
@@ -1510,9 +1510,9 @@ export default function TypingPage() {
               <button key={t} onClick={() => setSelectedTimer(t)}
                 className="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-mono font-medium transition-all"
                 style={{
-                  background: selectedTimer === t ? "var(--accent)"  : "var(--surface2)",
-                  color:      selectedTimer === t ? "var(--on-primary)"            : "var(--text2)",
-                  border:     selectedTimer === t ? "1px solid var(--accent)" : "1px solid var(--border2)",
+                  background: selectedTimer === t ? "var(--primary)"  : "var(--soft)",
+                  color:      selectedTimer === t ? "var(--on-primary)"            : "var(--foreground)",
+                  border:     selectedTimer === t ? "1px solid var(--primary)" : "1px solid var(--border-strong)",
                 }}>
                 {fmtDur(t)}
               </button>
@@ -1524,9 +1524,9 @@ export default function TypingPage() {
                   onClick={() => setSelectedTimer(ct.duration)}
                   className="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-mono font-medium transition-all"
                   style={{
-                    background: selectedTimer === ct.duration ? "var(--accent)"  : "var(--surface2)",
-                    color:      selectedTimer === ct.duration ? "var(--on-primary)"            : "var(--text2)",
-                    border:     selectedTimer === ct.duration ? "1px solid var(--accent)" : "1px solid var(--border2)",
+                    background: selectedTimer === ct.duration ? "var(--primary)"  : "var(--soft)",
+                    color:      selectedTimer === ct.duration ? "var(--on-primary)"            : "var(--foreground)",
+                    border:     selectedTimer === ct.duration ? "1px solid var(--primary)" : "1px solid var(--border-strong)",
                   }}>
                   {fmtDur(ct.duration)}
                 </button>
@@ -1544,24 +1544,24 @@ export default function TypingPage() {
             {customTimers.length < 3 && (
               <button onClick={() => setShowAddTimer(!showAddTimer)}
                 className="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-mono font-medium"
-                style={{ background: "transparent", color: "var(--text3)", border: "1px dashed var(--border2)" }}
+                style={{ background: "transparent", color: "var(--muted)", border: "1px dashed var(--border-strong)" }}
                 title="Add custom timer">+</button>
             )}
 
             {showAddTimer && (
               <div className="flex items-center gap-1.5 rounded-lg px-2 py-1"
-                style={{ background: "var(--surface2)", border: "1px solid var(--border2)" }}>
+                style={{ background: "var(--soft)", border: "1px solid var(--border-strong)" }}>
                 <input type="number" value={newTimerDur} onChange={e => setNewTimerDur(e.target.value)}
                   placeholder="sec" min={1} max={3600}
                   className="bg-transparent text-xs sm:text-sm w-14 outline-none font-mono"
-                  style={{ color: "var(--text)" }}
+                  style={{ color: "var(--foreground)" }}
                   onKeyDown={e => e.key === "Enter" && handleAddTimer()} />
                 <button onClick={handleAddTimer} disabled={addingTimer}
-                  className="text-xs font-medium disabled:opacity-50" style={{ color: "var(--accent)" }}>
+                  className="text-xs font-medium disabled:opacity-50" style={{ color: "var(--primary)" }}>
                   {addingTimer ? "…" : "add"}
                 </button>
                 <button onClick={() => setShowAddTimer(false)} className="text-xs"
-                  style={{ color: "var(--text3)" }}>×</button>
+                  style={{ color: "var(--muted)" }}>×</button>
               </div>
             )}
           </div>
@@ -1573,7 +1573,7 @@ export default function TypingPage() {
                 className="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg text-[10px] sm:text-xs font-mono font-medium transition-all"
                 style={{
                   background: typingMode === key ? "color-mix(in srgb, var(--primary) 15%, transparent)" : "transparent",
-                  color:      typingMode === key ? "var(--accent2)"         : "var(--text3)",
+                  color:      typingMode === key ? "var(--soft-foreground)"         : "var(--muted)",
                   border:     typingMode === key ? "1px solid color-mix(in srgb, var(--primary) 35%, transparent)" : "1px solid transparent",
                 }}>
                 {label}
@@ -1610,14 +1610,14 @@ export default function TypingPage() {
               color: testState === "running" && timeLeft <= 5
                 ? "var(--danger)"
                 : testState === "running"
-                  ? "var(--accent2)"
-                  : "var(--text3)",
+                  ? "var(--soft-foreground)"
+                  : "var(--muted)",
             }}>
             {timeLeft}
           </span>
 
           {testState === "idle" && (
-            <span className="text-xs sm:text-sm animate-pulse" style={{ color: "var(--text3)" }}>
+            <span className="text-xs sm:text-sm animate-pulse" style={{ color: "var(--muted)" }}>
               click the text and start typing
             </span>
           )}
@@ -1676,22 +1676,22 @@ export default function TypingPage() {
         <div className="flex items-center justify-center gap-3">
           <button onClick={handleRestartWithNudge}
             className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm transition-all"
-            style={{ color: "var(--text3)", background: "transparent", border: "1px solid transparent" }}
+            style={{ color: "var(--muted)", background: "transparent", border: "1px solid transparent" }}
             onMouseEnter={e => {
               const el = e.currentTarget as HTMLElement;
-              el.style.color = "var(--text2)"; el.style.background = "var(--surface2)";
-              el.style.border = "1px solid var(--border2)";
+              el.style.color = "var(--foreground)"; el.style.background = "var(--soft)";
+              el.style.border = "1px solid var(--border-strong)";
             }}
             onMouseLeave={e => {
               const el = e.currentTarget as HTMLElement;
-              el.style.color = "var(--text3)"; el.style.background = "transparent";
+              el.style.color = "var(--muted)"; el.style.background = "transparent";
               el.style.border = "1px solid transparent";
             }}>
             <span style={{ fontSize: 16 }}>↺</span> restart
           </button>
-          <span className="text-[10px] sm:text-xs font-mono" style={{ color: "var(--text3)" }}>
+          <span className="text-[10px] sm:text-xs font-mono" style={{ color: "var(--muted)" }}>
             <kbd className="px-1.5 py-0.5 rounded text-[10px]"
-              style={{ background: "var(--surface2)", border: "1px solid var(--border2)" }}>Tab</kbd>
+              style={{ background: "var(--soft)", border: "1px solid var(--border-strong)" }}>Tab</kbd>
             {" "}quick restart
           </span>
         </div>
@@ -1702,43 +1702,43 @@ export default function TypingPage() {
         <div className="fixed inset-0 flex items-end sm:items-center justify-center z-50"
           style={{ background: "color-mix(in srgb, var(--overlay) 82%, transparent)", backdropFilter: "blur(6px)" }}>
           <div className="w-full sm:max-w-sm sm:mx-4 rounded-t-3xl sm:rounded-2xl p-6 sm:p-8 flex flex-col gap-5"
-            style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
+            style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
 
             <div className="text-center">
               <div className="text-[10px] font-bold uppercase tracking-widest mb-1"
-                style={{ color: "var(--text3)" }}>
+                style={{ color: "var(--muted)" }}>
                 {timerLabel} · {typingMode}
               </div>
-              <h2 className="text-lg sm:text-xl font-bold" style={{ color: "var(--text)" }}>
+              <h2 className="text-lg sm:text-xl font-bold" style={{ color: "var(--foreground)" }}>
                 Test Complete
               </h2>
             </div>
 
             <div className="grid grid-cols-2 gap-2 sm:gap-3">
               {[
-                { label: "Effective WPM",  value: `${result.effectiveWpm}`, sub: "speed × accuracy²",       color: "var(--accent2)" },
-                { label: "Accuracy",       value: `${result.accuracy}%`,    sub: `${result.totalKeystrokes} keystrokes`, color: "var(--green)"   },
+                { label: "Effective WPM",  value: `${result.effectiveWpm}`, sub: "speed × accuracy²",       color: "var(--soft-foreground)" },
+                { label: "Accuracy",       value: `${result.accuracy}%`,    sub: `${result.totalKeystrokes} keystrokes`, color: "var(--success)"   },
                 { label: "Raw WPM",        value: `${result.wpm}`,          sub: "before accuracy penalty",  color: "var(--primary)"        },
                 { label: "Errors Made",    value: `${result.errors}`,       sub: "incl. corrected",          color: "var(--danger)"  },
               ].map(({ label, value, sub, color }) => (
                 <div key={label} className="rounded-xl p-3 sm:p-4 text-center"
-                  style={{ background: "var(--surface2)", border: "1px solid var(--border)" }}>
+                  style={{ background: "var(--soft)", border: "1px solid var(--border)" }}>
                   <div className="text-2xl sm:text-3xl font-bold font-mono" style={{ color }}>{value}</div>
                   <div className="text-[9px] sm:text-[10px] mt-1 uppercase tracking-widest font-semibold"
-                    style={{ color: "var(--text3)" }}>{label}</div>
-                  <div className="text-[9px] mt-0.5" style={{ color: "var(--text3)" }}>{sub}</div>
+                    style={{ color: "var(--muted)" }}>{label}</div>
+                  <div className="text-[9px] mt-0.5" style={{ color: "var(--muted)" }}>{sub}</div>
                 </div>
               ))}
             </div>
 
             <div className="flex flex-col gap-1">
               {result.effectiveWpm > 0 && result.effectiveWpm >= s.highestWpm && s.highestWpm > 0 && (
-                <div className="text-xs text-center font-semibold" style={{ color: "var(--accent2)" }}>
+                <div className="text-xs text-center font-semibold" style={{ color: "var(--soft-foreground)" }}>
                   🎉 New best speed on {timerLabel}!
                 </div>
               )}
               {result.accuracy > 0 && result.accuracy >= s.highestAccuracy && s.highestAccuracy > 0 && (
-                <div className="text-xs text-center font-semibold" style={{ color: "var(--green)" }}>
+                <div className="text-xs text-center font-semibold" style={{ color: "var(--success)" }}>
                   🎯 New best accuracy on {timerLabel}!
                 </div>
               )}
@@ -1756,7 +1756,7 @@ export default function TypingPage() {
 
             <button onClick={handleRestartWithNudge}
               className="w-full py-3 rounded-xl text-sm font-semibold transition-opacity"
-              style={{ background: "var(--accent)", color: "var(--on-primary)" }}
+              style={{ background: "var(--primary)", color: "var(--on-primary)" }}
               onMouseEnter={e => { (e.currentTarget as HTMLElement).style.opacity = ".85"; }}
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}>
               Next Test ↵

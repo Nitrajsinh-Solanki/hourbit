@@ -88,7 +88,7 @@ function StatCard({
   return (
     <div
       className="rounded-2xl p-4 flex flex-col gap-3 transition-all hover:-translate-y-0.5"
-      style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+      style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
     >
       <div className="flex items-center justify-between">
         <div
@@ -109,7 +109,7 @@ function StatCard({
       <div>
         <p
           className="text-[11px] font-semibold uppercase tracking-widest mb-1"
-          style={{ color: "var(--text4)" }}
+          style={{ color: "var(--muted)" }}
         >
           {label}
         </p>
@@ -117,7 +117,7 @@ function StatCard({
           {value}
         </p>
         {sub && (
-          <p className="text-xs mt-1" style={{ color: "var(--text3)" }}>
+          <p className="text-xs mt-1" style={{ color: "var(--muted)" }}>
             {sub}
           </p>
         )}
@@ -145,7 +145,7 @@ function SectionHeader({
       >
         <Icon size={14} style={{ color }} />
       </div>
-      <h3 className="text-[13px] font-bold uppercase tracking-widest" style={{ color: "var(--text3)" }}>
+      <h3 className="text-[13px] font-bold uppercase tracking-widest" style={{ color: "var(--muted)" }}>
         {title}
       </h3>
     </div>
@@ -158,7 +158,7 @@ function ProgressBar({ value, color }: { value: number; color: string }) {
   return (
     <div
       className="h-1.5 rounded-full overflow-hidden w-full"
-      style={{ background: "var(--surface2)" }}
+      style={{ background: "var(--soft)" }}
     >
       <div
         className="h-full rounded-full transition-all duration-700"
@@ -175,7 +175,7 @@ function Skeleton() {
     <div className="space-y-6">
       {[1, 2, 3, 4, 5].map((s) => (
         <div key={s} className="space-y-3">
-          <div className="h-4 w-32 rounded-lg animate-pulse" style={{ background: "var(--surface2)" }} />
+          <div className="h-4 w-32 rounded-lg animate-pulse" style={{ background: "var(--soft)" }} />
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[1, 2, 3, 4].map((c) => (
               <div key={c} className="h-28 rounded-2xl animate-pulse" style={{ background: "var(--surface)" }} />
@@ -311,17 +311,17 @@ export default function InsightsTab() {
     return (
       <div
         className="rounded-2xl p-8 flex flex-col items-center gap-4 text-center"
-        style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+        style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
       >
         <AlertCircle size={32} style={{ color: "var(--danger)" }} />
         <div>
-          <p className="font-semibold" style={{ color: "var(--text)" }}>Failed to load insights</p>
-          <p className="text-sm mt-1" style={{ color: "var(--text3)" }}>Check your connection and try again.</p>
+          <p className="font-semibold" style={{ color: "var(--foreground)" }}>Failed to load insights</p>
+          <p className="text-sm mt-1" style={{ color: "var(--muted)" }}>Check your connection and try again.</p>
         </div>
         <button
           onClick={load}
           className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold cursor-pointer border-none"
-          style={{ background: "var(--surface2)", color: "var(--text2)", border: "1px solid var(--border2)" }}
+          style={{ background: "var(--soft)", color: "var(--foreground)", border: "1px solid var(--border-strong)" }}
         >
           <RefreshCw size={14} /> Retry
         </button>
@@ -336,9 +336,9 @@ export default function InsightsTab() {
 
   const consistencyColor =
     (work?.consistencyScore ?? 0) >= 80
-      ? "var(--green)"
+      ? "var(--success)"
       : (work?.consistencyScore ?? 0) >= 50
-      ? "var(--amber)"
+      ? "var(--warning-text)"
       : "var(--danger)";
 
   const todoCompletionPct =
@@ -361,7 +361,7 @@ export default function InsightsTab() {
         <SectionHeader
           icon={Clock}
           title={`Work Logs — ${now.toLocaleString("default", { month: "long" })} ${now.getFullYear()}`}
-          color="var(--green)"
+          color="var(--success)"
         />
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
           <StatCard
@@ -369,7 +369,7 @@ export default function InsightsTab() {
             label="Productive"
             value={`${work?.totalProductiveH ?? 0}h`}
             sub={`of ${work?.totalRequiredH ?? 0}h required`}
-            iconColor="var(--green)"
+            iconColor="var(--success)"
             iconBg="color-mix(in srgb, var(--success) 12%, transparent)"
           />
           <StatCard
@@ -385,11 +385,11 @@ export default function InsightsTab() {
             label="Streak"
             value={`${work?.currentStreak ?? 0}d`}
             sub="current streak"
-            iconColor="var(--amber)"
+            iconColor="var(--warning-text)"
             iconBg="color-mix(in srgb, var(--warning-text) 12%, transparent)"
             badge={
               (work?.currentStreak ?? 0) >= 5
-                ? { text: "🔥 Hot", color: "var(--amber)", bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)" }
+                ? { text: "🔥 Hot", color: "var(--warning-text)", bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)" }
                 : undefined
             }
           />
@@ -398,7 +398,7 @@ export default function InsightsTab() {
             label={(work?.overtimeH ?? 0) > 0 ? "Overtime" : "Underwork"}
             value={`${(work?.overtimeH ?? 0) > 0 ? work!.overtimeH : (work?.underworkH ?? 0)}h`}
             sub={(work?.overtimeH ?? 0) > 0 ? "extra this month" : "below target"}
-            iconColor={(work?.overtimeH ?? 0) > 0 ? "var(--green)" : "var(--danger)"}
+            iconColor={(work?.overtimeH ?? 0) > 0 ? "var(--success)" : "var(--danger)"}
             iconBg={
               (work?.overtimeH ?? 0) > 0
                 ? "color-mix(in srgb, var(--success) 12%, transparent)"
@@ -410,12 +410,12 @@ export default function InsightsTab() {
         {/* consistency bar */}
         <div
           className="rounded-2xl px-5 py-4"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
         >
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
               <CheckCircle2 size={14} style={{ color: consistencyColor }} />
-              <span className="text-sm font-semibold" style={{ color: "var(--text)" }}>
+              <span className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>
                 Consistency Score
               </span>
             </div>
@@ -425,7 +425,7 @@ export default function InsightsTab() {
           </div>
           <ProgressBar value={work?.consistencyScore ?? 0} color={consistencyColor} />
           <div className="flex items-center justify-between mt-2">
-            <p className="text-xs" style={{ color: "var(--text4)" }}>
+            <p className="text-xs" style={{ color: "var(--muted)" }}>
               {(work?.consistencyScore ?? 0) === 100
                 ? "Perfect month! 🎉"
                 : (work?.consistencyScore ?? 0) >= 80
@@ -435,8 +435,8 @@ export default function InsightsTab() {
                 : "Getting started"}
             </p>
             {work?.avgEntryTime && (
-              <p className="text-xs" style={{ color: "var(--text4)" }}>
-                Avg entry: <span style={{ color: "var(--text2)" }}>{work.avgEntryTime}</span>
+              <p className="text-xs" style={{ color: "var(--muted)" }}>
+                Avg entry: <span style={{ color: "var(--foreground)" }}>{work.avgEntryTime}</span>
               </p>
             )}
           </div>
@@ -462,7 +462,7 @@ export default function InsightsTab() {
             label="This Month"
             value={diaryThisMonth}
             sub={`entries in ${now.toLocaleString("default", { month: "long" })}`}
-            iconColor="var(--accent)"
+            iconColor="var(--primary)"
             iconBg="color-mix(in srgb, var(--primary) 12%, transparent)"
             badge={
               diaryThisMonth >= 10
@@ -488,7 +488,7 @@ export default function InsightsTab() {
               return `${streak}d`;
             })()}
             sub="consecutive days"
-            iconColor="var(--amber)"
+            iconColor="var(--warning-text)"
             iconBg="color-mix(in srgb, var(--warning-text) 12%, transparent)"
           />
         </div>
@@ -505,7 +505,7 @@ export default function InsightsTab() {
             label="Total Tasks"
             value={todo?.totalTasks ?? 0}
             sub="across all days"
-            iconColor="var(--green)"
+            iconColor="var(--success)"
             iconBg="color-mix(in srgb, var(--success) 12%, transparent)"
           />
           <StatCard
@@ -526,7 +526,7 @@ export default function InsightsTab() {
             label="Days Tracked"
             value={todo?.totalDays ?? 0}
             sub="days with todos"
-            iconColor="var(--accent)"
+            iconColor="var(--primary)"
             iconBg="color-mix(in srgb, var(--primary) 12%, transparent)"
           />
           <StatCard
@@ -534,11 +534,11 @@ export default function InsightsTab() {
             label="Today"
             value={`${todo?.todayCompleted ?? 0}/${todo?.todayTasks ?? 0}`}
             sub="tasks done today"
-            iconColor="var(--amber)"
+            iconColor="var(--warning-text)"
             iconBg="color-mix(in srgb, var(--warning-text) 12%, transparent)"
             badge={
               (todo?.todayTasks ?? 0) > 0 && todo?.todayCompleted === todo?.todayTasks
-                ? { text: "✓ Done", color: "var(--green)", bg: "color-mix(in srgb, var(--success) 10%, transparent)" }
+                ? { text: "✓ Done", color: "var(--success)", bg: "color-mix(in srgb, var(--success) 10%, transparent)" }
                 : undefined
             }
           />
@@ -548,29 +548,29 @@ export default function InsightsTab() {
         {(todo?.totalTasks ?? 0) > 0 && (
           <div
             className="rounded-2xl px-5 py-4"
-            style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+            style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
           >
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
-                <BarChart2 size={14} style={{ color: "var(--green)" }} />
-                <span className="text-sm font-semibold" style={{ color: "var(--text)" }}>
+                <BarChart2 size={14} style={{ color: "var(--success)" }} />
+                <span className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>
                   Overall Completion
                 </span>
               </div>
-              <span className="text-sm font-bold font-mono" style={{ color: "var(--green)" }}>
+              <span className="text-sm font-bold font-mono" style={{ color: "var(--success)" }}>
                 {todoCompletionPct}%
               </span>
             </div>
-            <ProgressBar value={todoCompletionPct} color="var(--green)" />
+            <ProgressBar value={todoCompletionPct} color="var(--success)" />
             {(todo?.todayTasks ?? 0) > 0 && (
               <div className="mt-3">
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-xs" style={{ color: "var(--text4)" }}>Today's progress</span>
-                  <span className="text-xs font-mono" style={{ color: "var(--amber)" }}>
+                  <span className="text-xs" style={{ color: "var(--muted)" }}>Today's progress</span>
+                  <span className="text-xs font-mono" style={{ color: "var(--warning-text)" }}>
                     {todoTodayPct}%
                   </span>
                 </div>
-                <ProgressBar value={todoTodayPct} color="var(--amber)" />
+                <ProgressBar value={todoTodayPct} color="var(--warning-text)" />
               </div>
             )}
           </div>
@@ -601,7 +601,7 @@ export default function InsightsTab() {
             label="Best Accuracy"
             value={`${typing?.highestAccuracy ?? 0}%`}
             sub="highest ever"
-            iconColor="var(--green)"
+            iconColor="var(--success)"
             iconBg="color-mix(in srgb, var(--success) 12%, transparent)"
           />
           <StatCard
@@ -609,7 +609,7 @@ export default function InsightsTab() {
             label="Avg Speed"
             value={`${typing?.averageWpm ?? 0}`}
             sub="WPM — overall avg"
-            iconColor="var(--accent)"
+            iconColor="var(--primary)"
             iconBg="color-mix(in srgb, var(--primary) 12%, transparent)"
           />
           <StatCard
@@ -617,7 +617,7 @@ export default function InsightsTab() {
             label="Tests Done"
             value={typing?.totalTests ?? 0}
             sub="all time"
-            iconColor="var(--amber)"
+            iconColor="var(--warning-text)"
             iconBg="color-mix(in srgb, var(--warning-text) 12%, transparent)"
           />
         </div>
@@ -630,7 +630,7 @@ export default function InsightsTab() {
         <SectionHeader
           icon={Wallet}
           title={`Expenses — ${now.toLocaleString("default", { month: "long" })} ${now.getFullYear()}`}
-          color="var(--accent)"
+          color="var(--primary)"
         />
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
           <StatCard
@@ -646,7 +646,7 @@ export default function InsightsTab() {
             label="Total Added"
             value={fmtCurrency(expense?.totalAdded ?? 0)}
             sub="money added this month"
-            iconColor="var(--green)"
+            iconColor="var(--success)"
             iconBg="color-mix(in srgb, var(--success) 12%, transparent)"
           />
           <StatCard
@@ -654,7 +654,7 @@ export default function InsightsTab() {
             label="Cash Balance"
             value={fmtCurrency(expense?.cashBalance ?? 0)}
             sub="available in cash"
-            iconColor="var(--amber)"
+            iconColor="var(--warning-text)"
             iconBg="color-mix(in srgb, var(--warning-text) 12%, transparent)"
           />
           <StatCard
@@ -670,16 +670,16 @@ export default function InsightsTab() {
         {/* Wallet summary bar */}
         <div
           className="rounded-2xl px-5 py-4"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
         >
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
-              <Wallet size={14} style={{ color: "var(--accent)" }} />
-              <span className="text-sm font-semibold" style={{ color: "var(--text)" }}>
+              <Wallet size={14} style={{ color: "var(--primary)" }} />
+              <span className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>
                 Wallet Overview
               </span>
             </div>
-            <span className="text-sm font-bold font-mono" style={{ color: "var(--accent)" }}>
+            <span className="text-sm font-bold font-mono" style={{ color: "var(--primary)" }}>
               {fmtCurrency(expense?.totalBalance ?? 0)} total
             </span>
           </div>
@@ -689,19 +689,19 @@ export default function InsightsTab() {
             <div className="space-y-2.5">
               <div>
                 <div className="flex justify-between mb-1">
-                  <span className="text-xs" style={{ color: "var(--text4)" }}>Cash</span>
-                  <span className="text-xs font-mono" style={{ color: "var(--amber)" }}>
+                  <span className="text-xs" style={{ color: "var(--muted)" }}>Cash</span>
+                  <span className="text-xs font-mono" style={{ color: "var(--warning-text)" }}>
                     {Math.round(((expense?.cashBalance ?? 0) / (expense?.totalBalance ?? 1)) * 100)}%
                   </span>
                 </div>
                 <ProgressBar
                   value={Math.round(((expense?.cashBalance ?? 0) / (expense?.totalBalance ?? 1)) * 100)}
-                  color="var(--amber)"
+                  color="var(--warning-text)"
                 />
               </div>
               <div>
                 <div className="flex justify-between mb-1">
-                  <span className="text-xs" style={{ color: "var(--text4)" }}>Online</span>
+                  <span className="text-xs" style={{ color: "var(--muted)" }}>Online</span>
                   <span className="text-xs font-mono" style={{ color: "var(--primary)" }}>
                     {Math.round(((expense?.onlineBalance ?? 0) / (expense?.totalBalance ?? 1)) * 100)}%
                   </span>
@@ -715,9 +715,9 @@ export default function InsightsTab() {
           )}
 
           {expense?.biggestCategory && expense.biggestCategory !== "None" && (
-            <p className="text-xs mt-3" style={{ color: "var(--text4)" }}>
+            <p className="text-xs mt-3" style={{ color: "var(--muted)" }}>
               Top category this month:{" "}
-              <span style={{ color: "var(--text2)", fontWeight: 600 }}>
+              <span style={{ color: "var(--foreground)", fontWeight: 600 }}>
                 {expense.biggestCategory}
               </span>
             </p>
@@ -733,12 +733,12 @@ export default function InsightsTab() {
         !(expense?.expenseCount) && (
           <div
             className="rounded-2xl p-8 text-center"
-            style={{ background: "var(--surface2)", border: "1px dashed var(--border2)" }}
+            style={{ background: "var(--soft)", border: "1px dashed var(--border-strong)" }}
           >
-            <p className="text-lg font-semibold" style={{ color: "var(--text)" }}>
+            <p className="text-lg font-semibold" style={{ color: "var(--foreground)" }}>
               No activity yet
             </p>
-            <p className="text-sm mt-1" style={{ color: "var(--text3)" }}>
+            <p className="text-sm mt-1" style={{ color: "var(--muted)" }}>
               Start logging work, typing tests, diary entries, to-do tasks, or expenses — your stats will appear here.
             </p>
           </div>

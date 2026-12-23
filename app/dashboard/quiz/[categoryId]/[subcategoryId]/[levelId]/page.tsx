@@ -153,7 +153,7 @@ const OPTIONS: { key: "A" | "B" | "C" | "D" }[] = [
 function SkeletonBlock({ h = "h-4", w = "w-full", rounded = "rounded-lg" }: { h?: string; w?: string; rounded?: string }) {
   return (
     <div className={`${h} ${w} ${rounded} animate-pulse`}
-      style={{ background: "var(--surface2)" }} />
+      style={{ background: "var(--soft)" }} />
   );
 }
 
@@ -546,7 +546,7 @@ export default function QuizPage() {
       <div className="max-w-[500px] mx-auto flex flex-col gap-5 py-8">
         <SkeletonBlock h="h-8" w="w-32" />
         <div className="rounded-2xl p-6 flex flex-col gap-5"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
           <div className="text-center flex flex-col items-center gap-3">
             <SkeletonBlock h="h-12" w="w-12" rounded="rounded-2xl" />
             <SkeletonBlock h="h-6" w="w-48" />
@@ -570,22 +570,22 @@ export default function QuizPage() {
           <AlertTriangle size={28} style={{ color: "var(--danger)" }} />
         </div>
         <div className="text-center">
-          <p className="font-semibold text-[16px]" style={{ color: "var(--text)" }}>
+          <p className="font-semibold text-[16px]" style={{ color: "var(--foreground)" }}>
             Something went wrong
           </p>
-          <p className="font-mono text-[13px] mt-1" style={{ color: "var(--text3)" }}>
+          <p className="font-mono text-[13px] mt-1" style={{ color: "var(--muted)" }}>
             Could not load this level. Please go back and try again.
           </p>
         </div>
         <div className="flex gap-3">
           <button onClick={() => router.back()}
             className="px-5 py-2.5 rounded-xl text-[13px] font-semibold border-none cursor-pointer"
-            style={{ background: "var(--surface2)", color: "var(--text2)" }}>
+            style={{ background: "var(--soft)", color: "var(--foreground)" }}>
             Go Back
           </button>
           <button onClick={() => window.location.reload()}
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-[13px] font-semibold border-none cursor-pointer"
-            style={{ background: "var(--accent)", color: "var(--on-primary)" }}>
+            style={{ background: "var(--primary)", color: "var(--on-primary)" }}>
             <RefreshCw size={14} /> Retry
           </button>
         </div>
@@ -603,47 +603,47 @@ export default function QuizPage() {
       <div className="max-w-[500px] mx-auto flex flex-col gap-5 py-8">
         <button onClick={() => router.back()}
           className="flex items-center gap-1.5 text-[13px] font-mono cursor-pointer border-none bg-transparent self-start transition-colors"
-          style={{ color: "var(--text3)" }}
-          onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = "var(--accent)")}
-          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = "var(--text3)")}
+          style={{ color: "var(--muted)" }}
+          onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = "var(--primary)")}
+          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = "var(--muted)")}
         >
           <ChevronLeft size={15} /> Back to Levels
         </button>
 
         <div className="rounded-2xl overflow-hidden"
-          style={{ border: "1px solid var(--border2)" }}>
+          style={{ border: "1px solid var(--border-strong)" }}>
 
           <div className="px-6 py-5 text-center"
             style={{
               background: isLastAttempt
                 ? "linear-gradient(135deg, color-mix(in srgb, var(--danger-text) 12%, transparent), color-mix(in srgb, var(--warning-text) 8%, transparent))"
                 : "linear-gradient(135deg, color-mix(in srgb, var(--primary) 12%, transparent), color-mix(in srgb, var(--success) 6%, transparent))",
-              borderBottom: "1px solid var(--border2)",
+              borderBottom: "1px solid var(--border-strong)",
             }}>
             <div className="text-[44px] mb-2">🧠</div>
-            <h1 className="text-[20px] font-bold" style={{ color: "var(--text)" }}>
+            <h1 className="text-[20px] font-bold" style={{ color: "var(--foreground)" }}>
               Level {levelInfo.levelNumber}
               {levelInfo.name ? ` — ${levelInfo.name}` : ""}
             </h1>
-            <p className="text-[13px] mt-1.5 font-mono" style={{ color: "var(--text3)" }}>
-              You must answer <strong style={{ color: "var(--text2)" }}>ALL questions correctly</strong> to pass
+            <p className="text-[13px] mt-1.5 font-mono" style={{ color: "var(--muted)" }}>
+              You must answer <strong style={{ color: "var(--foreground)" }}>ALL questions correctly</strong> to pass
             </p>
           </div>
 
           <div className="p-6 flex flex-col gap-5" style={{ background: "var(--surface)" }}>
             <div className="grid grid-cols-2 gap-3">
               {[
-                { label: "Questions",     value: String(levelInfo.questionCount), icon: <Target size={14} />,   color: "var(--accent)", bg: "color-mix(in srgb, var(--primary) 10%, transparent)" },
-                { label: "Time Limit",    value: levelInfo.timeLimitMinutes > 0 ? `${levelInfo.timeLimitMinutes} min` : "No limit", icon: <Clock size={14} />, color: "var(--amber)", bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)" },
-                { label: "XP Reward",     value: `${levelInfo.xpReward} XP`,     icon: <Zap size={14} />,      color: "var(--amber)", bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)" },
-                { label: "Attempts Left", value: String(attemptsRemaining),       icon: <RefreshCw size={14} />, color: attemptsRemaining <= 1 ? "var(--danger)" : "var(--green)", bg: attemptsRemaining <= 1 ? "color-mix(in srgb, var(--danger-text) 10%, transparent)" : "color-mix(in srgb, var(--success) 10%, transparent)" },
+                { label: "Questions",     value: String(levelInfo.questionCount), icon: <Target size={14} />,   color: "var(--primary)", bg: "color-mix(in srgb, var(--primary) 10%, transparent)" },
+                { label: "Time Limit",    value: levelInfo.timeLimitMinutes > 0 ? `${levelInfo.timeLimitMinutes} min` : "No limit", icon: <Clock size={14} />, color: "var(--warning-text)", bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)" },
+                { label: "XP Reward",     value: `${levelInfo.xpReward} XP`,     icon: <Zap size={14} />,      color: "var(--warning-text)", bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)" },
+                { label: "Attempts Left", value: String(attemptsRemaining),       icon: <RefreshCw size={14} />, color: attemptsRemaining <= 1 ? "var(--danger)" : "var(--success)", bg: attemptsRemaining <= 1 ? "color-mix(in srgb, var(--danger-text) 10%, transparent)" : "color-mix(in srgb, var(--success) 10%, transparent)" },
               ].map(s => (
                 <div key={s.label} className="rounded-xl p-3 flex flex-col gap-1"
                   style={{ background: s.bg, border: `1px solid ${s.color}22` }}>
                   <div className="flex items-center gap-1.5" style={{ color: s.color }}>
                     {s.icon}
                     <span className="text-[10px] font-bold uppercase tracking-wider"
-                      style={{ color: "var(--text4)" }}>{s.label}</span>
+                      style={{ color: "var(--muted)" }}>{s.label}</span>
                   </div>
                   <p className="text-[20px] font-bold font-mono" style={{ color: s.color }}>
                     {s.value}
@@ -660,9 +660,9 @@ export default function QuizPage() {
                   <p className="text-[12px] font-bold" style={{ color: "var(--danger)" }}>
                     Last Attempt Warning
                   </p>
-                  <p className="text-[11px] font-mono mt-0.5" style={{ color: "var(--text3)" }}>
+                  <p className="text-[11px] font-mono mt-0.5" style={{ color: "var(--muted)" }}>
                     If you fail this attempt, you'll receive a {penaltyPct}% consolation award
-                    of <strong style={{ color: "var(--amber)" }}>{exhaustionXp} XP</strong> and
+                    of <strong style={{ color: "var(--warning-text)" }}>{exhaustionXp} XP</strong> and
                     the level will be marked as exhausted.
                   </p>
                 </div>
@@ -670,9 +670,9 @@ export default function QuizPage() {
             )}
 
             <div className="rounded-xl p-3.5 flex flex-col gap-2"
-              style={{ background: "var(--surface2)", border: "1px solid var(--border)" }}>
+              style={{ background: "var(--soft)", border: "1px solid var(--border)" }}>
               <p className="text-[11px] font-bold uppercase tracking-wider"
-                style={{ color: "var(--text4)" }}>Quiz Rules</p>
+                style={{ color: "var(--muted)" }}>Quiz Rules</p>
               {[
                 "This attempt counts even if you close the browser.",
                 "Copy, paste, right-click, and screenshots are disabled.",
@@ -682,8 +682,8 @@ export default function QuizPage() {
                 "You need 100% correct to pass.",
               ].map((rule, i) => (
                 <p key={i} className="text-[12px] font-mono flex items-start gap-2"
-                  style={{ color: "var(--text3)" }}>
-                  <span style={{ color: "var(--accent)", flexShrink: 0 }}>›</span>{rule}
+                  style={{ color: "var(--muted)" }}>
+                  <span style={{ color: "var(--primary)", flexShrink: 0 }}>›</span>{rule}
                 </p>
               ))}
             </div>
@@ -692,10 +692,10 @@ export default function QuizPage() {
               <div className="rounded-xl p-3 flex items-center justify-between"
                 style={{ background: "color-mix(in srgb, var(--primary) 6%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 18%, transparent)" }}>
                 <div className="flex items-center gap-2">
-                  <TrendingUp size={14} style={{ color: "var(--accent)" }} />
-                  <span className="text-[12px] font-mono" style={{ color: "var(--text3)" }}>Your best score</span>
+                  <TrendingUp size={14} style={{ color: "var(--primary)" }} />
+                  <span className="text-[12px] font-mono" style={{ color: "var(--muted)" }}>Your best score</span>
                 </div>
-                <span className="text-[14px] font-bold font-mono" style={{ color: "var(--accent)" }}>
+                <span className="text-[14px] font-bold font-mono" style={{ color: "var(--primary)" }}>
                   {levelInfo.bestScore}%
                 </span>
               </div>
@@ -704,7 +704,7 @@ export default function QuizPage() {
             <button onClick={handleStartQuiz}
               className="w-full py-3.5 rounded-xl text-[14px] font-semibold border-none cursor-pointer transition-all hover:-translate-y-0.5 active:translate-y-0"
               style={{
-                background: isLastAttempt ? "linear-gradient(135deg, var(--danger-text), var(--danger-text))" : "var(--accent)",
+                background: isLastAttempt ? "linear-gradient(135deg, var(--danger-text), var(--danger-text))" : "var(--primary)",
                 color:      "var(--on-primary)",
                 boxShadow:  isLastAttempt ? "0 0 24px color-mix(in srgb, var(--danger-text) 35%, transparent)" : "0 0 24px color-mix(in srgb, var(--primary) 35%, transparent)",
               }}>
@@ -731,7 +731,7 @@ export default function QuizPage() {
     const timerPct   = levelInfo?.timeLimitMinutes ? (timeLeft / (levelInfo.timeLimitMinutes * 60)) * 100 : 100;
     const isUrgent   = timeLeft > 0 && timeLeft < 60;
     const isWarning  = timeLeft > 0 && timeLeft < 180 && !isUrgent;
-    const timerColor = isUrgent ? "var(--danger)" : isWarning ? "var(--amber)" : "var(--green)";
+    const timerColor = isUrgent ? "var(--danger)" : isWarning ? "var(--warning-text)" : "var(--success)";
 
     const answeredCount = questions.filter(q => answers[q._id]?.userAnswer?.trim()).length;
 
@@ -741,17 +741,17 @@ export default function QuizPage() {
 
         {/* Top bar */}
         <div className="rounded-xl px-4 py-3 flex items-center justify-between gap-4"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
           <div className="flex items-center gap-3 flex-1">
             <span className="text-[12px] font-mono font-semibold whitespace-nowrap"
-              style={{ color: "var(--text3)" }}>
+              style={{ color: "var(--muted)" }}>
               {currentIdx + 1} / {questions.length}
             </span>
             <div className="flex-1 h-2 rounded-full overflow-hidden" style={{ background: "var(--border)" }}>
               <div className="h-full rounded-full transition-all duration-300"
-                style={{ width: `${(answeredCount / questions.length) * 100}%`, background: "linear-gradient(to right, var(--accent), var(--accent2))" }} />
+                style={{ width: `${(answeredCount / questions.length) * 100}%`, background: "linear-gradient(to right, var(--primary), var(--soft-foreground))" }} />
             </div>
-            <span className="text-[11px] font-mono whitespace-nowrap" style={{ color: "var(--text4)" }}>
+            <span className="text-[11px] font-mono whitespace-nowrap" style={{ color: "var(--muted)" }}>
               {answeredCount}/{questions.length} answered
             </span>
           </div>
@@ -766,7 +766,7 @@ export default function QuizPage() {
             </div>
           ) : (
             <span className="text-[11px] font-mono px-2 py-1 rounded-lg"
-              style={{ color: "var(--text4)", background: "var(--surface2)" }}>
+              style={{ color: "var(--muted)", background: "var(--soft)" }}>
               No limit
             </span>
           )}
@@ -780,12 +780,12 @@ export default function QuizPage() {
         )}
 
         <div className="flex items-center justify-between px-1">
-          <p className="text-[11px] font-mono" style={{ color: "var(--text4)" }}>
+          <p className="text-[11px] font-mono" style={{ color: "var(--muted)" }}>
             Level {levelInfo?.levelNumber}{levelInfo?.name ? ` — ${levelInfo.name}` : ""}
           </p>
           <div className="flex items-center gap-1.5">
-            <Zap size={11} style={{ color: "var(--amber)" }} />
-            <span className="text-[11px] font-mono font-semibold" style={{ color: "var(--amber)" }}>
+            <Zap size={11} style={{ color: "var(--warning-text)" }} />
+            <span className="text-[11px] font-mono font-semibold" style={{ color: "var(--warning-text)" }}>
               {totalXp.toLocaleString()} XP available
             </span>
           </div>
@@ -793,22 +793,22 @@ export default function QuizPage() {
 
         {/* Question card */}
         <div className="rounded-2xl p-6 flex flex-col gap-5"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
 
           <div>
             <div className="flex items-center gap-2 mb-3">
               <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded-lg"
-                style={{ color: "var(--accent)", background: "color-mix(in srgb, var(--primary) 10%, transparent)" }}>
+                style={{ color: "var(--primary)", background: "color-mix(in srgb, var(--primary) 10%, transparent)" }}>
                 Question {currentIdx + 1}
               </span>
               {answers[q._id]?.hintUsed && (
                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg"
-                  style={{ color: "var(--amber)", background: "color-mix(in srgb, var(--warning-text) 10%, transparent)" }}>
+                  style={{ color: "var(--warning-text)", background: "color-mix(in srgb, var(--warning-text) 10%, transparent)" }}>
                   💡 Hint Used
                 </span>
               )}
             </div>
-            <p className="text-[16px] leading-[1.7] font-medium" style={{ color: "var(--text)" }}>
+            <p className="text-[16px] leading-[1.7] font-medium" style={{ color: "var(--foreground)" }}>
               {q.questionContent}
             </p>
           </div>
@@ -823,30 +823,30 @@ export default function QuizPage() {
                   <button key={opt.key} onClick={() => saveAnswer(q._id, opt.key)}
                     className="w-full text-left px-4 py-3.5 rounded-xl flex items-center gap-3 transition-all border-none cursor-pointer"
                     style={{
-                      background: selected ? "color-mix(in srgb, var(--primary) 18%, transparent)" : "var(--surface2)",
+                      background: selected ? "color-mix(in srgb, var(--primary) 18%, transparent)" : "var(--soft)",
                       border:     selected ? "1.5px solid color-mix(in srgb, var(--primary) 55%, transparent)" : "1.5px solid var(--border)",
-                      color:      "var(--text)",
+                      color:      "var(--foreground)",
                       transform:  selected ? "translateX(4px)" : "translateX(0)",
                     }}
                     onMouseEnter={e => {
                       if (!selected) {
-                        (e.currentTarget as HTMLElement).style.background  = "var(--bg)";
+                        (e.currentTarget as HTMLElement).style.background  = "var(--background)";
                         (e.currentTarget as HTMLElement).style.borderColor = "color-mix(in srgb, var(--primary) 30%, transparent)";
                       }
                     }}
                     onMouseLeave={e => {
                       if (!selected) {
-                        (e.currentTarget as HTMLElement).style.background  = "var(--surface2)";
+                        (e.currentTarget as HTMLElement).style.background  = "var(--soft)";
                         (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";
                       }
                     }}
                   >
                     <span className="w-7 h-7 rounded-lg flex items-center justify-center text-[12px] font-bold shrink-0 transition-all"
-                      style={{ background: selected ? "var(--accent)" : "var(--surface)", color: selected ? "var(--on-primary)" : "var(--text3)" }}>
+                      style={{ background: selected ? "var(--primary)" : "var(--surface)", color: selected ? "var(--on-primary)" : "var(--muted)" }}>
                       {opt.key}
                     </span>
                     <span className="text-[14px]">{text}</span>
-                    {selected && <CheckCircle size={14} style={{ color: "var(--accent)", marginLeft: "auto", flexShrink: 0 }} />}
+                    {selected && <CheckCircle size={14} style={{ color: "var(--primary)", marginLeft: "auto", flexShrink: 0 }} />}
                   </button>
                 );
               })}
@@ -854,7 +854,7 @@ export default function QuizPage() {
           ) : (
             <div>
               <label className="text-[11px] font-bold uppercase tracking-wider mb-2 block"
-                style={{ color: "var(--text4)" }}>Your Answer</label>
+                style={{ color: "var(--muted)" }}>Your Answer</label>
               <input
                 type="text" value={userAnswer}
                 onChange={e => saveAnswer(q._id, e.target.value)}
@@ -865,9 +865,9 @@ export default function QuizPage() {
                 onCut={e => e.preventDefault()}
                 onContextMenu={e => e.preventDefault()}
                 className="w-full px-4 py-3 rounded-xl text-[14px] font-mono border-none outline-none"
-                style={{ background: "var(--surface2)", color: "var(--text)", border: "1.5px solid var(--border2)", userSelect: "text" }}
+                style={{ background: "var(--soft)", color: "var(--foreground)", border: "1.5px solid var(--border-strong)", userSelect: "text" }}
                 onFocus={e => { (e.currentTarget as HTMLElement).style.borderColor = "color-mix(in srgb, var(--primary) 55%, transparent)"; }}
-                onBlur={e  => { (e.currentTarget as HTMLElement).style.borderColor = "var(--border2)"; }}
+                onBlur={e  => { (e.currentTarget as HTMLElement).style.borderColor = "var(--border-strong)"; }}
               />
             </div>
           )}
@@ -878,16 +878,16 @@ export default function QuizPage() {
               {hintText !== undefined ? (
                 <div className="rounded-xl p-3.5 flex items-start gap-3"
                   style={{ background: "color-mix(in srgb, var(--warning-text) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)" }}>
-                  <span style={{ color: "var(--amber)", flexShrink: 0 }}>💡</span>
+                  <span style={{ color: "var(--warning-text)", flexShrink: 0 }}>💡</span>
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-wider mb-1"
-                      style={{ color: "var(--amber)" }}>
+                      style={{ color: "var(--warning-text)" }}>
                       Hint
-                      <span className="ml-2 font-normal" style={{ color: "var(--text4)" }}>
+                      <span className="ml-2 font-normal" style={{ color: "var(--muted)" }}>
                         (−{hintPenalty} XP deducted)
                       </span>
                     </p>
-                    <p className="text-[13px] leading-relaxed" style={{ color: "var(--text2)" }}>
+                    <p className="text-[13px] leading-relaxed" style={{ color: "var(--foreground)" }}>
                       {hintText}
                     </p>
                   </div>
@@ -900,7 +900,7 @@ export default function QuizPage() {
                   style={{
                     background: canAffordHint ? "color-mix(in srgb, var(--warning-text) 8%, transparent)" : "color-mix(in srgb, var(--muted) 6%, transparent)",
                     border:     canAffordHint ? "1px solid color-mix(in srgb, var(--warning-text) 22%, transparent)" : "1px solid color-mix(in srgb, var(--muted) 15%, transparent)",
-                    color:      canAffordHint ? "var(--amber)" : "var(--text4)",
+                    color:      canAffordHint ? "var(--warning-text)" : "var(--muted)",
                     opacity:    hintLoading ? 0.6 : 1,
                     cursor:     (!canAffordHint || hintLoading) ? "not-allowed" : "pointer",
                   }}
@@ -918,7 +918,7 @@ export default function QuizPage() {
                   {hintLoading ? (
                     <>
                       <div className="w-3 h-3 rounded-full border-2 border-t-transparent animate-spin"
-                        style={{ borderColor: "var(--amber)", borderTopColor: "transparent" }} />
+                        style={{ borderColor: "var(--warning-text)", borderTopColor: "transparent" }} />
                       Loading hint…
                     </>
                   ) : !canAffordHint ? (
@@ -936,7 +936,7 @@ export default function QuizPage() {
         <div className="flex items-center justify-between gap-3">
           <button onClick={() => recordTimeAndGo("prev")} disabled={currentIdx === 0}
             className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[13px] font-semibold border-none cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed transition-all"
-            style={{ background: "var(--surface2)", color: "var(--text2)" }}>
+            style={{ background: "var(--soft)", color: "var(--foreground)" }}>
             <ChevronLeft size={15} /> Prev
           </button>
 
@@ -951,7 +951,7 @@ export default function QuizPage() {
                   style={{
                     width:      isActive ? "28px" : "10px",
                     height:     "10px",
-                    background: isActive ? "var(--accent)" : answered ? "var(--green)" : "var(--border2)",
+                    background: isActive ? "var(--primary)" : answered ? "var(--success)" : "var(--border-strong)",
                   }} />
               );
             })}
@@ -961,7 +961,7 @@ export default function QuizPage() {
             <button onClick={handleSubmitClick} disabled={isSubmitting}
               className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-[13px] font-semibold border-none cursor-pointer disabled:opacity-50 transition-all hover:-translate-y-0.5"
               style={{
-                background: unansweredCount > 0 ? "var(--amber)" : "var(--green)",
+                background: unansweredCount > 0 ? "var(--warning-text)" : "var(--success)",
                 color:      "var(--on-primary)",
                 boxShadow:  unansweredCount > 0 ? "0 0 16px color-mix(in srgb, var(--warning-text) 30%, transparent)" : "0 0 16px color-mix(in srgb, var(--success) 30%, transparent)",
               }}>
@@ -970,7 +970,7 @@ export default function QuizPage() {
           ) : (
             <button onClick={() => recordTimeAndGo("next")}
               className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all hover:-translate-y-0.5"
-              style={{ background: "var(--accent)", color: "var(--on-primary)" }}>
+              style={{ background: "var(--primary)", color: "var(--on-primary)" }}>
               Next <ChevronRight size={15} />
             </button>
           )}
@@ -998,16 +998,16 @@ export default function QuizPage() {
     const isAllAttemptsUsed  = isPast || isExhaustedAfterSubmit || attemptsRemaining <= 0;
     const actionLabel        = res.isPassing ? isPast ? "Back to Levels" : "Continue →"
       : isAllAttemptsUsed ? "Back to Levels" : "Try Again →";
-    const scoreColor = res.isPassing ? "var(--green)" : res.score >= 70 ? "var(--amber)" : "var(--danger)";
+    const scoreColor = res.isPassing ? "var(--success)" : res.score >= 70 ? "var(--warning-text)" : "var(--danger)";
 
     return (
       <div className="max-w-[560px] mx-auto flex flex-col gap-5 py-8">
         {isPast && (
           <button onClick={() => router.back()}
             className="flex items-center gap-1.5 text-[13px] font-mono cursor-pointer border-none bg-transparent self-start transition-colors"
-            style={{ color: "var(--text3)" }}
-            onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = "var(--accent)")}
-            onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = "var(--text3)")}
+            style={{ color: "var(--muted)" }}
+            onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = "var(--primary)")}
+            onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = "var(--muted)")}
           >
             <ChevronLeft size={15} /> Back to Levels
           </button>
@@ -1022,7 +1022,7 @@ export default function QuizPage() {
               borderBottom: res.isPassing ? "1px solid color-mix(in srgb, var(--success) 20%, transparent)" : "1px solid color-mix(in srgb, var(--danger-text) 15%, transparent)",
             }}>
             {res.isPassing ? (
-              <><CheckCircle size={14} style={{ color: "var(--green)" }} /><span className="text-[12px] font-bold" style={{ color: "var(--green)" }}>Level Passed</span></>
+              <><CheckCircle size={14} style={{ color: "var(--success)" }} /><span className="text-[12px] font-bold" style={{ color: "var(--success)" }}>Level Passed</span></>
             ) : isAllAttemptsUsed ? (
               <><AlertTriangle size={14} style={{ color: "var(--danger)" }} /><span className="text-[12px] font-bold" style={{ color: "var(--danger)" }}>All Attempts Used</span></>
             ) : (
@@ -1035,11 +1035,11 @@ export default function QuizPage() {
             <div className="text-[64px] font-bold font-mono leading-none" style={{ color: scoreColor }}>
               {displayScore}%
             </div>
-            <p className="text-[18px] font-semibold mt-3" style={{ color: "var(--text)" }}>
+            <p className="text-[18px] font-semibold mt-3" style={{ color: "var(--foreground)" }}>
               {res.isPassing ? "🎉 Perfect Score — All Correct!" : `${res.correctAnswers} of ${res.totalQuestions} correct`}
             </p>
             {res.timeTakenSecs > 0 && (
-              <p className="text-[12px] font-mono mt-1.5" style={{ color: "var(--text4)" }}>
+              <p className="text-[12px] font-mono mt-1.5" style={{ color: "var(--muted)" }}>
                 Completed in {fmtDuration(res.timeTakenSecs)}
               </p>
             )}
@@ -1048,47 +1048,47 @@ export default function QuizPage() {
 
         <div className="grid grid-cols-4 gap-2.5">
           {[
-            { label: "Correct", value: String(res.correctAnswers),  color: "var(--green)",  icon: <CheckCircle size={14} /> },
+            { label: "Correct", value: String(res.correctAnswers),  color: "var(--success)",  icon: <CheckCircle size={14} /> },
             { label: "Wrong",   value: String(res.wrongAnswers),    color: "var(--danger)", icon: <XCircle     size={14} /> },
-            { label: "Time",    value: fmtDuration(res.timeTakenSecs), color: "var(--accent)", icon: <Clock size={14} /> },
-            { label: "XP",      value: `+${res.earnedXp}`,          color: "var(--amber)",  icon: <Zap  size={14} /> },
+            { label: "Time",    value: fmtDuration(res.timeTakenSecs), color: "var(--primary)", icon: <Clock size={14} /> },
+            { label: "XP",      value: `+${res.earnedXp}`,          color: "var(--warning-text)",  icon: <Zap  size={14} /> },
           ].map(s => (
             <div key={s.label} className="rounded-xl p-3 text-center flex flex-col items-center gap-1.5"
-              style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
+              style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
               <div style={{ color: s.color }}>{s.icon}</div>
               <p className="text-[18px] font-bold font-mono" style={{ color: s.color }}>{s.value}</p>
-              <p className="text-[10px] font-mono uppercase tracking-wider" style={{ color: "var(--text4)" }}>{s.label}</p>
+              <p className="text-[10px] font-mono uppercase tracking-wider" style={{ color: "var(--muted)" }}>{s.label}</p>
             </div>
           ))}
         </div>
 
         {res.isPassing && (res.hintXpDeduction > 0 || res.wasExhaustionUnlock) && (
           <div className="rounded-xl p-4 flex flex-col gap-2"
-            style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
+            style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
             <div className="flex items-center gap-2 mb-1">
-              <Award size={14} style={{ color: "var(--amber)" }} />
-              <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--text4)" }}>XP Breakdown</p>
+              <Award size={14} style={{ color: "var(--warning-text)" }} />
+              <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--muted)" }}>XP Breakdown</p>
             </div>
             <div className="flex justify-between text-[13px] font-mono">
-              <span style={{ color: "var(--text3)" }}>Base XP</span>
-              <span style={{ color: "var(--text)" }}>+{res.baseXp}</span>
+              <span style={{ color: "var(--muted)" }}>Base XP</span>
+              <span style={{ color: "var(--foreground)" }}>+{res.baseXp}</span>
             </div>
             {res.hintXpDeduction > 0 && (
               <div className="flex justify-between text-[13px] font-mono">
-                <span style={{ color: "var(--text3)" }}>Hint Penalties</span>
+                <span style={{ color: "var(--muted)" }}>Hint Penalties</span>
                 <span style={{ color: "var(--danger)" }}>−{res.hintXpDeduction}</span>
               </div>
             )}
             {res.wasExhaustionUnlock && (
               <div className="flex justify-between text-[13px] font-mono">
-                <span style={{ color: "var(--text3)" }}>Exhaustion-Unlock Penalty ×{res.penaltyMultiplier}</span>
-                <span style={{ color: "var(--amber)" }}>applied</span>
+                <span style={{ color: "var(--muted)" }}>Exhaustion-Unlock Penalty ×{res.penaltyMultiplier}</span>
+                <span style={{ color: "var(--warning-text)" }}>applied</span>
               </div>
             )}
             <div className="border-t pt-2 mt-1 flex justify-between text-[14px] font-bold font-mono"
               style={{ borderColor: "var(--border)" }}>
-              <span style={{ color: "var(--text)" }}>Total XP Earned</span>
-              <span style={{ color: "var(--amber)" }}>+{res.earnedXp}</span>
+              <span style={{ color: "var(--foreground)" }}>Total XP Earned</span>
+              <span style={{ color: "var(--warning-text)" }}>+{res.earnedXp}</span>
             </div>
           </div>
         )}
@@ -1097,26 +1097,26 @@ export default function QuizPage() {
           <div className="rounded-xl p-4 flex flex-col gap-2"
             style={{ background: "var(--surface)", border: "1px solid color-mix(in srgb, var(--warning-text) 30%, transparent)" }}>
             <div className="flex items-center gap-2 mb-1">
-              <Award size={14} style={{ color: "var(--amber)" }} />
-              <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--amber)" }}>Consolation XP Award</p>
+              <Award size={14} style={{ color: "var(--warning-text)" }} />
+              <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--warning-text)" }}>Consolation XP Award</p>
             </div>
-            <p className="text-[12px] font-mono mb-1" style={{ color: "var(--text4)" }}>
+            <p className="text-[12px] font-mono mb-1" style={{ color: "var(--muted)" }}>
               You've used all attempts. Here's your consolation award:
             </p>
             <div className="flex justify-between text-[13px] font-mono">
-              <span style={{ color: "var(--text3)" }}>Base XP</span>
-              <span style={{ color: "var(--text)" }}>+{res.baseXp}</span>
+              <span style={{ color: "var(--muted)" }}>Base XP</span>
+              <span style={{ color: "var(--foreground)" }}>+{res.baseXp}</span>
             </div>
             <div className="flex justify-between text-[13px] font-mono">
-              <span style={{ color: "var(--text3)" }}>Consolation Rate ×{res.penaltyMultiplier} ({penaltyPct}%)</span>
-              <span style={{ color: "var(--amber)" }}>applied</span>
+              <span style={{ color: "var(--muted)" }}>Consolation Rate ×{res.penaltyMultiplier} ({penaltyPct}%)</span>
+              <span style={{ color: "var(--warning-text)" }}>applied</span>
             </div>
             <div className="border-t pt-2 mt-1 flex justify-between text-[14px] font-bold font-mono"
               style={{ borderColor: "var(--border)" }}>
-              <span style={{ color: "var(--text)" }}>Total XP ({penaltyPct}% of {res.baseXp})</span>
-              <span style={{ color: "var(--amber)" }}>+{res.earnedXp}</span>
+              <span style={{ color: "var(--foreground)" }}>Total XP ({penaltyPct}% of {res.baseXp})</span>
+              <span style={{ color: "var(--warning-text)" }}>+{res.earnedXp}</span>
             </div>
-            <p className="text-[11px] font-mono mt-0.5" style={{ color: "var(--text4)" }}>
+            <p className="text-[11px] font-mono mt-0.5" style={{ color: "var(--muted)" }}>
               Hint penalties are not applied to consolation awards.
             </p>
           </div>
@@ -1125,8 +1125,8 @@ export default function QuizPage() {
         {isNoXpResult && !isPast && !isExhaustedAfterSubmit && (
           <div className="rounded-xl p-3.5 flex items-start gap-2.5"
             style={{ background: "color-mix(in srgb, var(--primary) 6%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 18%, transparent)" }}>
-            <Zap size={14} style={{ color: "var(--accent)", flexShrink: 0, marginTop: 1 }} />
-            <p className="text-[12px] font-mono" style={{ color: "var(--text3)" }}>
+            <Zap size={14} style={{ color: "var(--primary)", flexShrink: 0, marginTop: 1 }} />
+            <p className="text-[12px] font-mono" style={{ color: "var(--muted)" }}>
               No XP awarded for failed attempts. Pass the level — or use all attempts — to earn XP.
             </p>
           </div>
@@ -1135,12 +1135,12 @@ export default function QuizPage() {
         {!res.isPassing && attemptsRemaining > 0 && !isPast && !isExhaustedAfterSubmit && (
           <div className="rounded-xl p-3.5 text-center"
             style={{ background: "color-mix(in srgb, var(--primary) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 20%, transparent)" }}>
-            <p className="text-[13px] font-mono" style={{ color: "var(--accent)" }}>
+            <p className="text-[13px] font-mono" style={{ color: "var(--primary)" }}>
               You need 100% to pass.{" "}
               <strong>{attemptsRemaining} attempt{attemptsRemaining !== 1 ? "s" : ""}</strong> remaining.
             </p>
             {attemptsRemaining === 1 && levelInfo && (
-              <p className="text-[11px] font-mono mt-1" style={{ color: "var(--text4)" }}>
+              <p className="text-[11px] font-mono mt-1" style={{ color: "var(--muted)" }}>
                 Last attempt — failing awards{" "}
                 {Math.floor(levelInfo.xpReward * (levelInfo.penaltyXpMultiplier ?? 0.3))} XP ({Math.round((levelInfo.penaltyXpMultiplier ?? 0.3) * 100)}% consolation).
               </p>
@@ -1152,7 +1152,7 @@ export default function QuizPage() {
           {res.canReview && (
             <button onClick={() => { setScreen("review"); setReviewIdx(0); }}
               className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all hover:-translate-y-0.5"
-              style={{ background: "var(--surface2)", color: "var(--text2)", border: "1px solid var(--border2)" }}>
+              style={{ background: "var(--soft)", color: "var(--foreground)", border: "1px solid var(--border-strong)" }}>
               <BookOpen size={15} /> Review Answers
             </button>
           )}
@@ -1166,7 +1166,7 @@ export default function QuizPage() {
               }
             }}
             className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all hover:-translate-y-0.5"
-            style={{ background: "var(--accent)", color: "var(--on-primary)", boxShadow: "0 0 16px color-mix(in srgb, var(--primary) 25%, transparent)" }}>
+            style={{ background: "var(--primary)", color: "var(--on-primary)", boxShadow: "0 0 16px color-mix(in srgb, var(--primary) 25%, transparent)" }}>
             {actionLabel}
           </button>
         </div>
@@ -1186,20 +1186,20 @@ export default function QuizPage() {
     return (
       <div className="max-w-[680px] mx-auto flex flex-col gap-4 py-4">
         <div className="rounded-xl px-4 py-3 flex items-center justify-between gap-4"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
           <button
             onClick={() => setScreen(result?.submittedAt ? "past_result" : "result")}
             className="flex items-center gap-1.5 text-[13px] font-mono cursor-pointer border-none bg-transparent transition-colors"
-            style={{ color: "var(--text3)" }}
-            onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = "var(--accent)")}
-            onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = "var(--text3)")}
+            style={{ color: "var(--muted)" }}
+            onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = "var(--primary)")}
+            onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = "var(--muted)")}
           >
             <ChevronLeft size={15} /> Back to Results
           </button>
           <div className="flex items-center gap-3">
-            <span className="text-[12px] font-mono" style={{ color: "var(--text4)" }}>{reviewIdx + 1} / {allCount}</span>
+            <span className="text-[12px] font-mono" style={{ color: "var(--muted)" }}>{reviewIdx + 1} / {allCount}</span>
             <span className="text-[11px] font-mono px-2 py-0.5 rounded-full"
-              style={{ color: "var(--green)", background: "color-mix(in srgb, var(--success) 10%, transparent)" }}>
+              style={{ color: "var(--success)", background: "color-mix(in srgb, var(--success) 10%, transparent)" }}>
               {rightCount}/{allCount} correct
             </span>
           </div>
@@ -1209,17 +1209,17 @@ export default function QuizPage() {
           {review.map((rq, i) => (
             <div key={i} onClick={() => setReviewIdx(i)}
               className="flex-1 h-1.5 rounded-full cursor-pointer transition-all"
-              style={{ background: i === reviewIdx ? "var(--accent)" : rq.isCorrect ? "var(--green)" : "var(--danger)", opacity: i === reviewIdx ? 1 : 0.6 }} />
+              style={{ background: i === reviewIdx ? "var(--primary)" : rq.isCorrect ? "var(--success)" : "var(--danger)", opacity: i === reviewIdx ? 1 : 0.6 }} />
           ))}
         </div>
 
         <div className="rounded-2xl p-6 flex flex-col gap-4"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
 
           <div className="flex items-center gap-2 flex-wrap">
             {q.isCorrect ? (
               <span className="flex items-center gap-1.5 text-[12px] font-bold px-3 py-1 rounded-full"
-                style={{ background: "color-mix(in srgb, var(--success) 15%, transparent)", color: "var(--green)" }}>
+                style={{ background: "color-mix(in srgb, var(--success) 15%, transparent)", color: "var(--success)" }}>
                 <CheckCircle size={13} /> Correct
               </span>
             ) : (
@@ -1230,14 +1230,14 @@ export default function QuizPage() {
             )}
             {q.hintUsed && (
               <span className="text-[11px] font-mono px-2.5 py-1 rounded-full"
-                style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", color: "var(--amber)" }}>
+                style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", color: "var(--warning-text)" }}>
                 💡 Hint Used
               </span>
             )}
-            <span className="ml-auto text-[11px] font-mono" style={{ color: "var(--text4)" }}>Q{reviewIdx + 1}</span>
+            <span className="ml-auto text-[11px] font-mono" style={{ color: "var(--muted)" }}>Q{reviewIdx + 1}</span>
           </div>
 
-          <p className="text-[15px] font-medium leading-[1.65]" style={{ color: "var(--text)" }}>
+          <p className="text-[15px] font-medium leading-[1.65]" style={{ color: "var(--foreground)" }}>
             {q.questionContent}
           </p>
 
@@ -1252,15 +1252,15 @@ export default function QuizPage() {
                 return (
                   <div key={opt.key} className="flex items-center gap-3 px-4 py-3 rounded-xl"
                     style={{
-                      background: isCorrect ? "color-mix(in srgb, var(--success) 10%, transparent)" : isWrong ? "color-mix(in srgb, var(--danger-text) 8%, transparent)" : "var(--surface2)",
+                      background: isCorrect ? "color-mix(in srgb, var(--success) 10%, transparent)" : isWrong ? "color-mix(in srgb, var(--danger-text) 8%, transparent)" : "var(--soft)",
                       border:     isCorrect ? "1.5px solid color-mix(in srgb, var(--success) 35%, transparent)" : isWrong ? "1.5px solid color-mix(in srgb, var(--danger-text) 28%, transparent)" : "1.5px solid var(--border)",
                     }}>
                     <span className="w-7 h-7 rounded-lg flex items-center justify-center text-[12px] font-bold shrink-0"
-                      style={{ background: isCorrect ? "var(--green)" : isWrong ? "var(--danger)" : "var(--surface)", color: (isCorrect || isWrong) ? "var(--on-primary)" : "var(--text3)" }}>
+                      style={{ background: isCorrect ? "var(--success)" : isWrong ? "var(--danger)" : "var(--surface)", color: (isCorrect || isWrong) ? "var(--on-primary)" : "var(--muted)" }}>
                       {opt.key}
                     </span>
-                    <span className="text-[13px] flex-1" style={{ color: "var(--text)" }}>{text}</span>
-                    {isCorrect && <span className="text-[11px] font-mono shrink-0" style={{ color: "var(--green)" }}>✓ Correct</span>}
+                    <span className="text-[13px] flex-1" style={{ color: "var(--foreground)" }}>{text}</span>
+                    {isCorrect && <span className="text-[11px] font-mono shrink-0" style={{ color: "var(--success)" }}>✓ Correct</span>}
                     {isWrong   && <span className="text-[11px] font-mono shrink-0" style={{ color: "var(--danger)" }}>✗ Your answer</span>}
                   </div>
                 );
@@ -1272,16 +1272,16 @@ export default function QuizPage() {
             <div className="flex flex-col gap-2">
               <div className="rounded-xl px-4 py-3"
                 style={{ background: q.isCorrect ? "color-mix(in srgb, var(--success) 8%, transparent)" : "color-mix(in srgb, var(--danger-text) 7%, transparent)", border: q.isCorrect ? "1px solid color-mix(in srgb, var(--success) 28%, transparent)" : "1px solid color-mix(in srgb, var(--danger-text) 22%, transparent)" }}>
-                <p className="text-[10px] font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--text4)" }}>Your Answer</p>
-                <p className="text-[14px] font-mono" style={{ color: q.isCorrect ? "var(--green)" : "var(--danger)" }}>
+                <p className="text-[10px] font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--muted)" }}>Your Answer</p>
+                <p className="text-[14px] font-mono" style={{ color: q.isCorrect ? "var(--success)" : "var(--danger)" }}>
                   {q.userAnswer || "(no answer given)"}
                 </p>
               </div>
               {!q.isCorrect && q.acceptedAnswers && (
                 <div className="rounded-xl px-4 py-3"
                   style={{ background: "color-mix(in srgb, var(--success) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 22%, transparent)" }}>
-                  <p className="text-[10px] font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--green)" }}>Accepted Answers</p>
-                  <p className="text-[13px] font-mono" style={{ color: "var(--text)" }}>{q.acceptedAnswers.join(" / ")}</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--success)" }}>Accepted Answers</p>
+                  <p className="text-[13px] font-mono" style={{ color: "var(--foreground)" }}>{q.acceptedAnswers.join(" / ")}</p>
                 </div>
               )}
             </div>
@@ -1290,16 +1290,16 @@ export default function QuizPage() {
           {q.hintUsed && q.hintText && (
             <div className="rounded-xl p-3.5"
               style={{ background: "color-mix(in srgb, var(--warning-text) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 22%, transparent)" }}>
-              <p className="text-[10px] font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--amber)" }}>Hint You Used</p>
-              <p className="text-[13px]" style={{ color: "var(--text2)" }}>{q.hintText}</p>
+              <p className="text-[10px] font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--warning-text)" }}>Hint You Used</p>
+              <p className="text-[13px]" style={{ color: "var(--foreground)" }}>{q.hintText}</p>
             </div>
           )}
 
           {q.explanation && (
             <div className="rounded-xl p-3.5"
               style={{ background: "color-mix(in srgb, var(--primary) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 18%, transparent)" }}>
-              <p className="text-[10px] font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--accent)" }}>Explanation</p>
-              <p className="text-[13px] leading-[1.65]" style={{ color: "var(--text2)" }}>{q.explanation}</p>
+              <p className="text-[10px] font-bold uppercase tracking-wider mb-1.5" style={{ color: "var(--primary)" }}>Explanation</p>
+              <p className="text-[13px] leading-[1.65]" style={{ color: "var(--foreground)" }}>{q.explanation}</p>
             </div>
           )}
         </div>
@@ -1307,20 +1307,20 @@ export default function QuizPage() {
         <div className="flex items-center justify-between">
           <button onClick={() => setReviewIdx(i => i - 1)} disabled={reviewIdx === 0}
             className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[13px] font-semibold border-none cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed transition-all"
-            style={{ background: "var(--surface2)", color: "var(--text2)" }}>
+            style={{ background: "var(--soft)", color: "var(--foreground)" }}>
             <ChevronLeft size={15} /> Previous
           </button>
-          <span className="text-[12px] font-mono" style={{ color: "var(--text4)" }}>{reviewIdx + 1} of {allCount}</span>
+          <span className="text-[12px] font-mono" style={{ color: "var(--muted)" }}>{reviewIdx + 1} of {allCount}</span>
           {reviewIdx < review.length - 1 ? (
             <button onClick={() => setReviewIdx(i => i + 1)}
               className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all hover:-translate-y-0.5"
-              style={{ background: "var(--accent)", color: "var(--on-primary)" }}>
+              style={{ background: "var(--primary)", color: "var(--on-primary)" }}>
               Next <ChevronRight size={15} />
             </button>
           ) : (
             <button onClick={() => router.push(`/dashboard/quiz/${categoryId}/${subcategoryId}`)}
               className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all hover:-translate-y-0.5"
-              style={{ background: "var(--green)", color: "var(--on-primary)" }}>
+              style={{ background: "var(--success)", color: "var(--on-primary)" }}>
               Done ✓
             </button>
           )}

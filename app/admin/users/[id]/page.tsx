@@ -174,7 +174,7 @@ function Spinner() {
     <div className="flex items-center justify-center h-40">
       <div
         className="w-7 h-7 rounded-full border-2 border-t-transparent animate-spin"
-        style={{ borderColor: "var(--accent)", borderTopColor: "transparent" }}
+        style={{ borderColor: "var(--primary)", borderTopColor: "transparent" }}
       />
     </div>
   );
@@ -191,7 +191,7 @@ function Pagination({ page, totalPages, onPage }: {
       <button
         onClick={() => onPage(page - 1)} disabled={page <= 1}
         className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer disabled:opacity-30"
-        style={{ background: "var(--surface2)", color: "var(--text3)" }}
+        style={{ background: "var(--soft)", color: "var(--muted)" }}
       >
         <ChevronLeft size={14} />
       </button>
@@ -199,8 +199,8 @@ function Pagination({ page, totalPages, onPage }: {
         <button key={p} onClick={() => onPage(p)}
           className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer text-[13px] font-mono"
           style={{
-            background: p === page ? "var(--accent)" : "var(--surface2)",
-            color:      p === page ? "var(--on-primary)" : "var(--text3)",
+            background: p === page ? "var(--primary)" : "var(--soft)",
+            color:      p === page ? "var(--on-primary)" : "var(--muted)",
             fontWeight: p === page ? 700 : 400,
           }}>
           {p}
@@ -209,7 +209,7 @@ function Pagination({ page, totalPages, onPage }: {
       <button
         onClick={() => onPage(page + 1)} disabled={page >= totalPages}
         className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer disabled:opacity-30"
-        style={{ background: "var(--surface2)", color: "var(--text3)" }}
+        style={{ background: "var(--soft)", color: "var(--muted)" }}
       >
         <ChevronRight size={14} />
       </button>
@@ -224,8 +224,8 @@ function TabBtn({ label, active, onClick }: { label: string; active: boolean; on
     <button onClick={onClick}
       className="px-4 py-2 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all"
       style={{
-        background: active ? "color-mix(in srgb, var(--danger) 15%, transparent)" : "var(--surface2)",
-        color:      active ? "var(--accent)" : "var(--text3)",
+        background: active ? "color-mix(in srgb, var(--danger) 15%, transparent)" : "var(--soft)",
+        color:      active ? "var(--primary)" : "var(--muted)",
         border:     active ? "1px solid color-mix(in srgb, var(--danger) 30%, transparent)" : "1px solid transparent",
       }}>
       {label}
@@ -237,11 +237,11 @@ function TabBtn({ label, active, onClick }: { label: string; active: boolean; on
 
 function OverviewTab({ overview }: { overview: Overview }) {
   const items = [
-    { label: "Avg Productive / Day",  value: `${overview.avgProductiveHoursPerDay}h`, color: "var(--green)"  },
-    { label: "Total Break Hours",     value: `${overview.totalBreakHours}h`,           color: "var(--amber)"  },
+    { label: "Avg Productive / Day",  value: `${overview.avgProductiveHoursPerDay}h`, color: "var(--success)"  },
+    { label: "Total Break Hours",     value: `${overview.totalBreakHours}h`,           color: "var(--warning-text)"  },
     { label: "Typing Tests",          value: overview.typingTotalTests,                color: "var(--primary)"       },
     { label: "Average WPM",           value: overview.typingAvgWpm,                   color: "var(--primary)"       },
-    { label: "Highest WPM",           value: overview.typingHighestWpm,               color: "var(--accent)" },
+    { label: "Highest WPM",           value: overview.typingHighestWpm,               color: "var(--primary)" },
     { label: "Diary Entries",         value: overview.totalDiaryEntries,              color: "var(--primary)"       },
   ];
 
@@ -249,8 +249,8 @@ function OverviewTab({ overview }: { overview: Overview }) {
     <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
       {items.map(({ label, value, color }) => (
         <div key={label} className="rounded-2xl p-4"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
-          <p className="text-[10px] font-bold uppercase tracking-widest mb-2" style={{ color: "var(--text4)" }}>{label}</p>
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
+          <p className="text-[10px] font-bold uppercase tracking-widest mb-2" style={{ color: "var(--muted)" }}>{label}</p>
           <p className="text-[22px] font-bold font-mono" style={{ color }}>{value}</p>
         </div>
       ))}
@@ -293,10 +293,10 @@ function WorkLogsTab({ userId }: { userId: string }) {
           { label: "To",   val: to,   set: (v: string) => { setTo(v);   setPage(1); } },
         ].map(({ label, val, set }) => (
           <div key={label} className="flex items-center gap-2">
-            <span className="text-[12px]" style={{ color: "var(--text4)" }}>{label}</span>
+            <span className="text-[12px]" style={{ color: "var(--muted)" }}>{label}</span>
             <input type="date" value={val} onChange={e => set(e.target.value)}
               className="border-none rounded-xl px-3 py-2 text-[13px] font-mono"
-              style={{ background: "var(--surface2)", color: "var(--text2)" }} />
+              style={{ background: "var(--soft)", color: "var(--foreground)" }} />
           </div>
         ))}
         {(from || to) && (
@@ -309,17 +309,17 @@ function WorkLogsTab({ userId }: { userId: string }) {
       </div>
 
       {loading ? <Spinner /> : data.length === 0 ? (
-        <div className="text-center py-12" style={{ color: "var(--text4)" }}>No work logs found</div>
+        <div className="text-center py-12" style={{ color: "var(--muted)" }}>No work logs found</div>
       ) : (
         <>
           <div className="flex flex-col gap-3">
             {data.map(log => (
               <div key={log._id} className="rounded-xl p-4"
-                style={{ background: "var(--surface2)", border: "1px solid var(--border)" }}>
+                style={{ background: "var(--soft)", border: "1px solid var(--border)" }}>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
-                    <Calendar size={13} style={{ color: "var(--accent)" }} />
-                    <span className="font-mono font-bold text-[14px]" style={{ color: "var(--text)" }}>
+                    <Calendar size={13} style={{ color: "var(--primary)" }} />
+                    <span className="font-mono font-bold text-[14px]" style={{ color: "var(--foreground)" }}>
                       {fmtDate(log.date)}
                     </span>
                     {log.isHoliday && (
@@ -330,8 +330,8 @@ function WorkLogsTab({ userId }: { userId: string }) {
                     )}
                   </div>
                   <div className="flex items-center gap-3 text-[12px] font-mono">
-                    <span style={{ color: "var(--green)" }}>⏱ {secsToHHMM(log.productiveTime)}</span>
-                    <span style={{ color: "var(--amber)" }}>☕ {secsToHHMM(log.totalBreakTime)}</span>
+                    <span style={{ color: "var(--success)" }}>⏱ {secsToHHMM(log.productiveTime)}</span>
+                    <span style={{ color: "var(--warning-text)" }}>☕ {secsToHHMM(log.totalBreakTime)}</span>
                   </div>
                 </div>
 
@@ -340,13 +340,13 @@ function WorkLogsTab({ userId }: { userId: string }) {
                     {[
                       { label: "Entry",       value: fmtWorkTime(log.entryTime),      color: "var(--primary)" },
                       { label: "Exit",        value: fmtWorkTime(log.exitTime),        color: "var(--primary)" },
-                      { label: "Office Time", value: secsToHHMM(log.totalOfficeTime), color: "var(--amber)" },
-                      { label: "Breaks",      value: `${log.breaks?.length ?? 0} taken`, color: "var(--text3)" },
+                      { label: "Office Time", value: secsToHHMM(log.totalOfficeTime), color: "var(--warning-text)" },
+                      { label: "Breaks",      value: `${log.breaks?.length ?? 0} taken`, color: "var(--muted)" },
                     ].map(({ label, value, color }) => (
                       <div key={label} className="rounded-lg px-3 py-2"
                         style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
                         <div className="text-[10px] font-semibold uppercase tracking-wider mb-0.5"
-                          style={{ color: "var(--text4)" }}>{label}</div>
+                          style={{ color: "var(--muted)" }}>{label}</div>
                         <div className="font-mono text-[13px] font-semibold" style={{ color }}>{value}</div>
                       </div>
                     ))}
@@ -360,7 +360,7 @@ function WorkLogsTab({ userId }: { userId: string }) {
                         style={{
                           background: b.type === "lunch" ? "color-mix(in srgb, var(--warning-text) 12%, transparent)"
                             : b.type === "tea" ? "color-mix(in srgb, var(--success) 10%, transparent)" : "color-mix(in srgb, var(--primary) 10%, transparent)",
-                          color: b.type === "lunch" ? "var(--amber)" : b.type === "tea" ? "var(--green)" : "var(--primary)",
+                          color: b.type === "lunch" ? "var(--warning-text)" : b.type === "tea" ? "var(--success)" : "var(--primary)",
                         }}>
                         {b.type === "lunch" ? "🥗" : b.type === "tea" ? "☕" : "⏸"}{" "}
                         {b.type} · {Math.round((b.duration ?? 0) / 60)}m
@@ -372,7 +372,7 @@ function WorkLogsTab({ userId }: { userId: string }) {
 
                 {log.notes && (
                   <div className="mt-2 text-[12px] px-3 py-2 rounded-lg"
-                    style={{ background: "color-mix(in srgb, var(--danger) 6%, transparent)", color: "var(--text3)", border: "1px solid color-mix(in srgb, var(--danger) 10%, transparent)" }}>
+                    style={{ background: "color-mix(in srgb, var(--danger) 6%, transparent)", color: "var(--muted)", border: "1px solid color-mix(in srgb, var(--danger) 10%, transparent)" }}>
                     📝 {log.notes}
                   </div>
                 )}
@@ -413,25 +413,25 @@ function DiaryTab({ userId }: { userId: string }) {
   return (
     <div className="flex flex-col gap-3">
       {loading ? <Spinner /> : data.length === 0 ? (
-        <div className="text-center py-12" style={{ color: "var(--text4)" }}>No diary entries found</div>
+        <div className="text-center py-12" style={{ color: "var(--muted)" }}>No diary entries found</div>
       ) : (
         <>
           {data.map(entry => (
             <div key={entry._id} className="rounded-xl overflow-hidden"
-              style={{ background: "var(--surface2)", border: "1px solid var(--border)" }}>
+              style={{ background: "var(--soft)", border: "1px solid var(--border)" }}>
               <div
                 className="flex items-center justify-between px-4 py-3 cursor-pointer"
                 onClick={() => setExpanded(expanded === entry._id ? null : entry._id)}
               >
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-[13px]" style={{ color: "var(--text3)" }}>
+                  <span className="font-mono text-[13px]" style={{ color: "var(--muted)" }}>
                     {fmtDate(entry.entryDate)}
                   </span>
                   {entry.mood && (
                     <span>{MOOD_EMOJI[entry.mood] || entry.mood}</span>
                   )}
                   {entry.heading && (
-                    <span className="font-semibold text-[13px]" style={{ color: "var(--text)" }}>
+                    <span className="font-semibold text-[13px]" style={{ color: "var(--foreground)" }}>
                       {entry.heading}
                     </span>
                   )}
@@ -442,14 +442,14 @@ function DiaryTab({ userId }: { userId: string }) {
                     </span>
                   )}
                 </div>
-                <span className="text-[11px] font-mono" style={{ color: "var(--text4)" }}>
+                <span className="text-[11px] font-mono" style={{ color: "var(--muted)" }}>
                   {entry.editCount} edit(s)
                 </span>
               </div>
               {expanded === entry._id && entry.content && (
                 <div className="px-4 pb-4">
                   <p className="text-[13px] leading-relaxed whitespace-pre-wrap"
-                    style={{ color: "var(--text2)" }}>
+                    style={{ color: "var(--foreground)" }}>
                     {entry.content}
                   </p>
                 </div>
@@ -500,17 +500,17 @@ function TypingTab({ userId }: { userId: string }) {
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {stats.map(s => (
             <div key={s.timerDuration} className="rounded-xl p-4"
-              style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
-              <p className="text-[11px] font-bold uppercase tracking-widest mb-2" style={{ color: "var(--text4)" }}>
+              style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
+              <p className="text-[11px] font-bold uppercase tracking-widest mb-2" style={{ color: "var(--muted)" }}>
                 {fmtDuration(s.timerDuration)} Mode
               </p>
               <div className="flex items-baseline gap-1">
-                <span className="text-[22px] font-bold font-mono" style={{ color: "var(--accent)" }}>
+                <span className="text-[22px] font-bold font-mono" style={{ color: "var(--primary)" }}>
                   {s.highestWpm}
                 </span>
-                <span className="text-[11px]" style={{ color: "var(--text4)" }}>best wpm</span>
+                <span className="text-[11px]" style={{ color: "var(--muted)" }}>best wpm</span>
               </div>
-              <p className="text-[12px] font-mono mt-0.5" style={{ color: "var(--text3)" }}>
+              <p className="text-[12px] font-mono mt-0.5" style={{ color: "var(--muted)" }}>
                 {s.totalTests} test{s.totalTests !== 1 ? "s" : ""} · {s.highestAccuracy}% best acc
               </p>
             </div>
@@ -519,38 +519,38 @@ function TypingTab({ userId }: { userId: string }) {
       )}
 
       {loading ? <Spinner /> : results.length === 0 ? (
-        <div className="text-center py-12" style={{ color: "var(--text4)" }}>No typing results found</div>
+        <div className="text-center py-12" style={{ color: "var(--muted)" }}>No typing results found</div>
       ) : (
         <>
-          <div className="rounded-xl overflow-hidden" style={{ border: "1px solid var(--border2)" }}>
+          <div className="rounded-xl overflow-hidden" style={{ border: "1px solid var(--border-strong)" }}>
             <table className="w-full">
               <thead>
-                <tr style={{ background: "var(--surface)", borderBottom: "1px solid var(--border2)" }}>
+                <tr style={{ background: "var(--surface)", borderBottom: "1px solid var(--border-strong)" }}>
                   {["Timer", "Mode", "WPM", "Accuracy", "Errors", "Date"].map(h => (
                     <th key={h} className="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-wider"
-                      style={{ color: "var(--text4)" }}>{h}</th>
+                      style={{ color: "var(--muted)" }}>{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {results.map(r => (
                   <tr key={r._id} style={{ borderBottom: "1px solid var(--border)" }}>
-                    <td className="px-4 py-2.5 font-mono text-[13px]" style={{ color: "var(--text3)" }}>
+                    <td className="px-4 py-2.5 font-mono text-[13px]" style={{ color: "var(--muted)" }}>
                       {fmtDuration(r.timerDuration)}
                     </td>
-                    <td className="px-4 py-2.5 text-[12px]" style={{ color: "var(--text3)" }}>
+                    <td className="px-4 py-2.5 text-[12px]" style={{ color: "var(--muted)" }}>
                       {r.typingMode}
                     </td>
-                    <td className="px-4 py-2.5 font-mono font-bold text-[14px]" style={{ color: "var(--accent)" }}>
+                    <td className="px-4 py-2.5 font-mono font-bold text-[14px]" style={{ color: "var(--primary)" }}>
                       {r.wpm}
                     </td>
-                    <td className="px-4 py-2.5 font-mono text-[13px]" style={{ color: "var(--green)" }}>
+                    <td className="px-4 py-2.5 font-mono text-[13px]" style={{ color: "var(--success)" }}>
                       {r.accuracy}%
                     </td>
                     <td className="px-4 py-2.5 font-mono text-[13px]" style={{ color: "var(--danger-text)" }}>
                       {r.errors}
                     </td>
-                    <td className="px-4 py-2.5 text-[12px] font-mono" style={{ color: "var(--text4)" }}>
+                    <td className="px-4 py-2.5 text-[12px] font-mono" style={{ color: "var(--muted)" }}>
                       {fmtDate(r.createdAt)} {fmtTime(r.createdAt)}
                     </td>
                   </tr>
@@ -618,12 +618,12 @@ function ExpensesTab({ userId }: { userId: string }) {
           value={monthStr}
           onChange={e => { setMonthStr(e.target.value); setPage(1); }}
           className="border-none rounded-xl px-3 py-2 text-[13px] font-mono"
-          style={{ background: "var(--surface2)", color: "var(--text2)" }}
+          style={{ background: "var(--soft)", color: "var(--foreground)" }}
         />
         <button
           onClick={load}
           className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13px] font-semibold border-none cursor-pointer"
-          style={{ background: "var(--surface)", color: "var(--text3)", border: "1px solid var(--border2)" }}
+          style={{ background: "var(--surface)", color: "var(--muted)", border: "1px solid var(--border-strong)" }}
         >
           <RefreshCw size={13} />
           Refresh
@@ -636,15 +636,15 @@ function ExpensesTab({ userId }: { userId: string }) {
           {[
             { label: "Cash Balance",   value: wallet.cashBalance,   color: "var(--success)",      bg: "color-mix(in srgb, var(--success) 10%, transparent)" },
             { label: "Online Balance", value: wallet.onlineBalance, color: "var(--primary)",      bg: "color-mix(in srgb, var(--primary) 10%, transparent)" },
-            { label: "Total Balance",  value: wallet.totalBalance,  color: "var(--accent)", bg: "color-mix(in srgb, var(--danger) 10%, transparent)" },
+            { label: "Total Balance",  value: wallet.totalBalance,  color: "var(--primary)", bg: "color-mix(in srgb, var(--danger) 10%, transparent)" },
           ].map(({ label, value, color, bg }) => (
             <div key={label} className="rounded-xl p-4"
-              style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
+              style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: bg }}>
                   <Wallet size={13} style={{ color }} />
                 </div>
-                <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--text4)" }}>{label}</p>
+                <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--muted)" }}>{label}</p>
               </div>
               <p className="font-mono font-bold text-[20px]" style={{ color }}>{fmtCurrency(value)}</p>
             </div>
@@ -661,13 +661,13 @@ function ExpensesTab({ userId }: { userId: string }) {
             { label: "Cash Spent",     value: fmtCurrency(summary.cashSpent),     color: "var(--warning-text)",      icon: DollarSign    },
             { label: "Online Spent",   value: fmtCurrency(summary.onlineSpent),   color: "var(--primary)",      icon: CreditCard    },
             { label: "Transactions",   value: String(summary.expenseCount),       color: "var(--primary)",      icon: BarChart2     },
-            { label: "Top Category",   value: summary.biggestCategory,            color: "var(--accent)", icon: Zap           },
+            { label: "Top Category",   value: summary.biggestCategory,            color: "var(--primary)", icon: Zap           },
           ].map(({ label, value, color, icon: Icon }) => (
             <div key={label} className="rounded-xl p-3"
-              style={{ background: "var(--surface2)", border: "1px solid var(--border)" }}>
+              style={{ background: "var(--soft)", border: "1px solid var(--border)" }}>
               <div className="flex items-center gap-1.5 mb-1.5">
                 <Icon size={11} style={{ color }} />
-                <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--text4)" }}>{label}</p>
+                <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--muted)" }}>{label}</p>
               </div>
               <p className="font-mono font-bold text-[15px] truncate" style={{ color }}>{value}</p>
             </div>
@@ -677,8 +677,8 @@ function ExpensesTab({ userId }: { userId: string }) {
 
       {/* ── 6-month trend bar chart ── */}
       {trend.length > 0 && (
-        <div className="rounded-xl p-4" style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
-          <p className="text-[11px] font-bold uppercase tracking-widest mb-4" style={{ color: "var(--text4)" }}>
+        <div className="rounded-xl p-4" style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
+          <p className="text-[11px] font-bold uppercase tracking-widest mb-4" style={{ color: "var(--muted)" }}>
             📈 6-Month Spending Trend
           </p>
           <div className="flex items-end gap-2 h-32">
@@ -686,7 +686,7 @@ function ExpensesTab({ userId }: { userId: string }) {
               const pct = maxTrend > 0 ? (t.amount / maxTrend) * 100 : 0;
               return (
                 <div key={t.month} className="flex-1 flex flex-col items-center gap-1.5">
-                  <p className="text-[10px] font-mono" style={{ color: "var(--text4)" }}>
+                  <p className="text-[10px] font-mono" style={{ color: "var(--muted)" }}>
                     {fmtCurrency(t.amount).replace("₹", "₹").split(".")[0]}
                   </p>
                   <div className="w-full flex flex-col justify-end" style={{ height: 80 }}>
@@ -694,13 +694,13 @@ function ExpensesTab({ userId }: { userId: string }) {
                       className="w-full rounded-t-lg transition-all"
                       style={{
                         height:     `${Math.max(pct, 2)}%`,
-                        background: "var(--accent)",
+                        background: "var(--primary)",
                         opacity:    0.7,
                         minHeight:  t.amount > 0 ? 4 : 0,
                       }}
                     />
                   </div>
-                  <p className="text-[9px] font-mono text-center" style={{ color: "var(--text4)" }}>
+                  <p className="text-[9px] font-mono text-center" style={{ color: "var(--muted)" }}>
                     {t.month}
                   </p>
                 </div>
@@ -711,8 +711,8 @@ function ExpensesTab({ userId }: { userId: string }) {
       )}
 
        {categories.length > 0 && (
-        <div className="rounded-xl p-4" style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
-          <p className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: "var(--text4)" }}>
+        <div className="rounded-xl p-4" style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
+          <p className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: "var(--muted)" }}>
             📊 Category Breakdown
           </p>
           <div className="flex flex-col gap-2">
@@ -723,16 +723,16 @@ function ExpensesTab({ userId }: { userId: string }) {
               return (
                 <div key={c.category}>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-[13px]" style={{ color: "var(--text2)" }}>{c.category}</span>
-                    <span className="text-[12px] font-mono font-semibold" style={{ color: "var(--accent)" }}>
+                    <span className="text-[13px]" style={{ color: "var(--foreground)" }}>{c.category}</span>
+                    <span className="text-[12px] font-mono font-semibold" style={{ color: "var(--primary)" }}>
                       {fmtCurrency(c.amount)}
-                      <span className="text-[10px] font-normal ml-1" style={{ color: "var(--text4)" }}>
+                      <span className="text-[10px] font-normal ml-1" style={{ color: "var(--muted)" }}>
                         ({pct.toFixed(1)}%)
                       </span>
                     </span>
                   </div>
-                  <div className="h-1.5 rounded-full overflow-hidden" style={{ background: "var(--surface2)" }}>
-                    <div className="h-full rounded-full" style={{ width: `${pct}%`, background: "var(--accent)", opacity: 0.75 }} />
+                  <div className="h-1.5 rounded-full overflow-hidden" style={{ background: "var(--soft)" }}>
+                    <div className="h-full rounded-full" style={{ width: `${pct}%`, background: "var(--primary)", opacity: 0.75 }} />
                   </div>
                 </div>
               );
@@ -744,29 +744,29 @@ function ExpensesTab({ userId }: { userId: string }) {
 
       {/* ── Transaction list ── */}
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: "var(--text4)" }}>
+        <p className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: "var(--muted)" }}>
           💳 Transactions
         </p>
         {txns.length === 0 ? (
-          <div className="text-center py-10" style={{ color: "var(--text4)" }}>
+          <div className="text-center py-10" style={{ color: "var(--muted)" }}>
             No transactions for this month
           </div>
         ) : (
           <>
-            <div className="rounded-xl overflow-hidden" style={{ border: "1px solid var(--border2)" }}>
+            <div className="rounded-xl overflow-hidden" style={{ border: "1px solid var(--border-strong)" }}>
               <table className="w-full">
                 <thead>
-                  <tr style={{ background: "var(--surface)", borderBottom: "1px solid var(--border2)" }}>
+                  <tr style={{ background: "var(--surface)", borderBottom: "1px solid var(--border-strong)" }}>
                     {["Date", "Type", "Category", "Method", "Note", "Amount"].map(h => (
                       <th key={h} className="px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-wider"
-                        style={{ color: "var(--text4)" }}>{h}</th>
+                        style={{ color: "var(--muted)" }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {txns.map(t => (
                     <tr key={t._id} style={{ borderBottom: "1px solid var(--border)" }}>
-                      <td className="px-4 py-2.5 text-[12px] font-mono" style={{ color: "var(--text4)" }}>
+                      <td className="px-4 py-2.5 text-[12px] font-mono" style={{ color: "var(--muted)" }}>
                         {fmtDate(t.date)}
                       </td>
                       <td className="px-4 py-2.5">
@@ -778,13 +778,13 @@ function ExpensesTab({ userId }: { userId: string }) {
                           {t.type === "expense" ? "Expense" : "Added"}
                         </span>
                       </td>
-                      <td className="px-4 py-2.5 text-[13px]" style={{ color: "var(--text2)" }}>
+                      <td className="px-4 py-2.5 text-[13px]" style={{ color: "var(--foreground)" }}>
                         {t.category || "—"}
                       </td>
-                      <td className="px-4 py-2.5 text-[12px] font-mono capitalize" style={{ color: "var(--text3)" }}>
+                      <td className="px-4 py-2.5 text-[12px] font-mono capitalize" style={{ color: "var(--muted)" }}>
                         {t.paymentMethod}
                       </td>
-                      <td className="px-4 py-2.5 text-[12px]" style={{ color: "var(--text4)", maxWidth: 120, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      <td className="px-4 py-2.5 text-[12px]" style={{ color: "var(--muted)", maxWidth: 120, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                         {t.note || "—"}
                       </td>
                       <td className="px-4 py-2.5 font-mono font-bold text-[13px]"
@@ -841,10 +841,10 @@ export default function UserDetailPage() {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen gap-4">
         <AlertCircle size={40} style={{ color: "var(--danger)" }} />
-        <div className="text-[16px] font-semibold" style={{ color: "var(--text3)" }}>Employee not found</div>
+        <div className="text-[16px] font-semibold" style={{ color: "var(--muted)" }}>Employee not found</div>
         <button onClick={() => router.push("/admin")}
           className="px-4 py-2 rounded-xl text-[13px] font-semibold border-none cursor-pointer"
-          style={{ background: "var(--surface2)", color: "var(--text3)" }}>
+          style={{ background: "var(--soft)", color: "var(--muted)" }}>
           ← Back to Dashboard
         </button>
       </div>
@@ -860,9 +860,9 @@ export default function UserDetailPage() {
       <button
         onClick={() => router.back()}
         className="flex items-center gap-2 self-start px-4 py-2 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all"
-        style={{ background: "var(--surface2)", color: "var(--text3)", border: "1px solid var(--border2)" }}
-        onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "var(--accent)"}
-        onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "var(--text3)"}
+        style={{ background: "var(--soft)", color: "var(--muted)", border: "1px solid var(--border-strong)" }}
+        onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "var(--primary)"}
+        onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "var(--muted)"}
       >
         <ArrowLeft size={14} />
         Back to Users
@@ -873,31 +873,31 @@ export default function UserDetailPage() {
         className="rounded-2xl px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center gap-5"
         style={{
           background: "linear-gradient(135deg, color-mix(in srgb, var(--danger) 10%, transparent) 0%, color-mix(in srgb, var(--primary) 7%, transparent) 100%)",
-          border:     "1px solid var(--border2)",
+          border:     "1px solid var(--border-strong)",
         }}
       >
         <div
           className="w-16 h-16 rounded-2xl flex items-center justify-center font-bold text-2xl shrink-0"
-          style={{ background: "color-mix(in srgb, var(--danger) 15%, transparent)", color: "var(--accent)" }}
+          style={{ background: "color-mix(in srgb, var(--danger) 15%, transparent)", color: "var(--primary)" }}
         >
           {user.fullName?.charAt(0)?.toUpperCase() || "?"}
         </div>
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-3 flex-wrap mb-1">
-            <h1 className="text-[22px] font-bold" style={{ color: "var(--text)" }}>{user.fullName}</h1>
+            <h1 className="text-[22px] font-bold" style={{ color: "var(--foreground)" }}>{user.fullName}</h1>
             <span className="px-2 py-0.5 rounded-full text-[10px] font-bold"
               style={{ background: sc.bg, color: sc.text, border: `1px solid ${sc.border}` }}>
               {user.status?.toUpperCase()}
             </span>
           </div>
-          <div className="text-[14px]" style={{ color: "var(--text3)" }}>
+          <div className="text-[14px]" style={{ color: "var(--muted)" }}>
             {user.email}
             {user.companyName && (
-              <span style={{ color: "var(--text4)" }}> · {user.companyName}</span>
+              <span style={{ color: "var(--muted)" }}> · {user.companyName}</span>
             )}
           </div>
-          <div className="flex gap-4 mt-1 text-[12px] font-mono flex-wrap" style={{ color: "var(--text4)" }}>
+          <div className="flex gap-4 mt-1 text-[12px] font-mono flex-wrap" style={{ color: "var(--muted)" }}>
             <span className="flex items-center gap-1"><Calendar size={10} /> Joined {fmtDate(user.createdAt)}</span>
             <span className="flex items-center gap-1"><Activity size={10} /> Last login {fmtDate(user.lastLogin)}</span>
           </div>
@@ -909,26 +909,26 @@ export default function UserDetailPage() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {[
             { label: "Work Days",     value: overview.totalWorkLogs,              icon: Calendar,   color: "var(--primary)",      bg: "color-mix(in srgb, var(--primary) 12%, transparent)"   },
-            { label: "Prod. Hours",   value: `${overview.totalProductiveHours}h`, icon: TrendingUp, color: "var(--green)", bg: "color-mix(in srgb, var(--success) 12%, transparent)"   },
-            { label: "Break Hours",   value: `${overview.totalBreakHours}h`,      icon: Coffee,     color: "var(--amber)", bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)"   },
+            { label: "Prod. Hours",   value: `${overview.totalProductiveHours}h`, icon: TrendingUp, color: "var(--success)", bg: "color-mix(in srgb, var(--success) 12%, transparent)"   },
+            { label: "Break Hours",   value: `${overview.totalBreakHours}h`,      icon: Coffee,     color: "var(--warning-text)", bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)"   },
             { label: "Diary Entries", value: overview.totalDiaryEntries,          icon: BookOpen,   color: "var(--primary)",      bg: "color-mix(in srgb, var(--danger) 12%, transparent)"  },
             { label: "Best WPM",      value: overview.typingHighestWpm,           icon: Keyboard,   color: "var(--primary)",      bg: "color-mix(in srgb, var(--primary) 12%, transparent)"  },
-            { label: "Typing Tests",  value: overview.typingTotalTests,           icon: Target,     color: "var(--accent)", bg: "color-mix(in srgb, var(--danger) 12%, transparent)" },
+            { label: "Typing Tests",  value: overview.typingTotalTests,           icon: Target,     color: "var(--primary)", bg: "color-mix(in srgb, var(--danger) 12%, transparent)" },
           ].map(({ label, value, icon: Icon, color, bg }) => (
             <div key={label} className="rounded-xl p-3 flex flex-col gap-1.5"
-              style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
+              style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
               <div className="w-6 h-6 rounded-lg flex items-center justify-center" style={{ background: bg }}>
                 <Icon size={11} style={{ color }} />
               </div>
               <div className="font-mono font-bold text-[18px]" style={{ color }}>{value}</div>
-              <div className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--text4)" }}>{label}</div>
+              <div className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>{label}</div>
             </div>
           ))}
         </div>
       )}
 
       {/* ── Section tabs ── */}
-      <div className="flex gap-2 flex-wrap pb-1" style={{ borderBottom: "1px solid var(--border2)" }}>
+      <div className="flex gap-2 flex-wrap pb-1" style={{ borderBottom: "1px solid var(--border-strong)" }}>
         {(["overview", "work", "diary", "typing", "expenses"] as const).map(tab => (
           <TabBtn
             key={tab}

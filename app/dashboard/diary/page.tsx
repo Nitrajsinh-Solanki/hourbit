@@ -722,7 +722,7 @@ export default function DiaryPage() {
           color: var(--d-text); transition: background .3s, border-color .3s, box-shadow .15s;
         }
         .d-input::placeholder { color: var(--d-muted); }
-        .d-input:focus { outline: none; border-color: var(--d-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger-text) 18%, transparent); }
+        .d-input:focus { outline: none; border-color: var(--d-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 18%, transparent); }
 
         .tbtn {
           display: inline-flex; align-items: center; justify-content: center;

@@ -49,10 +49,10 @@ export default function ProfilePage() {
             className="w-14 h-14 rounded-2xl flex items-center justify-center"
             style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 22%, transparent)" }}
           >
-            <Loader2 className="h-6 w-6 animate-spin" style={{ color: "var(--accent)" }} />
+            <Loader2 className="h-6 w-6 animate-spin" style={{ color: "var(--primary)" }} />
           </div>
           <div className="text-center">
-            <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>Loading profile</p>
+            <p className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>Loading profile</p>
             
           </div>
         </div>
@@ -76,10 +76,10 @@ export default function ProfilePage() {
               <ShieldAlert className="h-5 w-5" style={{ color: "var(--danger)" }} />
             </div>
             <div>
-              <h2 className="text-base font-semibold" style={{ color: "var(--text)" }}>
+              <h2 className="text-base font-semibold" style={{ color: "var(--foreground)" }}>
                 Failed to load profile
               </h2>
-              <p className="mt-1 text-sm leading-6" style={{ color: "var(--text3)" }}>
+              <p className="mt-1 text-sm leading-6" style={{ color: "var(--muted)" }}>
                 We couldn't fetch your profile data. This can happen due to an expired session or a temporary API failure.
               </p>
             </div>
@@ -87,7 +87,7 @@ export default function ProfilePage() {
           <button
             onClick={fetchProfile}
             className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all cursor-pointer"
-            style={{ background: "var(--surface2)", color: "var(--text2)", border: "1px solid var(--border2)" }}
+            style={{ background: "var(--soft)", color: "var(--foreground)", border: "1px solid var(--border-strong)" }}
           >
             <RefreshCw className="h-4 w-4" />
             Retry
@@ -105,11 +105,11 @@ export default function ProfilePage() {
       <div>
         <p
           className="text-[11px] font-bold uppercase tracking-widest mb-1"
-          style={{ color: "var(--accent)" }}
+          style={{ color: "var(--primary)" }}
         >
           Account Settings
         </p>
-        <h1 className="text-2xl font-bold" style={{ color: "var(--text)" }}>
+        <h1 className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
           Profile
         </h1>
         

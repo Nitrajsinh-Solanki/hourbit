@@ -74,12 +74,12 @@ type Difficulty   = "easy" | "medium" | "hard" | "expert";
 
 const inputStyle: React.CSSProperties = {
   width:        "100%",
-  background:   "var(--bg)",
-  border:       "1px solid var(--border2)",
+  background:   "var(--background)",
+  border:       "1px solid var(--border-strong)",
   borderRadius: "10px",
   padding:      "9px 13px",
   fontSize:     "13.5px",
-  color:        "var(--text)",
+  color:        "var(--foreground)",
   outline:      "none",
 };
 
@@ -89,7 +89,7 @@ const labelStyle: React.CSSProperties = {
   fontWeight:    600,
   letterSpacing: "0.07em",
   textTransform: "uppercase",
-  color:         "var(--text3)",
+  color:         "var(--muted)",
   marginBottom:  "6px",
 };
 
@@ -98,8 +98,8 @@ const labelStyle: React.CSSProperties = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 const DIFF_MAP: Record<Difficulty, { color: string; bg: string; label: string }> = {
-  easy:   { color: "var(--green)",  bg: "color-mix(in srgb, var(--success) 10%, transparent)",  label: "Easy"   },
-  medium: { color: "var(--amber)",  bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)",  label: "Medium" },
+  easy:   { color: "var(--success)",  bg: "color-mix(in srgb, var(--success) 10%, transparent)",  label: "Easy"   },
+  medium: { color: "var(--warning-text)",  bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)",  label: "Medium" },
   hard:   { color: "var(--primary)",       bg: "color-mix(in srgb, var(--danger) 10%, transparent)", label: "Hard"   },
   expert: { color: "var(--danger)", bg: "color-mix(in srgb, var(--danger) 10%, transparent)", label: "Expert" },
 };
@@ -134,8 +134,8 @@ function DifficultyBadge({ difficulty }: { difficulty: Difficulty }) {
 
 function StatusBadge({ status }: { status: Level["status"] }) {
   const map = {
-    active:   { color: "var(--green)",  bg: "color-mix(in srgb, var(--success) 10%, transparent)",  label: "Active"   },
-    archived: { color: "var(--amber)",  bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)",  label: "Archived" },
+    active:   { color: "var(--success)",  bg: "color-mix(in srgb, var(--success) 10%, transparent)",  label: "Active"   },
+    archived: { color: "var(--warning-text)",  bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)",  label: "Archived" },
     deleted:  { color: "var(--danger)", bg: "color-mix(in srgb, var(--danger) 10%, transparent)", label: "Deleted"  },
   };
   const s = map[status] ?? map.active;
@@ -261,7 +261,7 @@ function EditModal({
 
           {/* ── Identity ── */}
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: "var(--accent)" }}>
+            <p className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: "var(--primary)" }}>
               Identity
             </p>
             <div className={fieldRow}>
@@ -293,7 +293,7 @@ function EditModal({
 
           {/* ── Difficulty & XP ── */}
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: "var(--accent)" }}>
+            <p className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: "var(--primary)" }}>
               Difficulty & XP
             </p>
             <div className={fieldRow}>
@@ -334,7 +334,7 @@ function EditModal({
                 step={0.05}
                 placeholder="0.30"
               />
-              <p className="text-[11px] mt-1" style={{ color: "var(--text4)" }}>
+              <p className="text-[11px] mt-1" style={{ color: "var(--muted)" }}>
                 If a user unlocks this level via max-attempts exhaustion on the previous level,
                 they earn <strong>{Math.round(Number(penaltyMult || 0.3) * 100)}%</strong> of XP
                 = <strong>{Math.round(Number(xpReward || 100) * Number(penaltyMult || 0.3))} XP</strong>
@@ -344,7 +344,7 @@ function EditModal({
 
           {/* ── Attempt & Question rules ── */}
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: "var(--accent)" }}>
+            <p className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: "var(--primary)" }}>
               Rules
             </p>
             <div className={fieldRow}>
@@ -358,7 +358,7 @@ function EditModal({
                   min={1}
                   placeholder="3"
                 />
-                <p className="text-[11px] mt-1" style={{ color: "var(--text4)" }}>
+                <p className="text-[11px] mt-1" style={{ color: "var(--muted)" }}>
                   After this many failed attempts the next level unlocks.
                 </p>
               </div>
@@ -372,7 +372,7 @@ function EditModal({
                   min={1}
                   placeholder="10"
                 />
-                <p className="text-[11px] mt-1" style={{ color: "var(--text4)" }}>
+                <p className="text-[11px] mt-1" style={{ color: "var(--muted)" }}>
                   Number of questions to assign in Question Management.
                 </p>
               </div>
@@ -387,7 +387,7 @@ function EditModal({
                 min={0}
                 placeholder="0 = unlimited"
               />
-              <p className="text-[11px] mt-1" style={{ color: "var(--text4)" }}>
+              <p className="text-[11px] mt-1" style={{ color: "var(--muted)" }}>
                 Set 0 for no time limit.
               </p>
             </div>
@@ -395,7 +395,7 @@ function EditModal({
 
           {/* ── Display & Status ── */}
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: "var(--accent)" }}>
+            <p className="text-[11px] font-bold uppercase tracking-widest mb-3" style={{ color: "var(--primary)" }}>
               Display & Status
             </p>
             <div className={fieldRow}>
@@ -457,7 +457,7 @@ function LevelCard({
   return (
     <div
       className="rounded-2xl p-4 flex flex-col gap-3"
-      style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+      style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
     >
       {/* Title row */}
       <div className="flex items-start justify-between gap-3">
@@ -465,12 +465,12 @@ function LevelCard({
           <div className="flex items-center gap-2 flex-wrap">
             <span
               className="text-[15px] font-bold"
-              style={{ color: "var(--text)" }}
+              style={{ color: "var(--foreground)" }}
             >
               Level {level.levelNumber}
             </span>
             {level.name && (
-              <span className="text-[12.5px]" style={{ color: "var(--text3)" }}>
+              <span className="text-[12.5px]" style={{ color: "var(--muted)" }}>
                 — {level.name}
               </span>
             )}
@@ -486,35 +486,35 @@ function LevelCard({
       {/* Stats grid */}
       <div
         className="grid grid-cols-3 gap-2 rounded-xl p-3"
-        style={{ background: "var(--surface2)" }}
+        style={{ background: "var(--soft)" }}
       >
         <div className="flex flex-col items-center gap-1">
-          <Target size={13} style={{ color: "var(--text4)" }} />
-          <span className="text-[12px] font-bold" style={{ color: "var(--text)" }}>
+          <Target size={13} style={{ color: "var(--muted)" }} />
+          <span className="text-[12px] font-bold" style={{ color: "var(--foreground)" }}>
             {level.maxAttempts}
           </span>
-          <span className="text-[10px]" style={{ color: "var(--text4)" }}>Attempts</span>
+          <span className="text-[10px]" style={{ color: "var(--muted)" }}>Attempts</span>
         </div>
         <div className="flex flex-col items-center gap-1">
-          <HelpCircle size={13} style={{ color: "var(--text4)" }} />
-          <span className="text-[12px] font-bold" style={{ color: "var(--text)" }}>
+          <HelpCircle size={13} style={{ color: "var(--muted)" }} />
+          <span className="text-[12px] font-bold" style={{ color: "var(--foreground)" }}>
             {level.questionCount}
           </span>
-          <span className="text-[10px]" style={{ color: "var(--text4)" }}>Questions</span>
+          <span className="text-[10px]" style={{ color: "var(--muted)" }}>Questions</span>
         </div>
         <div className="flex flex-col items-center gap-1">
-          <Clock size={13} style={{ color: "var(--text4)" }} />
-          <span className="text-[12px] font-bold" style={{ color: "var(--text)" }}>
+          <Clock size={13} style={{ color: "var(--muted)" }} />
+          <span className="text-[12px] font-bold" style={{ color: "var(--foreground)" }}>
             {level.timeLimitMinutes > 0 ? `${level.timeLimitMinutes}m` : "∞"}
           </span>
-          <span className="text-[10px]" style={{ color: "var(--text4)" }}>Time</span>
+          <span className="text-[10px]" style={{ color: "var(--muted)" }}>Time</span>
         </div>
       </div>
 
       {/* Order + date row */}
       <div className="flex items-center gap-4 flex-wrap">
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-semibold uppercase tracking-widest" style={{ color: "var(--text4)" }}>
+          <span className="text-[11px] font-semibold uppercase tracking-widest" style={{ color: "var(--muted)" }}>
             Order
           </span>
           <input
@@ -523,10 +523,10 @@ function LevelCard({
             onChange={e => onOrderChange(level._id, Number(e.target.value))}
             onBlur={e  => onOrderBlur(level._id,   Number(e.target.value))}
             className="w-12 text-center rounded-lg border-none text-[13px] font-mono py-1"
-            style={{ background: "var(--surface2)", color: "var(--text2)", outline: "none" }}
+            style={{ background: "var(--soft)", color: "var(--foreground)", outline: "none" }}
           />
         </div>
-        <span className="text-[11.5px]" style={{ color: "var(--text4)" }}>
+        <span className="text-[11.5px]" style={{ color: "var(--muted)" }}>
           {new Date(level.createdAt).toLocaleDateString("en-IN", {
             day: "2-digit", month: "short", year: "numeric",
           })}
@@ -543,7 +543,7 @@ function LevelCard({
           className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
           style={{
             background: level.status === "active" ? "color-mix(in srgb, var(--warning-text) 10%, transparent)" : "color-mix(in srgb, var(--success) 10%, transparent)",
-            color:      level.status === "active" ? "var(--amber)"          : "var(--green)",
+            color:      level.status === "active" ? "var(--warning-text)"          : "var(--success)",
           }}
         >
           {level.status === "active"
@@ -553,7 +553,7 @@ function LevelCard({
         <button
           onClick={() => onEdit(level)}
           className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
-          style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--accent)" }}
+          style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--primary)" }}
         >
           <Pencil size={13} /> Edit
         </button>
@@ -856,8 +856,8 @@ export default function LevelsPage() {
     sortField !== field
       ? <ChevronUp   size={12} style={{ opacity: 0.3 }} />
       : sortDir === "asc"
-        ? <ChevronUp   size={12} style={{ color: "var(--accent)" }} />
-        : <ChevronDown size={12} style={{ color: "var(--accent)" }} />;
+        ? <ChevronUp   size={12} style={{ color: "var(--primary)" }} />
+        : <ChevronDown size={12} style={{ color: "var(--primary)" }} />;
 
   const formatDate = (d: string) => new Date(d).toLocaleDateString("en-IN", {
     day: "2-digit", month: "short", year: "numeric",
@@ -907,14 +907,14 @@ export default function LevelsPage() {
                 className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
                 style={{ background: "color-mix(in srgb, var(--danger) 13%, transparent)" }}
               >
-                <BarChart3 size={16} style={{ color: "var(--accent)" }} />
+                <BarChart3 size={16} style={{ color: "var(--primary)" }} />
               </div>
-              <h1 className="text-[20px] sm:text-[22px] font-bold" style={{ color: "var(--text)" }}>
+              <h1 className="text-[20px] sm:text-[22px] font-bold" style={{ color: "var(--foreground)" }}>
                 Levels Management
               </h1>
             </div>
-            <p className="text-[13px] ml-10" style={{ color: "var(--text3)" }}>
-              Category → Subcategory → <strong style={{ color: "var(--accent)" }}>Level</strong> → Question
+            <p className="text-[13px] ml-10" style={{ color: "var(--muted)" }}>
+              Category → Subcategory → <strong style={{ color: "var(--primary)" }}>Level</strong> → Question
             </p>
           </div>
 
@@ -923,7 +923,7 @@ export default function LevelsPage() {
               onClick={() => fetchLevels(page)}
               disabled={fetchLoading || !selectedSubId}
               className="w-9 h-9 rounded-xl flex items-center justify-center border-none cursor-pointer shrink-0"
-              style={{ background: "var(--surface2)", color: "var(--text3)" }}
+              style={{ background: "var(--soft)", color: "var(--muted)" }}
               title="Refresh"
             >
               <RefreshCw size={15} className={fetchLoading ? "animate-spin" : ""} />
@@ -931,7 +931,7 @@ export default function LevelsPage() {
             <button
               onClick={() => setAddOpen(o => !o)}
               className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13.5px] font-semibold border-none cursor-pointer"
-              style={{ background: "var(--accent)", color: "var(--on-primary)" }}
+              style={{ background: "var(--primary)", color: "var(--on-primary)" }}
             >
               {addOpen ? <X size={15} /> : <Plus size={15} />}
               <span>{addOpen ? "Cancel" : "Add Level"}</span>
@@ -942,11 +942,11 @@ export default function LevelsPage() {
         {/* ── Hierarchy Selector Panel ── */}
         <div
           className="rounded-2xl p-4 flex flex-col gap-4"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
         >
           <div className="flex items-center gap-2">
-            <Shield size={14} style={{ color: "var(--accent)" }} />
-            <span className="text-[12px] font-bold uppercase tracking-widest" style={{ color: "var(--accent)" }}>
+            <Shield size={14} style={{ color: "var(--primary)" }} />
+            <span className="text-[12px] font-bold uppercase tracking-widest" style={{ color: "var(--primary)" }}>
               Select Context
             </span>
           </div>
@@ -959,7 +959,7 @@ export default function LevelsPage() {
                 Category
               </label>
               {catsLoading ? (
-                <div className="flex items-center gap-2 py-2" style={{ color: "var(--text3)" }}>
+                <div className="flex items-center gap-2 py-2" style={{ color: "var(--muted)" }}>
                   <Loader2 size={14} className="animate-spin" />
                   <span className="text-[13px]">Loading…</span>
                 </div>
@@ -991,14 +991,14 @@ export default function LevelsPage() {
                 Subcategory
               </label>
               {subsLoading ? (
-                <div className="flex items-center gap-2 py-2" style={{ color: "var(--text3)" }}>
+                <div className="flex items-center gap-2 py-2" style={{ color: "var(--muted)" }}>
                   <Loader2 size={14} className="animate-spin" />
                   <span className="text-[13px]">Loading…</span>
                 </div>
               ) : !selectedCatId ? (
                 <div
                   className="rounded-xl px-3 py-2.5 text-[13px]"
-                  style={{ background: "var(--surface2)", border: "1px solid var(--border)", color: "var(--text4)" }}
+                  style={{ background: "var(--soft)", border: "1px solid var(--border)", color: "var(--muted)" }}
                 >
                   Select a category first
                 </div>
@@ -1033,14 +1033,14 @@ export default function LevelsPage() {
                   style={{
                     background: "color-mix(in srgb, var(--danger) 10%, transparent)",
                     border:     "1px solid color-mix(in srgb, var(--danger) 25%, transparent)",
-                    color:      "var(--accent)",
+                    color:      "var(--primary)",
                   }}
                 >
                   <Tag size={11} /> {selectedCat.name}
                 </span>
               )}
               {selectedCat && selectedSub && (
-                <ChevronUp size={13} className="rotate-90" style={{ color: "var(--text4)" }} />
+                <ChevronUp size={13} className="rotate-90" style={{ color: "var(--muted)" }} />
               )}
               {selectedSub && (
                 <span
@@ -1062,13 +1062,13 @@ export default function LevelsPage() {
         {addOpen && (
           <div
             className="rounded-2xl p-5"
-            style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+            style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
           >
-            <h2 className="text-[14px] font-bold mb-5 flex items-center gap-2" style={{ color: "var(--text)" }}>
-              <Plus size={15} style={{ color: "var(--accent)" }} />
+            <h2 className="text-[14px] font-bold mb-5 flex items-center gap-2" style={{ color: "var(--foreground)" }}>
+              <Plus size={15} style={{ color: "var(--primary)" }} />
               New Level
               {selectedSub && (
-                <span className="text-[12px] font-normal ml-1" style={{ color: "var(--text3)" }}>
+                <span className="text-[12px] font-normal ml-1" style={{ color: "var(--muted)" }}>
                   in {selectedSub.name}
                 </span>
               )}
@@ -1203,7 +1203,7 @@ export default function LevelsPage() {
                       type="submit"
                       disabled={addLoading}
                       className="w-full py-[9px] rounded-xl text-[13.5px] font-semibold border-none cursor-pointer flex items-center justify-center gap-2"
-                      style={{ background: "var(--accent)", color: "var(--on-primary)", opacity: addLoading ? 0.7 : 1 }}
+                      style={{ background: "var(--primary)", color: "var(--on-primary)", opacity: addLoading ? 0.7 : 1 }}
                     >
                       {addLoading && <Loader2 size={14} className="animate-spin" />}
                       {addLoading ? "Creating…" : "Create Level"}
@@ -1219,15 +1219,15 @@ export default function LevelsPage() {
         {!selectedSubId && !fetchLoading && (
           <div
             className="rounded-2xl flex flex-col items-center justify-center py-16 gap-3"
-            style={{ background: "var(--surface)", border: "1px dashed var(--border2)" }}
+            style={{ background: "var(--surface)", border: "1px dashed var(--border-strong)" }}
           >
             <div
               className="w-14 h-14 rounded-2xl flex items-center justify-center"
-              style={{ background: "var(--surface2)" }}
+              style={{ background: "var(--soft)" }}
             >
-              <BarChart3 size={26} style={{ color: "var(--text4)" }} />
+              <BarChart3 size={26} style={{ color: "var(--muted)" }} />
             </div>
-            <p className="text-[14px] font-medium" style={{ color: "var(--text3)" }}>
+            <p className="text-[14px] font-medium" style={{ color: "var(--muted)" }}>
               Select a category and subcategory above to manage levels
             </p>
           </div>
@@ -1241,7 +1241,7 @@ export default function LevelsPage() {
                 <Search
                   size={15}
                   className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                  style={{ color: "var(--text4)" }}
+                  style={{ color: "var(--muted)" }}
                 />
                 <input
                   style={{ ...inputStyle, paddingLeft: "36px", paddingRight: search ? "36px" : "13px" }}
@@ -1253,7 +1253,7 @@ export default function LevelsPage() {
                   <button
                     onClick={() => setSearch("")}
                     className="absolute right-3 top-1/2 -translate-y-1/2 border-none cursor-pointer bg-transparent p-0"
-                    style={{ color: "var(--text4)" }}
+                    style={{ color: "var(--muted)" }}
                   >
                     <X size={13} />
                   </button>
@@ -1261,7 +1261,7 @@ export default function LevelsPage() {
               </div>
               <div
                 className="flex items-center gap-1 p-1 rounded-xl overflow-x-auto"
-                style={{ background: "var(--surface)", border: "1px solid var(--border2)", flexShrink: 0 }}
+                style={{ background: "var(--surface)", border: "1px solid var(--border-strong)", flexShrink: 0 }}
               >
                 {STATUS_TABS.map(tab => (
                   <button
@@ -1269,8 +1269,8 @@ export default function LevelsPage() {
                     onClick={() => setStatusFilter(tab.key)}
                     className="px-3 py-1.5 rounded-lg text-[12.5px] font-medium border-none cursor-pointer whitespace-nowrap"
                     style={{
-                      background: statusFilter === tab.key ? "var(--accent)" : "transparent",
-                      color:      statusFilter === tab.key ? "var(--on-primary)"          : "var(--text3)",
+                      background: statusFilter === tab.key ? "var(--primary)" : "transparent",
+                      color:      statusFilter === tab.key ? "var(--on-primary)"          : "var(--muted)",
                     }}
                   >
                     {tab.label}
@@ -1284,16 +1284,16 @@ export default function LevelsPage() {
               className="rounded-xl px-4 py-2.5 flex items-center gap-4 flex-wrap"
               style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
             >
-              <span className="text-[12px]" style={{ color: "var(--text3)" }}>
-                <strong style={{ color: "var(--text)" }}>{levels.length}</strong> of{" "}
-                <strong style={{ color: "var(--text)" }}>{total}</strong> shown
+              <span className="text-[12px]" style={{ color: "var(--muted)" }}>
+                <strong style={{ color: "var(--foreground)" }}>{levels.length}</strong> of{" "}
+                <strong style={{ color: "var(--foreground)" }}>{total}</strong> shown
               </span>
-              <span className="hidden sm:inline text-[12px]" style={{ color: "var(--text3)" }}>
+              <span className="hidden sm:inline text-[12px]" style={{ color: "var(--muted)" }}>
                 Drag <GripVertical size={12} className="inline" /> to reorder
               </span>
               {totalPages > 1 && (
-                <span className="text-[12px]" style={{ color: "var(--text3)" }}>
-                  Page <strong style={{ color: "var(--text)" }}>{page}</strong> / {totalPages}
+                <span className="text-[12px]" style={{ color: "var(--muted)" }}>
+                  Page <strong style={{ color: "var(--foreground)" }}>{page}</strong> / {totalPages}
                 </span>
               )}
             </div>
@@ -1302,7 +1302,7 @@ export default function LevelsPage() {
 
         {/* ── Loading ── */}
         {fetchLoading && (
-          <div className="flex items-center justify-center py-16 gap-3" style={{ color: "var(--text3)" }}>
+          <div className="flex items-center justify-center py-16 gap-3" style={{ color: "var(--muted)" }}>
             <Loader2 size={20} className="animate-spin" />
             <span className="text-[13px]">Loading levels…</span>
           </div>
@@ -1312,15 +1312,15 @@ export default function LevelsPage() {
         {!fetchLoading && selectedSubId && sorted.length === 0 && (
           <div
             className="flex flex-col items-center justify-center py-16 gap-3 rounded-2xl"
-            style={{ background: "var(--surface)", border: "1px dashed var(--border2)" }}
+            style={{ background: "var(--surface)", border: "1px dashed var(--border-strong)" }}
           >
             <div
               className="w-14 h-14 rounded-2xl flex items-center justify-center"
-              style={{ background: "var(--surface2)" }}
+              style={{ background: "var(--soft)" }}
             >
-              <BarChart3 size={24} style={{ color: "var(--text4)" }} />
+              <BarChart3 size={24} style={{ color: "var(--muted)" }} />
             </div>
-            <p className="text-[14px] font-medium" style={{ color: "var(--text3)" }}>
+            <p className="text-[14px] font-medium" style={{ color: "var(--muted)" }}>
               {search
                 ? "No levels match your search"
                 : `No levels in "${selectedSub?.name ?? ""}"`}
@@ -1329,7 +1329,7 @@ export default function LevelsPage() {
               <button
                 onClick={() => setAddOpen(true)}
                 className="text-[13px] font-medium border-none cursor-pointer bg-transparent"
-                style={{ color: "var(--accent)" }}
+                style={{ color: "var(--primary)" }}
               >
                 + Create the first level
               </button>
@@ -1358,15 +1358,15 @@ export default function LevelsPage() {
         {!fetchLoading && sorted.length > 0 && (
           <div
             className="rounded-2xl overflow-hidden hidden md:block"
-            style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+            style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
           >
             {/* Table Header */}
             <div
               className="grid items-center px-4 py-3"
               style={{
                 gridTemplateColumns: "36px 48px 64px 100px 90px 78px 80px 78px 90px 104px 112px",
-                background:          "var(--surface2)",
-                borderBottom:        "1px solid var(--border2)",
+                background:          "var(--soft)",
+                borderBottom:        "1px solid var(--border-strong)",
               }}
             >
               {([
@@ -1387,12 +1387,12 @@ export default function LevelsPage() {
                     <button
                       onClick={() => toggleSort(field as typeof sortField)}
                       className="flex items-center gap-1 bg-transparent border-none cursor-pointer p-0"
-                      style={{ color: "var(--text4)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase" }}
+                      style={{ color: "var(--muted)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase" }}
                     >
                       {label} <SortIcon field={field as typeof sortField} />
                     </button>
                   ) : (
-                    <span style={{ color: "var(--text4)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                    <span style={{ color: "var(--muted)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase" }}>
                       {label}
                     </span>
                   )}
@@ -1413,11 +1413,11 @@ export default function LevelsPage() {
                   gridTemplateColumns: "36px 48px 64px 100px 90px 78px 80px 78px 90px 104px 112px",
                   borderBottom:        "1px solid var(--border)",
                 }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "var(--surface2)"; }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "var(--soft)"; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "transparent";     }}
               >
                 {/* Drag handle */}
-                <div className="flex items-center justify-center cursor-grab" style={{ color: "var(--text4)" }}>
+                <div className="flex items-center justify-center cursor-grab" style={{ color: "var(--muted)" }}>
                   <GripVertical size={16} />
                 </div>
 
@@ -1429,7 +1429,7 @@ export default function LevelsPage() {
                     onChange={e => handleOrderChange(level._id, Number(e.target.value))}
                     onBlur={e  => handleOrderBlur(level._id,   Number(e.target.value))}
                     className="w-10 text-center rounded-lg border-none text-[12px] font-mono py-1"
-                    style={{ background: "var(--surface2)", color: "var(--text2)", outline: "none" }}
+                    style={{ background: "var(--soft)", color: "var(--foreground)", outline: "none" }}
                   />
                 </div>
 
@@ -1437,7 +1437,7 @@ export default function LevelsPage() {
                 <div>
                   <span
                     className="text-[13px] font-bold font-mono"
-                    style={{ color: "var(--text)" }}
+                    style={{ color: "var(--foreground)" }}
                   >
                     L{level.levelNumber}
                   </span>
@@ -1457,9 +1457,9 @@ export default function LevelsPage() {
                 <div>
                   <span
                     className="flex items-center gap-1 text-[12.5px]"
-                    style={{ color: "var(--text2)" }}
+                    style={{ color: "var(--foreground)" }}
                   >
-                    <Target size={12} style={{ color: "var(--text4)" }} />
+                    <Target size={12} style={{ color: "var(--muted)" }} />
                     {level.maxAttempts}
                   </span>
                 </div>
@@ -1468,9 +1468,9 @@ export default function LevelsPage() {
                 <div>
                   <span
                     className="flex items-center gap-1 text-[12.5px]"
-                    style={{ color: "var(--text2)" }}
+                    style={{ color: "var(--foreground)" }}
                   >
-                    <HelpCircle size={12} style={{ color: "var(--text4)" }} />
+                    <HelpCircle size={12} style={{ color: "var(--muted)" }} />
                     {level.questionCount}
                   </span>
                 </div>
@@ -1479,9 +1479,9 @@ export default function LevelsPage() {
                 <div>
                   <span
                     className="flex items-center gap-1 text-[12.5px]"
-                    style={{ color: "var(--text2)" }}
+                    style={{ color: "var(--foreground)" }}
                   >
-                    <Clock size={12} style={{ color: "var(--text4)" }} />
+                    <Clock size={12} style={{ color: "var(--muted)" }} />
                     {level.timeLimitMinutes > 0 ? `${level.timeLimitMinutes}m` : "∞"}
                   </span>
                 </div>
@@ -1493,7 +1493,7 @@ export default function LevelsPage() {
 
                 {/* Created */}
                 <div>
-                  <span className="text-[12px]" style={{ color: "var(--text4)" }}>
+                  <span className="text-[12px]" style={{ color: "var(--muted)" }}>
                     {formatDate(level.createdAt)}
                   </span>
                 </div>
@@ -1506,7 +1506,7 @@ export default function LevelsPage() {
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
                     style={{
                       background: level.status === "active" ? "color-mix(in srgb, var(--warning-text) 10%, transparent)" : "color-mix(in srgb, var(--success) 10%, transparent)",
-                      color:      level.status === "active" ? "var(--amber)"          : "var(--green)",
+                      color:      level.status === "active" ? "var(--warning-text)"          : "var(--success)",
                     }}
                   >
                     {level.status === "active" ? <Archive size={14} /> : <CheckCircle size={14} />}
@@ -1515,7 +1515,7 @@ export default function LevelsPage() {
                     onClick={() => setEditTarget(level)}
                     title="Edit"
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-                    style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--accent)" }}
+                    style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--primary)" }}
                   >
                     <Pencil size={14} />
                   </button>
@@ -1540,7 +1540,7 @@ export default function LevelsPage() {
               onClick={() => setPage(p => Math.max(1, p - 1))}
               disabled={page === 1}
               className="px-4 py-2 rounded-xl text-[13px] font-medium border-none cursor-pointer disabled:opacity-40"
-              style={{ background: "var(--surface)", color: "var(--text2)", border: "1px solid var(--border2)" }}
+              style={{ background: "var(--surface)", color: "var(--foreground)", border: "1px solid var(--border-strong)" }}
             >
               ← Prev
             </button>
@@ -1552,9 +1552,9 @@ export default function LevelsPage() {
                   onClick={() => setPage(p)}
                   className="w-9 h-9 rounded-xl text-[13px] font-medium border-none cursor-pointer"
                   style={{
-                    background: page === p ? "var(--accent)" : "var(--surface)",
-                    color:      page === p ? "var(--on-primary)"          : "var(--text2)",
-                    border:     "1px solid var(--border2)",
+                    background: page === p ? "var(--primary)" : "var(--surface)",
+                    color:      page === p ? "var(--on-primary)"          : "var(--foreground)",
+                    border:     "1px solid var(--border-strong)",
                   }}
                 >
                   {p}
@@ -1565,7 +1565,7 @@ export default function LevelsPage() {
               onClick={() => setPage(p => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}
               className="px-4 py-2 rounded-xl text-[13px] font-medium border-none cursor-pointer disabled:opacity-40"
-              style={{ background: "var(--surface)", color: "var(--text2)", border: "1px solid var(--border2)" }}
+              style={{ background: "var(--surface)", color: "var(--foreground)", border: "1px solid var(--border-strong)" }}
             >
               Next →
             </button>

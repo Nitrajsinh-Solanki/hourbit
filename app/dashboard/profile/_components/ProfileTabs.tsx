@@ -24,7 +24,7 @@ export default function ProfileTabs({ activeTab, setActiveTab }: Props) {
         className="flex gap-2 p-1.5 rounded-2xl min-w-max"
         style={{
           background: "var(--surface)",
-          border: "1px solid var(--border2)",
+          border: "1px solid var(--border-strong)",
         }}
       >
         {TABS.map(({ id, label, icon: Icon }) => {
@@ -39,7 +39,7 @@ export default function ProfileTabs({ activeTab, setActiveTab }: Props) {
                 background: active
                   ? "linear-gradient(135deg, color-mix(in srgb, var(--primary) 22%, transparent), color-mix(in srgb, var(--primary) 10%, transparent))"
                   : "transparent",
-                color: active ? "var(--text)" : "var(--text3)",
+                color: active ? "var(--foreground)" : "var(--muted)",
                 border: active
                   ? "1px solid color-mix(in srgb, var(--primary) 35%, transparent)"
                   : "1px solid transparent",
@@ -48,7 +48,7 @@ export default function ProfileTabs({ activeTab, setActiveTab }: Props) {
               <Icon
                 size={16}
                 style={{
-                  color: active ? "var(--accent)" : "var(--text4)",
+                  color: active ? "var(--primary)" : "var(--muted)",
                 }}
               />
               <span className="hidden sm:inline">{label}</span>

@@ -106,15 +106,15 @@ const HolidayCalendar = forwardRef<HolidayCalHandle, {
         {[
           { color: "var(--success)",        label: "Logged"  },
           { color: "var(--warning-text)",        label: "Holiday" },
-          { color: "var(--border2)", label: "Weekend" },
+          { color: "var(--border-strong)", label: "Weekend" },
         ].map(({ color, label }) => (
           <div key={label} className="flex items-center gap-1.5">
             <span className="inline-block w-2 h-2 rounded-full" style={{ background: color }} />
-            <span className="font-mono text-[10px]" style={{ color: "var(--text3)" }}>{label}</span>
+            <span className="font-mono text-[10px]" style={{ color: "var(--muted)" }}>{label}</span>
           </div>
         ))}
         {dotsLoading && (
-          <RefreshCw size={10} className="animate-spin ml-auto" style={{ color: "var(--text3)" }} />
+          <RefreshCw size={10} className="animate-spin ml-auto" style={{ color: "var(--muted)" }} />
         )}
       </div>
 
@@ -122,26 +122,26 @@ const HolidayCalendar = forwardRef<HolidayCalHandle, {
       <div className="flex items-center justify-between mb-4">
         <button onClick={() => navMonth(-1)}
           className="w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer border-none transition-all"
-          style={{ background: "var(--bg)", color: "var(--text2)" }}
-          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "var(--accent)"; }}
-          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "var(--text2)"; }}>
+          style={{ background: "var(--background)", color: "var(--foreground)" }}
+          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "var(--primary)"; }}
+          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "var(--foreground)"; }}>
           <ChevronLeft size={15} />
         </button>
 
-        <p className="font-bold text-[15px]" style={{ color: "var(--text)" }}>
+        <p className="font-bold text-[15px]" style={{ color: "var(--foreground)" }}>
           {MONTHS[viewM]} {viewY}
         </p>
 
         <button onClick={() => canGoNext && navMonth(1)}
           className="w-8 h-8 rounded-xl flex items-center justify-center border-none transition-all"
           style={{
-            background: "var(--bg)",
-            color:   canGoNext ? "var(--text2)" : "var(--text4)",
+            background: "var(--background)",
+            color:   canGoNext ? "var(--foreground)" : "var(--muted)",
             cursor:  canGoNext ? "pointer" : "not-allowed",
             opacity: canGoNext ? 1 : 0.4,
           }}
-          onMouseEnter={e => { if (canGoNext) (e.currentTarget as HTMLElement).style.color = "var(--accent)"; }}
-          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = canGoNext ? "var(--text2)" : "var(--text4)"; }}>
+          onMouseEnter={e => { if (canGoNext) (e.currentTarget as HTMLElement).style.color = "var(--primary)"; }}
+          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = canGoNext ? "var(--foreground)" : "var(--muted)"; }}>
           <ChevronRight size={15} />
         </button>
       </div>
@@ -150,7 +150,7 @@ const HolidayCalendar = forwardRef<HolidayCalHandle, {
       <div className="grid grid-cols-7 mb-1">
         {["Su","Mo","Tu","We","Th","Fr","Sa"].map(d => (
           <p key={d} className="text-center font-mono text-[10px] py-1"
-            style={{ color: "var(--text3)" }}>{d}</p>
+            style={{ color: "var(--muted)" }}>{d}</p>
         ))}
       </div>
 
@@ -177,7 +177,7 @@ const HolidayCalendar = forwardRef<HolidayCalHandle, {
           const dotColor = isHol     ? "var(--warning-text)"
                          : isLogged  ? "var(--success)"
                          : isMissing ? "var(--danger-text)"
-                         : isWeekend ? "var(--border2)"
+                         : isWeekend ? "var(--border-strong)"
                          : "transparent";
 
           return (
@@ -190,15 +190,15 @@ const HolidayCalendar = forwardRef<HolidayCalHandle, {
                 minHeight:  "38px",
                 cursor:     isFuture ? "not-allowed" : "pointer",
                 opacity:    isFuture ? 0.22 : isDeepPast && !isHol ? 0.35 : 1,
-                background: isSel    ? (isHol ? "var(--warning-text)" : "var(--accent)")
+                background: isSel    ? (isHol ? "var(--warning-text)" : "var(--primary)")
                            : isToday ? "color-mix(in srgb, var(--primary) 12%, transparent)"
                            : isHol   ? "color-mix(in srgb, var(--warning-text) 10%, transparent)"
                            : "transparent",
                 color:      isSel    ? "var(--on-primary)"
-                           : isToday ? "var(--accent)"
+                           : isToday ? "var(--primary)"
                            : isHol   ? "var(--warning-text)"
-                           : isDeepPast ? "var(--text4)"
-                           : "var(--text2)",
+                           : isDeepPast ? "var(--muted)"
+                           : "var(--foreground)",
                 border:     isToday && !isSel
                            ? "1px solid color-mix(in srgb, var(--primary) 35%, transparent)"
                            : isSel && isHol
@@ -238,14 +238,14 @@ const HolidayCalendar = forwardRef<HolidayCalHandle, {
             onMonthChange(ty2, tm2 - 1);
           }}
           className="w-full mt-4 py-2 rounded-xl font-mono text-[12px] cursor-pointer border-none transition-all"
-          style={{ background: "var(--bg)", border: "1px solid var(--border)", color: "var(--text2)" }}
+          style={{ background: "var(--background)", border: "1px solid var(--border)", color: "var(--foreground)" }}
           onMouseEnter={e => {
-            (e.currentTarget as HTMLElement).style.borderColor = "var(--accent)";
-            (e.currentTarget as HTMLElement).style.color       = "var(--accent)";
+            (e.currentTarget as HTMLElement).style.borderColor = "var(--primary)";
+            (e.currentTarget as HTMLElement).style.color       = "var(--primary)";
           }}
           onMouseLeave={e => {
             (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";
-            (e.currentTarget as HTMLElement).style.color       = "var(--text2)";
+            (e.currentTarget as HTMLElement).style.color       = "var(--foreground)";
           }}>
           Jump to Today
         </button>
@@ -281,13 +281,13 @@ function HolidayChip({
             {shortMonthDay(date)}
           </p>
           {reason && (
-            <p className="font-mono text-[11px] truncate mt-0.5" style={{ color: "var(--text3)" }}>
+            <p className="font-mono text-[11px] truncate mt-0.5" style={{ color: "var(--muted)" }}>
               {reason}
             </p>
           )}
           {/* Inline status note */}
           {isDeepPast && (
-            <p className="font-mono text-[10px] mt-0.5" style={{ color: "var(--text4)" }}>
+            <p className="font-mono text-[10px] mt-0.5" style={{ color: "var(--muted)" }}>
               Beyond {ENTRY_WINDOW} days · locked
             </p>
           )}
@@ -305,9 +305,9 @@ function HolidayChip({
           onClick={onRemove}
           disabled={removing}
           className="shrink-0 p-1.5 rounded-lg transition-colors cursor-pointer border-none"
-          style={{ background: "transparent", color: "var(--text4)" }}
+          style={{ background: "transparent", color: "var(--muted)" }}
           onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "var(--danger)"; }}
-          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "var(--text4)"; }}
+          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "var(--muted)"; }}
           aria-label="Remove holiday">
           {removing
             ? <RefreshCw size={13} className="animate-spin" />
@@ -315,7 +315,7 @@ function HolidayChip({
         </button>
       ) : (
         <div className="shrink-0 p-1.5" title={isDeepPast ? "Locked — beyond 90 days" : "One-time entry — cannot be changed"}>
-          <Lock size={13} style={{ color: "var(--text4)" }} />
+          <Lock size={13} style={{ color: "var(--muted)" }} />
         </div>
       )}
     </div>
@@ -446,10 +446,10 @@ export default function MarkHoliday() {
 
       {/* ── Page header ─────────────────────────────────────── */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight" style={{ color: "var(--text)" }}>
+        <h1 className="text-2xl font-bold tracking-tight" style={{ color: "var(--foreground)" }}>
           Mark Holiday
         </h1>
-        <p className="font-mono text-[13px] mt-1" style={{ color: "var(--text3)" }}>
+        <p className="font-mono text-[13px] mt-1" style={{ color: "var(--muted)" }}>
           Mark holidays up to {ENTRY_WINDOW} days back · remove within {EDIT_WINDOW} days only
         </p>
       </div>
@@ -457,13 +457,13 @@ export default function MarkHoliday() {
       {/* ── Info banner ─────────────────────────────────────── */}
       <div className="flex items-start gap-3 px-4 py-3 rounded-2xl"
         style={{ background: "color-mix(in srgb, var(--primary) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 18%, transparent)" }}>
-        <Info size={14} className="mt-0.5 shrink-0" style={{ color: "var(--accent)" }} />
+        <Info size={14} className="mt-0.5 shrink-0" style={{ color: "var(--primary)" }} />
         <div className="space-y-1">
-          <p className="text-[13px]" style={{ color: "var(--text2)" }}>
-            <span style={{ color: "var(--text)", fontWeight: 600 }}>Saturdays &amp; Sundays</span>{" "}
+          <p className="text-[13px]" style={{ color: "var(--foreground)" }}>
+            <span style={{ color: "var(--foreground)", fontWeight: 600 }}>Saturdays &amp; Sundays</span>{" "}
             are already excluded automatically. Use this page to mark gazetted holidays, sick days, or personal
             off-days. Holidays are{" "}
-            <span style={{ color: "var(--text)", fontWeight: 600 }}>excluded from missing-day counts</span>{" "}
+            <span style={{ color: "var(--foreground)", fontWeight: 600 }}>excluded from missing-day counts</span>{" "}
             in your analysis.
           </p>
           {/* Rule summary inline */}
@@ -473,7 +473,7 @@ export default function MarkHoliday() {
               { icon: "⚠️", text: `Days ${EDIT_WINDOW + 1}–${ENTRY_WINDOW} ago — mark once, cannot remove` },
               { icon: "🔒", text: `Beyond ${ENTRY_WINDOW} days — view only, no changes` },
             ].map(({ icon, text }) => (
-              <span key={text} className="font-mono text-[11px]" style={{ color: "var(--text3)" }}>
+              <span key={text} className="font-mono text-[11px]" style={{ color: "var(--muted)" }}>
                 {icon} {text}
               </span>
             ))}
@@ -505,10 +505,10 @@ export default function MarkHoliday() {
             {/* Date label + badge */}
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-[14px] font-semibold" style={{ color: "var(--text)" }}>
+                <p className="text-[14px] font-semibold" style={{ color: "var(--foreground)" }}>
                   {prettyDate(selected)}
                 </p>
-                <p className="font-mono text-[11px] mt-1" style={{ color: "var(--text3)" }}>
+                <p className="font-mono text-[11px] mt-1" style={{ color: "var(--muted)" }}>
                   {/* Context-aware sub-label */}
                   {isWeekend
                     ? "Weekend — already excluded from averages automatically"
@@ -527,7 +527,7 @@ export default function MarkHoliday() {
               {/* Status badge */}
               {isDeepPast && !isWeekend && (
                 <span className="shrink-0 flex items-center gap-1 font-mono text-[11px] px-2.5 py-1 rounded-full whitespace-nowrap"
-                  style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", color: "var(--text4)", border: "1px solid var(--border2)" }}>
+                  style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", color: "var(--muted)", border: "1px solid var(--border-strong)" }}>
                   <Lock size={10} /> Locked
                 </span>
               )}
@@ -551,7 +551,7 @@ export default function MarkHoliday() {
               )}
               {isWeekend && (
                 <span className="shrink-0 font-mono text-[11px] px-2.5 py-1 rounded-full whitespace-nowrap"
-                  style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", color: "var(--text3)", border: "1px solid var(--border2)" }}>
+                  style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", color: "var(--muted)", border: "1px solid var(--border-strong)" }}>
                   Weekend
                 </span>
               )}
@@ -560,13 +560,13 @@ export default function MarkHoliday() {
             {/* ── DEEP PAST: view-only notice ───────────────── */}
             {isDeepPast && !isWeekend && (
               <div className="flex items-start gap-3 px-4 py-3 rounded-xl"
-                style={{ background: "color-mix(in srgb, var(--primary) 8%, transparent)", border: "1px solid var(--border2)" }}>
-                <Lock size={14} className="mt-0.5 shrink-0" style={{ color: "var(--text4)" }} />
+                style={{ background: "color-mix(in srgb, var(--primary) 8%, transparent)", border: "1px solid var(--border-strong)" }}>
+                <Lock size={14} className="mt-0.5 shrink-0" style={{ color: "var(--muted)" }} />
                 <div>
-                  <p className="font-mono text-[12px] font-semibold" style={{ color: "var(--text3)" }}>
+                  <p className="font-mono text-[12px] font-semibold" style={{ color: "var(--muted)" }}>
                     Cannot change — beyond {ENTRY_WINDOW}-day window
                   </p>
-                  <p className="font-mono text-[11px] mt-0.5" style={{ color: "var(--text4)" }}>
+                  <p className="font-mono text-[11px] mt-0.5" style={{ color: "var(--muted)" }}>
                     {selectedIsHoliday
                       ? "This day was marked as a holiday and is now permanently locked."
                       : `This date is ${selAge} days ago. Holidays can only be marked within the last ${ENTRY_WINDOW} days.`}
@@ -584,7 +584,7 @@ export default function MarkHoliday() {
                   <p className="font-mono text-[12px] font-semibold" style={{ color: "var(--warning-text)" }}>
                     One-time entry — cannot be removed
                   </p>
-                  <p className="font-mono text-[11px] mt-0.5" style={{ color: "var(--text3)" }}>
+                  <p className="font-mono text-[11px] mt-0.5" style={{ color: "var(--muted)" }}>
                     This date is {selAge} days ago (beyond the {EDIT_WINDOW}-day edit window).
                     The holiday was saved as a one-time entry and is now locked.
                   </p>
@@ -601,7 +601,7 @@ export default function MarkHoliday() {
                   <p className="font-mono text-[12px] font-semibold" style={{ color: "var(--warning-text)" }}>
                     One-time mark — cannot be removed after saving
                   </p>
-                  <p className="font-mono text-[11px] mt-0.5" style={{ color: "var(--text3)" }}>
+                  <p className="font-mono text-[11px] mt-0.5" style={{ color: "var(--muted)" }}>
                     This date is {selAge} days ago (beyond the {EDIT_WINDOW}-day edit window).
                     Once you mark it as a holiday, <strong>it cannot be undone</strong>.
                     Make sure this is correct before saving.
@@ -615,9 +615,9 @@ export default function MarkHoliday() {
               <>
                 <div className="flex flex-col gap-2">
                   <label className="font-mono text-[11px] uppercase tracking-widest"
-                    style={{ color: "var(--text3)" }}>
+                    style={{ color: "var(--muted)" }}>
                     Reason / Note{" "}
-                    <span style={{ color: "var(--text4)", textTransform: "none", fontWeight: 400 }}>
+                    <span style={{ color: "var(--muted)", textTransform: "none", fontWeight: 400 }}>
                       (optional)
                     </span>
                   </label>
@@ -634,9 +634,9 @@ export default function MarkHoliday() {
                         : "e.g. Diwali, Republic Day, Sick leave..."
                     }
                     className="w-full rounded-xl px-4 py-3 font-mono text-[13px] focus:outline-none transition-colors"
-                    style={{ background: "var(--bg)", border: "1px solid var(--border2)", color: "var(--text)" }}
+                    style={{ background: "var(--background)", border: "1px solid var(--border-strong)", color: "var(--foreground)" }}
                     onFocus={e  => (e.currentTarget.style.borderColor = isOneTimeZone ? "var(--warning-text)" : "var(--primary)")}
-                    onBlur={e   => (e.currentTarget.style.borderColor = "var(--border2)")}
+                    onBlur={e   => (e.currentTarget.style.borderColor = "var(--border-strong)")}
                   />
                 </div>
 
@@ -697,7 +697,7 @@ export default function MarkHoliday() {
 
             <div className="flex items-center gap-2 mb-4 pb-4" style={{ borderBottom: "1px solid var(--border)" }}>
               <CalendarDays size={14} style={{ color: "var(--warning-text)" }} />
-              <h2 className="text-[14px] font-semibold" style={{ color: "var(--text)" }}>
+              <h2 className="text-[14px] font-semibold" style={{ color: "var(--foreground)" }}>
                 {MONTHS[viewM]} {viewY}
               </h2>
               <span className="ml-auto font-mono text-[11px] px-2 py-0.5 rounded-full"
@@ -709,7 +709,7 @@ export default function MarkHoliday() {
             {monthHolidays.length === 0 ? (
               <div className="flex flex-col items-center gap-3 py-8">
                 <span className="text-3xl select-none">🗓️</span>
-                <p className="font-mono text-[12px] text-center" style={{ color: "var(--text4)" }}>
+                <p className="font-mono text-[12px] text-center" style={{ color: "var(--muted)" }}>
                   No holidays marked<br />for this month yet.
                 </p>
               </div>
@@ -734,20 +734,20 @@ export default function MarkHoliday() {
           <div className="rounded-2xl px-5 py-4 space-y-3"
             style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
 
-            <p className="font-mono text-[11px] uppercase tracking-widest" style={{ color: "var(--text3)" }}>
+            <p className="font-mono text-[11px] uppercase tracking-widest" style={{ color: "var(--muted)" }}>
               {MONTHS[viewM]} at a glance
             </p>
 
             <div className="space-y-2">
               {[
-                { label: "Total days",          value: daysInMonth,   color: "var(--text)"  },
-                { label: "Weekends (auto off)",  value: weekendsCount, color: "var(--text3)" },
-                { label: "Work days",            value: workdays,      color: "var(--text2)" },
+                { label: "Total days",          value: daysInMonth,   color: "var(--foreground)"  },
+                { label: "Weekends (auto off)",  value: weekendsCount, color: "var(--muted)" },
+                { label: "Work days",            value: workdays,      color: "var(--foreground)" },
                 { label: "Holidays marked",      value: holidayCount,  color: "var(--warning-text)"      },
                 { label: "Effective work days",  value: effectiveDays, color: "var(--success)"      },
               ].map(({ label, value, color }) => (
                 <div key={label} className="flex items-center justify-between">
-                  <span className="font-mono text-[12px]" style={{ color: "var(--text3)" }}>{label}</span>
+                  <span className="font-mono text-[12px]" style={{ color: "var(--muted)" }}>{label}</span>
                   <span className="font-mono text-[13px] font-semibold tabular-nums" style={{ color }}>{value}</span>
                 </div>
               ))}
@@ -756,13 +756,13 @@ export default function MarkHoliday() {
             {/* Visual bar */}
             <div className="pt-1">
               <div className="flex h-2 rounded-full overflow-hidden gap-px" style={{ background: "var(--border)" }}>
-                <div style={{ width: `${(weekendsCount / daysInMonth) * 100}%`, background: "var(--border2)" }} />
+                <div style={{ width: `${(weekendsCount / daysInMonth) * 100}%`, background: "var(--border-strong)" }} />
                 <div style={{ width: `${(holidayCount / daysInMonth) * 100}%`, background: "var(--warning-text)" }} />
                 <div style={{ width: `${(effectiveDays / daysInMonth) * 100}%`, background: "color-mix(in srgb, var(--primary) 50%, transparent)" }} />
               </div>
               <div className="flex justify-between mt-1.5">
-                <span className="font-mono text-[9px]" style={{ color: "var(--text4)" }}>Weekends</span>
-                <span className="font-mono text-[9px]" style={{ color: "var(--text4)" }}>Effective work days</span>
+                <span className="font-mono text-[9px]" style={{ color: "var(--muted)" }}>Weekends</span>
+                <span className="font-mono text-[9px]" style={{ color: "var(--muted)" }}>Effective work days</span>
               </div>
             </div>
           </div>
@@ -770,7 +770,7 @@ export default function MarkHoliday() {
           {/* Access rules reminder card */}
           <div className="rounded-2xl px-4 py-3 space-y-2"
             style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
-            <p className="font-mono text-[10px] uppercase tracking-widest mb-2" style={{ color: "var(--text3)" }}>
+            <p className="font-mono text-[10px] uppercase tracking-widest mb-2" style={{ color: "var(--muted)" }}>
               Holiday rules
             </p>
             {[
@@ -778,7 +778,7 @@ export default function MarkHoliday() {
                 icon: "✅",
                 text: `Within ${EDIT_WINDOW} days`,
                 detail: "Mark & remove freely",
-                color: "var(--green)",
+                color: "var(--success)",
               },
               {
                 icon: "⚠️",
@@ -790,13 +790,13 @@ export default function MarkHoliday() {
                 icon: "🔒",
                 text: `Beyond ${ENTRY_WINDOW} days`,
                 detail: "View only — no changes",
-                color: "var(--text4)",
+                color: "var(--muted)",
               },
             ].map(({ icon, text, detail, color }) => (
               <div key={text} className="flex items-center gap-2">
                 <span className="text-[11px]">{icon}</span>
                 <div className="flex flex-1 justify-between items-center gap-2">
-                  <span className="font-mono text-[11px]" style={{ color: "var(--text2)" }}>{text}</span>
+                  <span className="font-mono text-[11px]" style={{ color: "var(--foreground)" }}>{text}</span>
                   <span className="font-mono text-[10px]" style={{ color }}>{detail}</span>
                 </div>
               </div>

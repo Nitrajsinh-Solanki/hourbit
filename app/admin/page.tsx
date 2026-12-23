@@ -69,7 +69,7 @@ function Pagination({ page, totalPages, onPage }: {
         onClick={() => onPage(page - 1)}
         disabled={page <= 1}
         className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all disabled:opacity-30"
-        style={{ background: "var(--surface2)", color: "var(--text3)" }}
+        style={{ background: "var(--soft)", color: "var(--muted)" }}
       >
         <ChevronLeft size={14} />
       </button>
@@ -81,8 +81,8 @@ function Pagination({ page, totalPages, onPage }: {
             onClick={() => onPage(p)}
             className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all text-[13px] font-mono"
             style={{
-              background: p === page ? "var(--accent)" : "var(--surface2)",
-              color:      p === page ? "var(--on-primary)" : "var(--text3)",
+              background: p === page ? "var(--primary)" : "var(--soft)",
+              color:      p === page ? "var(--on-primary)" : "var(--muted)",
               fontWeight: p === page ? 700 : 400,
             }}
           >
@@ -94,7 +94,7 @@ function Pagination({ page, totalPages, onPage }: {
         onClick={() => onPage(page + 1)}
         disabled={page >= totalPages}
         className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all disabled:opacity-30"
-        style={{ background: "var(--surface2)", color: "var(--text3)" }}
+        style={{ background: "var(--soft)", color: "var(--muted)" }}
       >
         <ChevronRight size={14} />
       </button>
@@ -116,7 +116,7 @@ function UserCard({ user }: { user: UserRow }) {
   return (
     <div
       className="rounded-2xl p-5 flex flex-col gap-3 transition-all hover:-translate-y-0.5 cursor-pointer group"
-      style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+      style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
       onClick={handleView}
     >
       {/* Avatar + name */}
@@ -124,15 +124,15 @@ function UserCard({ user }: { user: UserRow }) {
         <div className="flex items-center gap-3">
           <div
             className="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-[15px] shrink-0"
-            style={{ background: "color-mix(in srgb, var(--danger-text) 13%, transparent)", color: "var(--accent)" }}
+            style={{ background: "color-mix(in srgb, var(--danger-text) 13%, transparent)", color: "var(--primary)" }}
           >
             {initials}
           </div>
           <div className="min-w-0">
-            <div className="font-semibold text-[14px] truncate" style={{ color: "var(--text)" }}>
+            <div className="font-semibold text-[14px] truncate" style={{ color: "var(--foreground)" }}>
               {user.fullName}
             </div>
-            <div className="text-[12px] truncate mt-0.5" style={{ color: "var(--text4)" }}>
+            <div className="text-[12px] truncate mt-0.5" style={{ color: "var(--muted)" }}>
               {user.email}
             </div>
           </div>
@@ -146,7 +146,7 @@ function UserCard({ user }: { user: UserRow }) {
       </div>
 
       {/* Company + dates */}
-      <div className="flex flex-col gap-1 text-[11px] font-mono" style={{ color: "var(--text4)" }}>
+      <div className="flex flex-col gap-1 text-[11px] font-mono" style={{ color: "var(--muted)" }}>
         {user.companyName && (
           <div className="flex items-center gap-1.5">
             <Shield size={10} />
@@ -171,7 +171,7 @@ function UserCard({ user }: { user: UserRow }) {
         className="mt-1 w-full flex items-center justify-center gap-2 rounded-xl py-2 text-[13px] font-semibold border-none cursor-pointer transition-all"
         style={{
           background: "color-mix(in srgb, var(--danger-text) 10%, transparent)",
-          color:      "var(--accent)",
+          color:      "var(--primary)",
           border:     "1px solid color-mix(in srgb, var(--danger-text) 20%, transparent)",
         }}
         onMouseEnter={e => {
@@ -255,15 +255,15 @@ export default function AdminDashboardPage() {
       >
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <Shield size={16} style={{ color: "var(--accent)" }} />
-            <span className="text-[11px] font-bold tracking-widest uppercase" style={{ color: "var(--accent)" }}>
+            <Shield size={16} style={{ color: "var(--primary)" }} />
+            <span className="text-[11px] font-bold tracking-widest uppercase" style={{ color: "var(--primary)" }}>
               Super Admin · Full Access
             </span>
           </div>
-          <h1 className="text-2xl font-bold" style={{ color: "var(--text)" }}>
+          <h1 className="text-2xl font-bold" style={{ color: "var(--foreground)" }}>
             Welcome back, {adminName} 👑
           </h1>
-          <p className="text-[13px] mt-1" style={{ color: "var(--text3)" }}>
+          <p className="text-[13px] mt-1" style={{ color: "var(--muted)" }}>
             Monitor all employee activity — attendance, breaks, diary entries, and typing performance.
           </p>
         </div>
@@ -272,7 +272,7 @@ export default function AdminDashboardPage() {
           style={{
             background: "color-mix(in srgb, var(--success) 12%, transparent)",
             border:     "1px solid color-mix(in srgb, var(--success) 25%, transparent)",
-            color:      "var(--green)",
+            color:      "var(--success)",
             whiteSpace: "nowrap",
           }}
         >
@@ -287,19 +287,19 @@ export default function AdminDashboardPage() {
         <div className="flex items-center justify-between gap-4 mb-5 flex-wrap">
           <div>
             <div className="flex items-center gap-2">
-              <Users size={16} style={{ color: "var(--accent)" }} />
-              <h2 className="text-[16px] font-bold" style={{ color: "var(--text)" }}>
+              <Users size={16} style={{ color: "var(--primary)" }} />
+              <h2 className="text-[16px] font-bold" style={{ color: "var(--foreground)" }}>
                 Employee Activity Monitor
               </h2>
             </div>
-            <p className="text-[12px] mt-0.5" style={{ color: "var(--text4)" }}>
+            <p className="text-[12px] mt-0.5" style={{ color: "var(--muted)" }}>
               {totalUsers} employees registered · Click any card to inspect full activity
             </p>
           </div>
           <button
             onClick={() => { setPage(1); fetchUsers(); }}
             className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all"
-            style={{ background: "var(--surface2)", color: "var(--text3)", border: "1px solid var(--border2)" }}
+            style={{ background: "var(--soft)", color: "var(--muted)", border: "1px solid var(--border-strong)" }}
           >
             <RefreshCw size={13} />
             Refresh
@@ -312,7 +312,7 @@ export default function AdminDashboardPage() {
             <Search
               size={13}
               className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-              style={{ color: "var(--text4)" }}
+              style={{ color: "var(--muted)" }}
             />
             <input
               value={search}
@@ -320,10 +320,10 @@ export default function AdminDashboardPage() {
               placeholder="Search by name or email…"
               className="w-full border-none rounded-xl px-3 py-2.5 text-[13px] pl-9"
               style={{
-                background: "var(--surface2)",
-                color:      "var(--text2)",
+                background: "var(--soft)",
+                color:      "var(--foreground)",
                 outline:    "none",
-                border:     "1px solid var(--border2)",
+                border:     "1px solid var(--border-strong)",
               }}
             />
           </div>
@@ -336,10 +336,10 @@ export default function AdminDashboardPage() {
               style={{
                 background: statusFilter === s
                   ? s === "all" ? "color-mix(in srgb, var(--danger-text) 15%, transparent)" : STATUS_COLORS[s]?.bg
-                  : "var(--surface2)",
+                  : "var(--soft)",
                 color: statusFilter === s
-                  ? s === "all" ? "var(--accent)" : STATUS_COLORS[s]?.text
-                  : "var(--text4)",
+                  ? s === "all" ? "var(--primary)" : STATUS_COLORS[s]?.text
+                  : "var(--muted)",
                 border: statusFilter === s
                   ? s === "all" ? "1px solid color-mix(in srgb, var(--danger-text) 30%, transparent)" : `1px solid ${STATUS_COLORS[s]?.border}`
                   : "1px solid transparent",
@@ -356,22 +356,22 @@ export default function AdminDashboardPage() {
             <div className="flex flex-col items-center gap-3">
               <div
                 className="w-8 h-8 rounded-full border-2 border-t-transparent animate-spin"
-                style={{ borderColor: "var(--accent)", borderTopColor: "transparent" }}
+                style={{ borderColor: "var(--primary)", borderTopColor: "transparent" }}
               />
-              <p className="text-[13px] font-mono" style={{ color: "var(--text3)" }}>Loading employees…</p>
+              <p className="text-[13px] font-mono" style={{ color: "var(--muted)" }}>Loading employees…</p>
             </div>
           </div>
         ) : users.length === 0 ? (
           <div
             className="rounded-2xl p-16 flex flex-col items-center gap-4 text-center"
-            style={{ background: "var(--surface)", border: "1px dashed var(--border2)" }}
+            style={{ background: "var(--surface)", border: "1px dashed var(--border-strong)" }}
           >
-            <UserIcon size={36} style={{ color: "var(--text4)" }} />
+            <UserIcon size={36} style={{ color: "var(--muted)" }} />
             <div>
-              <div className="font-semibold text-[15px]" style={{ color: "var(--text3)" }}>
+              <div className="font-semibold text-[15px]" style={{ color: "var(--muted)" }}>
                 No employees found
               </div>
-              <div className="text-[13px] mt-1" style={{ color: "var(--text4)" }}>
+              <div className="text-[13px] mt-1" style={{ color: "var(--muted)" }}>
                 Try adjusting your search or filter
               </div>
             </div>
@@ -386,7 +386,7 @@ export default function AdminDashboardPage() {
 
             {/* Pagination */}
             <div className="flex items-center justify-between mt-6 flex-wrap gap-3">
-              <span className="text-[12px] font-mono" style={{ color: "var(--text4)" }}>
+              <span className="text-[12px] font-mono" style={{ color: "var(--muted)" }}>
                 Page {page} of {totalPages} · {totalUsers} total employees
               </span>
               <div className="flex items-center gap-2">
@@ -394,7 +394,7 @@ export default function AdminDashboardPage() {
                   onClick={() => setPage(p => Math.max(1, p - 1))}
                   disabled={page <= 1}
                   className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all disabled:opacity-30"
-                  style={{ background: "var(--surface2)", color: "var(--text3)" }}
+                  style={{ background: "var(--soft)", color: "var(--muted)" }}
                 >
                   <ChevronLeft size={14} /> Prev
                 </button>
@@ -408,8 +408,8 @@ export default function AdminDashboardPage() {
                         onClick={() => setPage(p)}
                         className="w-9 h-9 rounded-xl flex items-center justify-center border-none cursor-pointer font-mono text-[13px] transition-all"
                         style={{
-                          background: p === page ? "var(--accent)" : "var(--surface2)",
-                          color:      p === page ? "var(--on-primary)" : "var(--text3)",
+                          background: p === page ? "var(--primary)" : "var(--soft)",
+                          color:      p === page ? "var(--on-primary)" : "var(--muted)",
                           fontWeight: p === page ? 700 : 400,
                         }}
                       >
@@ -423,7 +423,7 @@ export default function AdminDashboardPage() {
                   onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                   disabled={page >= totalPages}
                   className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all disabled:opacity-30"
-                  style={{ background: "var(--surface2)", color: "var(--text3)" }}
+                  style={{ background: "var(--soft)", color: "var(--muted)" }}
                 >
                   Next <ChevronRight size={14} />
                 </button>
@@ -443,7 +443,7 @@ export default function AdminDashboardPage() {
           <div className="text-[13px] font-semibold" style={{ color: "var(--primary)" }}>
             What you can monitor per employee
           </div>
-          <div className="text-[12px] mt-1 leading-relaxed" style={{ color: "var(--text3)" }}>
+          <div className="text-[12px] mt-1 leading-relaxed" style={{ color: "var(--muted)" }}>
             For each employee: complete attendance history with clock-in/out times · break logs (tea, lunch, custom) ·
             daily productive hours · diary entries with full content · typing test history with WPM, accuracy and errors per session.
             All data is paginated and filterable by date range.

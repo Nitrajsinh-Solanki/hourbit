@@ -266,7 +266,7 @@ function TaskItem({
       className="group flex items-start gap-3 rounded-xl px-4 py-3 transition-all duration-200"
       style={{
         background: `color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "var(--primary)" : "var(--primary)"} 12%, var(--surface))`,
-        border: `1px solid color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "var(--primary)" : "var(--primary)"} ${task.completed ? "28%" : "20%"}, var(--border2))`,
+        border: `1px solid color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "var(--primary)" : "var(--primary)"} ${task.completed ? "28%" : "20%"}, var(--border-strong))`,
         opacity: deleting ? 0.5 : 1,
       }}
     >
@@ -280,13 +280,13 @@ function TaskItem({
         >
           {task.completed
             ? <CheckCircle2 size={20} style={{ color: "var(--success)" }} />
-            : <Circle size={20} style={{ color: "var(--text4)" }} />}
+            : <Circle size={20} style={{ color: "var(--muted)" }} />}
         </button>
       ) : (
         <span className="shrink-0 mt-0.5">
           {task.completed
             ? <CheckCircle2 size={18} style={{ color: "var(--success)" }} />
-            : <Circle size={18} style={{ color: "var(--text4)" }} />}
+            : <Circle size={18} style={{ color: "var(--muted)" }} />}
         </span>
       )}
 
@@ -304,13 +304,13 @@ function TaskItem({
               maxLength={MAX_CHAR}
               className="flex-1 rounded-lg px-3 py-1.5 text-sm outline-none transition-all min-w-0"
               style={{
-                background: "var(--surface2)",
+                background: "var(--soft)",
                 border:     "1px solid color-mix(in srgb, var(--primary) 50%, transparent)",
-                color:      "var(--text)",
+                color:      "var(--foreground)",
                 boxShadow:  "0 0 0 3px color-mix(in srgb, var(--primary) 10%, transparent)",
               }}
             />
-            <span className="text-[11px] shrink-0" style={{ color: "var(--text4)" }}>
+            <span className="text-[11px] shrink-0" style={{ color: "var(--muted)" }}>
               {draft.length}/{MAX_CHAR}
             </span>
             <button
@@ -324,7 +324,7 @@ function TaskItem({
             <button
               onClick={() => { setDraft(task.text); setEditing(false); }}
               className="w-7 h-7 rounded-lg flex items-center justify-center border-none cursor-pointer shrink-0"
-              style={{ background: "var(--surface2)", color: "var(--text4)" }}
+              style={{ background: "var(--soft)", color: "var(--muted)" }}
             >
               <X size={13} />
             </button>
@@ -334,14 +334,14 @@ function TaskItem({
             <p
               className="text-[14px] leading-relaxed break-words transition-all duration-200"
               style={{
-                color:          task.completed ? "var(--text4)" : "var(--text)",
+                color:          task.completed ? "var(--muted)" : "var(--foreground)",
                 textDecoration: task.completed ? "line-through" : "none",
                 fontStyle:      task.completed ? "italic" : "normal",
               }}
             >
               {task.text}
             </p>
-            <span className="inline-flex mt-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-md" style={{ color: (task.category ?? "personal") === "work" ? "color-mix(in srgb, var(--primary) 85%, var(--foreground))" : "color-mix(in srgb, var(--primary) 85%, var(--foreground))", background: `color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "var(--primary)" : "var(--primary)"} 18%, var(--surface))`, border: `1px solid color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "var(--primary)" : "var(--primary)"} 24%, var(--border2))` }}>
+            <span className="inline-flex mt-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-md" style={{ color: (task.category ?? "personal") === "work" ? "color-mix(in srgb, var(--primary) 85%, var(--foreground))" : "color-mix(in srgb, var(--primary) 85%, var(--foreground))", background: `color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "var(--primary)" : "var(--primary)"} 18%, var(--surface))`, border: `1px solid color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "var(--primary)" : "var(--primary)"} 24%, var(--border-strong))` }}>
               {(task.category ?? "personal") === "work" ? "Work" : "Personal"}
             </span>
           </>
@@ -361,14 +361,14 @@ function TaskItem({
               onClick={() => { setDraft(task.text); setEditing(true); }}
               className="w-9 h-9 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all hover:bg-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label={`Edit task: ${task.text}`}
-              style={{ background: "transparent", color: "var(--text4)" }}
+              style={{ background: "transparent", color: "var(--muted)" }}
               onMouseEnter={(e) => {
                 (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--primary) 12%, transparent)";
-                (e.currentTarget as HTMLElement).style.color = "var(--accent)";
+                (e.currentTarget as HTMLElement).style.color = "var(--primary)";
               }}
               onMouseLeave={(e) => {
                 (e.currentTarget as HTMLElement).style.background = "transparent";
-                (e.currentTarget as HTMLElement).style.color = "var(--text4)";
+                (e.currentTarget as HTMLElement).style.color = "var(--muted)";
               }}
               title="Edit"
             >
@@ -380,14 +380,14 @@ function TaskItem({
             disabled={deleting}
             className="w-9 h-9 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all disabled:opacity-40 hover:bg-danger-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label={`Delete task: ${task.text}`}
-            style={{ background: "transparent", color: "var(--text4)" }}
+            style={{ background: "transparent", color: "var(--muted)" }}
             onMouseEnter={(e) => {
               (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--danger-text) 12%, transparent)";
               (e.currentTarget as HTMLElement).style.color = "var(--danger-text)";
             }}
             onMouseLeave={(e) => {
               (e.currentTarget as HTMLElement).style.background = "transparent";
-              (e.currentTarget as HTMLElement).style.color = "var(--text4)";
+              (e.currentTarget as HTMLElement).style.color = "var(--muted)";
             }}
             title="Delete"
           >
@@ -421,7 +421,7 @@ function HistoryDayCard({ day }: { day: HistoryDay }) {
   return (
     <div
       className="rounded-2xl overflow-hidden transition-all duration-200"
-      style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+      style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
     >
       <button
         onClick={() => setExpanded((p) => !p)}
@@ -431,20 +431,20 @@ function HistoryDayCard({ day }: { day: HistoryDay }) {
       >
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <p className="text-[14px] font-semibold" style={{ color: "var(--text)" }}>
+            <p className="text-[14px] font-semibold" style={{ color: "var(--foreground)" }}>
               {fmtDate(day.date)}
             </p>
             {isYest && (
               <span
                 className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full"
-                style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", color: "var(--accent)", border: "1px solid color-mix(in srgb, var(--primary) 20%, transparent)" }}
+                style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", color: "var(--primary)", border: "1px solid color-mix(in srgb, var(--primary) 20%, transparent)" }}
               >
                 Yesterday
               </span>
             )}
           </div>
           <div className="flex items-center gap-3 mt-1.5 flex-wrap sm:flex-nowrap">
-            <div className="flex-1 max-w-[160px] h-1.5 rounded-full overflow-hidden" style={{ background: "var(--surface2)" }}>
+            <div className="flex-1 max-w-[160px] h-1.5 rounded-full overflow-hidden" style={{ background: "var(--soft)" }}>
               <div
                 className="h-full rounded-full transition-all duration-700"
                 style={{ width: `${pct}%`, background: `linear-gradient(90deg, ${color}, ${color}99)` }}
@@ -455,7 +455,7 @@ function HistoryDayCard({ day }: { day: HistoryDay }) {
             </p>
           </div>
         </div>
-        <div style={{ color: "var(--text4)", flexShrink: 0 }}>
+        <div style={{ color: "var(--muted)", flexShrink: 0 }}>
           {expanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
         </div>
       </button>
@@ -464,7 +464,7 @@ function HistoryDayCard({ day }: { day: HistoryDay }) {
         <div className="px-4 pb-4 flex flex-col gap-2" style={{ borderTop: "1px solid var(--border)" }}>
           <div className="pt-3 flex flex-col gap-2">
             {day.tasks.length === 0 ? (
-              <p className="text-[13px] text-center py-4" style={{ color: "var(--text4)" }}>
+              <p className="text-[13px] text-center py-4" style={{ color: "var(--muted)" }}>
                 No tasks recorded this day.
               </p>
             ) : (
@@ -541,7 +541,7 @@ function TodayTab({ userName }: { userName: string }) {
   const completedCount = tasks.filter((t) => t.completed).length;
   const allDone        = tasks.length > 0 && completedCount === tasks.length;
   const progress       = tasks.length > 0 ? Math.round((completedCount / tasks.length) * 100) : 0;
-  const progressColor  = allDone ? "var(--success)" : progress >= 50 ? "var(--warning-text)" : "var(--accent)";
+  const progressColor  = allDone ? "var(--success)" : progress >= 50 ? "var(--warning-text)" : "var(--primary)";
 
   const handleAdd = async () => {
     const text = inputVal.trim();
@@ -664,7 +664,7 @@ function TodayTab({ userName }: { userName: string }) {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 size={24} className="animate-spin" style={{ color: "var(--accent)" }} />
+        <Loader2 size={24} className="animate-spin" style={{ color: "var(--primary)" }} />
       </div>
     );
   }
@@ -681,10 +681,10 @@ function TodayTab({ userName }: { userName: string }) {
 
       <div
         className="rounded-xl px-3.5 sm:px-4 py-2.5 w-full"
-        style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+        style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
       >
         <div className="flex items-center justify-between gap-2 mb-2 flex-wrap" >
-          <p className="text-[13px] font-semibold" style={{ color: "var(--text2)" }}>
+          <p className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
             {allDone
               ? "🎉 All done for today!"
               : tasks.length === 0
@@ -695,7 +695,7 @@ function TodayTab({ userName }: { userName: string }) {
           <div className="flex items-center gap-2 flex-wrap">
             <span
               className="text-[11px] font-mono px-2.5 py-1 rounded-lg"
-              style={{ background: "var(--surface2)", color: "var(--text3)", border: "1px solid var(--border2)" }}
+              style={{ background: "var(--soft)", color: "var(--muted)", border: "1px solid var(--border-strong)" }}
             >
               {tasks.length} total
             </span>
@@ -721,7 +721,7 @@ function TodayTab({ userName }: { userName: string }) {
           </div>
         </div>
 
-        <div className="rounded-full overflow-hidden" style={{ height: 5, background: "var(--surface2)" }}>
+        <div className="rounded-full overflow-hidden" style={{ height: 5, background: "var(--soft)" }}>
           <div
             className="h-full rounded-full transition-all duration-700"
             style={{
@@ -735,17 +735,17 @@ function TodayTab({ userName }: { userName: string }) {
 
       <div
         className="rounded-2xl p-4 sm:p-5 w-full"
-        style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+        style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
       >
         <div className="flex items-center gap-2 mb-3">
-          <Plus size={13} style={{ color: "var(--accent)" }} />
+          <Plus size={13} style={{ color: "var(--primary)" }} />
           <div className="min-w-0">
-            <p className="text-[13px] font-semibold" style={{ color: "var(--text)" }}>Add a task</p>
+            <p className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>Add a task</p>
             <div role="group" aria-label="Task category" className="flex items-center gap-1 mt-2">
               {(["personal", "work"] as const).map((value) => (
                 <button key={value} type="button" onClick={() => setCategory(value)} aria-pressed={category === value}
                   className="px-2 py-1 rounded-lg text-[10px] font-semibold border cursor-pointer transition-colors"
-                  style={{ color: category === value ? "var(--accent)" : "var(--text4)", background: category === value ? "color-mix(in srgb, var(--primary) 10%, transparent)" : "transparent", borderColor: category === value ? "color-mix(in srgb, var(--primary) 30%, transparent)" : "var(--border2)" }}>
+                  style={{ color: category === value ? "var(--primary)" : "var(--muted)", background: category === value ? "color-mix(in srgb, var(--primary) 10%, transparent)" : "transparent", borderColor: category === value ? "color-mix(in srgb, var(--primary) 30%, transparent)" : "var(--border-strong)" }}>
                   {value === "personal" ? "Personal" : "Work"}
                 </button>
               ))}
@@ -767,9 +767,9 @@ function TodayTab({ userName }: { userName: string }) {
               disabled={tasks.length >= MAX_TASKS || adding}
               className="w-full rounded-xl px-4 py-3 text-[14px] outline-none transition-all disabled:opacity-50"
               style={{
-                background:   "var(--surface2)",
-                border:       "1px solid var(--border2)",
-                color:        "var(--text)",
+                background:   "var(--soft)",
+                border:       "1px solid var(--border-strong)",
+                color:        "var(--foreground)",
                 paddingRight: "4rem",
                 boxSizing:    "border-box",
               }}
@@ -778,7 +778,7 @@ function TodayTab({ userName }: { userName: string }) {
                 e.currentTarget.style.boxShadow   = "0 0 0 3px color-mix(in srgb, var(--primary) 8%, transparent)";
               }}
               onBlur={(e) => {
-                e.currentTarget.style.borderColor = "var(--border2)";
+                e.currentTarget.style.borderColor = "var(--border-strong)";
                 e.currentTarget.style.boxShadow   = "none";
               }}
             />
@@ -789,7 +789,7 @@ function TodayTab({ userName }: { userName: string }) {
             disabled={adding || !inputVal.trim() || tasks.length >= MAX_TASKS}
             className="flex items-center gap-1.5 px-3 sm:px-4 py-3 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring"
             style={{
-              background: "var(--accent)",
+              background: "var(--primary)",
               color:      "var(--on-primary)",
               boxShadow:  "0 0 20px color-mix(in srgb, var(--primary) 25%, transparent)",
               minWidth:   "80px",
@@ -813,20 +813,20 @@ function TodayTab({ userName }: { userName: string }) {
 
       <div
         className="rounded-2xl overflow-hidden w-full"
-        style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+        style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
       >
         <div
           className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap"
-          style={{ borderBottom: "1px solid var(--border2)" }}
+          style={{ borderBottom: "1px solid var(--border-strong)" }}
         >
           <div className="flex items-center gap-2 min-w-0">
-            <ListTodo size={15} style={{ color: "var(--accent)" }} />
-            <p className="text-[13px] font-semibold truncate" style={{ color: "var(--text)" }}>
+            <ListTodo size={15} style={{ color: "var(--primary)" }} />
+            <p className="text-[13px] font-semibold truncate" style={{ color: "var(--foreground)" }}>
               Today&apos;s Tasks
             </p>
             <span
               className="text-[11px] font-mono px-2 py-0.5 rounded-full shrink-0"
-              style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", color: "var(--accent)" }}
+              style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", color: "var(--primary)" }}
             >
               {fmtDate(todayISO()).split(",")[0]}
             </span>
@@ -855,12 +855,12 @@ function TodayTab({ userName }: { userName: string }) {
             <div className="flex flex-col items-center justify-center py-12 gap-3">
               <div
                 className="w-14 h-14 rounded-2xl flex items-center justify-center"
-                style={{ background: "var(--surface2)" }}
+                style={{ background: "var(--soft)" }}
               >
-                <ListTodo size={24} style={{ color: "var(--text4)" }} />
+                <ListTodo size={24} style={{ color: "var(--muted)" }} />
               </div>
-              <p className="text-[14px] font-medium" style={{ color: "var(--text3)" }}>No tasks yet</p>
-              <p className="text-[12px] text-center max-w-xs" style={{ color: "var(--text4)" }}>
+              <p className="text-[14px] font-medium" style={{ color: "var(--muted)" }}>No tasks yet</p>
+              <p className="text-[12px] text-center max-w-xs" style={{ color: "var(--muted)" }}>
                 Add up to {MAX_TASKS} tasks to plan your day.
               </p>
             </div>
@@ -879,7 +879,7 @@ function TodayTab({ userName }: { userName: string }) {
               {incompleteTasks.length > 0 && completedTasks.length > 0 && (
                 <div className="flex items-center gap-3 my-1">
                   <div className="flex-1 h-px" style={{ background: "var(--border)" }} />
-                  <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--text4)" }}>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                     Completed
                   </span>
                   <div className="flex-1 h-px" style={{ background: "var(--border)" }} />
@@ -1062,7 +1062,7 @@ function TomorrowTab({ userName }: { userName: string }) {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 size={24} className="animate-spin" style={{ color: "var(--accent)" }} />
+        <Loader2 size={24} className="animate-spin" style={{ color: "var(--primary)" }} />
       </div>
     );
   }
@@ -1070,17 +1070,17 @@ function TomorrowTab({ userName }: { userName: string }) {
   const incompleteTasks = tasks.filter((t) => !t.completed);
   const completedTasks  = tasks.filter((t) => t.completed);
   const allDone = tasks.length > 0 && completedCount === tasks.length;
-  const progressColor  = allDone ? "var(--success)" : progress >= 50 ? "var(--warning-text)" : "var(--accent)";
+  const progressColor  = allDone ? "var(--success)" : progress >= 50 ? "var(--warning-text)" : "var(--primary)";
 
   return (
     <div className="flex flex-col gap-4 w-full">
 
       <div
         className="rounded-2xl px-4 sm:px-5 py-4 w-full"
-        style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+        style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
       >
         <div className="flex items-center justify-between gap-3 mb-3 flex-wrap">
-          <p className="text-[13px] font-semibold" style={{ color: "var(--text2)" }}>
+          <p className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
             {allDone
               ? "🎯 All tomorrow's tasks planned!"
               : tasks.length === 0
@@ -1091,7 +1091,7 @@ function TomorrowTab({ userName }: { userName: string }) {
           <div className="flex items-center gap-2 flex-wrap">
             <span
               className="text-[11px] font-mono px-2.5 py-1 rounded-lg"
-              style={{ background: "var(--surface2)", color: "var(--text3)", border: "1px solid var(--border2)" }}
+              style={{ background: "var(--soft)", color: "var(--muted)", border: "1px solid var(--border-strong)" }}
             >
               {tasks.length} total
             </span>
@@ -1117,7 +1117,7 @@ function TomorrowTab({ userName }: { userName: string }) {
           </div>
         </div>
 
-        <div className="rounded-full overflow-hidden" style={{ height: 7, background: "var(--surface2)" }}>
+        <div className="rounded-full overflow-hidden" style={{ height: 7, background: "var(--soft)" }}>
           <div
             className="h-full rounded-full transition-all duration-700"
             style={{
@@ -1131,17 +1131,17 @@ function TomorrowTab({ userName }: { userName: string }) {
 
       <div
         className="rounded-2xl p-4 sm:p-5 w-full"
-        style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+        style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
       >
         <div className="flex items-center gap-2 mb-3">
-          <Plus size={13} style={{ color: "var(--accent)" }} />
+          <Plus size={13} style={{ color: "var(--primary)" }} />
           <div className="min-w-0">
-            <p className="text-[13px] font-semibold" style={{ color: "var(--text)" }}>Plan for tomorrow</p>
+            <p className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>Plan for tomorrow</p>
             <div role="group" aria-label="Task category" className="flex items-center gap-1 mt-2">
               {(["personal", "work"] as const).map((value) => (
                 <button key={value} type="button" onClick={() => setCategory(value)} aria-pressed={category === value}
                   className="px-2 py-1 rounded-lg text-[10px] font-semibold border cursor-pointer transition-colors"
-                  style={{ color: category === value ? "var(--accent)" : "var(--text4)", background: category === value ? "color-mix(in srgb, var(--primary) 10%, transparent)" : "transparent", borderColor: category === value ? "color-mix(in srgb, var(--primary) 30%, transparent)" : "var(--border2)" }}>
+                  style={{ color: category === value ? "var(--primary)" : "var(--muted)", background: category === value ? "color-mix(in srgb, var(--primary) 10%, transparent)" : "transparent", borderColor: category === value ? "color-mix(in srgb, var(--primary) 30%, transparent)" : "var(--border-strong)" }}>
                   {value === "personal" ? "Personal" : "Work"}
                 </button>
               ))}
@@ -1150,7 +1150,7 @@ function TomorrowTab({ userName }: { userName: string }) {
           <span
             className="ml-auto text-[11px] font-mono"
             aria-live="polite"
-            style={{ color: tasks.length >= MAX_TASKS ? "var(--danger-text)" : "var(--text4)" }}
+            style={{ color: tasks.length >= MAX_TASKS ? "var(--danger-text)" : "var(--muted)" }}
           >
             {tasks.length} of {MAX_TASKS}
           </span>
@@ -1170,9 +1170,9 @@ function TomorrowTab({ userName }: { userName: string }) {
               disabled={tasks.length >= MAX_TASKS || adding}
               className="w-full rounded-xl px-4 py-3 text-[14px] outline-none transition-all disabled:opacity-50"
               style={{
-                background:   "var(--surface2)",
-                border:       "1px solid var(--border2)",
-                color:        "var(--text)",
+                background:   "var(--soft)",
+                border:       "1px solid var(--border-strong)",
+                color:        "var(--foreground)",
                 paddingRight: "4rem",
                 boxSizing:    "border-box",
               }}
@@ -1181,7 +1181,7 @@ function TomorrowTab({ userName }: { userName: string }) {
                 e.currentTarget.style.boxShadow   = "0 0 0 3px color-mix(in srgb, var(--primary) 8%, transparent)";
               }}
               onBlur={(e) => {
-                e.currentTarget.style.borderColor = "var(--border2)";
+                e.currentTarget.style.borderColor = "var(--border-strong)";
                 e.currentTarget.style.boxShadow   = "none";
               }}
             />
@@ -1192,7 +1192,7 @@ function TomorrowTab({ userName }: { userName: string }) {
             disabled={adding || !inputVal.trim() || tasks.length >= MAX_TASKS}
             className="flex items-center gap-1.5 px-3 sm:px-4 py-3 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all disabled:opacity-40 disabled:cursor-not-allowed shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ring"
             style={{
-              background: "var(--accent)",
+              background: "var(--primary)",
               color:      "var(--on-primary)",
               boxShadow:  "0 0 20px color-mix(in srgb, var(--primary) 25%, transparent)",
               minWidth:   "80px",
@@ -1216,20 +1216,20 @@ function TomorrowTab({ userName }: { userName: string }) {
 
       <div
         className="rounded-2xl overflow-hidden w-full"
-        style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+        style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
       >
         <div
           className="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap"
-          style={{ borderBottom: "1px solid var(--border2)" }}
+          style={{ borderBottom: "1px solid var(--border-strong)" }}
         >
           <div className="flex items-center gap-2 min-w-0">
-            <CalendarDays size={15} style={{ color: "var(--accent)" }} />
-            <p className="text-[13px] font-semibold truncate" style={{ color: "var(--text)" }}>
+            <CalendarDays size={15} style={{ color: "var(--primary)" }} />
+            <p className="text-[13px] font-semibold truncate" style={{ color: "var(--foreground)" }}>
               Tomorrow&apos;s Tasks
             </p>
             <span
               className="text-[11px] font-mono px-2 py-0.5 rounded-full shrink-0"
-              style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", color: "var(--accent)" }}
+              style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", color: "var(--primary)" }}
             >
               {fmtDate(tomorrowISO()).split(",")[0]}
             </span>
@@ -1258,12 +1258,12 @@ function TomorrowTab({ userName }: { userName: string }) {
             <div className="flex flex-col items-center justify-center py-12 gap-3">
               <div
                 className="w-14 h-14 rounded-2xl flex items-center justify-center"
-                style={{ background: "var(--surface2)" }}
+                style={{ background: "var(--soft)" }}
               >
-                <CalendarDays size={24} style={{ color: "var(--text4)" }} />
+                <CalendarDays size={24} style={{ color: "var(--muted)" }} />
               </div>
-              <p className="text-[14px] font-medium" style={{ color: "var(--text3)" }}>No tasks planned yet</p>
-              <p className="text-[12px] text-center max-w-xs" style={{ color: "var(--text4)" }}>
+              <p className="text-[14px] font-medium" style={{ color: "var(--muted)" }}>No tasks planned yet</p>
+              <p className="text-[12px] text-center max-w-xs" style={{ color: "var(--muted)" }}>
                 Plan up to {MAX_TASKS} tasks for tomorrow to get a head start.
               </p>
             </div>
@@ -1282,7 +1282,7 @@ function TomorrowTab({ userName }: { userName: string }) {
               {incompleteTasks.length > 0 && completedTasks.length > 0 && (
                 <div className="flex items-center gap-3 my-1">
                   <div className="flex-1 h-px" style={{ background: "var(--border)" }} />
-                  <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--text4)" }}>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                     Completed
                   </span>
                   <div className="flex-1 h-px" style={{ background: "var(--border)" }} />
@@ -1329,7 +1329,7 @@ function HistoryTab() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 size={24} className="animate-spin" style={{ color: "var(--accent)" }} />
+        <Loader2 size={24} className="animate-spin" style={{ color: "var(--primary)" }} />
       </div>
     );
   }
@@ -1337,11 +1337,11 @@ function HistoryTab() {
   if (history.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 gap-3">
-        <div className="w-16 h-16 rounded-2xl flex items-center justify-center" style={{ background: "var(--surface2)" }}>
-          <CalendarDays size={28} style={{ color: "var(--text4)" }} />
+        <div className="w-16 h-16 rounded-2xl flex items-center justify-center" style={{ background: "var(--soft)" }}>
+          <CalendarDays size={28} style={{ color: "var(--muted)" }} />
         </div>
-        <p className="text-[15px] font-semibold" style={{ color: "var(--text3)" }}>No history yet</p>
-        <p className="text-[13px] text-center max-w-sm" style={{ color: "var(--text4)" }}>
+        <p className="text-[15px] font-semibold" style={{ color: "var(--muted)" }}>No history yet</p>
+        <p className="text-[13px] text-center max-w-sm" style={{ color: "var(--muted)" }}>
           Your completed day&apos;s task history will appear here.
         </p>
       </div>
@@ -1358,7 +1358,7 @@ function HistoryTab() {
     <div className="flex flex-col gap-5 w-full">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
-          { label: "Days Tracked", value: totalDays,        color: "var(--accent)" },
+          { label: "Days Tracked", value: totalDays,        color: "var(--primary)" },
           { label: "Perfect Days", value: perfectDays,      color: "var(--success)" },
           { label: "Tasks Done",   value: totalCompleted,   color: "var(--warning-text)" },
           { label: "Completion %", value: `${overallPct}%`, color: overallPct >= 70 ? "var(--success)" : overallPct >= 40 ? "var(--warning-text)" : "var(--danger-text)" },
@@ -1366,10 +1366,10 @@ function HistoryTab() {
           <div
             key={label}
             className="rounded-2xl p-4 text-center"
-            style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+            style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
           >
             <p className="font-mono font-bold text-[20px]" style={{ color }}>{value}</p>
-            <p className="text-[11px] uppercase tracking-wider mt-1" style={{ color: "var(--text4)" }}>{label}</p>
+            <p className="text-[11px] uppercase tracking-wider mt-1" style={{ color: "var(--muted)" }}>{label}</p>
           </div>
         ))}
       </div>
@@ -1414,13 +1414,13 @@ export default function TodoPage() {
               border:     "1px solid color-mix(in srgb, var(--primary) 25%, transparent)",
             }}
           >
-            <ListTodo size={16} style={{ color: "var(--accent)" }} />
+            <ListTodo size={16} style={{ color: "var(--primary)" }} />
           </div>
           <div>
-            <h1 className="text-[18px] font-bold leading-tight" style={{ color: "var(--text)" }}>
+            <h1 className="text-[18px] font-bold leading-tight" style={{ color: "var(--foreground)" }}>
               To-Do List
             </h1>
-            <p className="text-[11px]" style={{ color: "var(--text4)" }}>
+            <p className="text-[11px]" style={{ color: "var(--muted)" }}>
               {new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "short" })}
             </p>
           </div>
@@ -1430,7 +1430,7 @@ export default function TodoPage() {
           role="group"
           aria-label="To-do list sections"
           className="grid grid-cols-3 sm:flex items-center gap-1 p-1 rounded-2xl w-full sm:w-auto"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
         >
           {TABS.map(({ key, label, icon: Icon }) => (
             <button
@@ -1439,8 +1439,8 @@ export default function TodoPage() {
               aria-pressed={tab === key}
               className="flex items-center justify-center gap-1.5 px-1.5 sm:px-3.5 py-2.5 rounded-xl text-[11px] sm:text-[12px] font-semibold border-none cursor-pointer transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               style={{
-                background: tab === key ? "var(--accent)" : "transparent",
-                color:      tab === key ? "var(--on-primary)" : "var(--text3)",
+                background: tab === key ? "var(--primary)" : "transparent",
+                color:      tab === key ? "var(--on-primary)" : "var(--muted)",
                 boxShadow:  tab === key ? "0 2px 12px color-mix(in srgb, var(--primary) 25%, transparent)" : "none",
               }}
             >

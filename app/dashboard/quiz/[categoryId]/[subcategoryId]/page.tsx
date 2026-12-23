@@ -52,8 +52,8 @@ type Level = {
 };
 
 const DIFF_META = {
-  easy:   { color: "var(--green)",  bg: "color-mix(in srgb, var(--success) 12%, transparent)",  label: "Easy"   },
-  medium: { color: "var(--amber)",  bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)",  label: "Medium" },
+  easy:   { color: "var(--success)",  bg: "color-mix(in srgb, var(--success) 12%, transparent)",  label: "Easy"   },
+  medium: { color: "var(--warning-text)",  bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)",  label: "Medium" },
   hard:   { color: "var(--primary)",       bg: "color-mix(in srgb, var(--danger-text) 12%, transparent)", label: "Hard"   },
   expert: { color: "var(--danger)", bg: "color-mix(in srgb, var(--danger-text) 12%, transparent)", label: "Expert" },
 };
@@ -61,16 +61,16 @@ const DIFF_META = {
 function LevelSkeleton() {
   return (
     <div className="rounded-2xl p-5 animate-pulse"
-      style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
+      style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
       <div className="flex items-start gap-4">
         <div className="w-11 h-11 rounded-xl shrink-0"
-          style={{ background: "var(--surface2)" }} />
+          style={{ background: "var(--soft)" }} />
         <div className="flex-1 flex flex-col gap-2.5">
-          <div className="h-4 rounded-lg w-48" style={{ background: "var(--surface2)" }} />
-          <div className="h-3 rounded-lg w-64" style={{ background: "var(--surface2)" }} />
-          <div className="h-2 rounded-lg w-32" style={{ background: "var(--surface2)" }} />
+          <div className="h-4 rounded-lg w-48" style={{ background: "var(--soft)" }} />
+          <div className="h-3 rounded-lg w-64" style={{ background: "var(--soft)" }} />
+          <div className="h-2 rounded-lg w-32" style={{ background: "var(--soft)" }} />
         </div>
-        <div className="w-20 h-9 rounded-xl shrink-0" style={{ background: "var(--surface2)" }} />
+        <div className="w-20 h-9 rounded-xl shrink-0" style={{ background: "var(--soft)" }} />
       </div>
     </div>
   );
@@ -131,9 +131,9 @@ export default function LevelSelectionPage() {
         <button
           onClick={() => router.back()}
           className="flex items-center gap-1.5 text-[13px] font-mono mb-4 cursor-pointer border-none bg-transparent transition-colors"
-          style={{ color: "var(--text3)" }}
-          onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = "var(--accent)")}
-          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = "var(--text3)")}
+          style={{ color: "var(--muted)" }}
+          onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = "var(--primary)")}
+          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = "var(--muted)")}
         >
           <ChevronLeft size={15} /> Back to Subcategories
         </button>
@@ -146,10 +146,10 @@ export default function LevelSelectionPage() {
           }}
         >
           <div>
-            <h1 className="text-[20px] font-bold" style={{ color: "var(--text)" }}>
+            <h1 className="text-[20px] font-bold" style={{ color: "var(--foreground)" }}>
               Select a Level
             </h1>
-            <p className="text-[13px] mt-1" style={{ color: "var(--text3)" }}>
+            <p className="text-[13px] mt-1" style={{ color: "var(--muted)" }}>
               Complete levels in order — each one unlocks the next.
             </p>
           </div>
@@ -163,7 +163,7 @@ export default function LevelSelectionPage() {
             style={{
               background: "color-mix(in srgb, var(--primary) 12%, transparent)",
               border:     "1px solid color-mix(in srgb, var(--primary) 25%, transparent)",
-              color:      "var(--accent)",
+              color:      "var(--primary)",
             }}
             onMouseEnter={e => {
               (e.currentTarget as HTMLElement).style.background  = "color-mix(in srgb, var(--primary) 22%, transparent)";
@@ -183,19 +183,19 @@ export default function LevelSelectionPage() {
       {/* ── Progress summary bar ── */}
       {!loading && levels.length > 0 && (
         <div className="rounded-xl px-5 py-4 grid grid-cols-4 gap-4"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
           {[
             {
               icon:  <CheckCircle size={14} />,
               label: "Passed",
               value: `${completedCount}/${totalCount}`,
-              color: "var(--green)",
+              color: "var(--success)",
             },
             {
               icon:  <AlertTriangle size={14} />,
               label: "Exhausted",
               value: String(exhaustedCount),
-              color: exhaustedCount > 0 ? "var(--danger)" : "var(--text4)",
+              color: exhaustedCount > 0 ? "var(--danger)" : "var(--muted)",
             },
             {
               icon:  <Trophy size={14} />,
@@ -203,13 +203,13 @@ export default function LevelSelectionPage() {
               value: totalCount > 0
                 ? `${Math.round((completedCount / totalCount) * 100)}%`
                 : "0%",
-              color: "var(--accent)",
+              color: "var(--primary)",
             },
             {
               icon:  <Zap size={14} />,
               label: "XP Earned",
               value: `${earnedXpSum.toLocaleString()}`,
-              color: "var(--amber)",
+              color: "var(--warning-text)",
             },
           ].map(s => (
             <div key={s.label} className="flex flex-col items-center gap-1 text-center">
@@ -218,7 +218,7 @@ export default function LevelSelectionPage() {
                 {s.value}
               </p>
               <p className="text-[10px] font-mono uppercase tracking-wider"
-                style={{ color: "var(--text4)" }}>
+                style={{ color: "var(--muted)" }}>
                 {s.label}
               </p>
             </div>
@@ -234,16 +234,16 @@ export default function LevelSelectionPage() {
       ) : levels.length === 0 ? (
         <div
           className="rounded-2xl py-20 text-center flex flex-col items-center gap-3"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
         >
-          <Target size={36} style={{ color: "var(--text4)" }} />
-          <p className="font-mono text-[13px]" style={{ color: "var(--text3)" }}>
+          <Target size={36} style={{ color: "var(--muted)" }} />
+          <p className="font-mono text-[13px]" style={{ color: "var(--muted)" }}>
             No levels available in this subcategory yet.
           </p>
           <button
             onClick={() => fetchLevels(true)}
             className="flex items-center gap-2 px-4 py-2 rounded-xl text-[12px] font-semibold border-none cursor-pointer mt-1"
-            style={{ background: "var(--surface2)", color: "var(--text2)" }}>
+            style={{ background: "var(--soft)", color: "var(--foreground)" }}>
             <RefreshCw size={13} /> Refresh
           </button>
         </div>
@@ -277,7 +277,7 @@ export default function LevelSelectionPage() {
                     ? "1px solid color-mix(in srgb, var(--danger-text) 25%, transparent)"
                     : locked
                     ? "1px solid var(--border)"
-                    : "1px solid var(--border2)",
+                    : "1px solid var(--border-strong)",
                   opacity: locked ? 0.55 : 1,
                 }}
                 onMouseEnter={e => {
@@ -294,7 +294,7 @@ export default function LevelSelectionPage() {
                     ? "color-mix(in srgb, var(--danger-text) 25%, transparent)"
                     : locked
                     ? "var(--border)"
-                    : "var(--border2)";
+                    : "var(--border-strong)";
                 }}
               >
                 <div className="flex items-start justify-between gap-4">
@@ -311,14 +311,14 @@ export default function LevelSelectionPage() {
                           : isEffectivelyExhausted
                           ? "color-mix(in srgb, var(--danger-text) 12%, transparent)"
                           : locked
-                          ? "var(--surface2)"
+                          ? "var(--soft)"
                           : diff.bg,
                         color: level.isCompleted
-                          ? "var(--green)"
+                          ? "var(--success)"
                           : isEffectivelyExhausted
                           ? "var(--danger)"
                           : locked
-                          ? "var(--text4)"
+                          ? "var(--muted)"
                           : diff.color,
                       }}
                     >
@@ -335,7 +335,7 @@ export default function LevelSelectionPage() {
 
                       {/* Title row */}
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-semibold text-[14px]" style={{ color: "var(--text)" }}>
+                        <span className="font-semibold text-[14px]" style={{ color: "var(--foreground)" }}>
                           Level {level.levelNumber}
                           {level.name ? ` — ${level.name}` : ""}
                         </span>
@@ -348,7 +348,7 @@ export default function LevelSelectionPage() {
                         {level.unlockedViaExhaustion && !level.isCompleted && !isEffectivelyExhausted && (
                           <span
                             className="text-[10px] font-bold px-2 py-0.5 rounded-full"
-                            style={{ color: "var(--amber)", background: "color-mix(in srgb, var(--warning-text) 12%, transparent)" }}
+                            style={{ color: "var(--warning-text)", background: "color-mix(in srgb, var(--warning-text) 12%, transparent)" }}
                           >
                             ⚠ {Math.round((level.penaltyXpMultiplier ?? 0.30) * 100)}% XP if passed
                           </span>
@@ -358,34 +358,34 @@ export default function LevelSelectionPage() {
                       {/* Stats row */}
                       <div className="flex items-center gap-4 mt-2 flex-wrap">
                         <div className="flex items-center gap-1.5">
-                          <Zap size={11} style={{ color: "var(--amber)" }} />
-                          <span className="text-[11px] font-mono" style={{ color: "var(--text3)" }}>
+                          <Zap size={11} style={{ color: "var(--warning-text)" }} />
+                          <span className="text-[11px] font-mono" style={{ color: "var(--muted)" }}>
                             {level.xpReward} XP
                           </span>
                         </div>
                         {level.timeLimitMinutes > 0 && (
                           <div className="flex items-center gap-1.5">
-                            <Clock size={11} style={{ color: "var(--text4)" }} />
-                            <span className="text-[11px] font-mono" style={{ color: "var(--text3)" }}>
+                            <Clock size={11} style={{ color: "var(--muted)" }} />
+                            <span className="text-[11px] font-mono" style={{ color: "var(--muted)" }}>
                               {level.timeLimitMinutes}m
                             </span>
                           </div>
                         )}
                         <div className="flex items-center gap-1.5">
-                          <Star size={11} style={{ color: "var(--text4)" }} />
-                          <span className="text-[11px] font-mono" style={{ color: "var(--text3)" }}>
+                          <Star size={11} style={{ color: "var(--muted)" }} />
+                          <span className="text-[11px] font-mono" style={{ color: "var(--muted)" }}>
                             {level.questionCount} questions
                           </span>
                         </div>
                         {!locked && !level.isCompleted && !isEffectivelyExhausted && (
                           <div className="flex items-center gap-1.5">
-                            <RotateCcw size={11} style={{ color: "var(--text4)" }} />
+                            <RotateCcw size={11} style={{ color: "var(--muted)" }} />
                             <span
                               className="text-[11px] font-mono"
                               style={{
                                 color: level.attemptsRemaining <= 1
                                   ? "var(--danger)"
-                                  : "var(--text3)",
+                                  : "var(--muted)",
                               }}
                             >
                               {level.attemptsRemaining}/{level.maxAttempts} attempts left
@@ -398,11 +398,11 @@ export default function LevelSelectionPage() {
                       {level.isCompleted && (
                         <div className="flex items-center gap-3 mt-2">
                           <span className="text-[11px] font-mono font-semibold"
-                            style={{ color: "var(--green)" }}>
+                            style={{ color: "var(--success)" }}>
                             ✓ Best score: {level.bestScore}%
                           </span>
                           <span className="text-[11px] font-mono"
-                            style={{ color: "var(--amber)" }}>
+                            style={{ color: "var(--warning-text)" }}>
                             +{level.earnedXp} XP earned
                           </span>
                         </div>
@@ -419,7 +419,7 @@ export default function LevelSelectionPage() {
                           </span>
                           {level.earnedXp > 0 && (
                             <span className="text-[11px] font-mono"
-                              style={{ color: "var(--amber)" }}>
+                              style={{ color: "var(--warning-text)" }}>
                               · +{level.earnedXp} XP ({Math.round((level.penaltyXpMultiplier ?? 0.30) * 100)}% consolation)
                             </span>
                           )}
@@ -429,9 +429,9 @@ export default function LevelSelectionPage() {
                       {/* Last attempt warning */}
                       {!locked && !level.isCompleted && !isEffectivelyExhausted && level.attemptsRemaining === 1 && (
                         <div className="flex items-center gap-1.5 mt-2">
-                          <AlertTriangle size={11} style={{ color: "var(--amber)" }} />
+                          <AlertTriangle size={11} style={{ color: "var(--warning-text)" }} />
                           <span className="text-[11px] font-mono"
-                            style={{ color: "var(--amber)" }}>
+                            style={{ color: "var(--warning-text)" }}>
                             Last attempt — fail awards {exhaustionXp} XP ({Math.round((level.penaltyXpMultiplier ?? 0.30) * 100)}%)
                           </span>
                         </div>
@@ -442,11 +442,11 @@ export default function LevelSelectionPage() {
                         <div className="mt-3">
                           <div className="flex justify-between items-center mb-1">
                             <span className="text-[10px] font-mono"
-                              style={{ color: "var(--text4)" }}>
+                              style={{ color: "var(--muted)" }}>
                               Attempts used
                             </span>
                             <span className="text-[10px] font-mono"
-                              style={{ color: "var(--text4)" }}>
+                              style={{ color: "var(--muted)" }}>
                               {level.attemptsUsed}/{level.maxAttempts}
                             </span>
                           </div>
@@ -457,7 +457,7 @@ export default function LevelSelectionPage() {
                                 width:      `${attemptsPct}%`,
                                 background: level.attemptsRemaining <= 1
                                   ? "var(--danger)"
-                                  : "var(--amber)",
+                                  : "var(--warning-text)",
                               }} />
                           </div>
                         </div>
@@ -470,7 +470,7 @@ export default function LevelSelectionPage() {
                     {locked ? (
                       <div
                         className="px-4 py-2 rounded-xl text-[12px] font-mono flex items-center gap-1.5"
-                        style={{ color: "var(--text4)", background: "var(--surface2)" }}
+                        style={{ color: "var(--muted)", background: "var(--soft)" }}
                       >
                         <Lock size={11} /> Locked
                       </div>
@@ -484,7 +484,7 @@ export default function LevelSelectionPage() {
                         }
                         className="px-4 py-2 rounded-xl text-[12px] font-mono font-semibold border-none cursor-pointer transition-all hover:-translate-y-0.5"
                         style={{
-                          color:      level.isCompleted ? "var(--green)" : "var(--amber)",
+                          color:      level.isCompleted ? "var(--success)" : "var(--warning-text)",
                           background: level.isCompleted
                             ? "color-mix(in srgb, var(--success) 12%, transparent)"
                             : "color-mix(in srgb, var(--warning-text) 12%, transparent)",
@@ -507,7 +507,7 @@ export default function LevelSelectionPage() {
                         style={{
                           background: level.attemptsRemaining === 1
                             ? "linear-gradient(135deg, var(--danger-text), var(--danger-text))"
-                            : "var(--accent)",
+                            : "var(--primary)",
                           color:     "var(--on-primary)",
                           boxShadow: level.attemptsRemaining === 1
                             ? "0 0 14px color-mix(in srgb, var(--danger-text) 30%, transparent)"
@@ -524,7 +524,7 @@ export default function LevelSelectionPage() {
                     ) : (
                       <div
                         className="px-4 py-2 rounded-xl text-[12px] font-mono"
-                        style={{ color: "var(--text4)", background: "var(--surface2)" }}
+                        style={{ color: "var(--muted)", background: "var(--soft)" }}
                       >
                         Unavailable
                       </div>

@@ -50,9 +50,9 @@ function PasswordInput({
     <div>
       <label
         className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider mb-1.5"
-        style={{ color: "var(--text3)" }}
+        style={{ color: "var(--muted)" }}
       >
-        <KeyRound className="w-3 h-3" style={{ color: "var(--accent)" }} />
+        <KeyRound className="w-3 h-3" style={{ color: "var(--primary)" }} />
         {label}
       </label>
       <div className="relative">
@@ -64,16 +64,16 @@ function PasswordInput({
           placeholder={placeholder ?? "••••••••"}
           className="w-full rounded-xl py-2.5 pl-4 pr-10 text-sm outline-none transition-all disabled:opacity-60"
           style={{
-            background: "var(--surface2)",
-            border: "1px solid var(--border2)",
-            color: "var(--text)",
+            background: "var(--soft)",
+            border: "1px solid var(--border-strong)",
+            color: "var(--foreground)",
           }}
           onFocus={(e) => {
             e.currentTarget.style.borderColor = "color-mix(in srgb, var(--primary) 55%, transparent)";
             e.currentTarget.style.boxShadow = "0 0 0 3px color-mix(in srgb, var(--primary) 8%, transparent)";
           }}
           onBlur={(e) => {
-            e.currentTarget.style.borderColor = "var(--border2)";
+            e.currentTarget.style.borderColor = "var(--border-strong)";
             e.currentTarget.style.boxShadow = "none";
           }}
         />
@@ -83,7 +83,7 @@ function PasswordInput({
           disabled={disabled}
           tabIndex={-1}
           className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-0.5 border-none bg-transparent cursor-pointer disabled:opacity-40"
-          style={{ color: "var(--text3)" }}
+          style={{ color: "var(--muted)" }}
         >
           {show ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
         </button>
@@ -155,10 +155,10 @@ function OtpBoxes({
               fontWeight: 700,
               outline: "none",
               transition: "all 0.15s",
-              background: digit ? "color-mix(in srgb, var(--primary) 12%, transparent)" : "var(--surface2)",
-              border: digit ? "2px solid color-mix(in srgb, var(--primary) 55%, transparent)" : "1.5px solid var(--border2)",
-              color: "var(--text)",
-              caretColor: "var(--accent)",
+              background: digit ? "color-mix(in srgb, var(--primary) 12%, transparent)" : "var(--soft)",
+              border: digit ? "2px solid color-mix(in srgb, var(--primary) 55%, transparent)" : "1.5px solid var(--border-strong)",
+              color: "var(--foreground)",
+              caretColor: "var(--primary)",
               opacity: disabled ? 0.5 : 1,
             }}
             onFocus={(e) => {
@@ -166,7 +166,7 @@ function OtpBoxes({
               e.currentTarget.style.boxShadow = "0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent)";
             }}
             onBlur={(e) => {
-              e.currentTarget.style.borderColor = digit ? "color-mix(in srgb, var(--primary) 55%, transparent)" : "var(--border2)";
+              e.currentTarget.style.borderColor = digit ? "color-mix(in srgb, var(--primary) 55%, transparent)" : "var(--border-strong)";
               e.currentTarget.style.boxShadow = "none";
             }}
           />
@@ -201,9 +201,9 @@ function StepBar({ step }: { step: Step }) {
                   justifyContent: "center",
                   fontSize: 11,
                   fontWeight: 700,
-                  background: past ? "var(--green)" : active ? "var(--accent)" : "var(--surface2)",
-                  color: past || active ? "var(--on-primary)" : "var(--text4)",
-                  border: active ? "2px solid color-mix(in srgb, var(--primary) 35%, transparent)" : "1.5px solid var(--border2)",
+                  background: past ? "var(--success)" : active ? "var(--primary)" : "var(--soft)",
+                  color: past || active ? "var(--on-primary)" : "var(--muted)",
+                  border: active ? "2px solid color-mix(in srgb, var(--primary) 35%, transparent)" : "1.5px solid var(--border-strong)",
                   transition: "all 0.2s",
                   flexShrink: 0,
                 }}
@@ -212,7 +212,7 @@ function StepBar({ step }: { step: Step }) {
               </div>
               <span
                 className="text-[10px] font-semibold whitespace-nowrap hidden sm:block"
-                style={{ color: active ? "var(--text)" : past ? "var(--green)" : "var(--text4)" }}
+                style={{ color: active ? "var(--foreground)" : past ? "var(--success)" : "var(--muted)" }}
               >
                 {labels[i]}
               </span>
@@ -228,7 +228,7 @@ function StepBar({ step }: { step: Step }) {
                   marginLeft: 6,
                   marginRight: 6,
                   borderRadius: 99,
-                  background: past ? "var(--green)" : "var(--border2)",
+                  background: past ? "var(--success)" : "var(--border-strong)",
                   transition: "background 0.3s",
                 }}
               />
@@ -245,13 +245,13 @@ function SecurityStatusCard() {
   return (
     <div
       className="rounded-2xl overflow-hidden h-fit"
-      style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+      style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
     >
-      <div className="px-4 py-3.5" style={{ borderBottom: "1px solid var(--border2)" }}>
-        <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--text4)" }}>
+      <div className="px-4 py-3.5" style={{ borderBottom: "1px solid var(--border-strong)" }}>
+        <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--muted)" }}>
           Security Checks
         </p>
-        <p className="text-sm font-semibold mt-0.5" style={{ color: "var(--text)" }}>
+        <p className="text-sm font-semibold mt-0.5" style={{ color: "var(--foreground)" }}>
           Password Protection
         </p>
       </div>
@@ -271,9 +271,9 @@ function SecurityStatusCard() {
                 border: "1px solid color-mix(in srgb, var(--success) 22%, transparent)",
               }}
             >
-              <CheckCircle2 className="w-3 h-3" style={{ color: "var(--green)" }} />
+              <CheckCircle2 className="w-3 h-3" style={{ color: "var(--success)" }} />
             </div>
-            <p className="text-xs" style={{ color: "var(--text2)" }}>{label}</p>
+            <p className="text-xs" style={{ color: "var(--foreground)" }}>{label}</p>
           </div>
         ))}
       </div>
@@ -285,10 +285,10 @@ function SecurityStatusCard() {
           border: "1px solid color-mix(in srgb, var(--success) 16%, transparent)",
         }}
       >
-        <p className="text-[11px] font-semibold mb-1" style={{ color: "var(--green)" }}>
+        <p className="text-[11px] font-semibold mb-1" style={{ color: "var(--success)" }}>
           🔒 Secure Flow
         </p>
-        <p className="text-[11px] leading-[1.6]" style={{ color: "var(--text3)" }}>
+        <p className="text-[11px] leading-[1.6]" style={{ color: "var(--muted)" }}>
           Passwords are never stored in plain text. OTP adds an extra verification layer.
         </p>
       </div>
@@ -382,7 +382,7 @@ export default function SecurityTab({ email }: { email: string }) {
 
   // ── shared button styles ──────────────────────────────────────────────────
   const btnPrimary: React.CSSProperties = {
-    background: "var(--accent)",
+    background: "var(--primary)",
     color: "var(--on-primary)",
     border: "none",
     borderRadius: 12,
@@ -400,9 +400,9 @@ export default function SecurityTab({ email }: { email: string }) {
   };
 
   const btnSecondary: React.CSSProperties = {
-    background: "var(--surface2)",
-    color: "var(--text2)",
-    border: "1px solid var(--border2)",
+    background: "var(--soft)",
+    color: "var(--foreground)",
+    border: "1px solid var(--border-strong)",
     borderRadius: 12,
     padding: "10px 18px",
     fontSize: 13,
@@ -425,14 +425,14 @@ export default function SecurityTab({ email }: { email: string }) {
         {/* Step bar card */}
         <div
           className="rounded-2xl px-5 pt-4 pb-5"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
         >
           <div className="flex items-center justify-between mb-4">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--text4)" }}>
+              <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--muted)" }}>
                 Change Password
               </p>
-              <p className="text-sm font-semibold mt-0.5" style={{ color: "var(--text)" }}>
+              <p className="text-sm font-semibold mt-0.5" style={{ color: "var(--foreground)" }}>
                 {step === "form" && "Step 1 — Set your new password"}
                 {step === "otp"  && "Step 2 — Verify your identity"}
                 {step === "done" && "Step 3 — Confirm the change"}
@@ -446,21 +446,21 @@ export default function SecurityTab({ email }: { email: string }) {
         {step === "form" && (
           <div
             className="rounded-2xl overflow-hidden"
-            style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+            style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
           >
             {/* card header */}
             <div
               className="flex items-center justify-between px-5 py-3.5"
-              style={{ borderBottom: "1px solid var(--border2)" }}
+              style={{ borderBottom: "1px solid var(--border-strong)" }}
             >
               <div className="flex items-center gap-2">
                 <div
                   className="w-7 h-7 rounded-xl flex items-center justify-center"
                   style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)" }}
                 >
-                  <LockKeyhole className="w-3.5 h-3.5" style={{ color: "var(--accent)" }} />
+                  <LockKeyhole className="w-3.5 h-3.5" style={{ color: "var(--primary)" }} />
                 </div>
-                <span className="text-sm font-semibold" style={{ color: "var(--text)" }}>
+                <span className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>
                   Password Details
                 </span>
               </div>
@@ -468,7 +468,7 @@ export default function SecurityTab({ email }: { email: string }) {
                 className="text-[10px] font-bold uppercase tracking-widest rounded-lg px-2 py-1"
                 style={{
                   background: "color-mix(in srgb, var(--primary) 10%, transparent)",
-                  color: "var(--accent)",
+                  color: "var(--primary)",
                   border: "1px solid color-mix(in srgb, var(--primary) 20%, transparent)",
                 }}
               >
@@ -503,12 +503,12 @@ export default function SecurityTab({ email }: { email: string }) {
               {/* email notice */}
               <div
                 className="flex items-start gap-2.5 rounded-xl px-3.5 py-3"
-                style={{ background: "var(--surface2)", border: "1px solid var(--border2)" }}
+                style={{ background: "var(--soft)", border: "1px solid var(--border-strong)" }}
               >
-                <MailCheck className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: "var(--accent)" }} />
-                <p className="text-xs leading-[1.6]" style={{ color: "var(--text3)" }}>
+                <MailCheck className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: "var(--primary)" }} />
+                <p className="text-xs leading-[1.6]" style={{ color: "var(--muted)" }}>
                   An OTP will be sent to{" "}
-                  <span className="font-semibold" style={{ color: "var(--text2)" }}>{email}</span>.
+                  <span className="font-semibold" style={{ color: "var(--foreground)" }}>{email}</span>.
                   {" "}Verify it to confirm the change.
                 </p>
               </div>
@@ -542,25 +542,25 @@ export default function SecurityTab({ email }: { email: string }) {
             {/* card header */}
             <div
               className="flex items-center justify-between px-5 py-3.5"
-              style={{ borderBottom: "1px solid var(--border2)" }}
+              style={{ borderBottom: "1px solid var(--border-strong)" }}
             >
               <div className="flex items-center gap-2">
                 <div
                   className="w-7 h-7 rounded-xl flex items-center justify-center"
                   style={{ background: "color-mix(in srgb, var(--success) 10%, transparent)" }}
                 >
-                  <MailCheck className="w-3.5 h-3.5" style={{ color: "var(--green)" }} />
+                  <MailCheck className="w-3.5 h-3.5" style={{ color: "var(--success)" }} />
                 </div>
-                <span className="text-sm font-semibold" style={{ color: "var(--text)" }}>
+                <span className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>
                   OTP Verification
                 </span>
               </div>
               <button
                 onClick={() => { setStep("form"); setOtp(""); }}
                 className="text-[12px] font-semibold cursor-pointer border-none bg-transparent"
-                style={{ color: "var(--text3)" }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--text)")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text3)")}
+                style={{ color: "var(--muted)" }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--foreground)")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--muted)")}
               >
                 ← Back
               </button>
@@ -572,10 +572,10 @@ export default function SecurityTab({ email }: { email: string }) {
                 className="flex items-start gap-2.5 rounded-xl px-3.5 py-3"
                 style={{ background: "color-mix(in srgb, var(--success) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 18%, transparent)" }}
               >
-                <MailCheck className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: "var(--green)" }} />
-                <p className="text-xs leading-[1.6]" style={{ color: "var(--text2)" }}>
+                <MailCheck className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: "var(--success)" }} />
+                <p className="text-xs leading-[1.6]" style={{ color: "var(--foreground)" }}>
                   We sent a 6-digit OTP to{" "}
-                  <span className="font-semibold break-all" style={{ color: "var(--green)" }}>
+                  <span className="font-semibold break-all" style={{ color: "var(--success)" }}>
                     {email}
                   </span>
                   . Valid for 10 minutes.
@@ -586,7 +586,7 @@ export default function SecurityTab({ email }: { email: string }) {
               <div>
                 <p
                   className="text-[11px] font-semibold uppercase tracking-wider text-center mb-3"
-                  style={{ color: "var(--text3)" }}
+                  style={{ color: "var(--muted)" }}
                 >
                   Enter 6-digit code
                 </p>
@@ -603,7 +603,7 @@ export default function SecurityTab({ email }: { email: string }) {
                       className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
                       style={{
                         background: "color-mix(in srgb, var(--warning-text) 10%, transparent)",
-                        color: "var(--amber)",
+                        color: "var(--warning-text)",
                         border: "1px solid color-mix(in srgb, var(--warning-text) 20%, transparent)",
                       }}
                     >
@@ -615,7 +615,7 @@ export default function SecurityTab({ email }: { email: string }) {
                       onClick={handleResendOtp}
                       disabled={sendingOtp}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold border-none bg-transparent cursor-pointer disabled:opacity-50"
-                      style={{ color: "var(--accent)" }}
+                      style={{ color: "var(--primary)" }}
                     >
                       <RefreshCw className={`w-3 h-3 ${sendingOtp ? "animate-spin" : ""}`} />
                       Resend OTP
@@ -657,9 +657,9 @@ export default function SecurityTab({ email }: { email: string }) {
                   className="w-7 h-7 rounded-xl flex items-center justify-center"
                   style={{ background: "color-mix(in srgb, var(--success) 12%, transparent)" }}
                 >
-                  <ShieldCheck className="w-3.5 h-3.5" style={{ color: "var(--green)" }} />
+                  <ShieldCheck className="w-3.5 h-3.5" style={{ color: "var(--success)" }} />
                 </div>
-                <span className="text-sm font-semibold" style={{ color: "var(--text)" }}>
+                <span className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>
                   Identity Verified
                 </span>
               </div>
@@ -667,7 +667,7 @@ export default function SecurityTab({ email }: { email: string }) {
                 className="text-[10px] font-bold uppercase tracking-widest rounded-lg px-2 py-1"
                 style={{
                   background: "color-mix(in srgb, var(--success) 10%, transparent)",
-                  color: "var(--green)",
+                  color: "var(--success)",
                   border: "1px solid color-mix(in srgb, var(--success) 22%, transparent)",
                 }}
               >
@@ -680,14 +680,14 @@ export default function SecurityTab({ email }: { email: string }) {
                 className="flex items-start gap-3 rounded-xl px-4 py-3"
                 style={{ background: "color-mix(in srgb, var(--success) 6%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 18%, transparent)" }}
               >
-                <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "var(--green)" }} />
+                <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "var(--success)" }} />
                 <div>
-                  <p className="text-sm font-semibold" style={{ color: "var(--green)" }}>
+                  <p className="text-sm font-semibold" style={{ color: "var(--success)" }}>
                     OTP Verified ✓
                   </p>
-                  <p className="text-xs mt-1 leading-[1.6]" style={{ color: "var(--text3)" }}>
+                  <p className="text-xs mt-1 leading-[1.6]" style={{ color: "var(--muted)" }}>
                     Your identity is confirmed. Click{" "}
-                    <strong style={{ color: "var(--text2)" }}>Change Password</strong>{" "}
+                    <strong style={{ color: "var(--foreground)" }}>Change Password</strong>{" "}
                     to finalise the update.
                   </p>
                 </div>
