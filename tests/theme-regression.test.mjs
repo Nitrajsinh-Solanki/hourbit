@@ -124,3 +124,25 @@ test("application pages do not use native browser confirmation or palette utilit
 
   assert.deepEqual(violations, []);
 });
+
+
+test("every app screen uses Indigo Focus semantic tokens directly", () => {
+  const files = collectTsx(appDir);
+  const legacyTokens = /var\(--(?:bg|surface2|surface3|border2|text|text2|text3|text4|accent|accent2|green|amber)\)/g;
+  const violations = [];
+
+  for (const file of files) {
+    const source = readFileSync(file, "utf8");
+    if (legacyTokens.test(source)) {
+      violations.push(relative(appDir, file).replaceAll("\\", "/"));
+    }
+    legacyTokens.lastIndex = 0;
+  }
+
+  const css = readFileSync(join(appDir, "globals.css"), "utf8");
+  assert.deepEqual(violations, []);
+  assert.doesNotMatch(css, /--(?:bg|surface2|surface3|border2|text|text2|text3|text4|accent2|accent|green|amber)\s*:/);
+  assert.doesNotMatch(css, /--danger\s*:\s*var\(--danger-text\)/);
+  assert.match(css, /caret-color:\s*var\(--primary\)/);
+  assert.match(css, /select option\s*\{[^}]*background:\s*var\(--surface\)/s);
+});

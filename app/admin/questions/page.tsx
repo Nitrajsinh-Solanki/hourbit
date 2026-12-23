@@ -59,10 +59,10 @@ type HintFilter    = "all" | "with" | "without";
 // ─────────────────────────────────────────────────────────────────────────────
 
 const inputStyle: React.CSSProperties = {
-  width: "100%", background: "var(--bg)",
-  border: "1px solid var(--border2)", borderRadius: "10px",
+  width: "100%", background: "var(--background)",
+  border: "1px solid var(--border-strong)", borderRadius: "10px",
   padding: "9px 13px", fontSize: "13.5px",
-  color: "var(--text)", outline: "none",
+  color: "var(--foreground)", outline: "none",
 };
 
 const textareaStyle: React.CSSProperties = {
@@ -72,12 +72,12 @@ const textareaStyle: React.CSSProperties = {
 const labelStyle: React.CSSProperties = {
   display: "block", fontSize: "11px", fontWeight: 600,
   letterSpacing: "0.07em", textTransform: "uppercase",
-  color: "var(--text3)", marginBottom: "6px",
+  color: "var(--muted)", marginBottom: "6px",
 };
 
 const sectionLabel: React.CSSProperties = {
   fontSize: "11px", fontWeight: 700, letterSpacing: "0.07em",
-  textTransform: "uppercase", color: "var(--accent)", marginBottom: "10px",
+  textTransform: "uppercase", color: "var(--primary)", marginBottom: "10px",
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -107,12 +107,12 @@ function QStatusBadge({ status }: { status: "draft" | "published" }) {
     <span style={{
       display: "inline-flex", alignItems: "center", gap: 4,
       padding: "3px 9px", borderRadius: "999px", fontSize: "11.5px", fontWeight: 600,
-      color:      isDraft ? "var(--amber)"          : "var(--green)",
+      color:      isDraft ? "var(--warning-text)"          : "var(--success)",
       background: isDraft ? "color-mix(in srgb, var(--warning-text) 10%, transparent)" : "color-mix(in srgb, var(--success) 10%, transparent)",
       border:     isDraft ? "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)" : "1px solid color-mix(in srgb, var(--success) 25%, transparent)",
       whiteSpace: "nowrap",
     }}>
-      <span style={{ width: 5, height: 5, borderRadius: "50%", background: isDraft ? "var(--amber)" : "var(--green)" }} />
+      <span style={{ width: 5, height: 5, borderRadius: "50%", background: isDraft ? "var(--warning-text)" : "var(--success)" }} />
       {isDraft ? "Draft" : "Published"}
     </span>
   );
@@ -140,7 +140,7 @@ function OptionField({
         title={`Mark option ${letter} as correct`}
         className="shrink-0 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all cursor-pointer"
         style={{
-          borderColor: isCorrect ? color : "var(--border2)",
+          borderColor: isCorrect ? color : "var(--border-strong)",
           background:  isCorrect ? color : "transparent",
         }}
       >
@@ -201,7 +201,7 @@ function AcceptedAnswersEditor({
           type="button"
           onClick={add}
           className="px-4 rounded-xl border-none cursor-pointer font-semibold text-[13px]"
-          style={{ background: "var(--accent)", color: "var(--on-primary)" }}
+          style={{ background: "var(--primary)", color: "var(--on-primary)" }}
         >
           +
         </button>
@@ -227,7 +227,7 @@ function AcceptedAnswersEditor({
           ))}
         </div>
       )}
-      <p className="text-[11px]" style={{ color: "var(--text4)" }}>
+      <p className="text-[11px]" style={{ color: "var(--muted)" }}>
         Answers are stored lowercase. Any matching answer = correct.
       </p>
     </div>
@@ -285,8 +285,8 @@ function QuestionFormFields({
               onClick={() => set("questionType")(t)}
               className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-[13px] font-semibold border-none cursor-pointer transition-all"
               style={{
-                background: form.questionType === t ? "var(--accent)" : "var(--surface2)",
-                color:      form.questionType === t ? "var(--on-primary)"          : "var(--text3)",
+                background: form.questionType === t ? "var(--primary)" : "var(--soft)",
+                color:      form.questionType === t ? "var(--on-primary)"          : "var(--muted)",
               }}
             >
               {t === "option" ? <List size={14} /> : <Type size={14} />}
@@ -310,7 +310,7 @@ function QuestionFormFields({
           maxLength={2000}
           required
         />
-        <p className="text-[11px] mt-1 text-right" style={{ color: "var(--text4)" }}>
+        <p className="text-[11px] mt-1 text-right" style={{ color: "var(--muted)" }}>
           {form.questionContent.length}/2000
         </p>
       </div>
@@ -319,7 +319,7 @@ function QuestionFormFields({
       {form.questionType === "option" && (
         <div>
           <p style={sectionLabel}>Options</p>
-          <p className="text-[11px] mb-3" style={{ color: "var(--text4)" }}>
+          <p className="text-[11px] mb-3" style={{ color: "var(--muted)" }}>
             Click the circle next to an option to mark it as the correct answer.
           </p>
           <div className="flex flex-col gap-3">
@@ -380,7 +380,7 @@ function QuestionFormFields({
               min={0}
               placeholder="0"
             />
-            <p className="text-[11px] mt-1" style={{ color: "var(--text4)" }}>
+            <p className="text-[11px] mt-1" style={{ color: "var(--muted)" }}>
               XP deducted when hint is revealed
             </p>
           </div>
@@ -431,7 +431,7 @@ function QuestionFormFields({
           type="submit"
           disabled={loading}
           className="px-6 py-2.5 rounded-xl text-[13.5px] font-semibold border-none cursor-pointer flex items-center gap-2"
-          style={{ background: "var(--accent)", color: "var(--on-primary)", opacity: loading ? 0.7 : 1 }}
+          style={{ background: "var(--primary)", color: "var(--on-primary)", opacity: loading ? 0.7 : 1 }}
         >
           {loading && <Loader2 size={14} className="animate-spin" />}
           {loading ? "Saving…" : submitLabel}
@@ -555,7 +555,7 @@ function PreviewModal({ question, onClose }: { question: Question; onClose: () =
           {/* Question content */}
           <div>
             <p style={sectionLabel}>Question</p>
-            <p className="text-[14px] leading-relaxed" style={{ color: "var(--text)" }}>
+            <p className="text-[14px] leading-relaxed" style={{ color: "var(--foreground)" }}>
               {question.questionContent}
             </p>
           </div>
@@ -573,7 +573,7 @@ function PreviewModal({ question, onClose }: { question: Question; onClose: () =
                       key={letter}
                       className="flex items-center gap-3 rounded-xl px-3 py-2.5"
                       style={{
-                        background: isCorrect ? `${color}18` : "var(--surface2)",
+                        background: isCorrect ? `${color}18` : "var(--soft)",
                         border:     isCorrect ? `1px solid ${color}40` : "1px solid var(--border)",
                       }}
                     >
@@ -583,7 +583,7 @@ function PreviewModal({ question, onClose }: { question: Question; onClose: () =
                       >
                         {letter}
                       </span>
-                      <span className="text-[13.5px] flex-1" style={{ color: isCorrect ? color : "var(--text2)" }}>
+                      <span className="text-[13.5px] flex-1" style={{ color: isCorrect ? color : "var(--foreground)" }}>
                         {question[`option${letter}` as "optionA"]}
                       </span>
                       {isCorrect && (
@@ -620,13 +620,13 @@ function PreviewModal({ question, onClose }: { question: Question; onClose: () =
               className="rounded-xl p-4"
               style={{ background: "color-mix(in srgb, var(--warning-text) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 22%, transparent)" }}
             >
-              <p className="text-[11px] font-bold uppercase tracking-widest mb-1.5" style={{ color: "var(--amber)" }}>
+              <p className="text-[11px] font-bold uppercase tracking-widest mb-1.5" style={{ color: "var(--warning-text)" }}>
                 <Lightbulb size={11} className="inline mr-1" /> Hint
-                <span className="ml-2 font-normal normal-case" style={{ color: "var(--text4)" }}>
+                <span className="ml-2 font-normal normal-case" style={{ color: "var(--muted)" }}>
                   (−{question.hintXpPenalty} XP if revealed)
                 </span>
               </p>
-              <p className="text-[13px]" style={{ color: "var(--text2)" }}>{question.hintText}</p>
+              <p className="text-[13px]" style={{ color: "var(--foreground)" }}>{question.hintText}</p>
             </div>
           )}
 
@@ -636,10 +636,10 @@ function PreviewModal({ question, onClose }: { question: Question; onClose: () =
               className="rounded-xl p-4"
               style={{ background: "color-mix(in srgb, var(--success) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 22%, transparent)" }}
             >
-              <p className="text-[11px] font-bold uppercase tracking-widest mb-1.5" style={{ color: "var(--green)" }}>
+              <p className="text-[11px] font-bold uppercase tracking-widest mb-1.5" style={{ color: "var(--success)" }}>
                 <BookOpen size={11} className="inline mr-1" /> Explanation
               </p>
-              <p className="text-[13px] leading-relaxed" style={{ color: "var(--text2)" }}>{question.explanation}</p>
+              <p className="text-[13px] leading-relaxed" style={{ color: "var(--foreground)" }}>{question.explanation}</p>
             </div>
           )}
       </div>
@@ -666,13 +666,13 @@ function QuestionCard({
   return (
     <div
       className="rounded-2xl p-4 flex flex-col gap-3"
-      style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+      style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
     >
       {/* Top row */}
       <div className="flex items-start justify-between gap-3">
         <p
           className="text-[13.5px] font-medium leading-snug flex-1 min-w-0"
-          style={{ color: "var(--text)" }}
+          style={{ color: "var(--foreground)" }}
         >
           {q.questionContent.slice(0, 100)}{q.questionContent.length > 100 ? "…" : ""}
         </p>
@@ -683,7 +683,7 @@ function QuestionCard({
         <QTypeBadge type={q.questionType} />
         <QStatusBadge status={q.status} />
         {q.hintText && (
-          <span className="flex items-center gap-1 text-[11.5px] px-2 py-0.5 rounded-full" style={{ background: "color-mix(in srgb, var(--warning-text) 10%, transparent)", color: "var(--amber)", border: "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)" }}>
+          <span className="flex items-center gap-1 text-[11.5px] px-2 py-0.5 rounded-full" style={{ background: "color-mix(in srgb, var(--warning-text) 10%, transparent)", color: "var(--warning-text)", border: "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)" }}>
             <Lightbulb size={10} /> Hint
           </span>
         )}
@@ -692,7 +692,7 @@ function QuestionCard({
       {/* Meta */}
       <div className="flex items-center gap-4 flex-wrap">
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-semibold uppercase tracking-widest" style={{ color: "var(--text4)" }}>
+          <span className="text-[11px] font-semibold uppercase tracking-widest" style={{ color: "var(--muted)" }}>
             Order
           </span>
           <input
@@ -701,10 +701,10 @@ function QuestionCard({
             onChange={e => onOrderChange(q._id, Number(e.target.value))}
             onBlur={e  => onOrderBlur(q._id,   Number(e.target.value))}
             className="w-12 text-center rounded-lg border-none text-[13px] font-mono py-1"
-            style={{ background: "var(--surface2)", color: "var(--text2)", outline: "none" }}
+            style={{ background: "var(--soft)", color: "var(--foreground)", outline: "none" }}
           />
         </div>
-        <span className="text-[11.5px]" style={{ color: "var(--text4)" }}>
+        <span className="text-[11.5px]" style={{ color: "var(--muted)" }}>
           {new Date(q.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}
         </span>
       </div>
@@ -723,7 +723,7 @@ function QuestionCard({
           className="flex items-center justify-center gap-1 py-2 rounded-xl text-[12px] font-medium border-none cursor-pointer"
           style={{
             background: q.status === "draft" ? "color-mix(in srgb, var(--success) 10%, transparent)" : "color-mix(in srgb, var(--warning-text) 10%, transparent)",
-            color:      q.status === "draft" ? "var(--green)"           : "var(--amber)",
+            color:      q.status === "draft" ? "var(--success)"           : "var(--warning-text)",
           }}
         >
           {q.status === "draft" ? <><CheckCircle size={12} /> Pub</> : <><FileText size={12} /> Draft</>}
@@ -731,7 +731,7 @@ function QuestionCard({
         <button
           onClick={() => onEdit(q)}
           className="flex items-center justify-center gap-1 py-2 rounded-xl text-[12px] font-medium border-none cursor-pointer"
-          style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--accent)" }}
+          style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--primary)" }}
         >
           <Pencil size={12} /> Edit
         </button>
@@ -1050,8 +1050,8 @@ export default function QuestionsPage() {
     sortField !== field
       ? <ChevronUp size={12} style={{ opacity: 0.3 }} />
       : sortDir === "asc"
-        ? <ChevronUp   size={12} style={{ color: "var(--accent)" }} />
-        : <ChevronDown size={12} style={{ color: "var(--accent)" }} />;
+        ? <ChevronUp   size={12} style={{ color: "var(--primary)" }} />
+        : <ChevronDown size={12} style={{ color: "var(--primary)" }} />;
 
   const formatDate = (d: string) => new Date(d).toLocaleDateString("en-IN", {
     day: "2-digit", month: "short", year: "numeric",
@@ -1079,14 +1079,14 @@ export default function QuestionsPage() {
           <div>
             <div className="flex items-center gap-2 mb-1">
               <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: "color-mix(in srgb, var(--danger) 13%, transparent)" }}>
-                <HelpCircle size={16} style={{ color: "var(--accent)" }} />
+                <HelpCircle size={16} style={{ color: "var(--primary)" }} />
               </div>
-              <h1 className="text-[20px] sm:text-[22px] font-bold" style={{ color: "var(--text)" }}>
+              <h1 className="text-[20px] sm:text-[22px] font-bold" style={{ color: "var(--foreground)" }}>
                 Questions Management
               </h1>
             </div>
-            <p className="text-[13px] ml-10" style={{ color: "var(--text3)" }}>
-              Category → Subcategory → Level → <strong style={{ color: "var(--accent)" }}>Question</strong>
+            <p className="text-[13px] ml-10" style={{ color: "var(--muted)" }}>
+              Category → Subcategory → Level → <strong style={{ color: "var(--primary)" }}>Question</strong>
             </p>
           </div>
           <div className="flex items-center gap-2 ml-10 sm:ml-0">
@@ -1094,7 +1094,7 @@ export default function QuestionsPage() {
               onClick={() => fetchQuestions(page)}
               disabled={fetchLoading || !selectedLvlId}
               className="w-9 h-9 rounded-xl flex items-center justify-center border-none cursor-pointer shrink-0"
-              style={{ background: "var(--surface2)", color: "var(--text3)" }}
+              style={{ background: "var(--soft)", color: "var(--muted)" }}
               title="Refresh"
             >
               <RefreshCw size={15} className={fetchLoading ? "animate-spin" : ""} />
@@ -1102,7 +1102,7 @@ export default function QuestionsPage() {
             <Link
               href="/admin/questions/bulk-upload"
               className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13.5px] font-semibold no-underline"
-              style={{ background: "var(--surface2)", color: "var(--text2)", border: "1px solid var(--border2)" }}
+              style={{ background: "var(--soft)", color: "var(--foreground)", border: "1px solid var(--border-strong)" }}
             >
               <Upload size={15} />
               <span className="hidden sm:inline">Bulk Upload</span>
@@ -1110,7 +1110,7 @@ export default function QuestionsPage() {
             <button
               onClick={() => setAddOpen(o => !o)}
               className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13.5px] font-semibold border-none cursor-pointer"
-              style={{ background: "var(--accent)", color: "var(--on-primary)" }}
+              style={{ background: "var(--primary)", color: "var(--on-primary)" }}
             >
               {addOpen ? <X size={15} /> : <Plus size={15} />}
               <span>{addOpen ? "Cancel" : "Add Question"}</span>
@@ -1121,11 +1121,11 @@ export default function QuestionsPage() {
         {/* ── 3-Level Hierarchy Selector ── */}
         <div
           className="rounded-2xl p-4 flex flex-col gap-4"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
         >
           <div className="flex items-center gap-2">
-            <Shield size={14} style={{ color: "var(--accent)" }} />
-            <span className="text-[12px] font-bold uppercase tracking-widest" style={{ color: "var(--accent)" }}>
+            <Shield size={14} style={{ color: "var(--primary)" }} />
+            <span className="text-[12px] font-bold uppercase tracking-widest" style={{ color: "var(--primary)" }}>
               Select Context
             </span>
           </div>
@@ -1135,7 +1135,7 @@ export default function QuestionsPage() {
             <div>
               <label style={labelStyle}><Tag size={11} className="inline mr-1" />Category</label>
               {catsLoading ? (
-                <div className="flex items-center gap-2 py-2" style={{ color: "var(--text3)" }}>
+                <div className="flex items-center gap-2 py-2" style={{ color: "var(--muted)" }}>
                   <Loader2 size={14} className="animate-spin" /><span className="text-[13px]">Loading…</span>
                 </div>
               ) : (
@@ -1154,11 +1154,11 @@ export default function QuestionsPage() {
             <div>
               <label style={labelStyle}><Layers size={11} className="inline mr-1" />Subcategory</label>
               {subsLoading ? (
-                <div className="flex items-center gap-2 py-2" style={{ color: "var(--text3)" }}>
+                <div className="flex items-center gap-2 py-2" style={{ color: "var(--muted)" }}>
                   <Loader2 size={14} className="animate-spin" /><span className="text-[13px]">Loading…</span>
                 </div>
               ) : !selectedCatId ? (
-                <div className="rounded-xl px-3 py-2.5 text-[13px]" style={{ background: "var(--surface2)", border: "1px solid var(--border)", color: "var(--text4)" }}>
+                <div className="rounded-xl px-3 py-2.5 text-[13px]" style={{ background: "var(--soft)", border: "1px solid var(--border)", color: "var(--muted)" }}>
                   Select a category first
                 </div>
               ) : (
@@ -1177,11 +1177,11 @@ export default function QuestionsPage() {
             <div>
               <label style={labelStyle}><BarChart3 size={11} className="inline mr-1" />Level</label>
               {lvlsLoading ? (
-                <div className="flex items-center gap-2 py-2" style={{ color: "var(--text3)" }}>
+                <div className="flex items-center gap-2 py-2" style={{ color: "var(--muted)" }}>
                   <Loader2 size={14} className="animate-spin" /><span className="text-[13px]">Loading…</span>
                 </div>
               ) : !selectedSubId ? (
-                <div className="rounded-xl px-3 py-2.5 text-[13px]" style={{ background: "var(--surface2)", border: "1px solid var(--border)", color: "var(--text4)" }}>
+                <div className="rounded-xl px-3 py-2.5 text-[13px]" style={{ background: "var(--soft)", border: "1px solid var(--border)", color: "var(--muted)" }}>
                   Select a subcategory first
                 </div>
               ) : (
@@ -1205,19 +1205,19 @@ export default function QuestionsPage() {
           {(selectedCat || selectedSub || selectedLvl) && (
             <div className="flex items-center gap-2 flex-wrap">
               {selectedCat && (
-                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", color: "var(--accent)" }}>
+                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold" style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 25%, transparent)", color: "var(--primary)" }}>
                   <Tag size={10} /> {selectedCat.name}
                 </span>
               )}
-              {selectedSub && <ChevronUp size={12} className="rotate-90" style={{ color: "var(--text4)" }} />}
+              {selectedSub && <ChevronUp size={12} className="rotate-90" style={{ color: "var(--muted)" }} />}
               {selectedSub && (
                 <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold" style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 25%, transparent)", color: "var(--primary)" }}>
                   <Layers size={10} /> {selectedSub.name}
                 </span>
               )}
-              {selectedLvl && <ChevronUp size={12} className="rotate-90" style={{ color: "var(--text4)" }} />}
+              {selectedLvl && <ChevronUp size={12} className="rotate-90" style={{ color: "var(--muted)" }} />}
               {selectedLvl && (
-                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold" style={{ background: "color-mix(in srgb, var(--success) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 25%, transparent)", color: "var(--green)" }}>
+                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold" style={{ background: "color-mix(in srgb, var(--success) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 25%, transparent)", color: "var(--success)" }}>
                   <BarChart3 size={10} /> Level {selectedLvl.levelNumber}{selectedLvl.name ? ` — ${selectedLvl.name}` : ""}
                 </span>
               )}
@@ -1229,13 +1229,13 @@ export default function QuestionsPage() {
         {addOpen && (
           <div
             className="rounded-2xl p-5"
-            style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+            style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
           >
-            <h2 className="text-[14px] font-bold mb-5 flex items-center gap-2" style={{ color: "var(--text)" }}>
-              <Plus size={15} style={{ color: "var(--accent)" }} />
+            <h2 className="text-[14px] font-bold mb-5 flex items-center gap-2" style={{ color: "var(--foreground)" }}>
+              <Plus size={15} style={{ color: "var(--primary)" }} />
               New Question
               {selectedLvl && (
-                <span className="text-[12px] font-normal ml-1" style={{ color: "var(--text3)" }}>
+                <span className="text-[12px] font-normal ml-1" style={{ color: "var(--muted)" }}>
                   in Level {selectedLvl.levelNumber}
                 </span>
               )}
@@ -1261,12 +1261,12 @@ export default function QuestionsPage() {
         {!selectedLvlId && !fetchLoading && (
           <div
             className="rounded-2xl flex flex-col items-center justify-center py-16 gap-3"
-            style={{ background: "var(--surface)", border: "1px dashed var(--border2)" }}
+            style={{ background: "var(--surface)", border: "1px dashed var(--border-strong)" }}
           >
-            <div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ background: "var(--surface2)" }}>
-              <HelpCircle size={26} style={{ color: "var(--text4)" }} />
+            <div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ background: "var(--soft)" }}>
+              <HelpCircle size={26} style={{ color: "var(--muted)" }} />
             </div>
-            <p className="text-[14px] font-medium" style={{ color: "var(--text3)" }}>
+            <p className="text-[14px] font-medium" style={{ color: "var(--muted)" }}>
               Select all three hierarchy levels above to manage questions
             </p>
           </div>
@@ -1278,7 +1278,7 @@ export default function QuestionsPage() {
             <div className="flex flex-col gap-3">
               {/* Search */}
               <div className="relative">
-                <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "var(--text4)" }} />
+                <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "var(--muted)" }} />
                 <input
                   style={{ ...inputStyle, paddingLeft: "36px", paddingRight: search ? "36px" : "13px" }}
                   placeholder="Search question content…"
@@ -1286,7 +1286,7 @@ export default function QuestionsPage() {
                   onChange={e => setSearch(e.target.value)}
                 />
                 {search && (
-                  <button onClick={() => setSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2 border-none cursor-pointer bg-transparent p-0" style={{ color: "var(--text4)" }}>
+                  <button onClick={() => setSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2 border-none cursor-pointer bg-transparent p-0" style={{ color: "var(--muted)" }}>
                     <X size={13} />
                   </button>
                 )}
@@ -1295,33 +1295,33 @@ export default function QuestionsPage() {
               {/* Filter row */}
               <div className="flex flex-wrap gap-3">
                 {/* Status */}
-                <div className="flex items-center gap-1 p-1 rounded-xl" style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
+                <div className="flex items-center gap-1 p-1 rounded-xl" style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
                   {(["all","draft","published"] as QStatusFilter[]).map(f => (
                     <button key={f} onClick={() => setStatusFilter(f)}
                       className="px-3 py-1.5 rounded-lg text-[12px] font-medium border-none cursor-pointer whitespace-nowrap"
-                      style={{ background: statusFilter === f ? "var(--accent)" : "transparent", color: statusFilter === f ? "var(--on-primary)" : "var(--text3)" }}>
+                      style={{ background: statusFilter === f ? "var(--primary)" : "transparent", color: statusFilter === f ? "var(--on-primary)" : "var(--muted)" }}>
                       {f === "all" ? "All Status" : f.charAt(0).toUpperCase() + f.slice(1)}
                     </button>
                   ))}
                 </div>
 
                 {/* Type */}
-                <div className="flex items-center gap-1 p-1 rounded-xl" style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
+                <div className="flex items-center gap-1 p-1 rounded-xl" style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
                   {(["all","option","text"] as QTypeFilter[]).map(f => (
                     <button key={f} onClick={() => setTypeFilter(f)}
                       className="px-3 py-1.5 rounded-lg text-[12px] font-medium border-none cursor-pointer whitespace-nowrap"
-                      style={{ background: typeFilter === f ? "var(--accent)" : "transparent", color: typeFilter === f ? "var(--on-primary)" : "var(--text3)" }}>
+                      style={{ background: typeFilter === f ? "var(--primary)" : "transparent", color: typeFilter === f ? "var(--on-primary)" : "var(--muted)" }}>
                       {f === "all" ? "All Types" : f === "option" ? "Option" : "Text"}
                     </button>
                   ))}
                 </div>
 
                 {/* Hint */}
-                <div className="flex items-center gap-1 p-1 rounded-xl" style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
+                <div className="flex items-center gap-1 p-1 rounded-xl" style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
                   {(["all","with","without"] as HintFilter[]).map(f => (
                     <button key={f} onClick={() => setHintFilter(f)}
                       className="px-3 py-1.5 rounded-lg text-[12px] font-medium border-none cursor-pointer whitespace-nowrap"
-                      style={{ background: hintFilter === f ? "var(--accent)" : "transparent", color: hintFilter === f ? "var(--on-primary)" : "var(--text3)" }}>
+                      style={{ background: hintFilter === f ? "var(--primary)" : "transparent", color: hintFilter === f ? "var(--on-primary)" : "var(--muted)" }}>
                       {f === "all" ? "All Hints" : f === "with" ? "With Hint" : "No Hint"}
                     </button>
                   ))}
@@ -1331,15 +1331,15 @@ export default function QuestionsPage() {
 
             {/* Stats */}
             <div className="rounded-xl px-4 py-2.5 flex items-center gap-4 flex-wrap" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
-              <span className="text-[12px]" style={{ color: "var(--text3)" }}>
-                <strong style={{ color: "var(--text)" }}>{questions.length}</strong> of <strong style={{ color: "var(--text)" }}>{total}</strong> shown
+              <span className="text-[12px]" style={{ color: "var(--muted)" }}>
+                <strong style={{ color: "var(--foreground)" }}>{questions.length}</strong> of <strong style={{ color: "var(--foreground)" }}>{total}</strong> shown
               </span>
-              <span className="hidden sm:inline text-[12px]" style={{ color: "var(--text3)" }}>
+              <span className="hidden sm:inline text-[12px]" style={{ color: "var(--muted)" }}>
                 Drag <GripVertical size={12} className="inline" /> to reorder
               </span>
               {totalPages > 1 && (
-                <span className="text-[12px]" style={{ color: "var(--text3)" }}>
-                  Page <strong style={{ color: "var(--text)" }}>{page}</strong> / {totalPages}
+                <span className="text-[12px]" style={{ color: "var(--muted)" }}>
+                  Page <strong style={{ color: "var(--foreground)" }}>{page}</strong> / {totalPages}
                 </span>
               )}
             </div>
@@ -1348,7 +1348,7 @@ export default function QuestionsPage() {
 
         {/* ── Loading ── */}
         {fetchLoading && (
-          <div className="flex items-center justify-center py-16 gap-3" style={{ color: "var(--text3)" }}>
+          <div className="flex items-center justify-center py-16 gap-3" style={{ color: "var(--muted)" }}>
             <Loader2 size={20} className="animate-spin" />
             <span className="text-[13px]">Loading questions…</span>
           </div>
@@ -1356,17 +1356,17 @@ export default function QuestionsPage() {
 
         {/* ── Empty ── */}
         {!fetchLoading && selectedLvlId && sorted.length === 0 && (
-          <div className="flex flex-col items-center justify-center py-16 gap-3 rounded-2xl" style={{ background: "var(--surface)", border: "1px dashed var(--border2)" }}>
-            <div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ background: "var(--surface2)" }}>
-              <HelpCircle size={24} style={{ color: "var(--text4)" }} />
+          <div className="flex flex-col items-center justify-center py-16 gap-3 rounded-2xl" style={{ background: "var(--surface)", border: "1px dashed var(--border-strong)" }}>
+            <div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ background: "var(--soft)" }}>
+              <HelpCircle size={24} style={{ color: "var(--muted)" }} />
             </div>
-            <p className="text-[14px] font-medium" style={{ color: "var(--text3)" }}>
+            <p className="text-[14px] font-medium" style={{ color: "var(--muted)" }}>
               {search || statusFilter !== "all" || typeFilter !== "all" || hintFilter !== "all"
                 ? "No questions match your filters"
                 : `No questions in Level ${selectedLvl?.levelNumber ?? ""}`}
             </p>
             {!search && statusFilter === "all" && typeFilter === "all" && hintFilter === "all" && (
-              <button onClick={() => setAddOpen(true)} className="text-[13px] font-medium border-none cursor-pointer bg-transparent" style={{ color: "var(--accent)" }}>
+              <button onClick={() => setAddOpen(true)} className="text-[13px] font-medium border-none cursor-pointer bg-transparent" style={{ color: "var(--primary)" }}>
                 + Add the first question
               </button>
             )}
@@ -1390,13 +1390,13 @@ export default function QuestionsPage() {
 
         {/* ── DESKTOP TABLE ── */}
         {!fetchLoading && sorted.length > 0 && (
-          <div className="rounded-2xl overflow-hidden hidden md:block" style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
+          <div className="rounded-2xl overflow-hidden hidden md:block" style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
             {/* Header */}
             <div
               className="grid items-center px-4 py-3"
               style={{
                 gridTemplateColumns: "36px 48px 1fr 88px 80px 80px 104px 128px",
-                background: "var(--surface2)", borderBottom: "1px solid var(--border2)",
+                background: "var(--soft)", borderBottom: "1px solid var(--border-strong)",
               }}
             >
               {([
@@ -1413,11 +1413,11 @@ export default function QuestionsPage() {
                   {field ? (
                     <button onClick={() => toggleSort(field as typeof sortField)}
                       className="flex items-center gap-1 bg-transparent border-none cursor-pointer p-0"
-                      style={{ color: "var(--text4)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                      style={{ color: "var(--muted)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase" }}>
                       {label} <SortIcon field={field as typeof sortField} />
                     </button>
                   ) : (
-                    <span style={{ color: "var(--text4)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                    <span style={{ color: "var(--muted)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase" }}>
                       {label}
                     </span>
                   )}
@@ -1435,11 +1435,11 @@ export default function QuestionsPage() {
                 onDragEnd={onDragEnd}
                 className="grid items-center px-4 py-3 transition-colors"
                 style={{ gridTemplateColumns: "36px 48px 1fr 88px 80px 80px 104px 128px", borderBottom: "1px solid var(--border)" }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "var(--surface2)"; }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "var(--soft)"; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "transparent"; }}
               >
                 {/* Drag */}
-                <div className="flex items-center justify-center cursor-grab" style={{ color: "var(--text4)" }}>
+                <div className="flex items-center justify-center cursor-grab" style={{ color: "var(--muted)" }}>
                   <GripVertical size={16} />
                 </div>
 
@@ -1451,17 +1451,17 @@ export default function QuestionsPage() {
                     onChange={e => handleOrderChange(q._id, Number(e.target.value))}
                     onBlur={e  => handleOrderBlur(q._id,   Number(e.target.value))}
                     className="w-11 text-center rounded-lg border-none text-[12px] font-mono py-1"
-                    style={{ background: "var(--surface2)", color: "var(--text2)", outline: "none" }}
+                    style={{ background: "var(--soft)", color: "var(--foreground)", outline: "none" }}
                   />
                 </div>
 
                 {/* Question preview */}
                 <div className="min-w-0 pr-3">
-                  <p className="text-[13px] truncate" style={{ color: "var(--text)" }} title={q.questionContent}>
+                  <p className="text-[13px] truncate" style={{ color: "var(--foreground)" }} title={q.questionContent}>
                     {q.questionContent}
                   </p>
                   {q.hintText && (
-                    <span className="text-[11px]" style={{ color: "var(--amber)" }}>
+                    <span className="text-[11px]" style={{ color: "var(--warning-text)" }}>
                       <Lightbulb size={10} className="inline mr-0.5" />{q.hintXpPenalty} XP penalty
                     </span>
                   )}
@@ -1473,15 +1473,15 @@ export default function QuestionsPage() {
                 {/* Hint */}
                 <div>
                   {q.hintText
-                    ? <span className="text-[11.5px]" style={{ color: "var(--amber)" }}><Lightbulb size={12} className="inline mr-1" />Yes</span>
-                    : <span className="text-[11.5px]" style={{ color: "var(--text4)" }}>—</span>}
+                    ? <span className="text-[11.5px]" style={{ color: "var(--warning-text)" }}><Lightbulb size={12} className="inline mr-1" />Yes</span>
+                    : <span className="text-[11.5px]" style={{ color: "var(--muted)" }}>—</span>}
                 </div>
 
                 {/* Status */}
                 <div><QStatusBadge status={q.status} /></div>
 
                 {/* Created */}
-                <div><span className="text-[12px]" style={{ color: "var(--text4)" }}>{formatDate(q.createdAt)}</span></div>
+                <div><span className="text-[12px]" style={{ color: "var(--muted)" }}>{formatDate(q.createdAt)}</span></div>
 
                 {/* Actions */}
                 <div className="flex items-center gap-1.5">
@@ -1493,12 +1493,12 @@ export default function QuestionsPage() {
                   <button onClick={() => handleQuickStatusToggle(q)}
                     title={q.status === "draft" ? "Publish" : "Revert to Draft"}
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-                    style={{ background: q.status === "draft" ? "color-mix(in srgb, var(--success) 10%, transparent)" : "color-mix(in srgb, var(--warning-text) 10%, transparent)", color: q.status === "draft" ? "var(--green)" : "var(--amber)" }}>
+                    style={{ background: q.status === "draft" ? "color-mix(in srgb, var(--success) 10%, transparent)" : "color-mix(in srgb, var(--warning-text) 10%, transparent)", color: q.status === "draft" ? "var(--success)" : "var(--warning-text)" }}>
                     {q.status === "draft" ? <CheckCircle size={13} /> : <FileText size={13} />}
                   </button>
                   <button onClick={() => setEditTarget(q)} title="Edit"
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-                    style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--accent)" }}>
+                    style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--primary)" }}>
                     <Pencil size={13} />
                   </button>
                   <button onClick={() => setDeleteTarget(q)} title="Delete"
@@ -1518,7 +1518,7 @@ export default function QuestionsPage() {
             <button
               onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1}
               className="px-4 py-2 rounded-xl text-[13px] font-medium border-none cursor-pointer disabled:opacity-40"
-              style={{ background: "var(--surface)", color: "var(--text2)", border: "1px solid var(--border2)" }}>
+              style={{ background: "var(--surface)", color: "var(--foreground)", border: "1px solid var(--border-strong)" }}>
               ← Prev
             </button>
             {Array.from({ length: Math.min(7, totalPages) }, (_, i) => {
@@ -1526,7 +1526,7 @@ export default function QuestionsPage() {
               return (
                 <button key={p} onClick={() => setPage(p)}
                   className="w-9 h-9 rounded-xl text-[13px] font-medium border-none cursor-pointer"
-                  style={{ background: page === p ? "var(--accent)" : "var(--surface)", color: page === p ? "var(--on-primary)" : "var(--text2)", border: "1px solid var(--border2)" }}>
+                  style={{ background: page === p ? "var(--primary)" : "var(--surface)", color: page === p ? "var(--on-primary)" : "var(--foreground)", border: "1px solid var(--border-strong)" }}>
                   {p}
                 </button>
               );
@@ -1534,7 +1534,7 @@ export default function QuestionsPage() {
             <button
               onClick={() => setPage(p => Math.min(totalPages, p + 1))} disabled={page === totalPages}
               className="px-4 py-2 rounded-xl text-[13px] font-medium border-none cursor-pointer disabled:opacity-40"
-              style={{ background: "var(--surface)", color: "var(--text2)", border: "1px solid var(--border2)" }}>
+              style={{ background: "var(--surface)", color: "var(--foreground)", border: "1px solid var(--border-strong)" }}>
               Next →
             </button>
           </div>

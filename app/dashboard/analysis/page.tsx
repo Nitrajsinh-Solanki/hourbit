@@ -264,23 +264,23 @@ function MonthNav({ year, month, onChange }: { year: number; month: number; onCh
   }
   return (
     <div className="flex items-center gap-1 rounded-xl px-1.5 py-1"
-      style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
+      style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
       <button onClick={() => nav(-1)}
         className="w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer border-none transition-all"
-        style={{ background: "transparent", color: "var(--text3)" }}
+        style={{ background: "transparent", color: "var(--muted)" }}
         onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = ACCENT; (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--primary) 10%, transparent)"; }}
-        onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "var(--text3)"; (e.currentTarget as HTMLElement).style.background = "transparent"; }}>
+        onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "var(--muted)"; (e.currentTarget as HTMLElement).style.background = "transparent"; }}>
         <ChevronLeft size={14} />
       </button>
       <span className="font-mono font-bold text-[13px] min-w-[132px] text-center select-none"
-        style={{ color: "var(--text)" }}>
+        style={{ color: "var(--foreground)" }}>
         {MONTHS[month - 1]} {year}
       </span>
       <button onClick={() => canNext && nav(1)} disabled={!canNext}
         className="w-8 h-8 rounded-lg flex items-center justify-center border-none transition-all"
-        style={{ background: "transparent", color: canNext ? "var(--text3)" : "var(--text4)", cursor: canNext ? "pointer" : "not-allowed", opacity: canNext ? 1 : 0.3 }}
+        style={{ background: "transparent", color: canNext ? "var(--muted)" : "var(--muted)", cursor: canNext ? "pointer" : "not-allowed", opacity: canNext ? 1 : 0.3 }}
         onMouseEnter={e => { if (canNext) { (e.currentTarget as HTMLElement).style.color = ACCENT; (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--primary) 10%, transparent)"; } }}
-        onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = canNext ? "var(--text3)" : "var(--text4)"; (e.currentTarget as HTMLElement).style.background = "transparent"; }}>
+        onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = canNext ? "var(--muted)" : "var(--muted)"; (e.currentTarget as HTMLElement).style.background = "transparent"; }}>
         <ChevronRight size={14} />
       </button>
     </div>
@@ -306,7 +306,7 @@ function WeekSelector({
         style={
           selectedWeek === null
             ? { background: ACCENT, color: "var(--on-primary)", boxShadow: `0 0 12px color-mix(in srgb, ACCENT 33%, transparent)` }
-            : { background: "var(--surface)", color: "var(--text3)", border: "1px solid var(--border)" }
+            : { background: "var(--surface)", color: "var(--muted)", border: "1px solid var(--border)" }
         }
       >
         <Calendar size={10} />
@@ -325,7 +325,7 @@ function WeekSelector({
             style={
               isActive
                 ? { background: ACCENT, color: "var(--on-primary)", boxShadow: `0 0 12px color-mix(in srgb, ACCENT 33%, transparent)` }
-                : { background: "var(--surface)", color: "var(--text3)", border: "1px solid var(--border)" }
+                : { background: "var(--surface)", color: "var(--muted)", border: "1px solid var(--border)" }
             }
           >
             <span className="text-[11px] font-bold leading-tight">W{w.weekNum}</span>
@@ -357,7 +357,7 @@ function WeekBanner({ week }: { week: WeekSummary }) {
           <Calendar size={13} style={{ color: ACCENT }} />
         </div>
         <div>
-          <p className="font-mono font-black text-[13px]" style={{ color: "var(--text)" }}>
+          <p className="font-mono font-black text-[13px]" style={{ color: "var(--foreground)" }}>
             Week {week.weekNum} — {week.label}
           </p>
           
@@ -366,11 +366,11 @@ function WeekBanner({ week }: { week: WeekSummary }) {
       <div className="flex items-center gap-3 ml-auto flex-wrap">
         {[
           { label: "Productive", value: fmtH(week.totalProductiveH), color: ACCENT },
-          { label: "Required",   value: fmtH(week.totalRequiredH),   color: "var(--text3)" },
+          { label: "Required",   value: fmtH(week.totalRequiredH),   color: "var(--muted)" },
           { label: "Progress",   value: `${pct}%`,                   color },
         ].map(({ label, value, color: c }) => (
           <div key={label} className="text-center">
-            <p className="font-mono text-[8px] uppercase tracking-wider" style={{ color: "var(--text4)" }}>{label}</p>
+            <p className="font-mono text-[8px] uppercase tracking-wider" style={{ color: "var(--muted)" }}>{label}</p>
             <p className="font-mono font-bold text-[14px]" style={{ color: c }}>{value}</p>
           </div>
         ))}
@@ -385,16 +385,16 @@ function ChartTooltip({ active, payload, label, formatter }: any) {
   return (
     <div className="rounded-xl px-3 py-2.5" style={{
       background: "var(--surface)",
-      border: "1px solid var(--border2)",
+      border: "1px solid var(--border-strong)",
       boxShadow: "0 8px 32px color-mix(in srgb, var(--overlay) 40%, transparent)",
     }}>
-      {label && <p className="font-mono text-[11px] mb-1.5 font-semibold" style={{ color: "var(--text3)" }}>{label}</p>}
+      {label && <p className="font-mono text-[11px] mb-1.5 font-semibold" style={{ color: "var(--muted)" }}>{label}</p>}
       {payload.map((p: any, i: number) => (
         <div key={i} className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full inline-block shrink-0" style={{ background: p.color || p.fill }} />
-          <span className="font-mono text-[11px]" style={{ color: "var(--text2)" }}>
-            {p.name && <span style={{ color: "var(--text3)" }}>{p.name}: </span>}
-            <span style={{ color: "var(--text)", fontWeight: 700 }}>
+          <span className="font-mono text-[11px]" style={{ color: "var(--foreground)" }}>
+            {p.name && <span style={{ color: "var(--muted)" }}>{p.name}: </span>}
+            <span style={{ color: "var(--foreground)", fontWeight: 700 }}>
               {formatter ? formatter(p.value, p.name) : p.value}
             </span>
           </span>
@@ -417,7 +417,7 @@ function KpiCard({ label, value, sub, color, icon: Icon }: {
       <div className="absolute top-0 left-0 right-0 h-20 pointer-events-none"
         style={{ background: `radial-gradient(ellipse at 50% -10%, ${color}18 0%, transparent 70%)` }} />
       <div className="flex items-start justify-between relative">
-        <span className="font-mono text-[10px] uppercase tracking-[0.12em]" style={{ color: "var(--text4)" }}>{label}</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.12em]" style={{ color: "var(--muted)" }}>{label}</span>
         {Icon && (
           <div className="w-7 h-7 rounded-xl flex items-center justify-center" style={{ background: `${color}1a`, border: `1px solid ${color}25` }}>
             <Icon size={13} style={{ color }} />
@@ -428,7 +428,7 @@ function KpiCard({ label, value, sub, color, icon: Icon }: {
         style={{ color, letterSpacing: "-0.02em" }}>{value}</p>
       {sub && (
         <div className="flex items-center gap-2 relative">
-          <p className="font-mono text-[11px] leading-snug flex-1" style={{ color: "var(--text4)" }}>{sub}</p>
+          <p className="font-mono text-[11px] leading-snug flex-1" style={{ color: "var(--muted)" }}>{sub}</p>
         </div>
       )}
     </div>
@@ -446,8 +446,8 @@ function SectionHeader({ icon: Icon, title, sub, color = ACCENT }: {
         <Icon size={14} style={{ color }} />
       </div>
       <div>
-        <p className="font-mono font-bold text-[13px]" style={{ color: "var(--text)" }}>{title}</p>
-        {sub && <p className="font-mono text-[10px] mt-0.5" style={{ color: "var(--text4)" }}>{sub}</p>}
+        <p className="font-mono font-bold text-[13px]" style={{ color: "var(--foreground)" }}>{title}</p>
+        {sub && <p className="font-mono text-[10px] mt-0.5" style={{ color: "var(--muted)" }}>{sub}</p>}
       </div>
     </div>
   );
@@ -476,14 +476,14 @@ function RadialProgress({ value, color, size = 84, label }: {
           <RadialBarChart cx="50%" cy="50%" innerRadius="68%" outerRadius="100%"
             startAngle={90} endAngle={-270} data={[{ value }]}>
             <PolarAngleAxis type="number" domain={[0, 100]} angleAxisId={0} tick={false} />
-            <RadialBar background={{ fill: "var(--surface2)" }} dataKey="value" cornerRadius={8} fill={color} />
+            <RadialBar background={{ fill: "var(--soft)" }} dataKey="value" cornerRadius={8} fill={color} />
           </RadialBarChart>
         </ResponsiveContainer>
         <div className="absolute inset-0 flex items-center justify-center">
           <span className="font-mono font-black text-[14px]" style={{ color }}>{value}%</span>
         </div>
       </div>
-      <span className="font-mono text-[9px] uppercase tracking-widest text-center" style={{ color: "var(--text4)" }}>{label}</span>
+      <span className="font-mono text-[9px] uppercase tracking-widest text-center" style={{ color: "var(--muted)" }}>{label}</span>
     </div>
   );
 }
@@ -498,7 +498,7 @@ function HeatmapCalendar({
   const firstDow = new Date(year, month - 1, 1).getDay();
   function cellBg(d: DayData): string {
     if (d.isHoliday) return "color-mix(in srgb, var(--warning-text) 55%, transparent)";
-    if (d.isWeekend) return "var(--surface2)";
+    if (d.isWeekend) return "var(--soft)";
     if (d.isFuture)  return "color-mix(in srgb, var(--surface) 4%, transparent)";
     if (!d.hasEntry) return "color-mix(in srgb, var(--danger-text) 25%, transparent)";
     const r = maxH > 0 ? d.productiveH / maxH : 0;
@@ -512,7 +512,7 @@ function HeatmapCalendar({
       <div className="grid grid-cols-7 mb-1.5" style={{ gap: 4 }}>
         {["S","M","T","W","T","F","S"].map((l, i) => (
           <div key={i} className="flex items-center justify-center h-5">
-            <span className="font-mono text-[9px] font-bold" style={{ color: "var(--text4)" }}>{l}</span>
+            <span className="font-mono text-[9px] font-bold" style={{ color: "var(--muted)" }}>{l}</span>
           </div>
         ))}
       </div>
@@ -538,20 +538,20 @@ function HeatmapCalendar({
               }}
               onMouseEnter={() => setHov(d.day)} onMouseLeave={() => setHov(null)}>
               <span className="font-mono leading-none"
-                style={{ fontSize: "9px", fontWeight: 700, color: d.hasEntry && !d.isFuture ? "var(--on-primary)" : "var(--text4)" }}>
+                style={{ fontSize: "9px", fontWeight: 700, color: d.hasEntry && !d.isFuture ? "var(--on-primary)" : "var(--muted)" }}>
                 {d.day}
               </span>
               {isHov && (
                 <div className="absolute z-30 bottom-full mb-2 left-1/2 -translate-x-1/2 px-3 py-2 rounded-xl pointer-events-none"
-                  style={{ background: "var(--surface)", border: "1px solid var(--border2)", boxShadow: "0 12px 32px color-mix(in srgb, var(--overlay) 40%, transparent)", minWidth: 148, whiteSpace: "nowrap" }}>
-                  <p className="font-mono text-[11px] font-bold" style={{ color: "var(--text)" }}>
+                  style={{ background: "var(--surface)", border: "1px solid var(--border-strong)", boxShadow: "0 12px 32px color-mix(in srgb, var(--overlay) 40%, transparent)", minWidth: 148, whiteSpace: "nowrap" }}>
+                  <p className="font-mono text-[11px] font-bold" style={{ color: "var(--foreground)" }}>
                     {DOW_SHORT[d.dow]}, {MONTHS[month-1].slice(0,3)} {d.day}
                   </p>
-                  <p className="font-mono text-[10px] mt-0.5" style={{ color: "var(--text3)" }}>
+                  <p className="font-mono text-[10px] mt-0.5" style={{ color: "var(--muted)" }}>
                     {d.isHoliday ? "🎉 Holiday" : d.isWeekend ? "Weekend" : d.isFuture ? "Upcoming" : !d.hasEntry ? "❌ Not logged" : `✅ ${fmtH(d.productiveH)}`}
                   </p>
                   {d.hasEntry && !d.isHoliday && !d.isFuture && (
-                    <p className="font-mono text-[10px] mt-0.5" style={{ color: "var(--text4)" }}>
+                    <p className="font-mono text-[10px] mt-0.5" style={{ color: "var(--muted)" }}>
                       {to12h(d.entryTimeLocal)} → {to12h(d.exitTimeLocal)}
                     </p>
                   )}
@@ -567,11 +567,11 @@ function HeatmapCalendar({
           { color: "color-mix(in srgb, var(--primary) 40%, transparent)", label: "Partial" },
           { color: "color-mix(in srgb, var(--danger-text) 25%, transparent)", label: "Missed" },
           { color: "color-mix(in srgb, var(--warning-text) 55%, transparent)", label: "Holiday" },
-          { color: "var(--surface2)", label: "Weekend" },
+          { color: "var(--soft)", label: "Weekend" },
         ].map(({ color, label }) => (
           <div key={label} className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-sm shrink-0 inline-block" style={{ background: color }} />
-            <span className="font-mono text-[9px]" style={{ color: "var(--text4)" }}>{label}</span>
+            <span className="font-mono text-[9px]" style={{ color: "var(--muted)" }}>{label}</span>
           </div>
         ))}
       </div>
@@ -612,7 +612,7 @@ function DailyLogTable({ days, year, month }: { days: DayData[]; year: number; m
   const SortBtn = ({ col, label }: { col: SortKey; label: string }) => (
     <button onClick={() => toggleSort(col)}
       className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider cursor-pointer border-none bg-transparent"
-      style={{ color: sort.key === col ? ACCENT : "var(--text4)" }}>
+      style={{ color: sort.key === col ? ACCENT : "var(--muted)" }}>
       {label}<ArrowUpDown size={9} style={{ opacity: sort.key === col ? 1 : 0.4 }} />
     </button>
   );
@@ -631,11 +631,11 @@ function DailyLogTable({ days, year, month }: { days: DayData[]; year: number; m
             className="px-3 py-1.5 rounded-full font-mono text-[11px] cursor-pointer border-none transition-all"
             style={filter === o.k
               ? { background: ACCENT, color: "var(--on-primary)", boxShadow: `0 0 12px color-mix(in srgb, ACCENT 33%, transparent)` }
-              : { background: "var(--surface2)", color: "var(--text3)", border: "1px solid var(--border)" }}>
+              : { background: "var(--soft)", color: "var(--muted)", border: "1px solid var(--border)" }}>
             {o.label}
           </button>
         ))}
-        <span className="font-mono text-[10px] ml-auto" style={{ color: "var(--text4)" }}>
+        <span className="font-mono text-[10px] ml-auto" style={{ color: "var(--muted)" }}>
           {allRows.length} day{allRows.length !== 1 ? "s" : ""}
         </span>
       </div>
@@ -643,7 +643,7 @@ function DailyLogTable({ days, year, month }: { days: DayData[]; year: number; m
         <div className="overflow-x-auto">
           <table className="w-full" style={{ borderCollapse: "collapse", minWidth: 560 }}>
             <thead>
-              <tr style={{ background: "var(--surface2)" }}>
+              <tr style={{ background: "var(--soft)" }}>
                 {[
                   { col: "day" as SortKey,         label: "Date"       },
                   { col: "entryTime" as SortKey,   label: "In"         },
@@ -656,14 +656,14 @@ function DailyLogTable({ days, year, month }: { days: DayData[]; year: number; m
                   </th>
                 ))}
                 <th className="px-4 py-3 text-left" style={{ borderBottom: "1px solid var(--border)" }}>
-                  <span className="font-mono text-[10px] uppercase tracking-wider" style={{ color: "var(--text4)" }}>Status</span>
+                  <span className="font-mono text-[10px] uppercase tracking-wider" style={{ color: "var(--muted)" }}>Status</span>
                 </th>
               </tr>
             </thead>
             <tbody>
               {rows.length === 0 ? (
                 <tr><td colSpan={6} className="px-4 py-12 text-center">
-                  <p className="font-mono text-[12px]" style={{ color: "var(--text4)" }}>No matching days</p>
+                  <p className="font-mono text-[12px]" style={{ color: "var(--muted)" }}>No matching days</p>
                 </td></tr>
               ) : rows.map((d, idx) => {
                 const isOT = d.hasEntry && d.productiveH > d.requiredH;
@@ -677,29 +677,29 @@ function DailyLogTable({ days, year, month }: { days: DayData[]; year: number; m
                     onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--primary) 6%, transparent)"; }}
                     onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = idx % 2 ? "color-mix(in srgb, var(--surface) 2%, transparent)" : "transparent"; }}>
                     <td className="px-4 py-3">
-                      <p className="font-mono text-[12px] font-semibold" style={{ color: "var(--text)" }}>{dateStr}</p>
+                      <p className="font-mono text-[12px] font-semibold" style={{ color: "var(--foreground)" }}>{dateStr}</p>
                       {d.isHoliday && <span className="font-mono text-[9px]" style={{ color: AMBER }}>Holiday</span>}
                     </td>
                     <td className="px-4 py-3">
-                      <span className="font-mono text-[12px]" style={{ color: d.entryTimeLocal ? ACCENT : "var(--text4)" }}>{to12h(d.entryTimeLocal)}</span>
+                      <span className="font-mono text-[12px]" style={{ color: d.entryTimeLocal ? ACCENT : "var(--muted)" }}>{to12h(d.entryTimeLocal)}</span>
                     </td>
                     <td className="px-4 py-3">
-                      <span className="font-mono text-[12px]" style={{ color: d.exitTimeLocal ? GREEN : "var(--text4)" }}>{to12h(d.exitTimeLocal)}</span>
+                      <span className="font-mono text-[12px]" style={{ color: d.exitTimeLocal ? GREEN : "var(--muted)" }}>{to12h(d.exitTimeLocal)}</span>
                     </td>
                     <td className="px-4 py-3">
                       {d.hasEntry ? (
                         <div className="flex items-center gap-2.5">
-                          <div className="rounded-full overflow-hidden" style={{ width: 48, height: 4, background: "var(--surface2)" }}>
+                          <div className="rounded-full overflow-hidden" style={{ width: 48, height: 4, background: "var(--soft)" }}>
                             <div className="h-full rounded-full" style={{ width: `${pct}%`, background: isOT ? GREEN : ACCENT }} />
                           </div>
-                          <span className="font-mono text-[12px] font-semibold" style={{ color: isOT ? GREEN : "var(--text2)" }}>
+                          <span className="font-mono text-[12px] font-semibold" style={{ color: isOT ? GREEN : "var(--foreground)" }}>
                             {fmtH(d.productiveH)}
                           </span>
                         </div>
-                      ) : <span className="font-mono text-[12px]" style={{ color: "var(--text4)" }}>—</span>}
+                      ) : <span className="font-mono text-[12px]" style={{ color: "var(--muted)" }}>—</span>}
                     </td>
                     <td className="px-4 py-3">
-                      <span className="font-mono text-[12px]" style={{ color: d.breakH > 0 ? AMBER : "var(--text4)" }}>{fmtH(d.breakH)}</span>
+                      <span className="font-mono text-[12px]" style={{ color: d.breakH > 0 ? AMBER : "var(--muted)" }}>{fmtH(d.breakH)}</span>
                     </td>
                     <td className="px-4 py-3">
                       {!d.hasEntry && !d.isHoliday ? (
@@ -728,14 +728,14 @@ function DailyLogTable({ days, year, month }: { days: DayData[]; year: number; m
       </div>
       {totalPages > 1 && (
         <div className="flex items-center justify-between mt-4 flex-wrap gap-2">
-          <span className="font-mono text-[11px]" style={{ color: "var(--text4)" }}>
+          <span className="font-mono text-[11px]" style={{ color: "var(--muted)" }}>
             Page {page} / {totalPages} · {(page-1)*ROWS_PER_PAGE+1}–{Math.min(page*ROWS_PER_PAGE,allRows.length)} of {allRows.length}
           </span>
           <div className="flex items-center gap-1">
             {[{ l:"«", a:()=>setPage(1), d:page===1 },{ l:"‹", a:()=>setPage(p=>Math.max(1,p-1)), d:page===1 }].map(({l,a,d})=>(
               <button key={l} onClick={a} disabled={d}
                 className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer font-mono text-[12px]"
-                style={{ background:"var(--surface2)", color: d?"var(--text4)":"var(--text2)", opacity:d?0.4:1 }}>{l}</button>
+                style={{ background:"var(--soft)", color: d?"var(--muted)":"var(--foreground)", opacity:d?0.4:1 }}>{l}</button>
             ))}
             {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
               let p: number;
@@ -746,7 +746,7 @@ function DailyLogTable({ days, year, month }: { days: DayData[]; year: number; m
               return (
                 <button key={p} onClick={()=>setPage(p)}
                   className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer font-mono text-[11px] transition-all"
-                  style={{ background:page===p?ACCENT:"var(--surface2)", color:page===p?"var(--on-primary)":"var(--text2)", boxShadow:page===p?`0 0 10px color-mix(in srgb, ACCENT 33%, transparent)`:"none" }}>
+                  style={{ background:page===p?ACCENT:"var(--soft)", color:page===p?"var(--on-primary)":"var(--foreground)", boxShadow:page===p?`0 0 10px color-mix(in srgb, ACCENT 33%, transparent)`:"none" }}>
                   {p}
                 </button>
               );
@@ -754,7 +754,7 @@ function DailyLogTable({ days, year, month }: { days: DayData[]; year: number; m
             {[{ l:"›", a:()=>setPage(p=>Math.min(totalPages,p+1)), d:page===totalPages },{ l:"»", a:()=>setPage(totalPages), d:page===totalPages }].map(({l,a,d})=>(
               <button key={l} onClick={a} disabled={d}
                 className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer font-mono text-[12px]"
-                style={{ background:"var(--surface2)", color:d?"var(--text4)":"var(--text2)", opacity:d?0.4:1 }}>{l}</button>
+                style={{ background:"var(--soft)", color:d?"var(--muted)":"var(--foreground)", opacity:d?0.4:1 }}>{l}</button>
             ))}
           </div>
         </div>
@@ -881,7 +881,7 @@ export default function AnalysisPage() {
     ? Math.round((sliceStats.loggedDays / sliceStats.totalWorkDays) * 100)
     : 0;
 
-  const scoreColor = !sliceStats ? "var(--text)"
+  const scoreColor = !sliceStats ? "var(--foreground)"
     : sliceStats.consistencyScore >= 90 ? GREEN
     : sliceStats.consistencyScore >= 75 ? ACCENT
     : sliceStats.consistencyScore >= 60 ? AMBER
@@ -908,7 +908,7 @@ export default function AnalysisPage() {
           </div>
           <div>
             <h1 className="font-mono font-black text-[22px] sm:text-[25px] tracking-tight"
-              style={{ color:"var(--text)", letterSpacing:"-0.02em" }}>Work Analytics</h1>
+              style={{ color:"var(--foreground)", letterSpacing:"-0.02em" }}>Work Analytics</h1>
             
           </div>
         </div>
@@ -918,9 +918,9 @@ export default function AnalysisPage() {
             <MonthNav year={year} month={month} onChange={(y,m)=>{ setYear(y); setMonth(m); }} />
             <button onClick={()=>load(year,month)} disabled={loading}
               className="flex items-center gap-1.5 px-3 py-2 rounded-xl font-mono text-[12px] cursor-pointer transition-all border-none"
-              style={{ background:"var(--surface)", border:"1px solid var(--border)", color:"var(--text3)" }}
+              style={{ background:"var(--surface)", border:"1px solid var(--border)", color:"var(--muted)" }}
               onMouseEnter={e=>{(e.currentTarget as HTMLElement).style.borderColor=ACCENT;(e.currentTarget as HTMLElement).style.color=ACCENT;}}
-              onMouseLeave={e=>{(e.currentTarget as HTMLElement).style.borderColor="var(--border)";(e.currentTarget as HTMLElement).style.color="var(--text3)";}}>
+              onMouseLeave={e=>{(e.currentTarget as HTMLElement).style.borderColor="var(--border)";(e.currentTarget as HTMLElement).style.color="var(--muted)";}}>
               <RefreshCw size={11} className={loading?"animate-spin":""} />Refresh
             </button>
           </div>
@@ -954,8 +954,8 @@ export default function AnalysisPage() {
 
       {isEmpty && (
         <div className="rounded-2xl py-24 text-center" style={{ background:"var(--surface)", border:"1px solid var(--border)" }}>
-          <BarChart2 size={40} style={{ color:"var(--text4)", margin:"0 auto 16px" }} />
-          <p className="font-mono font-bold text-[17px]" style={{ color:"var(--text)" }}>No logs for {MONTHS[month-1]} {year}</p>
+          <BarChart2 size={40} style={{ color:"var(--muted)", margin:"0 auto 16px" }} />
+          <p className="font-mono font-bold text-[17px]" style={{ color:"var(--foreground)" }}>No logs for {MONTHS[month-1]} {year}</p>
           
         </div>
       )}
@@ -1047,9 +1047,9 @@ export default function AnalysisPage() {
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="color-mix(in srgb, var(--surface) 4%, transparent)" vertical={false} />
-                <XAxis dataKey="name" tick={{ fill:"var(--text4)", fontSize:9, fontFamily:"monospace" }}
+                <XAxis dataKey="name" tick={{ fill:"var(--muted)", fontSize:9, fontFamily:"monospace" }}
                   axisLine={false} tickLine={false} interval={Math.max(0, Math.floor(dailyChartData.length/8))} />
-                <YAxis tick={{ fill:"var(--text4)", fontSize:9, fontFamily:"monospace" }}
+                <YAxis tick={{ fill:"var(--muted)", fontSize:9, fontFamily:"monospace" }}
                   axisLine={false} tickLine={false} tickFormatter={v=>`${v}h`} />
                 <Tooltip content={<ChartTooltip formatter={(v:number)=>`${v}h`} />} />
                 <Area type="monotone" dataKey="required" name="Required" stroke={GREEN}
@@ -1068,7 +1068,7 @@ export default function AnalysisPage() {
               {[{color:ACCENT,label:"Productive"},{color:GREEN,label:"Required (target)"},{color:DANGER,label:"Missed"}].map(({color,label})=>(
                 <div key={label} className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-sm inline-block" style={{ background:color }} />
-                  <span className="font-mono text-[9px]" style={{ color:"var(--text4)" }}>{label}</span>
+                  <span className="font-mono text-[9px]" style={{ color:"var(--muted)" }}>{label}</span>
                 </div>
               ))}
             </div>
@@ -1085,24 +1085,24 @@ export default function AnalysisPage() {
                   <ResponsiveContainer width="100%" height={180}>
                     <BarChart data={weeklyChartData} margin={{ top:5, right:5, left:-24, bottom:0 }} barGap={3}>
                       <CartesianGrid strokeDasharray="3 3" stroke="color-mix(in srgb, var(--surface) 4%, transparent)" vertical={false} />
-                      <XAxis dataKey="name" tick={{ fill:"var(--text4)", fontSize:10, fontFamily:"monospace" }} axisLine={false} tickLine={false} />
-                      <YAxis tick={{ fill:"var(--text4)", fontSize:9, fontFamily:"monospace" }} axisLine={false} tickLine={false} tickFormatter={v=>`${v}h`} />
+                      <XAxis dataKey="name" tick={{ fill:"var(--muted)", fontSize:10, fontFamily:"monospace" }} axisLine={false} tickLine={false} />
+                      <YAxis tick={{ fill:"var(--muted)", fontSize:9, fontFamily:"monospace" }} axisLine={false} tickLine={false} tickFormatter={v=>`${v}h`} />
                       <Tooltip
                         content={({ active, payload, label }) => {
                           if (!active || !payload?.length) return null;
                           const wk = calendarWeeks.find(w => `W${w.weekNum}` === label);
                           return (
                             <div className="rounded-xl px-3 py-2.5" style={{
-                              background:"var(--surface)", border:"1px solid var(--border2)",
+                              background:"var(--surface)", border:"1px solid var(--border-strong)",
                               boxShadow:"0 8px 32px color-mix(in srgb, var(--overlay) 40%, transparent)",
                             }}>
-                              <p className="font-mono text-[11px] font-bold mb-1" style={{ color:"var(--text)" }}>{label}</p>
-                              {wk && <p className="font-mono text-[9px] mb-1.5" style={{ color:"var(--text4)" }}>{wk.label}</p>}
+                              <p className="font-mono text-[11px] font-bold mb-1" style={{ color:"var(--foreground)" }}>{label}</p>
+                              {wk && <p className="font-mono text-[9px] mb-1.5" style={{ color:"var(--muted)" }}>{wk.label}</p>}
                               {payload.map((p:any,i:number)=>(
                                 <div key={i} className="flex items-center gap-2">
                                   <span className="w-2 h-2 rounded-full" style={{ background:p.fill }}/>
-                                  <span className="font-mono text-[11px]" style={{ color:"var(--text2)" }}>
-                                    <span style={{ color:"var(--text3)" }}>{p.name}: </span>
+                                  <span className="font-mono text-[11px]" style={{ color:"var(--foreground)" }}>
+                                    <span style={{ color:"var(--muted)" }}>{p.name}: </span>
                                     <span style={{ fontWeight:700 }}>{p.value}h</span>
                                   </span>
                                 </div>
@@ -1132,10 +1132,10 @@ export default function AnalysisPage() {
                   <div className="mt-2 pt-2" style={{ borderTop:"1px solid var(--border)" }}>
                     {calendarWeeks.map(w => (
                       <div key={w.weekNum} className="flex items-center justify-between py-0.5">
-                        <span className="font-mono text-[9px] font-bold" style={{ color: selectedWeek===w.weekNum?ACCENT:"var(--text3)" }}>
+                        <span className="font-mono text-[9px] font-bold" style={{ color: selectedWeek===w.weekNum?ACCENT:"var(--muted)" }}>
                           W{w.weekNum}
                         </span>
-                        <span className="font-mono text-[9px]" style={{ color:"var(--text4)" }}>{w.label}</span>
+                        <span className="font-mono text-[9px]" style={{ color:"var(--muted)" }}>{w.label}</span>
                         <span className="font-mono text-[9px]" style={{ color: w.totalProductiveH>=w.totalRequiredH?GREEN:DANGER }}>
                           {fmtH(w.totalProductiveH)} / {fmtH(w.totalRequiredH)}
                         </span>
@@ -1145,7 +1145,7 @@ export default function AnalysisPage() {
                 </>
               ) : (
                 <div className="h-40 flex items-center justify-center">
-                  <p className="font-mono text-[11px]" style={{ color:"var(--text4)" }}>No week data</p>
+                  <p className="font-mono text-[11px]" style={{ color:"var(--muted)" }}>No week data</p>
                 </div>
               )}
             </Panel>
@@ -1173,9 +1173,9 @@ export default function AnalysisPage() {
                     { label:"Best Streak",    val:data.longestStreak,  color:AMBER,  bg:"color-mix(in srgb, var(--warning-text) 8%, transparent)",  bdr:"color-mix(in srgb, var(--warning-text) 15%, transparent)"  },
                   ].map(({label,val,color,bg,bdr})=>(
                     <div key={label} className="flex-1 rounded-xl px-3 py-2.5 text-center" style={{ background:bg, border:`1px solid ${bdr}` }}>
-                      <p className="font-mono text-[9px] uppercase tracking-widest mb-0.5" style={{ color:"var(--text4)" }}>{label}</p>
+                      <p className="font-mono text-[9px] uppercase tracking-widest mb-0.5" style={{ color:"var(--muted)" }}>{label}</p>
                       <p className="font-mono font-black text-[22px]" style={{ color }}>{val}</p>
-                      <p className="font-mono text-[9px]" style={{ color:"var(--text4)" }}>days</p>
+                      <p className="font-mono text-[9px]" style={{ color:"var(--muted)" }}>days</p>
                     </div>
                   ))}
                 </div>
@@ -1183,9 +1183,9 @@ export default function AnalysisPage() {
               {activeWeek && (
                 <div className="mt-3 pt-3 rounded-xl px-3 py-2.5 text-center"
                   style={{ borderTop:"1px solid var(--border)", background:"color-mix(in srgb, var(--primary) 6%, transparent)", border:`1px solid color-mix(in srgb, ACCENT 13%, transparent)` }}>
-                  <p className="font-mono text-[9px] uppercase tracking-widest mb-1" style={{ color:"var(--text4)" }}>Week Range</p>
+                  <p className="font-mono text-[9px] uppercase tracking-widest mb-1" style={{ color:"var(--muted)" }}>Week Range</p>
                   <p className="font-mono font-bold text-[12px]" style={{ color:ACCENT }}>{activeWeek.label}</p>
-                  <p className="font-mono text-[9px] mt-0.5" style={{ color:"var(--text4)" }}>
+                  <p className="font-mono text-[9px] mt-0.5" style={{ color:"var(--muted)" }}>
                     {activeWeek.days.filter(d=>!d.isWeekend&&!d.isFuture&&!d.isHoliday).length} work day(s)
                   </p>
                 </div>
@@ -1221,9 +1221,9 @@ export default function AnalysisPage() {
                   <ResponsiveContainer width="100%" height={180}>
                     <LineChart data={timingData} margin={{ top:5, right:8, left:-20, bottom:0 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="color-mix(in srgb, var(--surface) 4%, transparent)" vertical={false} />
-                      <XAxis dataKey="name" tick={{ fill:"var(--text4)", fontSize:8, fontFamily:"monospace" }}
+                      <XAxis dataKey="name" tick={{ fill:"var(--muted)", fontSize:8, fontFamily:"monospace" }}
                         axisLine={false} tickLine={false} interval={Math.max(0, Math.floor(timingData.length/6))} />
-                      <YAxis tick={{ fill:"var(--text4)", fontSize:9, fontFamily:"monospace" }}
+                      <YAxis tick={{ fill:"var(--muted)", fontSize:9, fontFamily:"monospace" }}
                         axisLine={false} tickLine={false} domain={["dataMin - 30","dataMax + 30"]} tickFormatter={fmtMins} />
                       <Tooltip content={<ChartTooltip formatter={(v:number)=>fmtMins(v)} />} />
                       <Line type="monotone" dataKey="entry" name="Entry" stroke={ACCENT} strokeWidth={2} dot={{ r:2.5, fill:ACCENT, strokeWidth:0 }} />
@@ -1237,8 +1237,8 @@ export default function AnalysisPage() {
                       { label:"Earliest In", value:to12h(sliceStats.earliestEntry), color:AMBER  },
                       { label:"Latest Out",  value:to12h(sliceStats.latestExit),    color:DANGER },
                     ].map(({label,value,color})=>(
-                      <div key={label} className="rounded-xl p-2.5 text-center" style={{ background:"var(--surface2)", border:"1px solid var(--border)" }}>
-                        <p className="font-mono text-[8px] uppercase tracking-wider mb-1" style={{ color:"var(--text4)" }}>{label}</p>
+                      <div key={label} className="rounded-xl p-2.5 text-center" style={{ background:"var(--soft)", border:"1px solid var(--border)" }}>
+                        <p className="font-mono text-[8px] uppercase tracking-wider mb-1" style={{ color:"var(--muted)" }}>{label}</p>
                         <p className="font-mono font-bold text-[12px]" style={{ color }}>{value}</p>
                       </div>
                     ))}
@@ -1246,7 +1246,7 @@ export default function AnalysisPage() {
                 </>
               ) : (
                 <div className="h-40 flex items-center justify-center">
-                  <p className="font-mono text-[11px]" style={{ color:"var(--text4)" }}>Not enough data yet</p>
+                  <p className="font-mono text-[11px]" style={{ color:"var(--muted)" }}>Not enough data yet</p>
                 </div>
               )}
             </Panel>
@@ -1270,14 +1270,14 @@ export default function AnalysisPage() {
                   return (
                     <div key={b.label}>
                       <div className="flex justify-between mb-1.5">
-                        <span className="font-mono text-[12px] font-semibold" style={{ color:"var(--text2)" }}>{b.label}</span>
+                        <span className="font-mono text-[12px] font-semibold" style={{ color:"var(--foreground)" }}>{b.label}</span>
                         <div className="flex items-center gap-2">
                           <span className="font-mono text-[11px]" style={{ color:b.color }}>{b.count}× · {fmtH(b.h)}</span>
                           <span className="font-mono text-[10px] px-1.5 py-0.5 rounded-full"
                             style={{ background:`${b.color}18`, color:b.color }}>{pct}%</span>
                         </div>
                       </div>
-                      <div className="rounded-full overflow-hidden" style={{ height:5, background:"var(--surface2)" }}>
+                      <div className="rounded-full overflow-hidden" style={{ height:5, background:"var(--soft)" }}>
                         <div className="h-full rounded-full transition-all duration-700"
                           style={{ width:`${pct}%`, background:`linear-gradient(90deg,${b.color},${b.color}99)` }} />
                       </div>
@@ -1288,11 +1288,11 @@ export default function AnalysisPage() {
               <div className="grid grid-cols-3 gap-2 mt-4 pt-3" style={{ borderTop:"1px solid var(--border)" }}>
                 {[
                   { label:"Total Break", value:fmtH(sliceStats.totalBreakH),      color:AMBER },
-                  { label:"Avg Break",   value:`${sliceStats.avgBreakMins}m`,      color:"var(--text2)" },
+                  { label:"Avg Break",   value:`${sliceStats.avgBreakMins}m`,      color:"var(--foreground)" },
                   { label:"Longest",     value:`${sliceStats.longestBreakMins}m`,  color:DANGER },
                 ].map(({label,value,color})=>(
-                  <div key={label} className="rounded-xl p-2.5 text-center" style={{ background:"var(--surface2)", border:"1px solid var(--border)" }}>
-                    <p className="font-mono text-[8px] uppercase tracking-wider mb-1" style={{ color:"var(--text4)" }}>{label}</p>
+                  <div key={label} className="rounded-xl p-2.5 text-center" style={{ background:"var(--soft)", border:"1px solid var(--border)" }}>
+                    <p className="font-mono text-[8px] uppercase tracking-wider mb-1" style={{ color:"var(--muted)" }}>{label}</p>
                     <p className="font-mono font-bold text-[13px]" style={{ color }}>{value}</p>
                   </div>
                 ))}
@@ -1303,11 +1303,11 @@ export default function AnalysisPage() {
                   { label:"📉 Worst Day", day:sliceStats.worstDay, color:DANGER },
                 ].map(({label,day,color})=>(
                   <div key={label} className="rounded-xl px-3 py-2.5 flex items-center justify-between"
-                    style={{ background:"var(--surface2)", border:"1px solid var(--border)" }}>
-                    <span className="font-mono text-[10px]" style={{ color:"var(--text4)" }}>{label}</span>
+                    style={{ background:"var(--soft)", border:"1px solid var(--border)" }}>
+                    <span className="font-mono text-[10px]" style={{ color:"var(--muted)" }}>{label}</span>
                     <div className="text-right">
                       <p className="font-mono font-bold text-[13px]" style={{ color }}>{day?ordinal(day.day):"—"}</p>
-                      <p className="font-mono text-[9px]" style={{ color:"var(--text4)" }}>{day?fmtH(day.productiveH):""}</p>
+                      <p className="font-mono text-[9px]" style={{ color:"var(--muted)" }}>{day?fmtH(day.productiveH):""}</p>
                     </div>
                   </div>
                 ))}

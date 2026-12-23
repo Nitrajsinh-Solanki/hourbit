@@ -25,7 +25,7 @@ export default function ProfileHeader({ user }: { user: ProfileUser }) {
       className="rounded-2xl overflow-hidden w-full"
       style={{
         background: "var(--surface)",
-        border: "1px solid var(--border2)",
+        border: "1px solid var(--border-strong)",
       }}
     >
       {/* Top accent strip */}
@@ -33,7 +33,7 @@ export default function ProfileHeader({ user }: { user: ProfileUser }) {
         style={{
           height: 4,
           background:
-            "linear-gradient(90deg, var(--accent) 0%, var(--green) 100%)",
+            "linear-gradient(90deg, var(--primary) 0%, var(--success) 100%)",
         }}
       />
 
@@ -46,7 +46,7 @@ export default function ProfileHeader({ user }: { user: ProfileUser }) {
               className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center text-xl sm:text-2xl font-bold"
               style={{
                 background:
-                  "linear-gradient(135deg, var(--accent) 0%, color-mix(in srgb, var(--primary) 50%, transparent) 100%)",
+                  "linear-gradient(135deg, var(--primary) 0%, color-mix(in srgb, var(--primary) 50%, transparent) 100%)",
                 color: "var(--on-primary)",
                 border: "2px solid color-mix(in srgb, var(--primary) 30%, transparent)",
                 boxShadow: "0 8px 32px color-mix(in srgb, var(--primary) 25%, transparent)",
@@ -59,7 +59,7 @@ export default function ProfileHeader({ user }: { user: ProfileUser }) {
             <span
               className="absolute -bottom-1 -right-1 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border-2"
               style={{
-                background: "var(--green)",
+                background: "var(--success)",
                 borderColor: "var(--surface)",
               }}
             />
@@ -70,7 +70,7 @@ export default function ProfileHeader({ user }: { user: ProfileUser }) {
             <div className="flex flex-wrap items-center gap-2 mb-1">
               <h2
                 className="text-lg sm:text-xl font-bold truncate"
-                style={{ color: "var(--text)" }}
+                style={{ color: "var(--foreground)" }}
               >
                 {user.fullName || "Unnamed User"}
               </h2>
@@ -79,7 +79,7 @@ export default function ProfileHeader({ user }: { user: ProfileUser }) {
                 className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold"
                 style={{
                   background: "color-mix(in srgb, var(--success) 10%, transparent)",
-                  color: "var(--green)",
+                  color: "var(--success)",
                   border: "1px solid color-mix(in srgb, var(--success) 22%, transparent)",
                 }}
               >
@@ -90,7 +90,7 @@ export default function ProfileHeader({ user }: { user: ProfileUser }) {
 
             <p
               className="text-sm mb-4 break-all"
-              style={{ color: "var(--text3)" }}
+              style={{ color: "var(--muted)" }}
             >
               {user.email}
             </p>
@@ -101,7 +101,7 @@ export default function ProfileHeader({ user }: { user: ProfileUser }) {
                 icon={<Mail className="w-3.5 h-3.5" />}
                 label="Email"
                 value={user.email || "—"}
-                color="var(--accent)"
+                color="var(--primary)"
                 bg="color-mix(in srgb, var(--primary) 10%, transparent)"
               />
               <InfoChip
@@ -115,14 +115,14 @@ export default function ProfileHeader({ user }: { user: ProfileUser }) {
                 icon={<Clock3 className="w-3.5 h-3.5" />}
                 label="Daily Target"
                 value={`${user.defaultWorkHours ?? 8.5} hrs`}
-                color="var(--green)"
+                color="var(--success)"
                 bg="color-mix(in srgb, var(--success) 10%, transparent)"
               />
               <InfoChip
                 icon={<Shield className="w-3.5 h-3.5" />}
                 label="Role"
                 value={role.charAt(0).toUpperCase() + role.slice(1)}
-                color="var(--amber)"
+                color="var(--warning-text)"
                 bg="color-mix(in srgb, var(--warning-text) 10%, transparent)"
               />
             </div>
@@ -133,28 +133,28 @@ export default function ProfileHeader({ user }: { user: ProfileUser }) {
             <div
               className="rounded-xl px-4 py-3 text-right"
               style={{
-                background: "var(--surface2)",
-                border: "1px solid var(--border2)",
+                background: "var(--soft)",
+                border: "1px solid var(--border-strong)",
                 minWidth: 160,
               }}
             >
               <p
                 className="text-[11px] font-bold uppercase tracking-widest mb-1"
-                style={{ color: "var(--text4)" }}
+                style={{ color: "var(--muted)" }}
               >
                 Status
               </p>
 
               <p
                 className="text-sm font-semibold"
-                style={{ color: "var(--green)" }}
+                style={{ color: "var(--success)" }}
               >
                 Healthy & Ready
               </p>
 
               <p
                 className="text-xs mt-0.5"
-                style={{ color: "var(--text3)" }}
+                style={{ color: "var(--muted)" }}
               >
                 All systems normal
               </p>
@@ -184,8 +184,8 @@ function InfoChip({
     <div
       className="rounded-xl px-3 py-2.5 flex items-center gap-2.5 min-w-0"
       style={{
-        background: "var(--surface2)",
-        border: "1px solid var(--border2)",
+        background: "var(--soft)",
+        border: "1px solid var(--border-strong)",
       }}
     >
       <div
@@ -198,14 +198,14 @@ function InfoChip({
       <div className="min-w-0 flex-1">
         <p
           className="text-[10px] font-semibold uppercase tracking-wider"
-          style={{ color: "var(--text4)" }}
+          style={{ color: "var(--muted)" }}
         >
           {label}
         </p>
 
         <p
           className="text-xs font-semibold truncate mt-0.5"
-          style={{ color: "var(--text)" }}
+          style={{ color: "var(--foreground)" }}
           title={value}
         >
           {value}

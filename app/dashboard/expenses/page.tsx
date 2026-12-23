@@ -113,33 +113,25 @@ const CAT_COLORS = ["var(--primary)"];
 
 // ─── Global CSS ───────────────────────────────────────────────────────────────
 //
-// KEY FIX: We no longer define our own hardcoded dark/light colour blocks.
-// Instead, .exp-root aliases its local shorthand vars (--sf, --tx, etc.)
-// to the shared CSS variables in app/globals.css. The .dark class changes
-// those tokens once, and these aliases inherit the selected color scheme.
-// When the user toggles dark ↔ light, the layout updates :root, and every
-// alias here automatically reflects the new values — no extra work needed.
+// The expense tracker keeps local shorthand names for its bespoke layout.
+// Each shorthand maps directly to a shared Indigo Focus semantic token, so
+// the same light/dark source values drive this screen and every other tool.
 
 const GLOBAL_CSS = `
-  /* ── Map component shorthand vars → layout shared vars ────────────────
-     The layout (app/dashboard/layout.tsx) injects these on :root:
-       --bg, --surface, --surface2, --border, --border2,
-       --text, --text2, --text3, --text4,
-       --accent, --accent2, --green, --amber, --danger
-     We alias them here so the rest of the component CSS is untouched.    */
+  /* Map expense-specific shorthand names directly to Indigo Focus tokens. */
   .exp-root {
     --sf:      var(--surface);
-    --sf2:     var(--surface2);
-    --sf3:     var(--surface2);      /* closest equivalent */
+    --sf2:     var(--soft);
+    --sf3:     var(--soft);      /* closest equivalent */
     --b1:      var(--border);
-    --b2:      var(--border2);
-    --tx:      var(--text);
-    --tx2:     var(--text2);
-    --tx3:     var(--text3);
-    --tx4:     var(--text4);
-    --ac:      var(--accent);
-    --ac-d:    var(--accent2);
-    --red:     var(--danger);
+    --b2:      var(--border-strong);
+    --tx:      var(--foreground);
+    --tx2:     var(--foreground);
+    --tx3:     var(--muted);
+    --tx4:     var(--muted);
+    --ac:      var(--primary);
+    --ac-d:    var(--soft-foreground);
+    --red:     var(--danger-text);
     --blue:    var(--primary);
     --radius:    12px;
     --radius-sm: 8px;
@@ -150,7 +142,7 @@ const GLOBAL_CSS = `
   .exp-root * { box-sizing: border-box; margin: 0; padding: 0; }
   .exp-root {
     font-family: var(--font-manrope), system-ui, sans-serif;
-    background: var(--bg);
+    background: var(--background);
     color: var(--tx);
     min-height: 100vh;
     transition: background 0.2s, color 0.2s;
@@ -267,7 +259,7 @@ const GLOBAL_CSS = `
   .btn-ghost:hover:not(:disabled) { border-color: var(--b2); color: var(--tx); }
   .btn-danger { background: color-mix(in srgb, var(--danger-text) 8%, transparent); color: var(--red); border: 1.5px solid color-mix(in srgb, var(--danger-text) 20%, transparent); }
   .btn-danger:hover:not(:disabled) { background: color-mix(in srgb, var(--danger-text) 15%, transparent); }
-  .btn-green { background: color-mix(in srgb, var(--success) 8%, transparent); color: var(--green); border: 1.5px solid color-mix(in srgb, var(--success) 20%, transparent); }
+  .btn-green { background: color-mix(in srgb, var(--success) 8%, transparent); color: var(--success); border: 1.5px solid color-mix(in srgb, var(--success) 20%, transparent); }
   .btn-green:hover:not(:disabled) { background: color-mix(in srgb, var(--success) 14%, transparent); }
   .btn-sm { padding: 6px 12px; font-size: 12px; }
   .btn-icon { padding: 7px; width: 30px; height: 30px; justify-content: center; border: 1.5px solid var(--b1); background: transparent; color: var(--tx3); border-radius: var(--radius-sm); }
@@ -358,7 +350,7 @@ const GLOBAL_CSS = `
     font-weight: 500;
   }
   .badge-expense { background: color-mix(in srgb, var(--danger-text) 10%, transparent); color: var(--red); }
-  .badge-income { background: color-mix(in srgb, var(--success) 10%, transparent); color: var(--green); }
+  .badge-income { background: color-mix(in srgb, var(--success) 10%, transparent); color: var(--success); }
   .badge-method { background: var(--sf3); color: var(--tx3); border: 1px solid var(--b1); }
 
   /* Wallet cards */
@@ -448,7 +440,7 @@ const GLOBAL_CSS = `
     border-radius: var(--radius-sm);
     background: color-mix(in srgb, var(--warning-text) 8%, transparent);
     border: 1px solid color-mix(in srgb, var(--warning-text) 20%, transparent);
-    color: var(--amber);
+    color: var(--warning-text);
     font-size: 12px;
   }
 
@@ -1307,7 +1299,7 @@ function WalletCards({ wallet, loading }: { wallet: WalletData | null; loading: 
       value: wallet?.cashBalance ?? 0,
       sub: "Physical money",
       icon: Banknote,
-      color: "var(--green)",
+      color: "var(--success)",
       accent: false,
     },
     {
@@ -1401,7 +1393,7 @@ function OverviewTab({
           <TrendingDown size={12} />
           ₹{fmt(monthExpenses)} spent
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 8, background: "color-mix(in srgb, var(--success) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 16%, transparent)", color: "var(--green)", fontSize: 13, fontWeight: 500 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 8, background: "color-mix(in srgb, var(--success) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 16%, transparent)", color: "var(--success)", fontSize: 13, fontWeight: 500 }}>
           <TrendingUp size={12} />
           ₹{fmt(monthIncome)} added
         </div>
@@ -1437,7 +1429,7 @@ function OverviewTab({
               return (
                 <div key={txn._id} className="txn-list-item">
                   <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                    <span style={{ width: 36, height: 36, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", background: isExp ? "color-mix(in srgb, var(--danger-text) 10%, transparent)" : "color-mix(in srgb, var(--success) 10%, transparent)", color: isExp ? "var(--red)" : "var(--green)", flexShrink: 0 }}>
+                    <span style={{ width: 36, height: 36, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", background: isExp ? "color-mix(in srgb, var(--danger-text) 10%, transparent)" : "color-mix(in srgb, var(--success) 10%, transparent)", color: isExp ? "var(--red)" : "var(--success)", flexShrink: 0 }}>
                       {isExp ? <ArrowDownRight size={15} /> : <ArrowUpRight size={15} />}
                     </span>
                     <div>
@@ -1452,7 +1444,7 @@ function OverviewTab({
                       </p>
                     </div>
                   </div>
-                  <p style={{ fontSize: 14, fontWeight: 700, color: isExp ? "var(--red)" : "var(--green)", letterSpacing: "-0.3px" }}>
+                  <p style={{ fontSize: 14, fontWeight: 700, color: isExp ? "var(--red)" : "var(--success)", letterSpacing: "-0.3px" }}>
                     {isExp ? "−" : "+"}₹{fmt(txn.amount)}
                   </p>
                 </div>
@@ -1581,7 +1573,7 @@ function TransactionsTab({
             {txn.note || <span style={{ color: "var(--tx4)" }}>—</span>}
           </span>
         </td>
-        <td style={{ fontWeight: 600, whiteSpace: "nowrap", color: isExp ? "var(--red)" : "var(--green)", fontSize: 13 }}>
+        <td style={{ fontWeight: 600, whiteSpace: "nowrap", color: isExp ? "var(--red)" : "var(--success)", fontSize: 13 }}>
           {isExp ? "−" : "+"}₹{fmt(txn.amount)}
         </td>
         <td>
@@ -1610,7 +1602,7 @@ function TransactionsTab({
                 <span className={`badge ${isExp ? "badge-expense" : "badge-income"}`}>{isExp ? "Expense" : "Added"}</span>
                 <span className="badge badge-method">{txn.paymentMethod}</span>
               </div>
-              <span style={{ fontSize: 14, fontWeight: 700, color: isExp ? "var(--red)" : "var(--green)", flexShrink: 0 }}>
+              <span style={{ fontSize: 14, fontWeight: 700, color: isExp ? "var(--red)" : "var(--success)", flexShrink: 0 }}>
                 {isExp ? "−" : "+"}₹{fmt(txn.amount)}
               </span>
             </div>
@@ -1796,7 +1788,7 @@ function AnalysisTab() {
       <div className="summary-4col">
         {[
           { label: "Total Spent", value: fmt(summary.totalSpent), color: "var(--red)", icon: TrendingDown },
-          { label: "Total Added", value: fmt(summary.totalAdded), color: "var(--green)", icon: TrendingUp },
+          { label: "Total Added", value: fmt(summary.totalAdded), color: "var(--success)", icon: TrendingUp },
           { label: "Cash Spent", value: fmt(summary.cashSpent), color: "var(--primary)", icon: Banknote },
           { label: "Online Spent", value: fmt(summary.onlineSpent), color: "var(--muted)", icon: CreditCard },
         ].map(({ label, value, color, icon: Icon }) => (
@@ -1911,7 +1903,7 @@ function AnalysisTab() {
       {/* Insights */}
       {insights.length > 0 && (
         <div className="surface" style={{ padding: 20 }}>
-          <p className="section-title"><Lightbulb size={14} color="var(--amber)" />Smart Insights</p>
+          <p className="section-title"><Lightbulb size={14} color="var(--warning-text)" />Smart Insights</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {insights.map((insight, i) => (
               <div key={i} className="insight-item">
@@ -2046,7 +2038,7 @@ function ManageTab({
         </div>
         {error && <div className="err-box" style={{ marginTop: 10 }}>{error}</div>}
         {success && (
-          <div style={{ marginTop: 10, padding: "9px 12px", borderRadius: "var(--radius-sm)", background: "color-mix(in srgb, var(--success) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 20%, transparent)", color: "var(--green)", fontSize: 13 }}>
+          <div style={{ marginTop: 10, padding: "9px 12px", borderRadius: "var(--radius-sm)", background: "color-mix(in srgb, var(--success) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--success) 20%, transparent)", color: "var(--success)", fontSize: 13 }}>
             ✓ {success}
           </div>
         )}
@@ -2077,7 +2069,7 @@ function ManageTab({
           {clearingHistory ? "Clearing…" : "Delete complete expense history"}
         </button>
         {clearHistoryError && <div className="err-box" style={{ marginTop: 10 }}>{clearHistoryError}</div>}
-        {clearHistorySuccess && <p role="status" style={{ color: "var(--green)", fontSize: 12, marginTop: 10 }}>{clearHistorySuccess}</p>}
+        {clearHistorySuccess && <p role="status" style={{ color: "var(--success)", fontSize: 12, marginTop: 10 }}>{clearHistorySuccess}</p>}
       </div>
     </div>
     <DestructiveDialog

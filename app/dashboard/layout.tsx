@@ -158,8 +158,8 @@ function Sidebar({
         }`}
         style={{
           width: `${SIDEBAR_WIDTH}px`,
-          background: "var(--bg)",
-          borderRight: "1px solid var(--border2)",
+          background: "var(--background)",
+          borderRight: "1px solid var(--border-strong)",
           paddingTop: `${NAVBAR_HEIGHT}px`,
           paddingBottom: `${FOOTER_HEIGHT}px`,
         }}
@@ -181,8 +181,8 @@ function Sidebar({
         className="hidden md:flex fixed top-0 left-0 h-screen z-40 flex-col transition-all duration-300 ease-in-out"
         style={{
           width: `${sidebarWidth}px`,
-          background: "var(--bg)",
-          borderRight: "1px solid var(--border2)",
+          background: "var(--background)",
+          borderRight: "1px solid var(--border-strong)",
           paddingTop: `${NAVBAR_HEIGHT}px`,
           paddingBottom: `${FOOTER_HEIGHT}px`,
           overflow: "hidden",
@@ -239,10 +239,10 @@ function SidebarContent({
         >
           <p
             className="text-[13px] font-medium truncate"
-            style={{ color: "var(--text2)" }}
+            style={{ color: "var(--foreground)" }}
           >
             Hi,{" "}
-            <span className="font-semibold" style={{ color: "var(--text)" }}>
+            <span className="font-semibold" style={{ color: "var(--foreground)" }}>
               {fullName || "User"}
             </span>{" "}
             👋
@@ -253,16 +253,16 @@ function SidebarContent({
               onClick={onToggleCollapse}
               title="Collapse sidebar"
               className="shrink-0 w-8 h-8 rounded-xl flex items-center justify-center transition-all cursor-pointer border-none"
-              style={{ background: "var(--surface2)", color: "var(--text3)" }}
+              style={{ background: "var(--soft)", color: "var(--muted)" }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.color = "var(--accent)";
+                (e.currentTarget as HTMLElement).style.color = "var(--primary)";
                 (e.currentTarget as HTMLElement).style.background =
                   "color-mix(in srgb, var(--primary) 12%, transparent)";
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.color = "var(--text3)";
+                (e.currentTarget as HTMLElement).style.color = "var(--muted)";
                 (e.currentTarget as HTMLElement).style.background =
-                  "var(--surface2)";
+                  "var(--soft)";
               }}
             >
               <ChevronLeft size={15} />
@@ -280,16 +280,16 @@ function SidebarContent({
             onClick={onToggleCollapse}
             title="Expand sidebar"
             className="w-10 h-10 rounded-xl flex items-center justify-center transition-all cursor-pointer border-none"
-            style={{ background: "var(--surface2)", color: "var(--text3)" }}
+            style={{ background: "var(--soft)", color: "var(--muted)" }}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.color = "var(--accent)";
+              (e.currentTarget as HTMLElement).style.color = "var(--primary)";
               (e.currentTarget as HTMLElement).style.background =
                 "color-mix(in srgb, var(--primary) 12%, transparent)";
             }}
             onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.color = "var(--text3)";
+              (e.currentTarget as HTMLElement).style.color = "var(--muted)";
               (e.currentTarget as HTMLElement).style.background =
-                "var(--surface2)";
+                "var(--soft)";
             }}
           >
             <ChevronRight size={15} />
@@ -334,34 +334,34 @@ function SidebarContent({
                 border: active
                   ? "1px solid color-mix(in srgb, var(--primary) 22%, transparent)"
                   : "1px solid transparent",
-                color: active ? "var(--text)" : "var(--text2)",
+                color: active ? "var(--foreground)" : "var(--foreground)",
                 padding: collapsed ? "12px 0" : "12px 14px",
                 justifyContent: collapsed ? "center" : "flex-start",
               }}
               onMouseEnter={(e) => {
                 if (!active) {
                   (e.currentTarget as HTMLElement).style.background =
-                    "var(--surface2)";
-                  (e.currentTarget as HTMLElement).style.color = "var(--text)";
+                    "var(--soft)";
+                  (e.currentTarget as HTMLElement).style.color = "var(--foreground)";
                 }
               }}
               onMouseLeave={(e) => {
                 if (!active) {
                   (e.currentTarget as HTMLElement).style.background =
                     "transparent";
-                  (e.currentTarget as HTMLElement).style.color = "var(--text2)";
+                  (e.currentTarget as HTMLElement).style.color = "var(--foreground)";
                 }
               }}
             >
               <Icon
                 size={17}
                 style={{
-                  color: active ? "var(--primary)" : "var(--text3)",
+                  color: active ? "var(--primary)" : "var(--muted)",
                   flexShrink: 0,
                 }}
               />
               {!collapsed && <span className="flex-1 min-w-0">{label}</span>}
-              {!collapsed && <GripVertical size={15} aria-hidden="true" style={{ color: "var(--text4)", flexShrink: 0 }} />}
+              {!collapsed && <GripVertical size={15} aria-hidden="true" style={{ color: "var(--muted)", flexShrink: 0 }} />}
             </Link>
             {!collapsed && (
               <div className="flex flex-col shrink-0">
@@ -372,7 +372,7 @@ function SidebarContent({
                   disabled={index === 0}
                   onClick={() => index > 0 && onReorder(href, navItems[index - 1].href)}
                   className="p-0.5 rounded border-0 bg-transparent disabled:opacity-20 cursor-pointer"
-                  style={{ color: "var(--text3)" }}
+                  style={{ color: "var(--muted)" }}
                 >
                   <ChevronUp size={13} />
                 </button>
@@ -383,7 +383,7 @@ function SidebarContent({
                   disabled={index === navItems.length - 1}
                   onClick={() => index < navItems.length - 1 && onReorder(href, navItems[index + 1].href)}
                   className="p-0.5 rounded border-0 bg-transparent disabled:opacity-20 cursor-pointer"
-                  style={{ color: "var(--text3)" }}
+                  style={{ color: "var(--muted)" }}
                 >
                   <ChevronDown size={13} />
                 </button>
@@ -400,7 +400,7 @@ function SidebarContent({
           title={collapsed ? "Logout" : undefined}
           className="flex items-center gap-3 w-full rounded-2xl text-[13px] font-medium transition-all duration-150 cursor-pointer border-none"
           style={{
-            color: "var(--text2)",
+            color: "var(--foreground)",
             background: "transparent",
             padding: collapsed ? "12px 0" : "12px 14px",
             justifyContent: collapsed ? "center" : "flex-start",
@@ -411,11 +411,11 @@ function SidebarContent({
               "color-mix(in srgb, var(--danger) 8%, transparent)";
           }}
           onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.color = "var(--text2)";
+            (e.currentTarget as HTMLElement).style.color = "var(--foreground)";
             (e.currentTarget as HTMLElement).style.background = "transparent";
           }}
         >
-          <LogOut size={17} style={{ color: "var(--text3)", flexShrink: 0 }} />
+          <LogOut size={17} style={{ color: "var(--muted)", flexShrink: 0 }} />
           {!collapsed && "Logout"}
         </button>
       </div>
@@ -444,8 +444,8 @@ function DashNavbar({
       className="fixed top-0 left-0 right-0 z-50"
       style={{
         height: `${NAVBAR_HEIGHT}px`,
-        background: "var(--bg)",
-        borderBottom: "1px solid var(--border2)",
+        background: "var(--background)",
+        borderBottom: "1px solid var(--border-strong)",
         backdropFilter: "blur(14px)",
       }}
     >
@@ -455,7 +455,7 @@ function DashNavbar({
           <button
             onClick={onMobileMenuToggle}
             className="md:hidden p-2 rounded-xl transition-colors cursor-pointer border-none bg-transparent"
-            style={{ color: "var(--text2)" }}
+            style={{ color: "var(--foreground)" }}
             aria-label="Toggle menu"
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -480,12 +480,12 @@ function DashNavbar({
             target="_blank"
             rel="noopener noreferrer"
             className="hidden 2xl:block text-[13px] transition-colors no-underline whitespace-nowrap"
-            style={{ color: "var(--text3)" }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent)")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text3)")}
+            style={{ color: "var(--muted)" }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "var(--primary)")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "var(--muted)")}
           >
             Developer —{" "}
-            <span style={{ color: "var(--text2)", fontWeight: 500 }}>
+            <span style={{ color: "var(--foreground)", fontWeight: 500 }}>
               Nitrajsinh Solanki
             </span>
           </a>
@@ -509,8 +509,8 @@ function DashFooter({ sidebarCollapsed }: { sidebarCollapsed: boolean }) {
       style={{
         left: "0",
         height: `${FOOTER_HEIGHT}px`,
-        background: "var(--bg)",
-        borderTop: "1px solid var(--border2)",
+        background: "var(--background)",
+        borderTop: "1px solid var(--border-strong)",
         backdropFilter: "blur(12px)",
       }}
     >
@@ -528,9 +528,9 @@ function DashFooter({ sidebarCollapsed }: { sidebarCollapsed: boolean }) {
         }
       `}</style>
 
-      <p className="text-[12px] whitespace-nowrap" style={{ color: "var(--text3)" }}>
+      <p className="text-[12px] whitespace-nowrap" style={{ color: "var(--muted)" }}>
         Made with <span style={{ color: "var(--danger-text)" }}>♥</span> —{" "}
-        <span style={{ color: "var(--text2)" }}>Nikulsinh Solanki</span>
+        <span style={{ color: "var(--foreground)" }}>Nikulsinh Solanki</span>
       </p>
 
       <div className="dash-footer-links flex items-center gap-4 sm:gap-5">
@@ -557,9 +557,9 @@ function DashFooter({ sidebarCollapsed }: { sidebarCollapsed: boolean }) {
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 text-[12px] transition-colors no-underline"
-            style={{ color: "var(--text3)" }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent)")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text3)")}
+            style={{ color: "var(--muted)" }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "var(--primary)")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "var(--muted)")}
           >
             <Icon size={13} />
             <span className="hidden sm:inline">{label}</span>
@@ -636,8 +636,8 @@ export default function DashboardLayout({
     <div
       style={{
         minHeight: "100vh",
-        background: "var(--bg)",
-        color: "var(--text)",
+        background: "var(--background)",
+        color: "var(--foreground)",
       }}
     >
       <DashNavbar

@@ -43,16 +43,16 @@
 //           border:     "1px solid color-mix(in srgb, var(--primary) 25%, transparent)",
 //         }}>
 //         <div className="flex items-center gap-2 mb-1">
-//           <Brain size={18} style={{ color: "var(--accent)" }} />
+//           <Brain size={18} style={{ color: "var(--primary)" }} />
 //           <span className="text-[11px] font-bold tracking-widest uppercase"
-//             style={{ color: "var(--accent)" }}>
+//             style={{ color: "var(--primary)" }}>
 //             Brain Challenge
 //           </span>
 //         </div>
-//         <h1 className="text-[22px] font-bold" style={{ color: "var(--text)" }}>
+//         <h1 className="text-[22px] font-bold" style={{ color: "var(--foreground)" }}>
 //           Quiz Categories
 //         </h1>
-//         <p className="text-[13px] mt-1" style={{ color: "var(--text3)" }}>
+//         <p className="text-[13px] mt-1" style={{ color: "var(--muted)" }}>
 //           Choose a category to start challenging your brain and earn XP.
 //         </p>
 //       </div>
@@ -62,17 +62,17 @@
 //         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
 //           {[1,2,3,4,5,6].map(i => (
 //             <div key={i} className="rounded-2xl h-40 animate-pulse"
-//               style={{ background: "var(--surface)", border: "1px solid var(--border2)" }} />
+//               style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }} />
 //           ))}
 //         </div>
 //       ) : categories.length === 0 ? (
 //         <div className="rounded-2xl py-20 text-center"
-//           style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
-//           <Brain size={40} style={{ color: "var(--text4)", margin: "0 auto 12px" }} />
-//           <p className="font-mono text-[14px]" style={{ color: "var(--text3)" }}>
+//           style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
+//           <Brain size={40} style={{ color: "var(--muted)", margin: "0 auto 12px" }} />
+//           <p className="font-mono text-[14px]" style={{ color: "var(--muted)" }}>
 //             No quiz categories available yet.
 //           </p>
-//           <p className="font-mono text-[12px] mt-1" style={{ color: "var(--text4)" }}>
+//           <p className="font-mono text-[12px] mt-1" style={{ color: "var(--muted)" }}>
 //             Check back soon — the admin is preparing content.
 //           </p>
 //         </div>
@@ -91,14 +91,14 @@
 //                 className="rounded-2xl p-5 text-left flex flex-col gap-4 transition-all hover:-translate-y-0.5 cursor-pointer border-none"
 //                 style={{
 //                   background: "var(--surface)",
-//                   border:     "1px solid var(--border2)",
+//                   border:     "1px solid var(--border-strong)",
 //                 }}
 //                 onMouseEnter={e => {
 //                   (e.currentTarget as HTMLElement).style.borderColor = accentColor + "60";
-//                   (e.currentTarget as HTMLElement).style.background   = "var(--surface2)";
+//                   (e.currentTarget as HTMLElement).style.background   = "var(--soft)";
 //                 }}
 //                 onMouseLeave={e => {
-//                   (e.currentTarget as HTMLElement).style.borderColor = "var(--border2)";
+//                   (e.currentTarget as HTMLElement).style.borderColor = "var(--border-strong)";
 //                   (e.currentTarget as HTMLElement).style.background   = "var(--surface)";
 //                 }}
 //               >
@@ -108,16 +108,16 @@
 //                     style={{ background: accentColor + "18" }}>
 //                     <Brain size={20} style={{ color: accentColor }} />
 //                   </div>
-//                   <ChevronRight size={16} style={{ color: "var(--text4)", marginTop: 4 }} />
+//                   <ChevronRight size={16} style={{ color: "var(--muted)", marginTop: 4 }} />
 //                 </div>
 
 //                 {/* Title */}
 //                 <div>
-//                   <p className="font-semibold text-[15px]" style={{ color: "var(--text)" }}>
+//                   <p className="font-semibold text-[15px]" style={{ color: "var(--foreground)" }}>
 //                     {cat.name}
 //                   </p>
 //                   {cat.description && (
-//                     <p className="text-[12px] mt-0.5 line-clamp-2" style={{ color: "var(--text3)" }}>
+//                     <p className="text-[12px] mt-0.5 line-clamp-2" style={{ color: "var(--muted)" }}>
 //                       {cat.description}
 //                     </p>
 //                   )}
@@ -126,14 +126,14 @@
 //                 {/* Stats */}
 //                 <div className="flex items-center gap-4">
 //                   <div className="flex items-center gap-1.5">
-//                     <Layers size={12} style={{ color: "var(--text4)" }} />
-//                     <span className="text-[11px] font-mono" style={{ color: "var(--text3)" }}>
+//                     <Layers size={12} style={{ color: "var(--muted)" }} />
+//                     <span className="text-[11px] font-mono" style={{ color: "var(--muted)" }}>
 //                       {cat.subcategoryCount} subcategories
 //                     </span>
 //                   </div>
 //                   <div className="flex items-center gap-1.5">
-//                     <Trophy size={12} style={{ color: "var(--text4)" }} />
-//                     <span className="text-[11px] font-mono" style={{ color: "var(--text3)" }}>
+//                     <Trophy size={12} style={{ color: "var(--muted)" }} />
+//                     <span className="text-[11px] font-mono" style={{ color: "var(--muted)" }}>
 //                       {cat.totalLevels} levels
 //                     </span>
 //                   </div>
@@ -142,7 +142,7 @@
 //                 {/* Progress bar */}
 //                 <div>
 //                   <div className="flex justify-between items-center mb-1.5">
-//                     <span className="text-[11px] font-mono" style={{ color: "var(--text4)" }}>
+//                     <span className="text-[11px] font-mono" style={{ color: "var(--muted)" }}>
 //                       Progress
 //                     </span>
 //                     <span className="text-[11px] font-mono font-semibold"
@@ -323,7 +323,7 @@ export default function QuizPage() {
                   position: "relative",
                 }}
               >
-                <Brain size={26} style={{ color: "var(--accent)" }} />
+                <Brain size={26} style={{ color: "var(--primary)" }} />
                 {/* Wrench badge */}
                 <div
                   style={{
@@ -333,7 +333,7 @@ export default function QuizPage() {
                     width: "22px",
                     height: "22px",
                     borderRadius: "8px",
-                    background: "var(--amber)",
+                    background: "var(--warning-text)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -356,7 +356,7 @@ export default function QuizPage() {
                   borderRadius: "999px",
                   background: "color-mix(in srgb, var(--warning-text) 14%, transparent)",
                   border: "1px solid color-mix(in srgb, var(--warning-text) 30%, transparent)",
-                  color: "var(--amber)",
+                  color: "var(--warning-text)",
                   fontSize: "10px",
                   fontWeight: 700,
                   letterSpacing: "0.12em",
@@ -373,7 +373,7 @@ export default function QuizPage() {
               style={{
                 fontSize: "24px",
                 fontWeight: 800,
-                color: "var(--text)",
+                color: "var(--foreground)",
                 margin: "0 0 10px",
                 lineHeight: 1.2,
               }}
@@ -383,7 +383,7 @@ export default function QuizPage() {
             <p
               style={{
                 fontSize: "13px",
-                color: "var(--text3)",
+                color: "var(--muted)",
                 fontFamily: "monospace",
                 margin: 0,
                 lineHeight: 1.7,
@@ -412,7 +412,7 @@ export default function QuizPage() {
                   fontWeight: 700,
                   textTransform: "uppercase",
                   letterSpacing: "0.12em",
-                  color: "var(--text4)",
+                  color: "var(--muted)",
                   marginBottom: "12px",
                 }}
               >
@@ -434,7 +434,7 @@ export default function QuizPage() {
                       gap: "8px",
                       padding: "10px 12px",
                       borderRadius: "12px",
-                      background: "var(--surface2)",
+                      background: "var(--soft)",
                       border: "1px solid var(--border)",
                       animation: `badge-pop 0.4s ease ${0.08 * i}s both`,
                     }}
@@ -443,7 +443,7 @@ export default function QuizPage() {
                     <span
                       style={{
                         fontSize: "12px",
-                        color: "var(--text2)",
+                        color: "var(--foreground)",
                         fontWeight: 500,
                         lineHeight: 1.3,
                       }}
@@ -469,7 +469,7 @@ export default function QuizPage() {
                   style={{
                     fontSize: "11px",
                     fontFamily: "monospace",
-                    color: "var(--text4)",
+                    color: "var(--muted)",
                   }}
                 >
                   Development progress
@@ -479,7 +479,7 @@ export default function QuizPage() {
                     fontSize: "11px",
                     fontFamily: "monospace",
                     fontWeight: 700,
-                    color: "var(--accent)",
+                    color: "var(--primary)",
                   }}
                 >
                   72%
@@ -489,7 +489,7 @@ export default function QuizPage() {
                 style={{
                   height: "6px",
                   borderRadius: "999px",
-                  background: "var(--border2)",
+                  background: "var(--border-strong)",
                   overflow: "hidden",
                 }}
               >
@@ -499,7 +499,7 @@ export default function QuizPage() {
                     borderRadius: "999px",
                     width: "72%",
                     background:
-                      "linear-gradient(to right, var(--accent), var(--accent2))",
+                      "linear-gradient(to right, var(--primary), var(--soft-foreground))",
                     position: "relative",
                     overflow: "hidden",
                   }}
@@ -530,18 +530,18 @@ export default function QuizPage() {
                 border: "1px solid color-mix(in srgb, var(--warning-text) 20%, transparent)",
               }}
             >
-              <Zap size={14} style={{ color: "var(--amber)", flexShrink: 0 }} />
+              <Zap size={14} style={{ color: "var(--warning-text)", flexShrink: 0 }} />
               <p
                 style={{
                   fontSize: "12px",
                   fontFamily: "monospace",
-                  color: "var(--text3)",
+                  color: "var(--muted)",
                   margin: 0,
                   lineHeight: 1.5,
                 }}
               >
                 Your existing XP and progress are{" "}
-                <strong style={{ color: "var(--amber)" }}>safe and preserved</strong>.
+                <strong style={{ color: "var(--warning-text)" }}>safe and preserved</strong>.
                 Everything will be ready when we launch.
               </p>
             </div>
@@ -559,8 +559,8 @@ export default function QuizPage() {
                 borderRadius: "14px",
                 border: "none",
                 cursor: "pointer",
-                background: "var(--surface2)",
-                color: "var(--text2)",
+                background: "var(--soft)",
+                color: "var(--foreground)",
                 fontSize: "13px",
                 fontWeight: 600,
                 fontFamily: "inherit",
@@ -568,12 +568,12 @@ export default function QuizPage() {
               }}
               onMouseEnter={e => {
                 (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--primary) 14%, transparent)";
-                (e.currentTarget as HTMLElement).style.color      = "var(--accent)";
+                (e.currentTarget as HTMLElement).style.color      = "var(--primary)";
                 (e.currentTarget as HTMLElement).style.borderColor = "color-mix(in srgb, var(--primary) 30%, transparent)";
               }}
               onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.background = "var(--surface2)";
-                (e.currentTarget as HTMLElement).style.color      = "var(--text2)";
+                (e.currentTarget as HTMLElement).style.background = "var(--soft)";
+                (e.currentTarget as HTMLElement).style.color      = "var(--foreground)";
               }}
             >
               <ArrowLeft size={15} />
@@ -588,7 +588,7 @@ export default function QuizPage() {
             textAlign: "center",
             fontSize: "11px",
             fontFamily: "monospace",
-            color: "var(--text4)",
+            color: "var(--muted)",
           }}
         >
           Other dashboard features are fully operational — only Brain Quiz is being worked on.

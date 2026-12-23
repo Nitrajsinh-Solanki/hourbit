@@ -46,9 +46,9 @@ export default function SubcategoryPage() {
         <button
           onClick={() => router.back()}
           className="flex items-center gap-1.5 text-[13px] font-mono mb-4 cursor-pointer border-none bg-transparent transition-colors"
-          style={{ color: "var(--text3)" }}
-          onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = "var(--accent)")}
-          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = "var(--text3)")}
+          style={{ color: "var(--muted)" }}
+          onMouseEnter={e => ((e.currentTarget as HTMLElement).style.color = "var(--primary)")}
+          onMouseLeave={e => ((e.currentTarget as HTMLElement).style.color = "var(--muted)")}
         >
           <ChevronLeft size={15} /> Back to Categories
         </button>
@@ -58,10 +58,10 @@ export default function SubcategoryPage() {
             background: "linear-gradient(135deg, color-mix(in srgb, var(--primary) 10%, transparent), color-mix(in srgb, var(--success) 6%, transparent))",
             border:     "1px solid color-mix(in srgb, var(--primary) 22%, transparent)",
           }}>
-          <h1 className="text-[20px] font-bold" style={{ color: "var(--text)" }}>
+          <h1 className="text-[20px] font-bold" style={{ color: "var(--foreground)" }}>
             {categoryName || "Subcategories"}
           </h1>
-          <p className="text-[13px] mt-1" style={{ color: "var(--text3)" }}>
+          <p className="text-[13px] mt-1" style={{ color: "var(--muted)" }}>
             Select a subcategory to view its levels.
           </p>
         </div>
@@ -72,13 +72,13 @@ export default function SubcategoryPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[1,2,3].map(i => (
             <div key={i} className="rounded-2xl h-36 animate-pulse"
-              style={{ background: "var(--surface)", border: "1px solid var(--border2)" }} />
+              style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }} />
           ))}
         </div>
       ) : subcategories.length === 0 ? (
         <div className="rounded-2xl py-16 text-center"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}>
-          <p className="font-mono text-[13px]" style={{ color: "var(--text3)" }}>
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
+          <p className="font-mono text-[13px]" style={{ color: "var(--muted)" }}>
             No subcategories found.
           </p>
         </div>
@@ -96,47 +96,47 @@ export default function SubcategoryPage() {
                 key={sub._id}
                 onClick={() => router.push(`/dashboard/quiz/${categoryId}/${sub._id}`)}
                 className="rounded-2xl p-5 text-left flex flex-col gap-4 transition-all hover:-translate-y-0.5 cursor-pointer border-none"
-                style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+                style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
                 onMouseEnter={e => {
                   (e.currentTarget as HTMLElement).style.borderColor = "color-mix(in srgb, var(--primary) 40%, transparent)";
-                  (e.currentTarget as HTMLElement).style.background   = "var(--surface2)";
+                  (e.currentTarget as HTMLElement).style.background   = "var(--soft)";
                 }}
                 onMouseLeave={e => {
-                  (e.currentTarget as HTMLElement).style.borderColor = "var(--border2)";
+                  (e.currentTarget as HTMLElement).style.borderColor = "var(--border-strong)";
                   (e.currentTarget as HTMLElement).style.background   = "var(--surface)";
                 }}
               >
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className="font-semibold text-[15px]" style={{ color: "var(--text)" }}>
+                    <p className="font-semibold text-[15px]" style={{ color: "var(--foreground)" }}>
                       {sub.name}
                     </p>
                     {sub.description && (
-                      <p className="text-[12px] mt-0.5" style={{ color: "var(--text3)" }}>
+                      <p className="text-[12px] mt-0.5" style={{ color: "var(--muted)" }}>
                         {sub.description}
                       </p>
                     )}
                   </div>
                   {isFinished ? (
                     <span className="text-[10px] font-bold px-2 py-1 rounded-lg"
-                      style={{ background: "color-mix(in srgb, var(--success) 15%, transparent)", color: "var(--green)" }}>
+                      style={{ background: "color-mix(in srgb, var(--success) 15%, transparent)", color: "var(--success)" }}>
                       DONE
                     </span>
                   ) : (
-                    <ChevronRight size={16} style={{ color: "var(--text4)", marginTop: 2 }} />
+                    <ChevronRight size={16} style={{ color: "var(--muted)", marginTop: 2 }} />
                   )}
                 </div>
 
                 <div className="flex items-center gap-4">
                   <div className="flex items-center gap-1.5">
-                    <Layers size={12} style={{ color: "var(--text4)" }} />
-                    <span className="text-[11px] font-mono" style={{ color: "var(--text3)" }}>
+                    <Layers size={12} style={{ color: "var(--muted)" }} />
+                    <span className="text-[11px] font-mono" style={{ color: "var(--muted)" }}>
                       {sub.totalLevels} levels
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Trophy size={12} style={{ color: "var(--text4)" }} />
-                    <span className="text-[11px] font-mono" style={{ color: "var(--text3)" }}>
+                    <Trophy size={12} style={{ color: "var(--muted)" }} />
+                    <span className="text-[11px] font-mono" style={{ color: "var(--muted)" }}>
                       {sub.completedLevels} completed
                     </span>
                   </div>
@@ -144,11 +144,11 @@ export default function SubcategoryPage() {
 
                 <div>
                   <div className="flex justify-between items-center mb-1.5">
-                    <span className="text-[11px] font-mono" style={{ color: "var(--text4)" }}>
+                    <span className="text-[11px] font-mono" style={{ color: "var(--muted)" }}>
                       {isStarted ? "Progress" : "Not started"}
                     </span>
                     <span className="text-[11px] font-mono font-semibold"
-                      style={{ color: "var(--accent)" }}>
+                      style={{ color: "var(--primary)" }}>
                       {pct}%
                     </span>
                   </div>
@@ -158,8 +158,8 @@ export default function SubcategoryPage() {
                       style={{
                         width: `${pct}%`,
                         background: isFinished
-                          ? "var(--green)"
-                          : "linear-gradient(to right, var(--accent), var(--accent2))",
+                          ? "var(--success)"
+                          : "linear-gradient(to right, var(--primary), var(--soft-foreground))",
                       }} />
                   </div>
                 </div>

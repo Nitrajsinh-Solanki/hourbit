@@ -261,23 +261,23 @@ function SummaryCard({
   if (loading) {
     return (
       <div className="animate-pulse rounded-2xl" style={{
-        background: "var(--surface)", border: "1px solid var(--border2)", minHeight: 90,
+        background: "var(--surface)", border: "1px solid var(--border-strong)", minHeight: 90,
       }} />
     );
   }
   return (
     <div className="rounded-2xl p-4 sm:p-5 flex flex-col gap-1" style={{
-      background: "var(--surface)", border: "1px solid var(--border2)",
+      background: "var(--surface)", border: "1px solid var(--border-strong)",
     }}>
       <div className="flex items-center gap-1.5">
         <span style={{ fontSize: 14 }}>{icon}</span>
         <span className="text-[10px] font-bold uppercase tracking-widest"
-          style={{ color: "var(--text3)" }}>{title}</span>
+          style={{ color: "var(--muted)" }}>{title}</span>
       </div>
       <div className="text-xl sm:text-2xl font-bold font-mono leading-tight" style={{ color: accent }}>
         {value}
       </div>
-      <div className="text-xs" style={{ color: "var(--text2)" }}>{sub}</div>
+      <div className="text-xs" style={{ color: "var(--foreground)" }}>{sub}</div>
     </div>
   );
 }
@@ -291,12 +291,12 @@ function ChartCard({
 }) {
   return (
     <div className={`rounded-2xl p-4 sm:p-5 flex flex-col gap-3 ${className}`} style={{
-      background: "var(--surface)", border: "1px solid var(--border2)",
+      background: "var(--surface)", border: "1px solid var(--border-strong)",
     }}>
       <div>
-        <h3 className="text-sm font-semibold" style={{ color: "var(--text)" }}>{title}</h3>
+        <h3 className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>{title}</h3>
         {subtitle && (
-          <p className="text-[11px] mt-0.5" style={{ color: "var(--text3)" }}>{subtitle}</p>
+          <p className="text-[11px] mt-0.5" style={{ color: "var(--muted)" }}>{subtitle}</p>
         )}
       </div>
       {children}
@@ -309,12 +309,12 @@ function ChartCard({
 function EmptyState({ message }: { message: string }) {
   return (
     <div className="flex flex-col items-center justify-center gap-3 py-16"
-      style={{ color: "var(--text3)" }}>
+      style={{ color: "var(--muted)" }}>
       <span style={{ fontSize: 40, opacity: 0.5 }}>⌨️</span>
       <p className="text-sm font-medium">{message}</p>
       <Link href="/dashboard/typing"
         className="text-xs font-semibold px-4 py-2 rounded-xl transition-opacity hover:opacity-80"
-        style={{ background: "color-mix(in srgb, var(--primary) 15%, transparent)", color: "var(--accent2)", border: "1px solid color-mix(in srgb, var(--primary) 30%, transparent)" }}>
+        style={{ background: "color-mix(in srgb, var(--primary) 15%, transparent)", color: "var(--soft-foreground)", border: "1px solid color-mix(in srgb, var(--primary) 30%, transparent)" }}>
         Start a test →
       </Link>
     </div>
@@ -327,7 +327,7 @@ function ModeBadge({ mode }: { mode: string }) {
   return (
     <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded" style={{
       background: "color-mix(in srgb, var(--primary) 12%, transparent)",
-      color: "var(--accent2)",
+      color: "var(--soft-foreground)",
       border: "1px solid color-mix(in srgb, var(--primary) 20%, transparent)",
     }}>
       {MODE_LABEL[mode] ?? mode}
@@ -467,14 +467,14 @@ export default function TypingHistoryPage() {
 
   return (
     <div className="min-h-screen flex flex-col gap-4 sm:gap-6 pb-10"
-      style={{ background: "var(--bg)", color: "var(--text)" }}>
+      style={{ background: "var(--background)", color: "var(--foreground)" }}>
 
       <style>{`
         /* Scrollable table wrapper */
         .hist-table-wrap {
           overflow-x: auto;
           border-radius: 14px;
-          border: 1px solid var(--border2);
+          border: 1px solid var(--border-strong);
         }
         .hist-table {
           width: 100%;
@@ -488,9 +488,9 @@ export default function TypingHistoryPage() {
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: .07em;
-          color: var(--text3);
-          background: var(--surface2);
-          border-bottom: 1px solid var(--border2);
+          color: var(--muted);
+          background: var(--soft);
+          border-bottom: 1px solid var(--border-strong);
           white-space: nowrap;
         }
         .hist-table tr:not(:last-child) td {
@@ -514,14 +514,14 @@ export default function TypingHistoryPage() {
           transition: background 140ms, color 140ms;
           border: 1px solid transparent;
           background: transparent;
-          color: var(--text3);
+          color: var(--muted);
         }
         .ht-tab:hover:not(.ht-tab--active) {
-          color: var(--text2); background: var(--surface2);
+          color: var(--foreground); background: var(--soft);
         }
         .ht-tab--active {
           background: color-mix(in srgb, var(--primary) 15%, transparent);
-          color: var(--accent2);
+          color: var(--soft-foreground);
           border-color: color-mix(in srgb, var(--primary) 35%, transparent);
         }
 
@@ -546,16 +546,16 @@ export default function TypingHistoryPage() {
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          border: 1px solid var(--border2);
-          background: var(--surface2);
-          color: var(--text2);
+          border: 1px solid var(--border-strong);
+          background: var(--soft);
+          color: var(--foreground);
           transition: background 120ms, color 120ms, border-color 120ms, opacity 120ms;
           user-select: none;
           line-height: 1;
         }
         .pg-arrow:hover:not(:disabled) {
           background: var(--surface);
-          color: var(--text);
+          color: var(--foreground);
           border-color: color-mix(in srgb, var(--primary) 40%, transparent);
         }
         .pg-arrow:disabled {
@@ -575,21 +575,21 @@ export default function TypingHistoryPage() {
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          border: 1px solid var(--border2);
-          background: var(--surface2);
-          color: var(--text2);
+          border: 1px solid var(--border-strong);
+          background: var(--soft);
+          color: var(--foreground);
           transition: background 120ms, color 120ms, border-color 120ms;
           user-select: none;
         }
         .pg-num:hover:not(.pg-num--active) {
           background: var(--surface);
-          color: var(--text);
+          color: var(--foreground);
           border-color: color-mix(in srgb, var(--primary) 30%, transparent);
         }
         .pg-num--active {
           background: color-mix(in srgb, var(--primary) 20%, transparent);
           border-color: color-mix(in srgb, var(--primary) 55%, transparent);
-          color: var(--accent2);
+          color: var(--soft-foreground);
           box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 18%, transparent);
         }
         /* Ellipsis */
@@ -601,7 +601,7 @@ export default function TypingHistoryPage() {
           justify-content: center;
           font-size: 13px;
           font-weight: 600;
-          color: var(--text3);
+          color: var(--muted);
           letter-spacing: .05em;
           user-select: none;
           cursor: default;
@@ -611,7 +611,7 @@ export default function TypingHistoryPage() {
           font-size: 11px;
           font-weight: 600;
           font-family: monospace;
-          color: var(--text3);
+          color: var(--muted);
           padding: 0 6px;
           white-space: nowrap;
         }
@@ -629,14 +629,14 @@ export default function TypingHistoryPage() {
         <Link href="/dashboard/typing"
           className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg transition-all hover:opacity-80"
           style={{
-            background: "var(--surface2)",
-            color: "var(--text2)",
-            border: "1px solid var(--border2)",
+            background: "var(--soft)",
+            color: "var(--foreground)",
+            border: "1px solid var(--border-strong)",
           }}>
           ← Typing
         </Link>
-        <span style={{ color: "var(--accent)", fontSize: 20 }}>📊</span>
-        <h1 className="text-lg sm:text-xl font-bold" style={{ color: "var(--text)" }}>
+        <span style={{ color: "var(--primary)", fontSize: 20 }}>📊</span>
+        <h1 className="text-lg sm:text-xl font-bold" style={{ color: "var(--foreground)" }}>
           Typing History
         </h1>
       </div>
@@ -647,9 +647,9 @@ export default function TypingHistoryPage() {
           <button key={t} onClick={() => setSelectedTimer(t)}
             className="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-mono font-semibold transition-all"
             style={{
-              background:   selectedTimer === t ? "var(--accent)"          : "var(--surface)",
-              color:        selectedTimer === t ? "var(--on-primary)"                    : "var(--text2)",
-              border:       selectedTimer === t ? "1px solid var(--accent)" : "1px solid var(--border2)",
+              background:   selectedTimer === t ? "var(--primary)"          : "var(--surface)",
+              color:        selectedTimer === t ? "var(--on-primary)"                    : "var(--foreground)",
+              border:       selectedTimer === t ? "1px solid var(--primary)" : "1px solid var(--border-strong)",
             }}>
             {t === 0 ? "All" : fmtDur(t)}
           </button>
@@ -680,13 +680,13 @@ export default function TypingHistoryPage() {
                 className="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono font-semibold transition-all"
                 style={{
                   background: selectedMode === key ? "color-mix(in srgb, var(--primary) 15%, transparent)" : "transparent",
-                  color:      selectedMode === key ? "var(--accent2)"         : "var(--text3)",
+                  color:      selectedMode === key ? "var(--soft-foreground)"         : "var(--muted)",
                   border:     selectedMode === key ? "1px solid color-mix(in srgb, var(--primary) 35%, transparent)" : "1px solid transparent",
                 }}>
                 {label}
               </button>
             ))}
-            <span className="ml-auto text-xs font-mono" style={{ color: "var(--text3)" }}>
+            <span className="ml-auto text-xs font-mono" style={{ color: "var(--muted)" }}>
               {historyTotal > 0 ? `${historyTotal} test${historyTotal !== 1 ? "s" : ""}` : ""}
             </span>
           </div>
@@ -729,13 +729,13 @@ export default function TypingHistoryPage() {
                           r.accuracy >= 90 ? "var(--warning-text)" : C.errors;
                         return (
                           <tr key={r._id}>
-                            <td style={{ color: "var(--text3)", fontSize: 11, fontFamily: "monospace" }}>
+                            <td style={{ color: "var(--muted)", fontSize: 11, fontFamily: "monospace" }}>
                               {rank}
                             </td>
-                            <td style={{ color: "var(--text2)", fontSize: 12 }}>
+                            <td style={{ color: "var(--foreground)", fontSize: 12 }}>
                               {fmtDate(r.createdAt)}
                             </td>
-                            <td style={{ color: "var(--text3)", fontSize: 11, fontFamily: "monospace" }}>
+                            <td style={{ color: "var(--muted)", fontSize: 11, fontFamily: "monospace" }}>
                               {fmtTime(r.createdAt)}
                             </td>
                             <td><TimerBadge duration={r.timerDuration} /></td>
@@ -744,7 +744,7 @@ export default function TypingHistoryPage() {
                               <span className="font-mono font-bold" style={{ color: C.wpm, fontSize: 14 }}>
                                 {r.wpm}
                               </span>
-                              <span style={{ color: "var(--text3)", fontSize: 10 }}> wpm</span>
+                              <span style={{ color: "var(--muted)", fontSize: 10 }}> wpm</span>
                             </td>
                             <td>
                               <span className="font-mono font-bold" style={{ color: accColor, fontSize: 14 }}>
@@ -759,7 +759,7 @@ export default function TypingHistoryPage() {
                                 {r.errors}
                               </span>
                             </td>
-                            <td style={{ color: "var(--text2)", fontFamily: "monospace", fontSize: 12 }}>
+                            <td style={{ color: "var(--foreground)", fontFamily: "monospace", fontSize: 12 }}>
                               {r.charactersTyped}
                             </td>
                           </tr>
@@ -863,7 +863,7 @@ export default function TypingHistoryPage() {
               title="Total Tests"
               value={String(analysis?.summary.totalTests ?? 0)}
               sub={selectedTimer === 0 ? "all timers" : `on ${fmtDur(selectedTimer)}`}
-              accent="var(--accent2)" icon="🎯" loading={analysisLoading}
+              accent="var(--soft-foreground)" icon="🎯" loading={analysisLoading}
             />
             <SummaryCard
               title="Best WPM"
@@ -1059,20 +1059,20 @@ export default function TypingHistoryPage() {
                           customTimers.find(c => fmtDur(c.duration) === row.name)?.duration ??
                           0
                         } /></td>
-                        <td style={{ color: "var(--text2)", fontFamily: "monospace" }}>
+                        <td style={{ color: "var(--foreground)", fontFamily: "monospace" }}>
                           {row.tests}
                         </td>
                         <td>
                           <span className="font-mono font-bold" style={{ color: C.wpm }}>
                             {row["Avg WPM"]}
                           </span>
-                          <span style={{ color: "var(--text3)", fontSize: 10 }}> wpm</span>
+                          <span style={{ color: "var(--muted)", fontSize: 10 }}> wpm</span>
                         </td>
                         <td>
                           <span className="font-mono font-bold" style={{ color: C.best }}>
                             {row["Best WPM"]}
                           </span>
-                          <span style={{ color: "var(--text3)", fontSize: 10 }}> wpm</span>
+                          <span style={{ color: "var(--muted)", fontSize: 10 }}> wpm</span>
                         </td>
                         <td>
                           <span className="font-mono font-bold" style={{

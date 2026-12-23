@@ -132,12 +132,12 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
   const getDeviceIcon = (userAgent: string) => {
     const ua = userAgent.toLowerCase();
     if (ua.includes("mobile") || ua.includes("android") || ua.includes("iphone")) {
-      return <Smartphone className="h-5 w-5" style={{ color: "var(--accent)" }} />;
+      return <Smartphone className="h-5 w-5" style={{ color: "var(--primary)" }} />;
     }
     if (ua.includes("tablet") || ua.includes("ipad")) {
-      return <Tablet className="h-5 w-5" style={{ color: "var(--accent)" }} />;
+      return <Tablet className="h-5 w-5" style={{ color: "var(--primary)" }} />;
     }
-    return <Monitor className="h-5 w-5" style={{ color: "var(--accent)" }} />;
+    return <Monitor className="h-5 w-5" style={{ color: "var(--primary)" }} />;
   };
 
   const getBrowserInfo = (userAgent: string) => {
@@ -173,9 +173,9 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
             className="w-14 h-14 rounded-2xl flex items-center justify-center"
             style={{ background: "color-mix(in srgb, var(--primary) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--primary) 22%, transparent)" }}
           >
-            <Loader2 className="h-6 w-6 animate-spin" style={{ color: "var(--accent)" }} />
+            <Loader2 className="h-6 w-6 animate-spin" style={{ color: "var(--primary)" }} />
           </div>
-          <p className="text-sm font-semibold" style={{ color: "var(--text3)" }}>Loading sessions...</p>
+          <p className="text-sm font-semibold" style={{ color: "var(--muted)" }}>Loading sessions...</p>
         </div>
       </div>
     );
@@ -185,10 +185,10 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h2 className="text-xl font-bold" style={{ color: "var(--text)" }}>
+        <h2 className="text-xl font-bold" style={{ color: "var(--foreground)" }}>
           Active Sessions
         </h2>
-        <p className="text-sm mt-1" style={{ color: "var(--text3)" }}>
+        <p className="text-sm mt-1" style={{ color: "var(--muted)" }}>
           Manage your active sessions and security settings.
         </p>
       </div>
@@ -215,7 +215,7 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <h3 className="text-base font-semibold" style={{ color: "var(--text)" }}>
+                  <h3 className="text-base font-semibold" style={{ color: "var(--foreground)" }}>
                     {getBrowserInfo(currentSession.userAgent)}
                   </h3>
                   <span
@@ -232,12 +232,12 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
                 </div>
 
                 <div className="space-y-1.5 mt-2">
-                  <div className="flex items-center gap-2 text-sm" style={{ color: "var(--text3)" }}>
+                  <div className="flex items-center gap-2 text-sm" style={{ color: "var(--muted)" }}>
                     <MapPin className="h-3.5 w-3.5" />
                     <span>{currentSession.ipAddress}</span>
                   </div>
                   {currentSession.lastLogin && (
-                    <div className="flex items-center gap-2 text-sm" style={{ color: "var(--text3)" }}>
+                    <div className="flex items-center gap-2 text-sm" style={{ color: "var(--muted)" }}>
                       <Clock className="h-3.5 w-3.5" />
                       <span>Last active: {new Date(currentSession.lastLogin).toLocaleString()}</span>
                     </div>
@@ -253,7 +253,7 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
       {otherSessions.length > 0 ? (
         <>
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-semibold" style={{ color: "var(--text)" }}>
+            <h3 className="text-base font-semibold" style={{ color: "var(--foreground)" }}>
               Other Devices
             </h3>
             <button
@@ -291,7 +291,7 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
                     : "var(--surface)",
                   border: session.isBanned
                     ? "1px solid color-mix(in srgb, var(--danger-text) 25%, transparent)"
-                    : "1px solid var(--border2)",
+                    : "1px solid var(--border-strong)",
                 }}
               >
                 <div className="flex items-start justify-between gap-4 flex-wrap">
@@ -312,7 +312,7 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <h4 className="text-sm font-semibold truncate" style={{ color: "var(--text)" }}>
+                        <h4 className="text-sm font-semibold truncate" style={{ color: "var(--foreground)" }}>
                           {getBrowserInfo(session.userAgent)}
                         </h4>
                         {session.isBanned && (
@@ -331,12 +331,12 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
                       </div>
 
                       <div className="space-y-1 mt-2">
-                        <div className="flex items-center gap-2 text-xs" style={{ color: "var(--text3)" }}>
+                        <div className="flex items-center gap-2 text-xs" style={{ color: "var(--muted)" }}>
                           <MapPin className="h-3 w-3" />
                           <span className="truncate">{session.ipAddress}</span>
                         </div>
                         {session.lastLogin && (
-                          <div className="flex items-center gap-2 text-xs" style={{ color: "var(--text3)" }}>
+                          <div className="flex items-center gap-2 text-xs" style={{ color: "var(--muted)" }}>
                             <Clock className="h-3 w-3" />
                             <span>Last active: {new Date(session.lastLogin).toLocaleString()}</span>
                           </div>
@@ -409,7 +409,7 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
       ) : sessions.length === 0 ? (
         <div
           className="rounded-2xl p-8 text-center"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
         >
           <div
             className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4"
@@ -418,15 +418,15 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
               border: "1px solid color-mix(in srgb, var(--primary) 22%, transparent)",
             }}
           >
-            <Monitor className="h-6 w-6" style={{ color: "var(--accent)" }} />
+            <Monitor className="h-6 w-6" style={{ color: "var(--primary)" }} />
           </div>
-          <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>No sessions found</p>
-          <p className="text-xs mt-1" style={{ color: "var(--text3)" }}>Your active sessions will appear here.</p>
+          <p className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>No sessions found</p>
+          <p className="text-xs mt-1" style={{ color: "var(--muted)" }}>Your active sessions will appear here.</p>
         </div>
       ) : (
         <div
           className="rounded-2xl p-8 text-center"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
         >
           <div
             className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4"
@@ -437,10 +437,10 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
           >
             <CheckCircle2 className="h-6 w-6" style={{ color: "var(--success)" }} />
           </div>
-          <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>
+          <p className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>
             No other active sessions
           </p>
-          <p className="text-xs mt-1" style={{ color: "var(--text3)" }}>
+          <p className="text-xs mt-1" style={{ color: "var(--muted)" }}>
             You're only logged in on this device.
           </p>
         </div>
@@ -462,21 +462,21 @@ export default function SessionsTab({ userEmail }: SessionsTabProps) {
               border: "1px solid color-mix(in srgb, var(--primary) 22%, transparent)",
             }}
           >
-            <AlertTriangle className="h-4 w-4" style={{ color: "var(--accent)" }} />
+            <AlertTriangle className="h-4 w-4" style={{ color: "var(--primary)" }} />
           </div>
           <div className="space-y-2">
-            <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>
+            <p className="text-sm font-semibold" style={{ color: "var(--foreground)" }}>
               Session Management
             </p>
-            <div className="space-y-1.5 text-xs" style={{ color: "var(--text3)" }}>
+            <div className="space-y-1.5 text-xs" style={{ color: "var(--muted)" }}>
               <p>
-                <strong style={{ color: "var(--text2)" }}>Ban:</strong> Permanently blocks the device from accessing your account, even with correct credentials.
+                <strong style={{ color: "var(--foreground)" }}>Ban:</strong> Permanently blocks the device from accessing your account, even with correct credentials.
               </p>
               <p>
-                <strong style={{ color: "var(--text2)" }}>Delete:</strong> Logs out the device but allows re-login with correct username and password.
+                <strong style={{ color: "var(--foreground)" }}>Delete:</strong> Logs out the device but allows re-login with correct username and password.
               </p>
               <p>
-                <strong style={{ color: "var(--text2)" }}>Note:</strong> You cannot ban or delete your current active session.
+                <strong style={{ color: "var(--foreground)" }}>Note:</strong> You cannot ban or delete your current active session.
               </p>
             </div>
           </div>

@@ -38,8 +38,8 @@ type Difficulty = "easy" | "medium" | "hard" | "expert";
 
 // XP rules matrix (penalty multiplier display)
 const DIFF_META: Record<Difficulty, { color: string; bg: string; label: string; defaultXP: number }> = {
-  easy:   { color: "var(--green)",  bg: "color-mix(in srgb, var(--success) 10%, transparent)",  label: "Easy",   defaultXP: 50  },
-  medium: { color: "var(--amber)",  bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)",  label: "Medium", defaultXP: 100 },
+  easy:   { color: "var(--success)",  bg: "color-mix(in srgb, var(--success) 10%, transparent)",  label: "Easy",   defaultXP: 50  },
+  medium: { color: "var(--warning-text)",  bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)",  label: "Medium", defaultXP: 100 },
   hard:   { color: "var(--primary)",       bg: "color-mix(in srgb, var(--danger) 10%, transparent)", label: "Hard",   defaultXP: 200 },
   expert: { color: "var(--danger)", bg: "color-mix(in srgb, var(--danger) 10%, transparent)", label: "Expert", defaultXP: 400 },
 };
@@ -49,12 +49,12 @@ const DIFF_META: Record<Difficulty, { color: string; bg: string; label: string; 
 // ─────────────────────────────────────────────────────────────────────────────
 
 const inputSt: React.CSSProperties = {
-  background:   "var(--bg)",
-  border:       "1px solid var(--border2)",
+  background:   "var(--background)",
+  border:       "1px solid var(--border-strong)",
   borderRadius: "10px",
   padding:      "8px 12px",
   fontSize:     "13.5px",
-  color:        "var(--text)",
+  color:        "var(--foreground)",
   outline:      "none",
   width:        "100%",
 };
@@ -65,7 +65,7 @@ const labelSt: React.CSSProperties = {
   fontWeight:    600,
   letterSpacing: "0.07em",
   textTransform: "uppercase",
-  color:         "var(--text3)",
+  color:         "var(--muted)",
   marginBottom:  "5px",
 };
 
@@ -95,8 +95,8 @@ function SectionHeader({
         <Icon size={20} style={{ color }} />
       </div>
       <div>
-        <h2 className="text-[17px] font-bold" style={{ color: "var(--text)" }}>{title}</h2>
-        <p className="text-[12.5px] mt-0.5" style={{ color: "var(--text3)" }}>{subtitle}</p>
+        <h2 className="text-[17px] font-bold" style={{ color: "var(--foreground)" }}>{title}</h2>
+        <p className="text-[12.5px] mt-0.5" style={{ color: "var(--muted)" }}>{subtitle}</p>
       </div>
     </div>
   );
@@ -186,7 +186,7 @@ function EditLevelXPModal({
                 required
               />
             </div>
-            <p className="text-[11px] mt-1" style={{ color: "var(--text4)" }}>
+            <p className="text-[11px] mt-1" style={{ color: "var(--muted)" }}>
               XP awarded when user completes this level cleanly
             </p>
           </div>
@@ -209,18 +209,18 @@ function EditLevelXPModal({
               style={{ background: "color-mix(in srgb, var(--warning-text) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--warning-text) 20%, transparent)" }}
             >
               <div>
-                <p className="text-[12px] font-semibold" style={{ color: "var(--amber)" }}>
+                <p className="text-[12px] font-semibold" style={{ color: "var(--warning-text)" }}>
                   Exhaustion Penalty Preview
                 </p>
-                <p className="text-[11.5px] mt-0.5" style={{ color: "var(--text3)" }}>
+                <p className="text-[11.5px] mt-0.5" style={{ color: "var(--muted)" }}>
                   If user unlocked this level by exhausting attempts on previous level
                 </p>
               </div>
               <div className="text-right shrink-0 ml-4">
-                <p className="text-[18px] font-bold font-mono" style={{ color: "var(--amber)" }}>
+                <p className="text-[18px] font-bold font-mono" style={{ color: "var(--warning-text)" }}>
                   {penaltyXP} XP
                 </p>
-                <p className="text-[11px]" style={{ color: "var(--text4)" }}>
+                <p className="text-[11px]" style={{ color: "var(--muted)" }}>
                   ({Math.round(mult * 100)}% of {xp} XP)
                 </p>
               </div>
@@ -238,7 +238,7 @@ function EditLevelXPModal({
               min={1}
               required
             />
-            <p className="text-[11px] mt-1" style={{ color: "var(--text4)" }}>
+            <p className="text-[11px] mt-1" style={{ color: "var(--muted)" }}>
               After this many failed attempts the next level unlocks automatically
             </p>
           </div>
@@ -436,15 +436,15 @@ export default function XPRewardsPage() {
         >
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <Star size={18} style={{ color: "var(--amber)" }} />
-              <span className="text-[11px] font-bold tracking-widest uppercase" style={{ color: "var(--amber)" }}>
+              <Star size={18} style={{ color: "var(--warning-text)" }} />
+              <span className="text-[11px] font-bold tracking-widest uppercase" style={{ color: "var(--warning-text)" }}>
                 XP & Rewards System
               </span>
             </div>
-            <h1 className="text-[22px] font-bold" style={{ color: "var(--text)" }}>
+            <h1 className="text-[22px] font-bold" style={{ color: "var(--foreground)" }}>
               Configure XP Rules & Reward Tiers
             </h1>
-            <p className="text-[13px] mt-1" style={{ color: "var(--text3)" }}>
+            <p className="text-[13px] mt-1" style={{ color: "var(--muted)" }}>
               Set XP rewards per level, configure penalty rules, and understand XP calculation scenarios.
             </p>
           </div>
@@ -452,7 +452,7 @@ export default function XPRewardsPage() {
             onClick={fetchAllLevels}
             disabled={levelsLoading}
             className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-semibold border-none cursor-pointer"
-            style={{ background: "color-mix(in srgb, var(--warning-text) 15%, transparent)", color: "var(--amber)", border: "1px solid color-mix(in srgb, var(--warning-text) 30%, transparent)" }}
+            style={{ background: "color-mix(in srgb, var(--warning-text) 15%, transparent)", color: "var(--warning-text)", border: "1px solid color-mix(in srgb, var(--warning-text) 30%, transparent)" }}
           >
             <RefreshCw size={14} className={levelsLoading ? "animate-spin" : ""} />
             Refresh
@@ -463,15 +463,15 @@ export default function XPRewardsPage() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {[
             { label: "Total Levels",    value: stats.totalLevels,        icon: BarChart3,  color: "var(--primary)", bg: "color-mix(in srgb, var(--primary) 12%, transparent)" },
-            { label: "Total XP Pool",   value: formatXP(stats.totalXP),  icon: Zap,        color: "var(--amber)",  bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)"  },
+            { label: "Total XP Pool",   value: formatXP(stats.totalXP),  icon: Zap,        color: "var(--warning-text)",  bg: "color-mix(in srgb, var(--warning-text) 12%, transparent)"  },
             { label: "Average XP",      value: formatXP(stats.avgXP),    icon: TrendingUp, color: "var(--primary)", bg: "color-mix(in srgb, var(--primary) 12%, transparent)"  },
-            { label: "Highest XP",      value: formatXP(stats.maxXP),    icon: Trophy,     color: "var(--green)",  bg: "color-mix(in srgb, var(--success) 12%, transparent)"  },
+            { label: "Highest XP",      value: formatXP(stats.maxXP),    icon: Trophy,     color: "var(--success)",  bg: "color-mix(in srgb, var(--success) 12%, transparent)"  },
             { label: "Lowest XP",       value: formatXP(stats.minXP),    icon: Target,     color: "var(--primary)", bg: "color-mix(in srgb, var(--danger) 12%, transparent)" },
           ].map(({ label, value, icon: Icon, color, bg }) => (
             <div
               key={label}
               className="rounded-2xl p-4 flex flex-col gap-3"
-              style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+              style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
             >
               <div className="flex items-center justify-between">
                 <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: bg }}>
@@ -482,7 +482,7 @@ export default function XPRewardsPage() {
                 <div className="text-[22px] font-bold font-mono" style={{ color }}>
                   {levelsLoading ? "—" : value}
                 </div>
-                <div className="text-[11px] font-semibold uppercase tracking-widest mt-0.5" style={{ color: "var(--text4)" }}>
+                <div className="text-[11px] font-semibold uppercase tracking-widest mt-0.5" style={{ color: "var(--muted)" }}>
                   {label}
                 </div>
               </div>
@@ -505,14 +505,14 @@ export default function XPRewardsPage() {
             {[
               {
                 icon: CheckCircle,
-                color: "var(--green)",
+                color: "var(--success)",
                 bg:    "color-mix(in srgb, var(--success) 10%, transparent)",
                 title: "Clean Completion",
                 desc:  "User completes a level successfully within max attempts → earns full XP Reward configured for that level.",
               },
               {
                 icon: AlertTriangle,
-                color: "var(--amber)",
+                color: "var(--warning-text)",
                 bg:    "color-mix(in srgb, var(--warning-text) 10%, transparent)",
                 title: "Exhaustion Penalty",
                 desc:  "User unlocks next level by exhausting max attempts (not by completing) → earns only Penalty % × XP Reward on that next level's completion.",
@@ -528,15 +528,15 @@ export default function XPRewardsPage() {
               <div
                 key={title}
                 className="rounded-xl p-4 flex flex-col gap-2"
-                style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+                style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
               >
                 <div className="flex items-center gap-2">
                   <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style={{ background: bg }}>
                     <Icon size={14} style={{ color }} />
                   </div>
-                  <span className="text-[13px] font-bold" style={{ color: "var(--text)" }}>{title}</span>
+                  <span className="text-[13px] font-bold" style={{ color: "var(--foreground)" }}>{title}</span>
                 </div>
-                <p className="text-[12px] leading-relaxed" style={{ color: "var(--text3)" }}>{desc}</p>
+                <p className="text-[12px] leading-relaxed" style={{ color: "var(--muted)" }}>{desc}</p>
               </div>
             ))}
           </div>
@@ -547,11 +547,11 @@ export default function XPRewardsPage() {
         ════════════════════════════════════════════════════════════════════ */}
         <section
           className="rounded-2xl p-6"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
         >
           <SectionHeader
             icon={Zap}
-            color="var(--amber)"
+            color="var(--warning-text)"
             bg="color-mix(in srgb, var(--warning-text) 13%, transparent)"
             title="Level XP Configuration"
             subtitle="View and edit XP reward, penalty multiplier, and max attempts for every level across all categories."
@@ -560,7 +560,7 @@ export default function XPRewardsPage() {
           {/* Filters */}
           <div className="flex flex-col sm:flex-row gap-3 mb-5">
             <div className="relative flex-1">
-              <HelpCircle size={14} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "var(--text4)" }} />
+              <HelpCircle size={14} className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: "var(--muted)" }} />
               <input
                 style={{ ...inputSt, paddingLeft: "34px" }}
                 placeholder="Search by category, subcategory, level name…"
@@ -571,7 +571,7 @@ export default function XPRewardsPage() {
                 <button
                   onClick={() => setXpSearch("")}
                   className="absolute right-3 top-1/2 -translate-y-1/2 border-none cursor-pointer bg-transparent p-0"
-                  style={{ color: "var(--text4)" }}
+                  style={{ color: "var(--muted)" }}
                 >
                   <X size={13} />
                 </button>
@@ -589,15 +589,15 @@ export default function XPRewardsPage() {
             </select>
 
             {/* Difficulty filter */}
-            <div className="flex items-center gap-1 p-1 rounded-xl" style={{ background: "var(--bg)", border: "1px solid var(--border2)" }}>
+            <div className="flex items-center gap-1 p-1 rounded-xl" style={{ background: "var(--background)", border: "1px solid var(--border-strong)" }}>
               {(["all", "easy", "medium", "hard", "expert"] as const).map(d => (
                 <button
                   key={d}
                   onClick={() => setDiffFilter(d)}
                   className="px-3 py-1.5 rounded-lg text-[12px] font-medium border-none cursor-pointer whitespace-nowrap"
                   style={{
-                    background: diffFilter === d ? "var(--accent)" : "transparent",
-                    color:      diffFilter === d ? "var(--on-primary)"           : "var(--text3)",
+                    background: diffFilter === d ? "var(--primary)" : "transparent",
+                    color:      diffFilter === d ? "var(--on-primary)"           : "var(--muted)",
                   }}
                 >
                   {d === "all" ? "All" : d.charAt(0).toUpperCase() + d.slice(1)}
@@ -608,7 +608,7 @@ export default function XPRewardsPage() {
 
           {/* Loading */}
           {levelsLoading && (
-            <div className="flex items-center justify-center py-16 gap-3" style={{ color: "var(--text3)" }}>
+            <div className="flex items-center justify-center py-16 gap-3" style={{ color: "var(--muted)" }}>
               <Loader2 size={20} className="animate-spin" />
               <span className="text-[13px]">Loading levels…</span>
             </div>
@@ -617,10 +617,10 @@ export default function XPRewardsPage() {
           {/* Empty */}
           {!levelsLoading && filteredLevels.length === 0 && (
             <div className="flex flex-col items-center justify-center py-12 gap-3">
-              <div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ background: "var(--surface2)" }}>
-                <BarChart3 size={24} style={{ color: "var(--text4)" }} />
+              <div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ background: "var(--soft)" }}>
+                <BarChart3 size={24} style={{ color: "var(--muted)" }} />
               </div>
-              <p className="text-[14px]" style={{ color: "var(--text3)" }}>
+              <p className="text-[14px]" style={{ color: "var(--muted)" }}>
                 {xpSearch || catFilter !== "all" || diffFilter !== "all"
                   ? "No levels match your filters"
                   : "No levels found — create levels in Levels Management first"}
@@ -635,48 +635,48 @@ export default function XPRewardsPage() {
                 <div
                   key={level._id}
                   className="rounded-2xl p-4 flex flex-col gap-3"
-                  style={{ background: "var(--bg)", border: "1px solid var(--border2)" }}
+                  style={{ background: "var(--background)", border: "1px solid var(--border-strong)" }}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex-1 min-w-0">
-                      <p className="text-[13.5px] font-bold truncate" style={{ color: "var(--text)" }}>
+                      <p className="text-[13.5px] font-bold truncate" style={{ color: "var(--foreground)" }}>
                         Level {level.levelNumber}{level.name ? ` — ${level.name}` : ""}
                       </p>
-                      <p className="text-[11.5px] truncate" style={{ color: "var(--text4)" }}>
+                      <p className="text-[11.5px] truncate" style={{ color: "var(--muted)" }}>
                         {level.categoryName} → {level.subcategoryName}
                       </p>
                     </div>
                     <DiffBadge diff={level.difficulty} />
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 rounded-xl p-3" style={{ background: "var(--surface2)" }}>
+                  <div className="grid grid-cols-3 gap-2 rounded-xl p-3" style={{ background: "var(--soft)" }}>
                     <div className="flex flex-col items-center gap-1">
                       <Zap size={13} style={{ color: "var(--primary)" }} />
                       <span className="text-[14px] font-bold font-mono" style={{ color: "var(--primary)" }}>
                         {level.xpReward}
                       </span>
-                      <span className="text-[10px]" style={{ color: "var(--text4)" }}>Full XP</span>
+                      <span className="text-[10px]" style={{ color: "var(--muted)" }}>Full XP</span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
-                      <AlertTriangle size={13} style={{ color: "var(--amber)" }} />
-                      <span className="text-[14px] font-bold font-mono" style={{ color: "var(--amber)" }}>
+                      <AlertTriangle size={13} style={{ color: "var(--warning-text)" }} />
+                      <span className="text-[14px] font-bold font-mono" style={{ color: "var(--warning-text)" }}>
                         {Math.round(level.xpReward * level.penaltyXpMultiplier)}
                       </span>
-                      <span className="text-[10px]" style={{ color: "var(--text4)" }}>Penalty XP</span>
+                      <span className="text-[10px]" style={{ color: "var(--muted)" }}>Penalty XP</span>
                     </div>
                     <div className="flex flex-col items-center gap-1">
                       <Target size={13} style={{ color: "var(--primary)" }} />
                       <span className="text-[14px] font-bold font-mono" style={{ color: "var(--primary)" }}>
                         {level.maxAttempts}
                       </span>
-                      <span className="text-[10px]" style={{ color: "var(--text4)" }}>Max Tries</span>
+                      <span className="text-[10px]" style={{ color: "var(--muted)" }}>Max Tries</span>
                     </div>
                   </div>
 
                   <button
                     onClick={() => setEditTarget(level)}
                     className="w-full flex items-center justify-center gap-2 py-2 rounded-xl text-[13px] font-semibold border-none cursor-pointer"
-                    style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", color: "var(--amber)", border: "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)" }}
+                    style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", color: "var(--warning-text)", border: "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)" }}
                   >
                     <Pencil size={13} /> Edit XP
                   </button>
@@ -687,20 +687,20 @@ export default function XPRewardsPage() {
 
           {/* DESKTOP TABLE */}
           {!levelsLoading && filteredLevels.length > 0 && (
-            <div className="rounded-2xl overflow-hidden hidden md:block" style={{ border: "1px solid var(--border2)" }}>
+            <div className="rounded-2xl overflow-hidden hidden md:block" style={{ border: "1px solid var(--border-strong)" }}>
               {/* Header */}
               <div
                 className="grid items-center px-5 py-3"
                 style={{
                   gridTemplateColumns: "1.6fr 1.4fr 80px 120px 110px 100px 80px 96px",
-                  background:         "var(--surface2)",
-                  borderBottom:       "1px solid var(--border2)",
+                  background:         "var(--soft)",
+                  borderBottom:       "1px solid var(--border-strong)",
                 }}
               >
                 {["Category / Subcategory", "Level", "Diff.", "Full XP", "Penalty XP", "Max Tries", "Questions", "Actions"].map(h => (
                   <span
                     key={h}
-                    style={{ color: "var(--text4)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase" }}
+                    style={{ color: "var(--muted)", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase" }}
                   >
                     {h}
                   </span>
@@ -726,8 +726,8 @@ export default function XPRewardsPage() {
                             borderBottom: "1px solid var(--border)",
                           }}
                         >
-                          <Tag size={12} style={{ color: "var(--accent)" }} />
-                          <span className="text-[12px] font-bold" style={{ color: "var(--accent)" }}>
+                          <Tag size={12} style={{ color: "var(--primary)" }} />
+                          <span className="text-[12px] font-bold" style={{ color: "var(--primary)" }}>
                             {level.categoryName}
                           </span>
                         </div>
@@ -738,23 +738,23 @@ export default function XPRewardsPage() {
                           gridTemplateColumns: "1.6fr 1.4fr 80px 120px 110px 100px 80px 96px",
                           borderBottom:        "1px solid var(--border)",
                         }}
-                        onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "var(--surface2)"; }}
+                        onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "var(--soft)"; }}
                         onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "transparent";     }}
                       >
                         {/* Category / Sub */}
                         <div className="min-w-0 pr-2">
-                          <p className="text-[12px] truncate" style={{ color: "var(--text3)" }}>
+                          <p className="text-[12px] truncate" style={{ color: "var(--muted)" }}>
                             {level.subcategoryName}
                           </p>
                         </div>
 
                         {/* Level */}
                         <div className="min-w-0 pr-2">
-                          <p className="text-[13.5px] font-semibold" style={{ color: "var(--text)" }}>
+                          <p className="text-[13.5px] font-semibold" style={{ color: "var(--foreground)" }}>
                             Level {level.levelNumber}
                           </p>
                           {level.name && (
-                            <p className="text-[11.5px] truncate" style={{ color: "var(--text4)" }}>
+                            <p className="text-[11.5px] truncate" style={{ color: "var(--muted)" }}>
                               {level.name}
                             </p>
                           )}
@@ -780,12 +780,12 @@ export default function XPRewardsPage() {
                         <div>
                           <span
                             className="flex items-center gap-1.5 text-[13px] font-mono"
-                            style={{ color: "var(--amber)" }}
+                            style={{ color: "var(--warning-text)" }}
                           >
                             <AlertTriangle size={12} />
                             {penaltyXP} XP
                           </span>
-                          <span className="text-[10.5px]" style={{ color: "var(--text4)" }}>
+                          <span className="text-[10.5px]" style={{ color: "var(--muted)" }}>
                             ({Math.round(level.penaltyXpMultiplier * 100)}%)
                           </span>
                         </div>
@@ -805,7 +805,7 @@ export default function XPRewardsPage() {
                         <div>
                           <span
                             className="flex items-center gap-1.5 text-[13.5px] font-mono"
-                            style={{ color: "var(--text3)" }}
+                            style={{ color: "var(--muted)" }}
                           >
                             <HelpCircle size={12} />
                             {level.questionCount}
@@ -817,7 +817,7 @@ export default function XPRewardsPage() {
                           <button
                             onClick={() => setEditTarget(level)}
                             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12.5px] font-semibold border-none cursor-pointer"
-                            style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", color: "var(--amber)", border: "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)" }}
+                            style={{ background: "color-mix(in srgb, var(--warning-text) 12%, transparent)", color: "var(--warning-text)", border: "1px solid color-mix(in srgb, var(--warning-text) 25%, transparent)" }}
                           >
                             <Pencil size={12} /> Edit XP
                           </button>
@@ -832,9 +832,9 @@ export default function XPRewardsPage() {
 
           {/* Summary */}
           {!levelsLoading && filteredLevels.length > 0 && (
-            <p className="text-[12px] mt-3" style={{ color: "var(--text4)" }}>
-              Showing <strong style={{ color: "var(--text)" }}>{filteredLevels.length}</strong> of{" "}
-              <strong style={{ color: "var(--text)" }}>{levels.length}</strong> levels
+            <p className="text-[12px] mt-3" style={{ color: "var(--muted)" }}>
+              Showing <strong style={{ color: "var(--foreground)" }}>{filteredLevels.length}</strong> of{" "}
+              <strong style={{ color: "var(--foreground)" }}>{levels.length}</strong> levels
             </p>
           )}
         </section>
@@ -844,7 +844,7 @@ export default function XPRewardsPage() {
         ════════════════════════════════════════════════════════════════════ */}
         <section
           className="rounded-2xl p-6"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
         >
           <SectionHeader
             icon={Shield}
@@ -858,7 +858,7 @@ export default function XPRewardsPage() {
             {[
               {
                 icon:  CheckCircle,
-                color: "var(--green)",
+                color: "var(--success)",
                 bg:    "color-mix(in srgb, var(--success) 10%, transparent)",
                 title: "Full Completion",
                 rule:  "User answers all questions correctly within attempt limit",
@@ -867,7 +867,7 @@ export default function XPRewardsPage() {
               },
               {
                 icon:  AlertTriangle,
-                color: "var(--amber)",
+                color: "var(--warning-text)",
                 bg:    "color-mix(in srgb, var(--warning-text) 10%, transparent)",
                 title: "Exhaustion Unlock",
                 rule:  "User failed previous level but hit max attempts, auto-unlocked next",
@@ -903,7 +903,7 @@ export default function XPRewardsPage() {
               },
               {
                 icon:  TrendingUp,
-                color: "var(--green)",
+                color: "var(--success)",
                 bg:    "color-mix(in srgb, var(--success) 10%, transparent)",
                 title: "Cumulative XP",
                 rule:  "Total XP = sum of all levels completed (with or without penalty)",
@@ -914,20 +914,20 @@ export default function XPRewardsPage() {
               <div
                 key={title}
                 className="rounded-2xl p-4 flex flex-col gap-3"
-                style={{ background: "var(--bg)", border: "1px solid var(--border2)" }}
+                style={{ background: "var(--background)", border: "1px solid var(--border-strong)" }}
               >
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0" style={{ background: bg }}>
                     <Icon size={15} style={{ color }} />
                   </div>
-                  <span className="text-[13.5px] font-bold" style={{ color: "var(--text)" }}>{title}</span>
+                  <span className="text-[13.5px] font-bold" style={{ color: "var(--foreground)" }}>{title}</span>
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <p className="text-[12px] leading-relaxed" style={{ color: "var(--text3)" }}>
-                    <span className="font-semibold" style={{ color: "var(--text2)" }}>When:</span> {rule}
+                  <p className="text-[12px] leading-relaxed" style={{ color: "var(--muted)" }}>
+                    <span className="font-semibold" style={{ color: "var(--foreground)" }}>When:</span> {rule}
                   </p>
-                  <p className="text-[12px] leading-relaxed" style={{ color: "var(--text3)" }}>
-                    <span className="font-semibold" style={{ color: "var(--text2)" }}>Formula:</span> {calc}
+                  <p className="text-[12px] leading-relaxed" style={{ color: "var(--muted)" }}>
+                    <span className="font-semibold" style={{ color: "var(--foreground)" }}>Formula:</span> {calc}
                   </p>
                   <div
                     className="rounded-lg px-3 py-2 text-[11.5px] font-mono"

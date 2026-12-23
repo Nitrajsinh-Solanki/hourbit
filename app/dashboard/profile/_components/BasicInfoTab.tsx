@@ -97,18 +97,18 @@ export default function BasicInfoTab({
         {/* Form card */}
         <div
           className="rounded-2xl overflow-hidden"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
         >
           {/* Card header */}
           <div
             className="px-5 py-4 flex items-center justify-between"
-            style={{ borderBottom: "1px solid var(--border2)" }}
+            style={{ borderBottom: "1px solid var(--border-strong)" }}
           >
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-widest" style={{ color: "var(--text4)" }}>
+              <p className="text-[11px] font-bold uppercase tracking-widest" style={{ color: "var(--muted)" }}>
                 Personal Details
               </p>
-              <h3 className="text-base font-semibold mt-0.5" style={{ color: "var(--text)" }}>
+              <h3 className="text-base font-semibold mt-0.5" style={{ color: "var(--foreground)" }}>
                 Basic Information
               </h3>
             </div>
@@ -116,7 +116,7 @@ export default function BasicInfoTab({
               className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold"
               style={{
                 background: "color-mix(in srgb, var(--primary) 10%, transparent)",
-                color: "var(--accent)",
+                color: "var(--primary)",
                 border: "1px solid color-mix(in srgb, var(--primary) 20%, transparent)",
               }}
             >
@@ -136,16 +136,16 @@ export default function BasicInfoTab({
                 placeholder="Your full name"
                 className="w-full rounded-xl px-4 py-3 text-sm outline-none transition-all"
                 style={{
-                  background: "var(--surface2)",
-                  border: "1px solid var(--border2)",
-                  color: "var(--text)",
+                  background: "var(--soft)",
+                  border: "1px solid var(--border-strong)",
+                  color: "var(--foreground)",
                 }}
                 onFocus={(e) => {
                   e.currentTarget.style.borderColor = "color-mix(in srgb, var(--primary) 50%, transparent)";
                   e.currentTarget.style.boxShadow = "0 0 0 3px color-mix(in srgb, var(--primary) 8%, transparent)";
                 }}
                 onBlur={(e) => {
-                  e.currentTarget.style.borderColor = "var(--border2)";
+                  e.currentTarget.style.borderColor = "var(--border-strong)";
                   e.currentTarget.style.boxShadow = "none";
                 }}
               />
@@ -159,16 +159,16 @@ export default function BasicInfoTab({
                 placeholder="Your company name"
                 className="w-full rounded-xl px-4 py-3 text-sm outline-none transition-all"
                 style={{
-                  background: "var(--surface2)",
-                  border: "1px solid var(--border2)",
-                  color: "var(--text)",
+                  background: "var(--soft)",
+                  border: "1px solid var(--border-strong)",
+                  color: "var(--foreground)",
                 }}
                 onFocus={(e) => {
                   e.currentTarget.style.borderColor = "color-mix(in srgb, var(--primary) 50%, transparent)";
                   e.currentTarget.style.boxShadow = "0 0 0 3px color-mix(in srgb, var(--primary) 8%, transparent)";
                 }}
                 onBlur={(e) => {
-                  e.currentTarget.style.borderColor = "var(--border2)";
+                  e.currentTarget.style.borderColor = "var(--border-strong)";
                   e.currentTarget.style.boxShadow = "none";
                 }}
               />
@@ -183,9 +183,9 @@ export default function BasicInfoTab({
                     disabled
                     className="w-full rounded-xl px-4 py-3 text-sm pr-12"
                     style={{
-                      background: "var(--surface2)",
-                      border: "1px solid var(--border2)",
-                      color: "var(--text3)",
+                      background: "var(--soft)",
+                      border: "1px solid var(--border-strong)",
+                      color: "var(--muted)",
                       cursor: "not-allowed",
                     }}
                   />
@@ -193,8 +193,8 @@ export default function BasicInfoTab({
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold uppercase tracking-wider rounded-md px-2 py-1"
                     style={{
                       background: "var(--surface)",
-                      color: "var(--text4)",
-                      border: "1px solid var(--border2)",
+                      color: "var(--muted)",
+                      border: "1px solid var(--border-strong)",
                     }}
                   >
                     Locked
@@ -208,25 +208,25 @@ export default function BasicInfoTab({
               <div
                 className="rounded-xl p-4 flex items-center gap-3"
                 style={{
-                  background: "var(--surface2)",
-                  border: "1px solid var(--border2)",
+                  background: "var(--soft)",
+                  border: "1px solid var(--border-strong)",
                 }}
               >
                 <div
                   className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-                  style={{ background: "color-mix(in srgb, var(--success) 10%, transparent)", color: "var(--green)" }}
+                  style={{ background: "color-mix(in srgb, var(--success) 10%, transparent)", color: "var(--success)" }}
                 >
                   <Clock3 className="w-4 h-4" />
                 </div>
                 <div className="flex-1">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--text4)" }}>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>
                     Default Work Hours
                   </p>
-                  <p className="text-sm font-semibold mt-0.5" style={{ color: "var(--text)" }}>
+                  <p className="text-sm font-semibold mt-0.5" style={{ color: "var(--foreground)" }}>
                     {user.defaultWorkHours ?? 8.5} hrs/day
                   </p>
                 </div>
-                <div className="flex items-center gap-1.5" style={{ color: "var(--text4)" }}>
+                <div className="flex items-center gap-1.5" style={{ color: "var(--muted)" }}>
                   <Info className="w-3.5 h-3.5" />
                   <span className="text-xs">System managed</span>
                 </div>
@@ -241,16 +241,16 @@ export default function BasicInfoTab({
           className="rounded-2xl px-5 py-4 flex items-center justify-between gap-4"
           style={{
             background: "var(--surface)",
-            border: isDirty ? "1px solid color-mix(in srgb, var(--primary) 30%, transparent)" : "1px solid var(--border2)",
+            border: isDirty ? "1px solid color-mix(in srgb, var(--primary) 30%, transparent)" : "1px solid var(--border-strong)",
             transition: "border-color 0.2s",
           }}
         >
           <div>
-            <p className="text-sm font-semibold" style={{ color: isDirty ? "var(--text)" : "var(--text3)" }}>
+            <p className="text-sm font-semibold" style={{ color: isDirty ? "var(--foreground)" : "var(--muted)" }}>
               {isDirty ? "You have unsaved changes" : "No changes to save"}
             </p>
             {isDirty && (
-              <p className="text-xs mt-0.5" style={{ color: "var(--text4)" }}>
+              <p className="text-xs mt-0.5" style={{ color: "var(--muted)" }}>
                 Click Save to apply your updates
               </p>
             )}
@@ -262,9 +262,9 @@ export default function BasicInfoTab({
               disabled={!isDirty || saving}
               className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold cursor-pointer border-none transition-all disabled:opacity-40 disabled:cursor-not-allowed"
               style={{
-                background: "var(--surface2)",
-                color: "var(--text2)",
-                border: "1px solid var(--border2)",
+                background: "var(--soft)",
+                color: "var(--foreground)",
+                border: "1px solid var(--border-strong)",
               }}
             >
               <Undo2 className="w-4 h-4" />
@@ -276,8 +276,8 @@ export default function BasicInfoTab({
               disabled={!isDirty || saving}
               className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold cursor-pointer border-none transition-all disabled:opacity-40 disabled:cursor-not-allowed"
               style={{
-                background: isDirty ? "var(--accent)" : "var(--surface2)",
-                color: isDirty ? "var(--on-primary)" : "var(--text3)",
+                background: isDirty ? "var(--primary)" : "var(--soft)",
+                color: isDirty ? "var(--on-primary)" : "var(--muted)",
                 boxShadow: isDirty ? "0 4px 16px color-mix(in srgb, var(--primary) 30%, transparent)" : "none",
                 transition: "all 0.2s",
               }}
@@ -295,16 +295,16 @@ export default function BasicInfoTab({
 
         <div
           className="rounded-2xl overflow-hidden"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
         >
           <div
             className="px-5 py-4"
-            style={{ borderBottom: "1px solid var(--border2)" }}
+            style={{ borderBottom: "1px solid var(--border-strong)" }}
           >
-            <p className="text-[11px] font-bold uppercase tracking-widest" style={{ color: "var(--text4)" }}>
+            <p className="text-[11px] font-bold uppercase tracking-widest" style={{ color: "var(--muted)" }}>
               Live Preview
             </p>
-            <p className="text-sm font-semibold mt-0.5" style={{ color: "var(--text)" }}>
+            <p className="text-sm font-semibold mt-0.5" style={{ color: "var(--foreground)" }}>
               Your current profile
             </p>
           </div>
@@ -319,12 +319,12 @@ export default function BasicInfoTab({
               <div
                 key={label}
                 className="flex items-start justify-between gap-3 rounded-xl px-4 py-3"
-                style={{ background: "var(--surface2)", border: "1px solid var(--border2)" }}
+                style={{ background: "var(--soft)", border: "1px solid var(--border-strong)" }}
               >
-                <span className="text-[11px] font-semibold uppercase tracking-wider shrink-0" style={{ color: "var(--text4)" }}>
+                <span className="text-[11px] font-semibold uppercase tracking-wider shrink-0" style={{ color: "var(--muted)" }}>
                   {label}
                 </span>
-                <span className="text-sm font-medium text-right break-all" style={{ color: "var(--text)" }}>
+                <span className="text-sm font-medium text-right break-all" style={{ color: "var(--foreground)" }}>
                   {value}
                 </span>
               </div>
@@ -352,9 +352,9 @@ function Field({
     <div>
       <label
         className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider mb-2"
-        style={{ color: "var(--text3)" }}
+        style={{ color: "var(--muted)" }}
       >
-        <span style={{ color: "var(--text4)" }}>{icon}</span>
+        <span style={{ color: "var(--muted)" }}>{icon}</span>
         {label}
       </label>
       {children}

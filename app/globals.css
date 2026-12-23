@@ -14,11 +14,6 @@
   --warning-soft:#FEF3C7; --warning-text:#92400E;
   --ring:#4F46E5; --overlay:#0E1020;
 
-  /* Compatibility aliases for legacy app components; each resolves to a semantic token. */
-  --bg:var(--background); --surface2:var(--soft); --surface3:var(--soft);
-  --border2:var(--border-strong); --text:var(--foreground); --text2:var(--foreground);
-  --text3:var(--muted); --text4:var(--muted); --accent:var(--primary);
-  --accent2:var(--soft-foreground); --green:var(--success); --amber:var(--warning-text); --danger:var(--danger-text);
 }
 .dark {
   color-scheme: dark;
@@ -31,7 +26,6 @@
   --danger:#F87171; --danger-hover:#FCA5A5; --danger-soft:#3A1618; --danger-text:#FCA5A5; --on-danger:#2A0A0A;
   --warning-soft:#3A2D0C; --warning-text:#FBBF24;
   --ring:#818CF8; --overlay:#000000;
-  --danger:var(--danger-text);
 }
 @theme inline {
   --color-background:var(--background); --color-surface:var(--surface);
@@ -70,8 +64,13 @@ button, input, textarea, select { font-family:inherit; }
 }
 input, textarea, select {
   color:var(--foreground);
+  caret-color:var(--primary);
 }
 input::placeholder, textarea::placeholder { color:var(--muted); opacity:1; }
+select option {
+  background:var(--surface);
+  color:var(--foreground);
+}
 input[type="checkbox"], input[type="radio"], progress { accent-color:var(--primary); }
 
 /* Motion utilities retained for existing screens. */

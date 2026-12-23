@@ -55,12 +55,12 @@ type StatusFilter = "all" | "active" | "archived" | "deleted";
 
 const inputStyle: React.CSSProperties = {
   width:        "100%",
-  background:   "var(--bg)",
-  border:       "1px solid var(--border2)",
+  background:   "var(--background)",
+  border:       "1px solid var(--border-strong)",
   borderRadius: "10px",
   padding:      "9px 13px",
   fontSize:     "13.5px",
-  color:        "var(--text)",
+  color:        "var(--foreground)",
   outline:      "none",
 };
 
@@ -70,7 +70,7 @@ const labelStyle: React.CSSProperties = {
   fontWeight:    600,
   letterSpacing: "0.07em",
   textTransform: "uppercase",
-  color:         "var(--text3)",
+  color:         "var(--muted)",
   marginBottom:  "6px",
 };
 
@@ -80,8 +80,8 @@ const labelStyle: React.CSSProperties = {
 
 function StatusBadge({ status }: { status: Subcategory["status"] }) {
   const map = {
-    active:   { color: "var(--green)",  bg: "color-mix(in srgb, var(--success) 10%, transparent)",  label: "Active"   },
-    archived: { color: "var(--amber)",  bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)",  label: "Archived" },
+    active:   { color: "var(--success)",  bg: "color-mix(in srgb, var(--success) 10%, transparent)",  label: "Active"   },
+    archived: { color: "var(--warning-text)",  bg: "color-mix(in srgb, var(--warning-text) 10%, transparent)",  label: "Archived" },
     deleted:  { color: "var(--danger)", bg: "color-mix(in srgb, var(--danger) 10%, transparent)", label: "Deleted"  },
   };
   const s = map[status] ?? map.active;
@@ -178,14 +178,14 @@ function EditModal({
             <div
               className="rounded-xl px-3 py-2.5 text-[13px] font-mono break-all"
               style={{
-                background: "var(--surface2)",
+                background: "var(--soft)",
                 border:     "1px solid var(--border)",
-                color:      "var(--text3)",
+                color:      "var(--muted)",
               }}
             >
               {sub.slug}
             </div>
-            <p className="text-[11px] mt-1" style={{ color: "var(--text4)" }}>
+            <p className="text-[11px] mt-1" style={{ color: "var(--muted)" }}>
               Slug regenerates automatically when you change the name.
             </p>
           </div>
@@ -206,7 +206,7 @@ function EditModal({
                 <option key={c._id} value={c._id}>{c.name}</option>
               ))}
             </select>
-            <p className="text-[11px] mt-1" style={{ color: "var(--text4)" }}>
+            <p className="text-[11px] mt-1" style={{ color: "var(--muted)" }}>
               Changing category will move this subcategory under the new parent.
             </p>
           </div>
@@ -224,7 +224,7 @@ function EditModal({
               maxLength={80}
               required
             />
-            <p className="text-[11px] mt-1 text-right" style={{ color: "var(--text4)" }}>
+            <p className="text-[11px] mt-1 text-right" style={{ color: "var(--muted)" }}>
               {name.length}/80
             </p>
           </div>
@@ -288,17 +288,17 @@ function SubcategoryCard({
   return (
     <div
       className="rounded-2xl p-4 flex flex-col gap-3"
-      style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+      style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
     >
       {/* Name + Status */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
-          <p className="text-[15px] font-bold truncate" style={{ color: "var(--text)" }}>
+          <p className="text-[15px] font-bold truncate" style={{ color: "var(--foreground)" }}>
             {sub.name}
           </p>
           <span
             className="text-[12px] font-mono mt-1 inline-block px-2 py-0.5 rounded-lg break-all"
-            style={{ background: "var(--surface2)", color: "var(--text3)" }}
+            style={{ background: "var(--soft)", color: "var(--muted)" }}
           >
             {sub.slug}
           </span>
@@ -311,7 +311,7 @@ function SubcategoryCard({
         <div className="flex items-center gap-2">
           <span
             className="text-[11px] font-semibold uppercase tracking-widest"
-            style={{ color: "var(--text4)" }}
+            style={{ color: "var(--muted)" }}
           >
             Order
           </span>
@@ -321,10 +321,10 @@ function SubcategoryCard({
             onChange={e => onOrderChange(sub._id, Number(e.target.value))}
             onBlur={e  => onOrderBlur(sub._id,   Number(e.target.value))}
             className="w-12 text-center rounded-lg border-none text-[13px] font-mono py-1"
-            style={{ background: "var(--surface2)", color: "var(--text2)", outline: "none" }}
+            style={{ background: "var(--soft)", color: "var(--foreground)", outline: "none" }}
           />
         </div>
-        <span className="text-[11.5px]" style={{ color: "var(--text4)" }}>
+        <span className="text-[11.5px]" style={{ color: "var(--muted)" }}>
           {new Date(sub.createdAt).toLocaleDateString("en-IN", {
             day: "2-digit", month: "short", year: "numeric",
           })}
@@ -341,7 +341,7 @@ function SubcategoryCard({
           className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
           style={{
             background: sub.status === "active" ? "color-mix(in srgb, var(--warning-text) 10%, transparent)" : "color-mix(in srgb, var(--success) 10%, transparent)",
-            color:      sub.status === "active" ? "var(--amber)"          : "var(--green)",
+            color:      sub.status === "active" ? "var(--warning-text)"          : "var(--success)",
           }}
         >
           {sub.status === "active"
@@ -351,7 +351,7 @@ function SubcategoryCard({
         <button
           onClick={() => onEdit(sub)}
           className="flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-[12.5px] font-medium border-none cursor-pointer"
-          style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--accent)" }}
+          style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--primary)" }}
         >
           <Pencil size={13} /> Edit
         </button>
@@ -659,8 +659,8 @@ export default function SubcategoriesPage() {
     sortField !== field
       ? <ChevronUp   size={12} style={{ opacity: 0.3 }} />
       : sortDir === "asc"
-        ? <ChevronUp   size={12} style={{ color: "var(--accent)" }} />
-        : <ChevronDown size={12} style={{ color: "var(--accent)" }} />;
+        ? <ChevronUp   size={12} style={{ color: "var(--primary)" }} />
+        : <ChevronDown size={12} style={{ color: "var(--primary)" }} />;
 
   const formatDate = (d: string) => new Date(d).toLocaleDateString("en-IN", {
     day: "2-digit", month: "short", year: "numeric",
@@ -710,14 +710,14 @@ export default function SubcategoriesPage() {
                 className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
                 style={{ background: "color-mix(in srgb, var(--danger) 13%, transparent)" }}
               >
-                <Layers size={16} style={{ color: "var(--accent)" }} />
+                <Layers size={16} style={{ color: "var(--primary)" }} />
               </div>
-              <h1 className="text-[20px] sm:text-[22px] font-bold" style={{ color: "var(--text)" }}>
+              <h1 className="text-[20px] sm:text-[22px] font-bold" style={{ color: "var(--foreground)" }}>
                 Subcategories Management
               </h1>
             </div>
-            <p className="text-[13px] ml-10" style={{ color: "var(--text3)" }}>
-              Category → <strong style={{ color: "var(--accent)" }}>Subcategory</strong> → Level → Question
+            <p className="text-[13px] ml-10" style={{ color: "var(--muted)" }}>
+              Category → <strong style={{ color: "var(--primary)" }}>Subcategory</strong> → Level → Question
             </p>
           </div>
 
@@ -726,7 +726,7 @@ export default function SubcategoriesPage() {
               onClick={() => fetchSubcategories(page)}
               disabled={fetchLoading || !selectedCatId}
               className="w-9 h-9 rounded-xl flex items-center justify-center border-none cursor-pointer shrink-0"
-              style={{ background: "var(--surface2)", color: "var(--text3)" }}
+              style={{ background: "var(--soft)", color: "var(--muted)" }}
               title="Refresh"
             >
               <RefreshCw size={15} className={fetchLoading ? "animate-spin" : ""} />
@@ -734,7 +734,7 @@ export default function SubcategoriesPage() {
             <button
               onClick={() => setAddOpen(o => !o)}
               className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13.5px] font-semibold border-none cursor-pointer"
-              style={{ background: "var(--accent)", color: "var(--on-primary)" }}
+              style={{ background: "var(--primary)", color: "var(--on-primary)" }}
             >
               {addOpen ? <X size={15} /> : <Plus size={15} />}
               <span>{addOpen ? "Cancel" : "Add Subcategory"}</span>
@@ -745,18 +745,18 @@ export default function SubcategoriesPage() {
         {/* ── Category Selector ── */}
         <div
           className="rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center gap-4"
-          style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+          style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
         >
           <div className="flex items-center gap-2 shrink-0">
-            <Tag size={15} style={{ color: "var(--accent)" }} />
-            <span className="text-[13px] font-semibold" style={{ color: "var(--text2)" }}>
+            <Tag size={15} style={{ color: "var(--primary)" }} />
+            <span className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
               Filter by Category
             </span>
           </div>
 
           <div className="flex-1 w-full sm:max-w-xs">
             {catsLoading ? (
-              <div className="flex items-center gap-2" style={{ color: "var(--text3)" }}>
+              <div className="flex items-center gap-2" style={{ color: "var(--muted)" }}>
                 <Loader2 size={14} className="animate-spin" />
                 <span className="text-[13px]">Loading categories…</span>
               </div>
@@ -791,7 +791,7 @@ export default function SubcategoriesPage() {
               style={{
                 background: "color-mix(in srgb, var(--danger) 10%, transparent)",
                 border:     "1px solid color-mix(in srgb, var(--danger) 25%, transparent)",
-                color:      "var(--accent)",
+                color:      "var(--primary)",
               }}
             >
               <FolderOpen size={13} />
@@ -804,13 +804,13 @@ export default function SubcategoriesPage() {
         {addOpen && (
           <div
             className="rounded-2xl p-5"
-            style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+            style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
           >
             <h2
               className="text-[14px] font-bold mb-5 flex items-center gap-2"
-              style={{ color: "var(--text)" }}
+              style={{ color: "var(--foreground)" }}
             >
-              <Plus size={15} style={{ color: "var(--accent)" }} />
+              <Plus size={15} style={{ color: "var(--primary)" }} />
               New Subcategory
             </h2>
 
@@ -846,7 +846,7 @@ export default function SubcategoriesPage() {
                     maxLength={80}
                     required
                   />
-                  <p className="text-[11px] mt-1 text-right" style={{ color: "var(--text4)" }}>
+                  <p className="text-[11px] mt-1 text-right" style={{ color: "var(--muted)" }}>
                     {addName.length}/80
                   </p>
                 </div>
@@ -858,9 +858,9 @@ export default function SubcategoriesPage() {
                 <div
                   className="rounded-xl px-3 py-2.5 text-[13px] font-mono min-h-[41px] break-all"
                   style={{
-                    background: "var(--surface2)",
+                    background: "var(--soft)",
                     border:     "1px solid var(--border)",
-                    color:      slugPreview ? "var(--text3)" : "var(--text4)",
+                    color:      slugPreview ? "var(--muted)" : "var(--muted)",
                   }}
                 >
                   {slugPreview || "generated on save…"}
@@ -896,7 +896,7 @@ export default function SubcategoriesPage() {
                     type="submit"
                     disabled={addLoading}
                     className="w-full py-[9px] rounded-xl text-[13.5px] font-semibold border-none cursor-pointer flex items-center justify-center gap-2"
-                    style={{ background: "var(--accent)", color: "var(--on-primary)", opacity: addLoading ? 0.7 : 1 }}
+                    style={{ background: "var(--primary)", color: "var(--on-primary)", opacity: addLoading ? 0.7 : 1 }}
                   >
                     {addLoading && <Loader2 size={14} className="animate-spin" />}
                     {addLoading ? "Creating…" : "Create Subcategory"}
@@ -911,15 +911,15 @@ export default function SubcategoriesPage() {
         {!selectedCatId && !catsLoading && (
           <div
             className="rounded-2xl flex flex-col items-center justify-center py-16 gap-3"
-            style={{ background: "var(--surface)", border: "1px dashed var(--border2)" }}
+            style={{ background: "var(--surface)", border: "1px dashed var(--border-strong)" }}
           >
             <div
               className="w-14 h-14 rounded-2xl flex items-center justify-center"
-              style={{ background: "var(--surface2)" }}
+              style={{ background: "var(--soft)" }}
             >
-              <FolderOpen size={26} style={{ color: "var(--text4)" }} />
+              <FolderOpen size={26} style={{ color: "var(--muted)" }} />
             </div>
-            <p className="text-[14px] font-medium" style={{ color: "var(--text3)" }}>
+            <p className="text-[14px] font-medium" style={{ color: "var(--muted)" }}>
               Select a category above to manage its subcategories
             </p>
           </div>
@@ -934,7 +934,7 @@ export default function SubcategoriesPage() {
                 <Search
                   size={15}
                   className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                  style={{ color: "var(--text4)" }}
+                  style={{ color: "var(--muted)" }}
                 />
                 <input
                   style={{ ...inputStyle, paddingLeft: "36px", paddingRight: search ? "36px" : "13px" }}
@@ -946,7 +946,7 @@ export default function SubcategoriesPage() {
                   <button
                     onClick={() => setSearch("")}
                     className="absolute right-3 top-1/2 -translate-y-1/2 border-none cursor-pointer bg-transparent p-0"
-                    style={{ color: "var(--text4)" }}
+                    style={{ color: "var(--muted)" }}
                   >
                     <X size={13} />
                   </button>
@@ -956,7 +956,7 @@ export default function SubcategoriesPage() {
               {/* Status filter tabs */}
               <div
                 className="flex items-center gap-1 p-1 rounded-xl overflow-x-auto"
-                style={{ background: "var(--surface)", border: "1px solid var(--border2)", flexShrink: 0 }}
+                style={{ background: "var(--surface)", border: "1px solid var(--border-strong)", flexShrink: 0 }}
               >
                 {STATUS_TABS.map(tab => (
                   <button
@@ -964,8 +964,8 @@ export default function SubcategoriesPage() {
                     onClick={() => setStatusFilter(tab.key)}
                     className="px-3 py-1.5 rounded-lg text-[12.5px] font-medium border-none cursor-pointer whitespace-nowrap"
                     style={{
-                      background: statusFilter === tab.key ? "var(--accent)" : "transparent",
-                      color:      statusFilter === tab.key ? "var(--on-primary)"          : "var(--text3)",
+                      background: statusFilter === tab.key ? "var(--primary)" : "transparent",
+                      color:      statusFilter === tab.key ? "var(--on-primary)"          : "var(--muted)",
                     }}
                   >
                     {tab.label}
@@ -979,17 +979,17 @@ export default function SubcategoriesPage() {
               className="rounded-xl px-4 py-2.5 flex items-center gap-4 flex-wrap"
               style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
             >
-              <span className="text-[12px]" style={{ color: "var(--text3)" }}>
-                <strong style={{ color: "var(--text)" }}>{subcategories.length}</strong> of{" "}
-                <strong style={{ color: "var(--text)" }}>{total}</strong> shown
+              <span className="text-[12px]" style={{ color: "var(--muted)" }}>
+                <strong style={{ color: "var(--foreground)" }}>{subcategories.length}</strong> of{" "}
+                <strong style={{ color: "var(--foreground)" }}>{total}</strong> shown
               </span>
-              <span className="hidden sm:inline text-[12px]" style={{ color: "var(--text3)" }}>
+              <span className="hidden sm:inline text-[12px]" style={{ color: "var(--muted)" }}>
                 Drag <GripVertical size={12} className="inline" /> to reorder
               </span>
               {totalPages > 1 && (
-                <span className="text-[12px]" style={{ color: "var(--text3)" }}>
-                  Page <strong style={{ color: "var(--text)" }}>{page}</strong> /{" "}
-                  <strong style={{ color: "var(--text)" }}>{totalPages}</strong>
+                <span className="text-[12px]" style={{ color: "var(--muted)" }}>
+                  Page <strong style={{ color: "var(--foreground)" }}>{page}</strong> /{" "}
+                  <strong style={{ color: "var(--foreground)" }}>{totalPages}</strong>
                 </span>
               )}
             </div>
@@ -998,7 +998,7 @@ export default function SubcategoriesPage() {
 
         {/* ── Loading ── */}
         {fetchLoading && (
-          <div className="flex items-center justify-center py-16 gap-3" style={{ color: "var(--text3)" }}>
+          <div className="flex items-center justify-center py-16 gap-3" style={{ color: "var(--muted)" }}>
             <Loader2 size={20} className="animate-spin" />
             <span className="text-[13px]">Loading subcategories…</span>
           </div>
@@ -1008,15 +1008,15 @@ export default function SubcategoriesPage() {
         {!fetchLoading && selectedCatId && sorted.length === 0 && (
           <div
             className="flex flex-col items-center justify-center py-16 gap-3 rounded-2xl"
-            style={{ background: "var(--surface)", border: "1px dashed var(--border2)" }}
+            style={{ background: "var(--surface)", border: "1px dashed var(--border-strong)" }}
           >
             <div
               className="w-14 h-14 rounded-2xl flex items-center justify-center"
-              style={{ background: "var(--surface2)" }}
+              style={{ background: "var(--soft)" }}
             >
-              <Layers size={24} style={{ color: "var(--text4)" }} />
+              <Layers size={24} style={{ color: "var(--muted)" }} />
             </div>
-            <p className="text-[14px] font-medium" style={{ color: "var(--text3)" }}>
+            <p className="text-[14px] font-medium" style={{ color: "var(--muted)" }}>
               {search
                 ? "No subcategories match your search"
                 : `No subcategories in "${selectedCat?.name ?? ""}"`}
@@ -1025,7 +1025,7 @@ export default function SubcategoriesPage() {
               <button
                 onClick={() => setAddOpen(true)}
                 className="text-[13px] font-medium border-none cursor-pointer bg-transparent"
-                style={{ color: "var(--accent)" }}
+                style={{ color: "var(--primary)" }}
               >
                 + Create the first subcategory
               </button>
@@ -1054,15 +1054,15 @@ export default function SubcategoriesPage() {
         {!fetchLoading && sorted.length > 0 && (
           <div
             className="rounded-2xl overflow-hidden hidden md:block"
-            style={{ background: "var(--surface)", border: "1px solid var(--border2)" }}
+            style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
           >
             {/* Header */}
             <div
               className="grid items-center px-4 py-3"
               style={{
                 gridTemplateColumns: "36px 56px 1.6fr 1fr 100px 108px 116px",
-                background:          "var(--surface2)",
-                borderBottom:        "1px solid var(--border2)",
+                background:          "var(--soft)",
+                borderBottom:        "1px solid var(--border-strong)",
               }}
             >
               {([
@@ -1080,7 +1080,7 @@ export default function SubcategoriesPage() {
                       onClick={() => toggleSort(field as typeof sortField)}
                       className="flex items-center gap-1 bg-transparent border-none cursor-pointer p-0"
                       style={{
-                        color:         "var(--text4)",
+                        color:         "var(--muted)",
                         fontSize:      "11px",
                         fontWeight:    700,
                         letterSpacing: "0.06em",
@@ -1092,7 +1092,7 @@ export default function SubcategoriesPage() {
                   ) : (
                     <span
                       style={{
-                        color:         "var(--text4)",
+                        color:         "var(--muted)",
                         fontSize:      "11px",
                         fontWeight:    700,
                         letterSpacing: "0.06em",
@@ -1119,13 +1119,13 @@ export default function SubcategoriesPage() {
                   gridTemplateColumns: "36px 56px 1.6fr 1fr 100px 108px 116px",
                   borderBottom:        "1px solid var(--border)",
                 }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "var(--surface2)"; }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "var(--soft)"; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "transparent";     }}
               >
                 {/* Drag handle */}
                 <div
                   className="flex items-center justify-center cursor-grab active:cursor-grabbing"
-                  style={{ color: "var(--text4)" }}
+                  style={{ color: "var(--muted)" }}
                 >
                   <GripVertical size={16} />
                 </div>
@@ -1138,13 +1138,13 @@ export default function SubcategoriesPage() {
                     onChange={e => handleOrderChange(sub._id, Number(e.target.value))}
                     onBlur={e  => handleOrderBlur(sub._id,   Number(e.target.value))}
                     className="w-11 text-center rounded-lg border-none text-[12px] font-mono py-1"
-                    style={{ background: "var(--surface2)", color: "var(--text2)", outline: "none" }}
+                    style={{ background: "var(--soft)", color: "var(--foreground)", outline: "none" }}
                   />
                 </div>
 
                 {/* Name */}
                 <div className="min-w-0 pr-2">
-                  <p className="text-[13.5px] font-semibold truncate" style={{ color: "var(--text)" }}>
+                  <p className="text-[13.5px] font-semibold truncate" style={{ color: "var(--foreground)" }}>
                     {sub.name}
                   </p>
                 </div>
@@ -1153,7 +1153,7 @@ export default function SubcategoriesPage() {
                 <div className="min-w-0 pr-2">
                   <span
                     className="text-[11.5px] font-mono px-2 py-1 rounded-lg inline-block max-w-full truncate"
-                    style={{ background: "var(--surface2)", color: "var(--text3)" }}
+                    style={{ background: "var(--soft)", color: "var(--muted)" }}
                     title={sub.slug}
                   >
                     {sub.slug}
@@ -1167,7 +1167,7 @@ export default function SubcategoriesPage() {
 
                 {/* Created */}
                 <div>
-                  <span className="text-[12px]" style={{ color: "var(--text4)" }}>
+                  <span className="text-[12px]" style={{ color: "var(--muted)" }}>
                     {formatDate(sub.createdAt)}
                   </span>
                 </div>
@@ -1184,8 +1184,8 @@ export default function SubcategoriesPage() {
                         ? "color-mix(in srgb, var(--warning-text) 10%, transparent)"
                         : "color-mix(in srgb, var(--success) 10%, transparent)",
                       color: sub.status === "active"
-                        ? "var(--amber)"
-                        : "var(--green)",
+                        ? "var(--warning-text)"
+                        : "var(--success)",
                     }}
                   >
                     {sub.status === "active"
@@ -1198,7 +1198,7 @@ export default function SubcategoriesPage() {
                     onClick={() => setEditTarget(sub)}
                     title="Edit"
                     className="w-8 h-8 rounded-lg flex items-center justify-center border-none cursor-pointer"
-                    style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--accent)" }}
+                    style={{ background: "color-mix(in srgb, var(--danger) 10%, transparent)", color: "var(--primary)" }}
                   >
                     <Pencil size={14} />
                   </button>
@@ -1225,7 +1225,7 @@ export default function SubcategoriesPage() {
               onClick={() => setPage(p => Math.max(1, p - 1))}
               disabled={page === 1}
               className="px-4 py-2 rounded-xl text-[13px] font-medium border-none cursor-pointer disabled:opacity-40"
-              style={{ background: "var(--surface)", color: "var(--text2)", border: "1px solid var(--border2)" }}
+              style={{ background: "var(--surface)", color: "var(--foreground)", border: "1px solid var(--border-strong)" }}
             >
               ← Prev
             </button>
@@ -1237,9 +1237,9 @@ export default function SubcategoriesPage() {
                   onClick={() => setPage(p)}
                   className="w-9 h-9 rounded-xl text-[13px] font-medium border-none cursor-pointer"
                   style={{
-                    background: page === p ? "var(--accent)" : "var(--surface)",
-                    color:      page === p ? "var(--on-primary)"          : "var(--text2)",
-                    border:     "1px solid var(--border2)",
+                    background: page === p ? "var(--primary)" : "var(--surface)",
+                    color:      page === p ? "var(--on-primary)"          : "var(--foreground)",
+                    border:     "1px solid var(--border-strong)",
                   }}
                 >
                   {p}
@@ -1250,7 +1250,7 @@ export default function SubcategoriesPage() {
               onClick={() => setPage(p => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}
               className="px-4 py-2 rounded-xl text-[13px] font-medium border-none cursor-pointer disabled:opacity-40"
-              style={{ background: "var(--surface)", color: "var(--text2)", border: "1px solid var(--border2)" }}
+              style={{ background: "var(--surface)", color: "var(--foreground)", border: "1px solid var(--border-strong)" }}
             >
               Next →
             </button>
