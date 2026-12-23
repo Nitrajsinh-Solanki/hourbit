@@ -111,26 +111,26 @@ export default function VerifyAccountPage() {
 
   return (
     <div
-      className="relative min-h-screen flex flex-col items-center justify-center px-4 py-20 bg-[#0a0a0f]"
+      className="relative min-h-screen flex flex-col items-center justify-center px-4 py-20 bg-background"
       style={{ paddingTop: "calc(64px + 40px)" }}
     >
       {/* glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] rounded-full"
-        style={{ background: "rgba(124,110,243,0.10)", filter: "blur(110px)" }}
+        style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", filter: "blur(110px)" }}
       />
 
       {/* header */}
       <div className="relative z-10 text-center mb-8">
-        <div className="inline-flex items-center gap-2 bg-[#111118] border border-[#2a2a35] rounded-full px-4 py-1.5 mb-5">
-          <span className="w-2 h-2 rounded-full bg-[#fbbf24] block" />
-          <span className="font-mono text-[12px] text-[#9898b0]">Account verification</span>
+        <div className="inline-flex items-center gap-2 bg-surface border border-border-strong rounded-full px-4 py-1.5 mb-5">
+          <span className="w-2 h-2 rounded-full bg-[var(--warning-text)] block" />
+          <span className="font-mono text-[12px] text-muted">Account verification</span>
         </div>
-        <h1 className="font-syne font-extrabold text-[32px] text-[#e8e8f0] tracking-tight mb-2">
+        <h1 className="font-syne font-extrabold text-[32px] text-foreground tracking-tight mb-2">
           Verify your account
         </h1>
-        <p className="font-mono text-[14px] text-[#9898b0]">
+        <p className="font-mono text-[14px] text-muted">
           {otpSent
             ? "Enter the 6-digit code we sent to your email"
             : "Enter your email to receive a verification code"}
@@ -138,11 +138,11 @@ export default function VerifyAccountPage() {
       </div>
 
       {/* card */}
-      <div className="relative z-10 w-full max-w-[420px] bg-[#111118] border border-[#1e1e2e] rounded-2xl p-8">
+      <div className="relative z-10 w-full max-w-[420px] bg-surface border border-border rounded-2xl p-8">
 
         {/* Step 1 — email input */}
         <div className="flex flex-col gap-2 mb-5">
-          <label className="font-mono text-[12px] text-[#9898b0] tracking-wide uppercase">
+          <label className="font-mono text-[12px] text-muted tracking-wide uppercase">
             Email Address
           </label>
           <input
@@ -151,7 +151,7 @@ export default function VerifyAccountPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={otpSent}
-            className="w-full bg-[#0a0a0f] border border-[#2a2a35] rounded-xl px-4 py-3 font-mono text-[14px] text-[#e8e8f0] placeholder-[#3a3a55] focus:outline-none focus:border-[#7c6ef3] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="w-full bg-background border border-border-strong rounded-xl px-4 py-3 font-mono text-[14px] text-foreground placeholder:text-muted focus:outline-none focus:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           />
         </div>
 
@@ -160,7 +160,7 @@ export default function VerifyAccountPage() {
           <button
             onClick={sendOTP}
             disabled={loading}
-            className="w-full font-mono font-medium text-[14px] text-white py-3.5 rounded-xl bg-[#7c6ef3] hover:bg-[#6c5ee3] disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_rgba(124,110,243,0.35)] hover:shadow-[0_0_36px_rgba(124,110,243,0.5)] transition-all"
+            className="w-full font-mono font-medium text-[14px] text-on-primary py-3.5 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_color-mix(in srgb, var(--primary) 35%, transparent)] hover:shadow-[0_0_36px_color-mix(in srgb, var(--primary) 50%, transparent)] transition-all"
           >
             {loading ? "Sending OTP..." : "Send Verification OTP →"}
           </button>
@@ -169,7 +169,7 @@ export default function VerifyAccountPage() {
 
             {/* 6 OTP boxes */}
             <div>
-              <label className="font-mono text-[12px] text-[#9898b0] tracking-wide uppercase mb-4 block text-center">
+              <label className="font-mono text-[12px] text-muted tracking-wide uppercase mb-4 block text-center">
                 Enter 6-digit code
               </label>
               <div className="flex items-center justify-between gap-2" onPaste={handlePaste}>
@@ -186,8 +186,8 @@ export default function VerifyAccountPage() {
                     onKeyDown={(e) => handleKeyDown(e, i)}
                     className={`w-12 h-14 text-center font-syne font-bold text-[20px] rounded-xl border transition-all focus:outline-none ${
                       digit
-                        ? "bg-[#7c6ef3]/10 border-[#7c6ef3] text-[#a78bfa]"
-                        : "bg-[#0a0a0f] border-[#2a2a35] text-[#e8e8f0] focus:border-[#7c6ef3]"
+                        ? "bg-primary/10 border-primary text-primary"
+                        : "bg-background border-border-strong text-foreground focus:border-primary"
                     }`}
                   />
                 ))}
@@ -198,7 +198,7 @@ export default function VerifyAccountPage() {
             <button
               onClick={verifyOTP}
               disabled={loading || otp.join("").length !== 6}
-              className="w-full font-mono font-medium text-[14px] text-white py-3.5 rounded-xl bg-[#22d3a0]/90 hover:bg-[#22d3a0] disabled:opacity-40 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_rgba(34,211,160,0.25)] hover:shadow-[0_0_36px_rgba(34,211,160,0.4)] transition-all"
+              className="w-full font-mono font-medium text-[14px] text-on-primary py-3.5 rounded-xl bg-[var(--success)]/90 hover:bg-[var(--success)] disabled:opacity-40 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_rgba(34,211,160,0.25)] hover:shadow-[0_0_36px_rgba(34,211,160,0.4)] transition-all"
             >
               {loading ? "Verifying..." : "Verify Account →"}
             </button>
@@ -209,7 +209,7 @@ export default function VerifyAccountPage() {
                 onClick={sendOTP}
                 disabled={timer > 0 || loading}
                 className={`font-mono text-[13px] font-medium bg-transparent border-none cursor-pointer transition-colors ${
-                  timer > 0 ? "text-[#3a3a55] cursor-not-allowed" : "text-[#a78bfa] hover:text-[#7c6ef3]"
+                  timer > 0 ? "text-muted cursor-not-allowed" : "text-primary hover:text-primary"
                 }`}
               >
                 {timer > 0 ? `Resend OTP in ${timer}s` : "Resend OTP"}
@@ -220,18 +220,18 @@ export default function VerifyAccountPage() {
 
         {/* bottom links */}
         <div className="flex items-center gap-3 my-6">
-          <div className="flex-1 h-px bg-[#1e1e2e]" />
-          <span className="font-mono text-[11px] text-[#3a3a55]">links</span>
-          <div className="flex-1 h-px bg-[#1e1e2e]" />
+          <div className="flex-1 h-px bg-soft" />
+          <span className="font-mono text-[11px] text-muted">links</span>
+          <div className="flex-1 h-px bg-soft" />
         </div>
 
         <div className="flex items-center justify-between">
           <Link href="/auth/login"
-            className="font-mono text-[13px] text-[#9898b0] hover:text-[#a78bfa] transition-colors no-underline">
+            className="font-mono text-[13px] text-muted hover:text-primary transition-colors no-underline">
             ← Sign in
           </Link>
           <Link href="/auth/register"
-            className="font-mono text-[13px] text-[#9898b0] hover:text-[#a78bfa] transition-colors no-underline">
+            className="font-mono text-[13px] text-muted hover:text-primary transition-colors no-underline">
             Create account →
           </Link>
         </div>

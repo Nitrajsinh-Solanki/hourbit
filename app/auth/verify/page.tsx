@@ -105,40 +105,40 @@ function VerifyContent() {
 
   return (
     <div
-      className="relative min-h-screen flex flex-col items-center justify-center px-4 py-20 bg-[#0a0a0f]"
+      className="relative min-h-screen flex flex-col items-center justify-center px-4 py-20 bg-background"
       style={{ paddingTop: "calc(64px + 40px)" }}
     >
       {/* glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] rounded-full"
-        style={{ background: "rgba(124,110,243,0.10)", filter: "blur(110px)" }}
+        style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", filter: "blur(110px)" }}
       />
 
       {/* header */}
       <div className="relative z-10 text-center mb-8">
-        <div className="inline-flex items-center gap-2 bg-[#111118] border border-[#2a2a35] rounded-full px-4 py-1.5 mb-5">
-          <span className="w-2 h-2 rounded-full bg-[#fbbf24] block" />
-          <span className="font-mono text-[12px] text-[#9898b0]">OTP expires in 10 minutes</span>
+        <div className="inline-flex items-center gap-2 bg-surface border border-border-strong rounded-full px-4 py-1.5 mb-5">
+          <span className="w-2 h-2 rounded-full bg-[var(--warning-text)] block" />
+          <span className="font-mono text-[12px] text-muted">OTP expires in 10 minutes</span>
         </div>
-        <h1 className="font-syne font-extrabold text-[32px] text-[#e8e8f0] tracking-tight mb-2">
+        <h1 className="font-syne font-extrabold text-[32px] text-foreground tracking-tight mb-2">
           Verify your email
         </h1>
-        <p className="font-mono text-[14px] text-[#9898b0]">
+        <p className="font-mono text-[14px] text-muted">
           We sent a 6-digit code to
         </p>
-        <p className="font-mono text-[14px] text-[#a78bfa] font-medium mt-0.5">
+        <p className="font-mono text-[14px] text-primary font-medium mt-0.5">
           {email}
         </p>
       </div>
 
       {/* card */}
-      <div className="relative z-10 w-full max-w-[420px] bg-[#111118] border border-[#1e1e2e] rounded-2xl p-8">
+      <div className="relative z-10 w-full max-w-[420px] bg-surface border border-border rounded-2xl p-8">
 
         <form onSubmit={handleVerify} className="flex flex-col gap-6">
           {/* 6 OTP boxes */}
           <div>
-            <label className="font-mono text-[12px] text-[#9898b0] tracking-wide uppercase mb-4 block text-center">
+            <label className="font-mono text-[12px] text-muted tracking-wide uppercase mb-4 block text-center">
               Enter 6-digit OTP
             </label>
             <div className="flex items-center justify-between gap-2" onPaste={handlePaste}>
@@ -155,8 +155,8 @@ function VerifyContent() {
                   onKeyDown={(e) => handleKeyDown(e, i)}
                   className={`w-12 h-14 text-center font-syne font-bold text-[20px] rounded-xl border transition-all focus:outline-none ${
                     digit
-                      ? "bg-[#7c6ef3]/10 border-[#7c6ef3] text-[#a78bfa]"
-                      : "bg-[#0a0a0f] border-[#2a2a35] text-[#e8e8f0] focus:border-[#7c6ef3]"
+                      ? "bg-primary/10 border-primary text-primary"
+                      : "bg-background border-border-strong text-foreground focus:border-primary"
                   }`}
                 />
               ))}
@@ -167,7 +167,7 @@ function VerifyContent() {
           <button
             type="submit"
             disabled={loading || otp.join("").length !== 6}
-            className="w-full font-mono font-medium text-[14px] text-white py-3.5 rounded-xl bg-[#7c6ef3] hover:bg-[#6c5ee3] disabled:opacity-40 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_rgba(124,110,243,0.35)] hover:shadow-[0_0_36px_rgba(124,110,243,0.5)] transition-all"
+            className="w-full font-mono font-medium text-[14px] text-on-primary py-3.5 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-40 disabled:cursor-not-allowed hover:-translate-y-0.5 shadow-[0_0_24px_color-mix(in srgb, var(--primary) 35%, transparent)] hover:shadow-[0_0_36px_color-mix(in srgb, var(--primary) 50%, transparent)] transition-all"
           >
             {loading ? "Verifying..." : "Verify Account →"}
           </button>
@@ -175,7 +175,7 @@ function VerifyContent() {
 
         {/* resend */}
         <div className="mt-6 text-center">
-          <p className="font-mono text-[13px] text-[#9898b0] mb-2">
+          <p className="font-mono text-[13px] text-muted mb-2">
             Didn&apos;t receive the code?
           </p>
           <button
@@ -183,8 +183,8 @@ function VerifyContent() {
             disabled={timer > 0}
             className={`font-mono text-[13px] font-medium transition-colors bg-transparent border-none cursor-pointer ${
               timer > 0
-                ? "text-[#3a3a55] cursor-not-allowed"
-                : "text-[#a78bfa] hover:text-[#7c6ef3]"
+                ? "text-muted cursor-not-allowed"
+                : "text-primary hover:text-primary"
             }`}
           >
             {timer > 0 ? `Resend OTP in ${timer}s` : "Resend OTP"}
@@ -193,16 +193,16 @@ function VerifyContent() {
 
         {/* divider */}
         <div className="flex items-center gap-3 my-5">
-          <div className="flex-1 h-px bg-[#1e1e2e]" />
-          <span className="font-mono text-[11px] text-[#3a3a55]">or</span>
-          <div className="flex-1 h-px bg-[#1e1e2e]" />
+          <div className="flex-1 h-px bg-soft" />
+          <span className="font-mono text-[11px] text-muted">or</span>
+          <div className="flex-1 h-px bg-soft" />
         </div>
 
-        <p className="font-mono text-[13px] text-[#9898b0] text-center">
+        <p className="font-mono text-[13px] text-muted text-center">
           Wrong email?{" "}
           <Link
             href="/auth/register"
-            className="text-[#a78bfa] hover:text-[#7c6ef3] transition-colors no-underline font-medium"
+            className="text-primary hover:text-primary transition-colors no-underline font-medium"
           >
             Go back to register
           </Link>
@@ -216,8 +216,8 @@ function VerifyContent() {
 export default function VerifyPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-[#0a0a0f] flex items-center justify-center">
-        <div className="w-8 h-8 rounded-full border-2 border-[#7c6ef3] border-t-transparent animate-spin" />
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin" />
       </div>
     }>
       <VerifyContent />
