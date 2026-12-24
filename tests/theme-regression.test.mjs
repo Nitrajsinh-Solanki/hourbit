@@ -151,8 +151,8 @@ test("every app screen uses Indigo Focus semantic tokens directly", () => {
 test("typing page light-mode overrides follow the selected app theme", () => {
   const source = readFileSync(join(appDir, "dashboard", "typing", "page.tsx"), "utf8");
   assert.doesNotMatch(source, /prefers-color-scheme/);
-  assert.doesNotMatch(source, /body\\[data-theme="light"\\]/);
-  assert.match(source, /html:not\\(\\.dark\\)/);
+  assert.equal(source.includes('body[data-theme="light"]'), false);
+  assert.equal(source.includes("html:not(.dark)"), true);
 });
 
 test("expense history deletion email uses the light Indigo palette", () => {
