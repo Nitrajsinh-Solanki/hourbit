@@ -81,9 +81,10 @@ type TimerStat = {
 // Expense types
 type Transaction = {
   _id:           string;
-  type:          "expense" | "add_money";
+  type:          "expense" | "add_money" | "transfer";
   amount:        number;
   paymentMethod: "cash" | "online";
+  toPaymentMethod?: "cash" | "online";
   category:      string;
   note:          string;
   date:          string;
@@ -772,24 +773,24 @@ function ExpensesTab({ userId }: { userId: string }) {
                       <td className="px-4 py-2.5">
                         <span className="px-2 py-0.5 rounded-full text-[11px] font-bold"
                           style={{
-                            background: t.type === "expense" ? "color-mix(in srgb, var(--danger) 12%, transparent)" : "color-mix(in srgb, var(--success) 12%, transparent)",
-                            color:      t.type === "expense" ? "var(--danger-text)" : "var(--success)",
+                            background: t.type === "expense" ? "color-mix(in srgb, var(--danger) 12%, transparent)" : t.type === "transfer" ? "var(--soft)" : "color-mix(in srgb, var(--success) 12%, transparent)",
+                            color:      t.type === "expense" ? "var(--danger-text)" : t.type === "transfer" ? "var(--muted)" : "var(--success)",
                           }}>
-                          {t.type === "expense" ? "Expense" : "Added"}
+                          {t.type === "expense" ? "Expense" : t.type === "transfer" ? "Transfer" : "Added"}
                         </span>
                       </td>
                       <td className="px-4 py-2.5 text-[13px]" style={{ color: "var(--foreground)" }}>
-                        {t.category || "—"}
+                        {t.type === "transfer" ? "Wallet Transfer" : t.category || "—"}
                       </td>
                       <td className="px-4 py-2.5 text-[12px] font-mono capitalize" style={{ color: "var(--muted)" }}>
-                        {t.paymentMethod}
+                        {t.type === "transfer" ? `${t.paymentMethod} → ${t.toPaymentMethod}` : t.paymentMethod}
                       </td>
                       <td className="px-4 py-2.5 text-[12px]" style={{ color: "var(--muted)", maxWidth: 120, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                         {t.note || "—"}
                       </td>
                       <td className="px-4 py-2.5 font-mono font-bold text-[13px]"
-                        style={{ color: t.type === "expense" ? "var(--danger-text)" : "var(--success)" }}>
-                        {t.type === "expense" ? "−" : "+"}{fmtCurrency(t.amount)}
+                        style={{ color: t.type === "expense" ? "var(--danger-text)" : t.type === "transfer" ? "var(--muted)" : "var(--success)" }}>
+                        {t.type === "transfer" ? "" : t.type === "expense" ? "−" : "+"}{fmtCurrency(t.amount)}
                       </td>
                     </tr>
                   ))}

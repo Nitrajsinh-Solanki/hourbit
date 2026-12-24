@@ -3,7 +3,8 @@ import mongoose, { Schema, Document, Model } from "mongoose";
 
 export interface ITransaction extends Document {
   userId: mongoose.Types.ObjectId;
-  type: "add_money" | "expense";
+  type: "add_money" | "expense" | "transfer";
+  toPaymentMethod?: "cash" | "online";
   amount: number;
   paymentMethod: "cash" | "online";
   category?: string;
@@ -23,7 +24,7 @@ const TransactionSchema = new Schema<ITransaction>(
     },
     type: {
       type: String,
-      enum: ["add_money", "expense"],
+      enum: ["add_money", "expense", "transfer"],
       required: true,
       index: true,
     },
@@ -37,6 +38,11 @@ const TransactionSchema = new Schema<ITransaction>(
       enum: ["cash", "online"],
       required: true,
       index: true,
+    },
+    toPaymentMethod: {
+      type: String,
+      enum: ["cash", "online"],
+      default: undefined,
     },
     category: {
       type: String,

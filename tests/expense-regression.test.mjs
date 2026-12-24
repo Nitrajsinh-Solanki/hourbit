@@ -48,7 +48,7 @@ test("history month filters use UTC half-open month boundaries", async () => {
 });
 test("transaction additions notify the mounted transaction history view", async () => {
   const page = await read("app/dashboard/expenses/page.tsx");
-  assert.equal(page.split('new Event("expenses:changed")').length - 1, 3);
+  assert.ok(page.split('new Event("expenses:changed")').length - 1 >= 4);
   assert.ok(page.includes('window.addEventListener("expenses:changed", refreshTransactions)'));
   assert.ok(page.includes('return () => window.removeEventListener("expenses:changed", refreshTransactions)'));
 });
@@ -79,4 +79,47 @@ test("wallet and transaction mutations use one database transaction", async () =
   assert.match(money, /Transaction\.create\(\[\{/);
   assert.match(expense, /Transaction\.create\(\[\{/);
   assert.match(batchDelete, /Transaction\.deleteMany\(\{ _id: \{ \$in: uniqueIds \}, userId \}\)/);
+});
+
+
+test("wallet transfers are atomic, user-scoped, and stay out of income and expense totals", async () => {
+  const model = await read("app/models/Transaction.ts");
+  const transfer = await read("app/api/expenses/transfer/route.ts");
+  const history = await read("app/api/expenses/transactions/route.ts");
+  const analysis = await read("app/api/expenses/analysis/route.ts");
+  assert.match(model, /"add_money", "expense", "transfer"/);
+  assert.match(model, /toPaymentMethod/);
+  assert.match(transfer, /requireAuth\(\)/);
+  assert.match(transfer, /fromPaymentMethod/);
+  assert.match(transfer, /toPaymentMethod/);
+  assert.match(transfer, /fromPaymentMethod === toPaymentMethod/);
+  assert.match(transfer, /withTransaction/);
+  assert.match(transfer, /insufficientBalance/);
+  assert.match(transfer, /type: "transfer"/);
+  assert.match(history, /"add_money", "expense", "transfer"/);
+  assert.match(analysis, /t\.type === "expense"/);
+  assert.match(analysis, /t\.type === "add_money"/);
+  assert.doesNotMatch(analysis, /t\.type === "transfer"/);
+});
+
+test("deleting a wallet transfer reverses both wallet buckets atomically", async () => {
+  const single = await read("app/api/expenses/transactions/[id]/route.ts");
+  const batch = await read("app/api/expenses/transactions/batch-delete/route.ts");
+  assert.match(single, /transaction\.type === "transfer"/);
+  assert.match(single, /nextCash \+= transaction\.amount/);
+  assert.match(single, /nextOnline \+= transaction\.amount/);
+  assert.match(single, /nextCash -= transaction\.amount/);
+  assert.match(single, /nextOnline -= transaction\.amount/);
+  assert.match(batch, /txn\.type === "transfer"/);
+  assert.match(batch, /wallet\.cashBalance \+= txn\.amount/);
+  assert.match(batch, /wallet\.onlineBalance \+= txn\.amount/);
+  assert.match(batch, /wallet\.cashBalance -= txn\.amount/);
+  assert.match(batch, /wallet\.onlineBalance -= txn\.amount/);
+});
+
+
+test("payment-method history filters include transfers touching either selected wallet", async () => {
+  const history = await read("app/api/expenses/transactions/route.ts");
+  assert.match(history, /type: "transfer", toPaymentMethod: paymentMethod/);
+  assert.match(history, /query\.\$and/);
 });

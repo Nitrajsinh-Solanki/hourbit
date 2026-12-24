@@ -31,12 +31,17 @@ export async function GET(request: Request) {
 
     const query: any = { userId };
 
-    if (type && ["add_money", "expense"].includes(type)) {
+    if (type && ["add_money", "expense", "transfer"].includes(type)) {
       query.type = type;
     }
 
     if (paymentMethod && ["cash", "online"].includes(paymentMethod)) {
-      query.paymentMethod = paymentMethod;
+      query.$and = [{
+        $or: [
+          { paymentMethod },
+          { type: "transfer", toPaymentMethod: paymentMethod },
+        ],
+      }];
     }
 
     if (category) {

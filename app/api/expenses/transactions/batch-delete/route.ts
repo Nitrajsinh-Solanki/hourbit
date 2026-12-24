@@ -49,8 +49,9 @@ export async function POST(request: Request) {
       if (wallet) {
         for (const txn of transactions) {
           if (
-            !["add_money", "expense"].includes(txn.type) ||
+            !["add_money", "expense", "transfer"].includes(txn.type) ||
             !["cash", "online"].includes(txn.paymentMethod) ||
+            (txn.type === "transfer" && (!txn.toPaymentMethod || !["cash", "online"].includes(txn.toPaymentMethod) || txn.toPaymentMethod === txn.paymentMethod)) ||
             !Number.isFinite(txn.amount) ||
             txn.amount <= 0
           ) {
@@ -60,10 +61,15 @@ export async function POST(request: Request) {
           if (txn.type === "add_money") {
             if (txn.paymentMethod === "cash") wallet.cashBalance -= txn.amount;
             else wallet.onlineBalance -= txn.amount;
-          } else if (txn.paymentMethod === "cash") {
+          } else if (txn.type === "expense" && txn.paymentMethod === "cash") {
             wallet.cashBalance += txn.amount;
-          } else {
+          } else if (txn.type === "expense") {
             wallet.onlineBalance += txn.amount;
+          } else {
+            if (txn.paymentMethod === "cash") wallet.cashBalance += txn.amount;
+            else wallet.onlineBalance += txn.amount;
+            if (txn.toPaymentMethod === "cash") wallet.cashBalance -= txn.amount;
+            else wallet.onlineBalance -= txn.amount;
           }
         }
         if (wallet.cashBalance < 0 || wallet.onlineBalance < 0) {

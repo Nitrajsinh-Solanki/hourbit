@@ -13,6 +13,7 @@ import {
   BarChart3,
   ArrowUpRight,
   ArrowDownRight,
+  ArrowLeftRight,
   X,
   ChevronLeft,
   ChevronRight,
@@ -44,9 +45,10 @@ interface WalletData {
 
 interface Transaction {
   _id: string;
-  type: "add_money" | "expense";
+  type: "add_money" | "expense" | "transfer";
   amount: number;
   paymentMethod: "cash" | "online";
+  toPaymentMethod?: "cash" | "online";
   category?: string;
   note?: string;
   date: string;
@@ -964,6 +966,178 @@ function AddMoneyModal({
   );
 }
 
+
+// ─── Transfer Between Wallets Modal ───────────────────────────────────────────
+
+function AddTransferModal({
+  open,
+  onClose,
+  onSuccess,
+  wallet,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onSuccess: (w: WalletData) => void;
+  wallet: WalletData | null;
+}) {
+  const [amount, setAmount] = useState("");
+  const [fromMethod, setFromMethod] = useState("online");
+  const [toMethod, setToMethod] = useState("cash");
+  const [note, setNote] = useState("");
+  const [date, setDate] = useState(todayStr);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const reset = () => {
+    setAmount("");
+    setFromMethod("online");
+    setToMethod("cash");
+    setNote("");
+    setDate(todayStr());
+    setError("");
+  };
+
+  const handleClose = () => {
+    reset();
+    onClose();
+  };
+
+  const availableBalance = wallet
+    ? fromMethod === "cash" ? wallet.cashBalance : wallet.onlineBalance
+    : 0;
+
+  const submit = async () => {
+    setError("");
+    const amt = Number(amount);
+    if (!Number.isFinite(amt) || amt <= 0) return setError("Please enter a valid amount.");
+    if (fromMethod === toMethod) return setError("Choose two different wallets.");
+    setLoading(true);
+    try {
+      const res = await fetch("/api/expenses/transfer", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          amount: amt,
+          fromPaymentMethod: fromMethod,
+          toPaymentMethod: toMethod,
+          note,
+          date,
+          timezoneOffsetMinutes: new Date().getTimezoneOffset(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) return setError(data.error || "Failed to transfer money.");
+      window.dispatchEvent(new Event("expenses:changed"));
+      onSuccess(data.wallet);
+      handleClose();
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const walletOptions = [
+    { value: "cash", label: "💵 Cash" },
+    { value: "online", label: "💳 Online" },
+  ];
+
+  return (
+    <Modal open={open} onClose={handleClose} title="↔ Transfer Between Wallets">
+      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <Field label="Amount (₹)">
+          <input
+            className="inp"
+            type="number"
+            min="0.01"
+            step="0.01"
+            placeholder="0.00"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            autoFocus
+          />
+        </Field>
+
+        <Field label="Transfer from" hint={`Available: ₹${fmt(availableBalance)}`}>
+          <TogglePill
+            options={walletOptions}
+            value={fromMethod}
+            onChange={(value) => {
+              setFromMethod(value);
+              setToMethod(value === "cash" ? "online" : "cash");
+            }}
+          />
+        </Field>
+
+        <div style={{ display: "flex", justifyContent: "center" }}>
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            onClick={() => {
+              setFromMethod(toMethod);
+              setToMethod(fromMethod);
+            }}
+            aria-label="Swap transfer direction"
+            title="Swap transfer direction"
+          >
+            <ArrowLeftRight size={13} /> Swap direction
+          </button>
+        </div>
+
+        <Field label="Transfer to">
+          <TogglePill
+            options={walletOptions}
+            value={toMethod}
+            onChange={(value) => {
+              setToMethod(value);
+              setFromMethod(value === "cash" ? "online" : "cash");
+            }}
+          />
+        </Field>
+
+        <Field label="Date" hint="Select any date within the last 90 days">
+          <input
+            className="inp"
+            type="date"
+            value={date}
+            min={minDateStr()}
+            max={todayStr()}
+            onChange={(e) => setDate(e.target.value)}
+          />
+        </Field>
+
+        <Field label="Note (optional)">
+          <input
+            className="inp"
+            type="text"
+            placeholder="e.g. ATM withdrawal"
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            maxLength={200}
+          />
+        </Field>
+
+        {error && <div className="err-box">{error}</div>}
+
+        <div className="modal-actions" style={{ marginTop: 4 }}>
+          <button className="btn btn-ghost" onClick={handleClose}>
+            Cancel
+          </button>
+          <button
+            className="btn btn-primary"
+            style={{ flex: 1, justifyContent: "center" }}
+            onClick={submit}
+            disabled={loading}
+          >
+            {loading && <Loader2 size={13} className="spin" />}
+            Transfer Money
+          </button>
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
 // ─── Add Expense Modal ────────────────────────────────────────────────────────
 
 function AddExpenseModal({
@@ -1334,10 +1508,10 @@ function DeleteModal({
             </p>
             {txn && (
               <p style={{ fontSize: 12, color: "var(--tx3)", marginTop: 6 }}>
-                {txn.type === "expense"
-                  ? `−₹${fmt(txn.amount)}`
-                  : `+₹${fmt(txn.amount)}`}{" "}
-                · {txn.category || "Money Added"} ·{" "}
+                {txn.type === "transfer"
+                  ? `₹${fmt(txn.amount)} · ${txn.paymentMethod} → ${txn.toPaymentMethod}`
+                  : txn.type === "expense" ? `−₹${fmt(txn.amount)}` : `+₹${fmt(txn.amount)}`}{" "}
+                · {txn.type === "transfer" ? "Wallet Transfer" : txn.category || "Money Added"} ·{" "}
                 {formatDisplayDate(txn.date)}
               </p>
             )}
@@ -1601,6 +1775,7 @@ function TransactionsTab({
 
   const renderDesktopRow = (txn: Transaction) => {
     const isExp = txn.type === "expense";
+    const isTransfer = txn.type === "transfer";
     const isSel = selected.has(txn._id);
     return (
       <tr key={txn._id} className={`txn-row${isSel ? " selected" : ""}`}>
@@ -1611,18 +1786,20 @@ function TransactionsTab({
         </td>
         <td style={{ color: "var(--tx3)", fontSize: 12, whiteSpace: "nowrap" }}>{formatDisplayDate(txn.date)}</td>
         <td>
-          <span className={`badge ${isExp ? "badge-expense" : "badge-income"}`}>
-            {isExp ? <ArrowDownRight size={10} /> : <ArrowUpRight size={10} />}
-            {isExp ? "Expense" : "Added"}
+          <span className={`badge ${isTransfer ? "badge-method" : isExp ? "badge-expense" : "badge-income"}`}>
+            {isTransfer ? <ArrowLeftRight size={10} /> : isExp ? <ArrowDownRight size={10} /> : <ArrowUpRight size={10} />}
+            {isTransfer ? "Transfer" : isExp ? "Expense" : "Added"}
           </span>
         </td>
         <td style={{ color: "var(--tx)", fontSize: 13 }}>
-          {txn.category || <span style={{ color: "var(--tx4)" }}>—</span>}
+          {isTransfer ? "Wallet Transfer" : txn.category || <span style={{ color: "var(--tx4)" }}>—</span>}
         </td>
         <td>
           <span className="badge badge-method">
-            {txn.paymentMethod === "cash" ? <Banknote size={10} /> : <CreditCard size={10} />}
-            {txn.paymentMethod === "cash" ? "Cash" : "Online"}
+            {isTransfer ? <ArrowLeftRight size={10} /> : txn.paymentMethod === "cash" ? <Banknote size={10} /> : <CreditCard size={10} />}
+            {isTransfer
+              ? `${txn.paymentMethod === "cash" ? "Cash" : "Online"} → ${txn.toPaymentMethod === "cash" ? "Cash" : "Online"}`
+              : txn.paymentMethod === "cash" ? "Cash" : "Online"}
           </span>
         </td>
         <td style={{ color: "var(--tx4)", fontSize: 12, maxWidth: 140 }}>
@@ -1630,12 +1807,12 @@ function TransactionsTab({
             {txn.note || <span style={{ color: "var(--tx4)" }}>—</span>}
           </span>
         </td>
-        <td style={{ fontWeight: 600, whiteSpace: "nowrap", color: isExp ? "var(--red)" : "var(--success)", fontSize: 13 }}>
-          {isExp ? "−" : "+"}₹{fmt(txn.amount)}
+        <td style={{ fontWeight: 600, whiteSpace: "nowrap", color: isTransfer ? "var(--tx2)" : isExp ? "var(--red)" : "var(--success)", fontSize: 13 }}>
+          {isTransfer ? "" : isExp ? "−" : "+"}₹{fmt(txn.amount)}
         </td>
         <td>
           <div style={{ display: "flex", gap: 5 }}>
-            <button className="btn btn-icon" title="Edit" onClick={() => setEditTxn(txn)}><Pencil size={11} /></button>
+            {!isTransfer && <button className="btn btn-icon" title="Edit" onClick={() => setEditTxn(txn)}><Pencil size={11} /></button>}
             <button className="btn btn-icon btn-icon-danger" title="Delete" onClick={() => setDeleteTxn(txn)}><Trash2 size={11} /></button>
           </div>
         </td>
@@ -1645,6 +1822,7 @@ function TransactionsTab({
 
   const renderMobileCard = (txn: Transaction) => {
     const isExp = txn.type === "expense";
+    const isTransfer = txn.type === "transfer";
     const isSel = selected.has(txn._id);
     return (
       <div key={txn._id} className={`txn-card${isSel ? " selected" : ""}`}>
@@ -1655,12 +1833,12 @@ function TransactionsTab({
           <div style={{ flex: 1 }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap" }}>
-                <span style={{ fontSize: 13, fontWeight: 600, color: "var(--tx)" }}>{txn.category || "Money Added"}</span>
-                <span className={`badge ${isExp ? "badge-expense" : "badge-income"}`}>{isExp ? "Expense" : "Added"}</span>
-                <span className="badge badge-method">{txn.paymentMethod}</span>
+                <span style={{ fontSize: 13, fontWeight: 600, color: "var(--tx)" }}>{isTransfer ? "Wallet Transfer" : txn.category || "Money Added"}</span>
+                <span className={`badge ${isTransfer ? "badge-method" : isExp ? "badge-expense" : "badge-income"}`}>{isTransfer ? "Transfer" : isExp ? "Expense" : "Added"}</span>
+                <span className="badge badge-method">{isTransfer ? `${txn.paymentMethod} → ${txn.toPaymentMethod}` : txn.paymentMethod}</span>
               </div>
-              <span style={{ fontSize: 14, fontWeight: 700, color: isExp ? "var(--red)" : "var(--success)", flexShrink: 0 }}>
-                {isExp ? "−" : "+"}₹{fmt(txn.amount)}
+              <span style={{ fontSize: 14, fontWeight: 700, color: isTransfer ? "var(--tx2)" : isExp ? "var(--red)" : "var(--success)", flexShrink: 0 }}>
+                {isTransfer ? "" : isExp ? "−" : "+"}₹{fmt(txn.amount)}
               </span>
             </div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 5 }}>
@@ -1668,7 +1846,7 @@ function TransactionsTab({
                 {formatDisplayDate(txn.date)}{txn.note ? ` · ${txn.note}` : ""}
               </span>
               <div style={{ display: "flex", gap: 5 }}>
-                <button className="btn btn-icon" style={{ width: 26, height: 26 }} onClick={() => setEditTxn(txn)}><Pencil size={10} /></button>
+                {!isTransfer && <button className="btn btn-icon" style={{ width: 26, height: 26 }} onClick={() => setEditTxn(txn)}><Pencil size={10} /></button>}
                 <button className="btn btn-icon btn-icon-danger" style={{ width: 26, height: 26 }} onClick={() => setDeleteTxn(txn)}><Trash2 size={10} /></button>
               </div>
             </div>
@@ -1709,6 +1887,7 @@ function TransactionsTab({
           <option value="">All types</option>
           <option value="expense">Expense</option>
           <option value="add_money">Money Added</option>
+          <option value="transfer">Transfer</option>
         </select>
 
         <select className="filter-select" value={filterMethod} onChange={(e) => { setFilterMethod(e.target.value); setPage(1); }}>
@@ -2236,6 +2415,7 @@ export default function ExpensesPage() {
   const [categories, setCategories] = useState<string[]>(DEFAULT_CATEGORIES);
   const [activeTab, setActiveTab] = useState<"transactions" | "analysis" | "manage">("transactions");
   const [addMoneyOpen, setAddMoneyOpen] = useState(false);
+  const [transferOpen, setTransferOpen] = useState(false);
   const [addExpenseOpen, setAddExpenseOpen] = useState(false);
 
   const fetchWallet = useCallback(async () => {
@@ -2280,6 +2460,12 @@ export default function ExpensesPage() {
           onClose={() => setAddMoneyOpen(false)}
           onSuccess={(w) => { setWallet(w); setAddMoneyOpen(false); }}
         />
+        <AddTransferModal
+          open={transferOpen}
+          onClose={() => setTransferOpen(false)}
+          onSuccess={(w) => { setWallet(w); setTransferOpen(false); }}
+          wallet={wallet}
+        />
         <AddExpenseModal
           open={addExpenseOpen}
           onClose={() => setAddExpenseOpen(false)}
@@ -2298,6 +2484,10 @@ export default function ExpensesPage() {
               <button className="btn btn-green" onClick={() => setAddMoneyOpen(true)}>
                 <PlusCircle size={14} />
                 Add Money
+              </button>
+              <button className="btn btn-ghost" onClick={() => setTransferOpen(true)}>
+                <ArrowLeftRight size={14} />
+                Transfer
               </button>
               <button className="btn btn-primary" onClick={() => setAddExpenseOpen(true)}>
                 <MinusCircle size={14} />

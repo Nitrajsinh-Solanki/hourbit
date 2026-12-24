@@ -91,6 +91,11 @@ export async function PATCH(
         return;
       }
 
+      if (transaction.type === "transfer") {
+        response = { status: 409, body: { error: "Transfers cannot be edited. Delete this transfer and create a new one." } };
+        return;
+      }
+
       const wallet = await Wallet.findOne({ userId }).session(session);
       if (!wallet) {
         response = { status: 404, body: { error: "Wallet not found" } };
@@ -248,6 +253,16 @@ export async function DELETE(
           response = { status: 409, body: { error: "Unsupported payment method" } };
           return;
         }
+      } else if (transaction.type === "transfer") {
+        const destination = transaction.toPaymentMethod;
+        if (!["cash", "online"].includes(transaction.paymentMethod) || !destination || !["cash", "online"].includes(destination) || destination === transaction.paymentMethod) {
+          response = { status: 409, body: { error: "Transfer has invalid wallet details" } };
+          return;
+        }
+        if (transaction.paymentMethod === "cash") nextCash += transaction.amount;
+        else nextOnline += transaction.amount;
+        if (destination === "cash") nextCash -= transaction.amount;
+        else nextOnline -= transaction.amount;
       } else {
         response = { status: 409, body: { error: "Unsupported transaction type" } };
         return;
