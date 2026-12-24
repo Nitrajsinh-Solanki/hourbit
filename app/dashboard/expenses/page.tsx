@@ -2206,7 +2206,7 @@ function ManageTab({
         {!clearHistoryOtpSent ? (
           <button type="button" className="btn" disabled={requestingClearOtp} onClick={() => void requestClearHistoryOtp()}>{requestingClearOtp ? "Sending…" : "Email me a code"}</button>
         ) : !clearHistoryOtpVerified ? (
-          <button type="button" className="btn" disabled={verifyingClearOtp || !/^\\d{6}$/.test(clearHistoryOtp)} onClick={() => void verifyClearHistoryOtp()}>{verifyingClearOtp ? "Verifying…" : "Verify code"}</button>
+          <button type="button" className="btn" disabled={verifyingClearOtp || !/^\d{6}$/.test(clearHistoryOtp)} onClick={() => void verifyClearHistoryOtp()}>{verifyingClearOtp ? "Verifying…" : "Verify code"}</button>
         ) : (
           <button type="button" className="btn" disabled={clearingHistory} onClick={() => void clearExpenseHistory()}>{clearingHistory ? "Deleting…" : "Permanently delete history"}</button>
         )}
@@ -2217,7 +2217,31 @@ function ManageTab({
       ) : (
         <div>
           <label htmlFor="clear-history-otp" style={{ display: "block", fontSize: 13, marginBottom: 8 }}>Enter the 6-digit code sent to your email</label>
-          <input id="clear-history-otp" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={clearHistoryOtp} disabled={clearHistoryOtpVerified || verifyingClearOtp} onChange={(event) => setClearHistoryOtp(event.target.value.replace(/\\D/g, "").slice(0, 6))} style={{ width: "100%", padding: "12px", border: "1px solid var(--border)", borderRadius: 8, background: "var(--surface)", color: "var(--tx)", letterSpacing: 4, fontSize: 18 }} />
+          <input
+            id="clear-history-otp"
+            type="text"
+            inputMode="numeric"
+            pattern="[0-9]{6}"
+            autoComplete="one-time-code"
+            maxLength={6}
+            value={clearHistoryOtp}
+            disabled={clearHistoryOtpVerified || verifyingClearOtp}
+            onChange={(event) => setClearHistoryOtp(event.target.value.replace(/\D/g, "").slice(0, 6))}
+            style={{
+              width: "100%",
+              height: 48,
+              boxSizing: "border-box",
+              padding: "10px 12px",
+              border: "1px solid var(--border)",
+              borderRadius: 8,
+              background: "var(--surface)",
+              color: "var(--tx)",
+              letterSpacing: 8,
+              fontSize: 18,
+              textAlign: "center",
+              fontVariantNumeric: "tabular-nums",
+            }}
+          />
           {clearHistoryOtpVerified && <p role="status" style={{ color: "var(--success)", fontSize: 13, marginTop: 8 }}>Email verified. Press “Permanently delete history” to continue.</p>}
           {!clearHistoryOtpVerified && <button type="button" className="btn" style={{ marginTop: 10 }} disabled={requestingClearOtp} onClick={() => void requestClearHistoryOtp()}>Resend code</button>}
         </div>
