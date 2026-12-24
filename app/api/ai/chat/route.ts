@@ -49,7 +49,7 @@ async function enforceIpRateLimit(request: NextRequest) {
   const windowEnd = windowStart + WINDOW_MS;
   const ipHash = createHash("sha256").update(ip).digest("hex");
   const bucketId = ipHash + ":" + windowStart;
-  const collection = db.collection<{ _id: string; count: number; expiresAt: Date } & Record<string, any>>(RATE_COLLECTION);
+  const collection = db.collection<{ _id: string; count: number; expiresAt: Date }>(RATE_COLLECTION);
 
   globalForRateLimit.aiRateLimitIndexPromise ??= collection.createIndex(
     { expiresAt: 1 },
@@ -266,18 +266,18 @@ export async function POST(request: NextRequest) {
       UserXp.findOne({ userId }).select("totalXp updatedAt").lean(),
     ]);
 
-    const categoryIds = Array.from(new Set(quizAttempts.map((item: any) => String(item.categoryId))));
-    const subcategoryIds = Array.from(new Set(quizAttempts.map((item: any) => String(item.subcategoryId))));
-    const levelIds = Array.from(new Set(quizAttempts.map((item: any) => String(item.levelId))));
+    const categoryIds = Array.from(new Set(quizAttempts.map((item) => String(item.categoryId))));
+    const subcategoryIds = Array.from(new Set(quizAttempts.map((item) => String(item.subcategoryId))));
+    const levelIds = Array.from(new Set(quizAttempts.map((item) => String(item.levelId))));
     const [categoryRows, subcategoryRows, levelRows] = await Promise.all([
       categoryIds.length ? Category.find({ _id: { $in: categoryIds } }).select("name").lean() : Promise.resolve([]),
       subcategoryIds.length ? Subcategory.find({ _id: { $in: subcategoryIds } }).select("name").lean() : Promise.resolve([]),
       levelIds.length ? Level.find({ _id: { $in: levelIds } }).select("name levelNumber difficulty").lean() : Promise.resolve([]),
     ]);
-    const categoryNames = new Map<string, string>(categoryRows.map((item: any) => [String(item._id), clampText(item.name, 80)] as [string, string]));
-    const subcategoryNames = new Map<string, string>(subcategoryRows.map((item: any) => [String(item._id), clampText(item.name, 80)] as [string, string]));
+    const categoryNames = new Map<string, string>(categoryRows.map((item) => [String(item._id), clampText(item.name, 80)] as [string, string]));
+    const subcategoryNames = new Map<string, string>(subcategoryRows.map((item) => [String(item._id), clampText(item.name, 80)] as [string, string]));
     const levelDetails = new Map<string, { name: string; levelNumber: number; difficulty: string }>(
-      levelRows.map((item: any) => [String(item._id), {
+      levelRows.map((item) => [String(item._id), {
         name: clampText(item.name, 100),
         levelNumber: item.levelNumber,
         difficulty: clampText(item.difficulty, 20),
@@ -304,7 +304,7 @@ export async function POST(request: NextRequest) {
       work: {
         defaultWorkHoursPerDay: userSettings?.defaultWorkHours ?? null,
         summary90Days: workSummary,
-        dailyRecords: workLogs.map((item: any) => ({
+        dailyRecords: workLogs.map((item) => ({
           date: safeDate(item.date)?.slice(0, 10) ?? null,
           productiveSeconds: item.productiveTime ?? 0,
           officeSeconds: item.totalOfficeTime ?? 0,
@@ -316,7 +316,7 @@ export async function POST(request: NextRequest) {
       },
       expenses: {
         summary90Days: transactionSummary,
-        recentDetails: transactions.map((item: any) => ({
+        recentDetails: transactions.map((item) => ({
           date: safeDate(item.date)?.slice(0, 10) ?? null,
           type: item.type,
           amount: item.amount,
@@ -333,9 +333,9 @@ export async function POST(request: NextRequest) {
       } : null,
       todos: {
         summary90Days: todoSummary,
-        dailyDetails: todoDays.map((item: any) => ({
+        dailyDetails: todoDays.map((item) => ({
           date: clampText(item.date, 10),
-          tasks: (item.tasks || []).slice(0, 20).map((task: any) => ({
+          tasks: (item.tasks || []).slice(0, 20).map((task) => ({
             text: clampText(task.text, 150),
             completed: Boolean(task.completed),
           })),
@@ -351,14 +351,14 @@ export async function POST(request: NextRequest) {
           highestAccuracy: typingStats.highestAccuracy,
           updatedAt: safeDate(typingStats.updatedAt),
         } : null,
-        dailySummary90Days: typingDailyRows.map((item: any) => ({
+        dailySummary90Days: typingDailyRows.map((item) => ({
           date: item._id,
           testCount: item.testCount,
           averageWpm: Math.round(item.averageWpm * 10) / 10,
           bestWpm: item.bestWpm,
           averageAccuracy: Math.round(item.averageAccuracy * 10) / 10,
         })),
-        recentDetails: typingResults.map((item: any) => ({
+        recentDetails: typingResults.map((item) => ({
           date: safeDate(item.createdAt),
           wordsPerMinute: item.wpm,
           accuracy: item.accuracy,
@@ -379,7 +379,7 @@ export async function POST(request: NextRequest) {
         } : null,
         allTimeLevelProgress: progressSummary,
         currentXpBalance: userXp ? userXp.totalXp : null,
-        recentAttempts: quizAttempts.map((item: any) => {
+        recentAttempts: quizAttempts.map((item) => {
           const level = levelDetails.get(String(item.levelId));
           return {
             date: safeDate(item.createdAt),
@@ -400,7 +400,7 @@ export async function POST(request: NextRequest) {
         }),
       },
       ...(includeDiary ? {
-        diaryEntries: diaryEntries.map((item: any) => ({
+        diaryEntries: diaryEntries.map((item) => ({
           date: safeDate(item.entryDate)?.slice(0, 10) ?? null,
           heading: clampText(item.heading, 50),
           content: clampText(item.content, 1000),
