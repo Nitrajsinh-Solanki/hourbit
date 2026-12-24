@@ -5,15 +5,12 @@ import { requireAuth } from "@/app/lib/authGuard";
 import { connectDB }    from "@/app/lib/mongodb";
 import WorkLog          from "@/app/models/WorkLog";
 import User             from "@/app/models/User";
+import { dateKeyToUtcDate, getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 
 // ─────────────────────────────────────────────────────────────────
 // UTC helpers (same convention as the rest of the project)
 // "8:40" → stored as 08:40 UTC → isoToHHMM uses getUTCHours() to read it back
 // ─────────────────────────────────────────────────────────────────
-function toMidnightUTC(d: Date): Date {
-  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
-}
-
 function timeStrToUTC(timeStr: string, midnightUTC: Date): Date {
   const [h, m] = timeStr.split(":").map(Number);
   return new Date(Date.UTC(
@@ -72,8 +69,7 @@ export async function POST(req: Request) {
       weeklyOvertimeUsedMinutes: weeklyOvertimeUsedMinutesFromBody,
     } = body;
 
-    const now           = new Date();
-    const todayMidnight = toMidnightUTC(now);
+    const todayMidnight = dateKeyToUtcDate(getDateKeyInTimeZone());
 
     // ── Holiday guard ──────────────────────────────────────────
     const existing = await WorkLog.findOne({

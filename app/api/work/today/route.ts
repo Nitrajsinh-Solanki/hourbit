@@ -5,11 +5,11 @@ import { requireAuth } from "@/app/lib/authGuard";
 import { connectDB }    from "@/app/lib/mongodb";
 import WorkLog          from "@/app/models/WorkLog";
 import User             from "@/app/models/User";
+import { dateKeyToUtcDate, getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 
-/** Return midnight UTC for today */
+/** Return the UTC-midnight DB anchor for today's India calendar date. */
 function todayMidnightUTC(): Date {
-  const d = new Date();
-  return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  return dateKeyToUtcDate(getDateKeyInTimeZone());
 }
 
 // ── GET /api/work/today ────────────────────────────────────────

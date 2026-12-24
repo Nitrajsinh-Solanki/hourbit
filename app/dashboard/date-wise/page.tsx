@@ -15,6 +15,7 @@ import {
   Palmtree, TrendingUp, Lock, AlertTriangle, Settings2, Eye,
   Trash2,
 } from "lucide-react";
+import { formatDateKey, getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 
 // ─────────────────────────────────────────────────────────────────
 // RULES
@@ -106,8 +107,7 @@ function toMins(hhmm: string): number {
 }
 
 function localToday(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  return getDateKeyInTimeZone();
 }
 
 function daysAgo(ymd: string): number {
@@ -119,26 +119,17 @@ function daysAgo(ymd: string): number {
 
 function prettyDate(ymd: string): string {
   if (!ymd) return "";
-  const [y, m, d] = ymd.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-IN", {
-    weekday: "long", day: "2-digit", month: "long", year: "numeric",
-  });
+  return formatDateKey(ymd, { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
 }
 
 function prettyDateShort(ymd: string): string {
   if (!ymd) return "";
-  const [y, m, d] = ymd.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-IN", {
-    weekday: "short", day: "2-digit", month: "short", year: "numeric",
-  });
+  return formatDateKey(ymd, { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
 }
 
 function shortDate(ymd: string): string {
   if (!ymd) return "";
-  const [y, m, d] = ymd.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-IN", {
-    day: "2-digit", month: "short", year: "numeric",
-  });
+  return formatDateKey(ymd, { day: "2-digit", month: "short", year: "numeric" });
 }
 
 const MONTHS = [

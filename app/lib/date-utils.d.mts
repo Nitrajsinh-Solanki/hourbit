@@ -1,0 +1,11 @@
+export const APP_TIME_ZONE: "Asia/Kolkata";
+export function isValidDateKey(value: unknown): value is string;
+export function getDateKeyInTimeZone(value?: Date | string | number, timeZone?: string): string;
+export function getMonthKeyInTimeZone(value?: Date | string | number, timeZone?: string): string;
+export function dateKeyToUtcDate(dateKey: string): Date;
+export function addDaysToDateKey(dateKey: string, days: number): string;
+export function formatDateKey(dateKey: string, options?: Intl.DateTimeFormatOptions, locale?: string): string;
+export function formatDateInTimeZone(value?: Date | string | number, options?: Intl.DateTimeFormatOptions, locale?: string, timeZone?: string): string;
+export function formatTimeInTimeZone(value?: Date | string | number, options?: Intl.DateTimeFormatOptions, locale?: string, timeZone?: string): string;
+export function getMinutesOfDayInTimeZone(value?: Date | string | number, timeZone?: string): number;
+export function dateTimeInTimeZoneToUtc(dateKey: string, time: string): Date;

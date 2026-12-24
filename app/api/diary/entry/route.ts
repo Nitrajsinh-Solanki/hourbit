@@ -6,20 +6,20 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/app/lib/mongodb";
 import { DiaryEntry } from "@/app/models/DiaryEntry";
 import { requireAuth } from "@/app/lib/authGuard";
+import { addDaysToDateKey, dateKeyToUtcDate, getDateKeyInTimeZone, isValidDateKey } from "@/app/lib/date-utils.mjs";
 
 async function getUserId(): Promise<string | null> {
   const auth = await requireAuth();
   return auth.ok ? auth.payload.userId : null;
 }
 
-function toMidnightUTC(s: string): Date { return new Date(s + "T00:00:00.000Z"); }
+function toMidnightUTC(s: string): Date { return dateKeyToUtcDate(s); }
 function isFutureDate(s: string): boolean {
-  const t = new Date(); t.setUTCHours(0,0,0,0); return toMidnightUTC(s) > t;
+  return !isValidDateKey(s) || s > getDateKeyInTimeZone();
 }
 function isWithin90Days(s: string): boolean {
-  const t = new Date(); t.setUTCHours(0,0,0,0);
-  const l = new Date(t); l.setDate(l.getDate()-90);
-  return toMidnightUTC(s) >= l;
+  const today = getDateKeyInTimeZone();
+  return isValidDateKey(s) && s >= addDaysToDateKey(today, -90) && s <= today;
 }
 
 // GET - View any entry (no 90-day restriction)

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { buildTodoDeleteUrl, isValidTodoDate, resolveTodoDate } from "../app/lib/todo-utils.mjs";
+import { addDaysToDateKey, dateKeyToUtcDate, dateTimeInTimeZoneToUtc, getDateKeyInTimeZone, getMonthKeyInTimeZone } from "../app/lib/date-utils.mjs";
 
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 
@@ -26,11 +27,11 @@ test("uses the API fallback only when a date is omitted or empty", () => {
   assert.equal(resolveTodoDate("tomorrow", "2026-12-23"), null);
 });
 
-test("today deletion leaves date selection to the same API default used by GET and POST", () => {
-  const url = new URL(buildTodoDeleteUrl("task id/1"), "https://hourbit.test");
+test("today deletion explicitly targets the same India date used by task queries", () => {
+  const url = new URL(buildTodoDeleteUrl("task id/1", "2026-12-25"), "https://hourbit.test");
   assert.equal(url.pathname, "/api/todo");
   assert.equal(url.searchParams.get("taskId"), "task id/1");
-  assert.equal(url.searchParams.has("date"), false);
+  assert.equal(url.searchParams.get("date"), "2026-12-25");
 });
 
 test("tomorrow deletion explicitly targets the planned date and safely encodes task ids", () => {
@@ -47,8 +48,8 @@ test("today and tomorrow UI handlers use the matching date contract", async () =
 
   const todaySection = page.slice(todayStart, tomorrowStart);
   const tomorrowSection = page.slice(tomorrowStart);
-  assert.match(todaySection, /buildTodoDeleteUrl\(taskId\)/);
-  assert.doesNotMatch(todaySection, /buildTodoDeleteUrl\(taskId,\s*today/);
+  assert.ok(todaySection.includes("buildTodoDeleteUrl(taskId, today)"));
+  assert.ok(!todaySection.includes("buildTodoDeleteUrl(taskId)"));
   assert.match(tomorrowSection, /buildTodoDeleteUrl\(taskId,\s*tomorrow\)/);
 });
 
@@ -98,4 +99,27 @@ test("history limit input is finite, integral, and bounded", async () => {
   assert.match(route, /Number\.isFinite\(requestedLimit\)/);
   assert.match(route, /Math\.trunc\(requestedLimit\)/);
   assert.match(route, /Math\.min\(90, Math\.max\(1/);
+});
+
+
+test("Indian calendar date changes at midnight Asia/Kolkata, not midnight UTC", () => {
+  assert.equal(getDateKeyInTimeZone(new Date("2026-12-24T18:29:59.999Z")), "2026-12-24");
+  assert.equal(getDateKeyInTimeZone(new Date("2026-12-24T18:30:00.000Z")), "2026-12-25");
+  assert.equal(getDateKeyInTimeZone(new Date("2026-12-25T00:00:00.000Z")), "2026-12-25");
+});
+
+test("date keys use UTC-midnight storage anchors and calendar arithmetic", () => {
+  assert.equal(addDaysToDateKey("2024-02-28", 1), "2024-02-29");
+  assert.equal(addDaysToDateKey("2024-03-01", -1), "2024-02-29");
+  assert.equal(dateKeyToUtcDate("2026-12-25").toISOString(), "2026-12-25T00:00:00.000Z");
+  assert.equal(dateTimeInTimeZoneToUtc("2026-12-25", "00:00").toISOString(), "2026-12-24T18:30:00.000Z");
+  assert.equal(getMonthKeyInTimeZone(new Date("2026-12-31T19:00:00.000Z")), "2027-01");
+});
+
+test("to-do page queries the explicit India date and refreshes on rollover", async () => {
+  const page = await read("app/dashboard/todo/page.tsx");
+  assert.match(page, /useIndiaToday/);
+  assert.ok(page.includes("`/api/todo?date=${today}`"));
+  assert.ok(page.includes("window.setInterval(syncToday, 5_000)"));
+  assert.ok(page.includes("JSON.stringify({ action: \"mark-all\", date: today })"));
 });

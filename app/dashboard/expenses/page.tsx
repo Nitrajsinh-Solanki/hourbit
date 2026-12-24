@@ -3,6 +3,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Dialog, DestructiveDialog } from "@/app/components/ui/Dialog";
+import { addDaysToDateKey, formatDateKey, getDateKeyInTimeZone, getMonthKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 import {
   Wallet,
   PlusCircle,
@@ -79,32 +80,14 @@ const fmt = (n: number) =>
 const fmtDec = (n: number) =>
   new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 }).format(n);
 
-const todayStr = () => {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
-};
+const todayStr = () => getDateKeyInTimeZone();
 
-const monthStr = (d = new Date()) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+const monthStr = (d = new Date()) => getMonthKeyInTimeZone(d);
 
-const minDateStr = () => {
-  const d = new Date();
-  d.setDate(d.getDate() - 90);
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
-};
+const minDateStr = () => addDaysToDateKey(todayStr(), -90);
 
-const formatDisplayDate = (dateString: string) => {
-  // Transaction dates are stored as UTC date-only anchors; render their calendar parts locally.
-  const [year, month, day] = dateString.slice(0, 10).split("-").map(Number);
-  const date = new Date(year, month - 1, day);
-  return date.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
-};
+const formatDisplayDate = (dateString: string) =>
+  formatDateKey(dateString.slice(0, 10), { day: "2-digit", month: "short", year: "numeric" });
 
 const DEFAULT_CATEGORIES = [
   "Food", "Travel", "Petrol", "Shopping", "Bills",
@@ -885,7 +868,7 @@ function AddMoneyModal({
       const res = await fetch("/api/expenses/add-money", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount: amt, paymentMethod: method, note, date, timezoneOffsetMinutes: new Date().getTimezoneOffset() }),
+        body: JSON.stringify({ amount: amt, paymentMethod: method, note, date }),
       });
       const data = await res.json();
       if (!res.ok) return setError(data.error || "Failed to add money.");
@@ -1025,7 +1008,6 @@ function AddTransferModal({
           toPaymentMethod: toMethod,
           note,
           date,
-          timezoneOffsetMinutes: new Date().getTimezoneOffset(),
         }),
       });
       const data = await res.json();
@@ -1200,7 +1182,6 @@ function AddExpenseModal({
           category,
           note,
           date,
-          timezoneOffsetMinutes: new Date().getTimezoneOffset(),
         }),
       });
       const data = await res.json();
@@ -1336,11 +1317,7 @@ function EditModal({
       setMethod(txn.paymentMethod);
       setCategory(txn.category || "");
       setNote(txn.note || "");
-      const d = new Date(txn.date);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      setDate(`${y}-${m}-${day}`);
+      setDate(getDateKeyInTimeZone(new Date(txn.date)));
       setError("");
     }
   }, [txn]);

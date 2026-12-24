@@ -11,6 +11,7 @@ import {
   Palmtree, ChevronLeft, ChevronRight, RefreshCw,
   Trash2, CalendarDays, Info, X, Lock, AlertTriangle,
 } from "lucide-react";
+import { formatDateKey, getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 
 // ─────────────────────────────────────────────────────────────────
 // RULES (must match date-wise page exactly)
@@ -27,8 +28,7 @@ const ENTRY_WINDOW = 90;
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
 function localToday(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  return getDateKeyInTimeZone();
 }
 
 function daysAgo(ymd: string): number {
@@ -40,18 +40,12 @@ function daysAgo(ymd: string): number {
 
 function prettyDate(ymd: string): string {
   if (!ymd) return "";
-  const [y, m, d] = ymd.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-IN", {
-    weekday: "long", day: "2-digit", month: "long", year: "numeric",
-  });
+  return formatDateKey(ymd, { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
 }
 
 function shortMonthDay(ymd: string): string {
   if (!ymd) return "";
-  const [y, m, d] = ymd.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-IN", {
-    weekday: "short", day: "2-digit", month: "short",
-  });
+  return formatDateKey(ymd, { weekday: "short", day: "2-digit", month: "short" });
 }
 
 const MONTHS = [

@@ -11,6 +11,7 @@ import { connectDB } from "@/app/lib/mongodb";
 import { Todo } from "@/app/models/Todo";
 import { v4 as uuidv4 } from "uuid";
 import { resolveTodoDate } from "@/app/lib/todo-utils.mjs";
+import { getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 
 // Extend the embedded task schema so category persists while old tasks remain valid.
 Todo.schema.path("tasks").schema.add({ category: { type: String, enum: ["personal", "work"], default: "personal" } });
@@ -28,11 +29,7 @@ async function getUser(): Promise<{ userId: string } | null> {
 // ── Local date helper ─────────────────────────────────────────────────────────
 
 function todayISO(): string {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
+  return getDateKeyInTimeZone();
 }
 
 // ── GET /api/todo?date=YYYY-MM-DD ─────────────────────────────────────────────

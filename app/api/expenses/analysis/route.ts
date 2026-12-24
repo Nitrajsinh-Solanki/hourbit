@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/app/lib/mongodb";
 import Transaction from "@/app/models/Transaction";
 import { requireAuth } from "@/app/lib/authGuard";
+import { getMonthKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 
 export async function GET(request: Request) {
   try {
@@ -23,12 +24,12 @@ export async function GET(request: Request) {
       if (monthNum >= 1 && monthNum <= 12) {
         startDate = new Date(Date.UTC(year, monthNum - 1, 1));
       } else {
-        const now = new Date();
-        startDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+        const [year, monthNum] = getMonthKeyInTimeZone().split("-").map(Number);
+        startDate = new Date(Date.UTC(year, monthNum - 1, 1));
       }
     } else {
-      const now = new Date();
-      startDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+      const [year, monthNum] = getMonthKeyInTimeZone().split("-").map(Number);
+      startDate = new Date(Date.UTC(year, monthNum - 1, 1));
     }
     const endDate = new Date(Date.UTC(startDate.getUTCFullYear(), startDate.getUTCMonth() + 1, 1));
 

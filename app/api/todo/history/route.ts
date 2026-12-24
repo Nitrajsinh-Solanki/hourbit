@@ -6,6 +6,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAuth } from "@/app/lib/authGuard";
 import { connectDB } from "@/app/lib/mongodb";
 import { Todo } from "@/app/models/Todo";
+import { getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 
 async function getUser(): Promise<{ userId: string } | null> {
   const auth = await requireAuth();
@@ -13,8 +14,7 @@ async function getUser(): Promise<{ userId: string } | null> {
 }
 
 function todayISO(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  return getDateKeyInTimeZone();
 }
 
 export async function GET(req: NextRequest) {

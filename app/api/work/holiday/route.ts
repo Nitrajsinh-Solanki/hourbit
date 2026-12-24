@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { requireAuth } from "@/app/lib/authGuard";
 import { connectDB }    from "@/app/lib/mongodb";
 import WorkLog          from "@/app/models/WorkLog";
+import { getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 
 // POST /api/work/holiday
 // Body: { date: "YYYY-MM-DD", isHoliday: boolean, reason?: string }
@@ -32,7 +33,7 @@ export async function POST(req: Request) {
     }
 
     // Block future dates
-    const todayStr = new Date().toISOString().slice(0, 10);
+    const todayStr = getDateKeyInTimeZone();
     if (date > todayStr) {
       return NextResponse.json(
         { success: false, message: "Cannot mark a future date as holiday" },

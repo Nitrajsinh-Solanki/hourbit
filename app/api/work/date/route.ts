@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { requireAuth } from "@/app/lib/authGuard";
 import { connectDB }    from "@/app/lib/mongodb";
 import WorkLog          from "@/app/models/WorkLog";
+import { dateKeyToUtcDate, getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 
 const DELETE_WINDOW = 90; // days
 
@@ -103,8 +104,7 @@ export async function DELETE(req: Request) {
     }
 
     // ── Date range guard ──────────────────────────────────────
-    const nowUTC   = new Date();
-    const todayUTC = new Date(Date.UTC(nowUTC.getUTCFullYear(), nowUTC.getUTCMonth(), nowUTC.getUTCDate()));
+    const todayUTC = dateKeyToUtcDate(getDateKeyInTimeZone());
 
     // Block future dates
     if (midnight > todayUTC) {

@@ -9,6 +9,7 @@ import React, {
 import DiaryExportButton from "@/app/components/DiaryExportButton";
 import { DestructiveDialog, Dialog } from "@/app/components/ui/Dialog";
 import Button from "@/app/components/ui/Button";
+import { getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 
 // ─────────────────────────────────────────────────────────────
 // TYPES
@@ -59,12 +60,7 @@ const NAV_COOLDOWN_MS = 4000;
 // DATE UTILS  —  all in UTC to avoid timezone drift
 // ─────────────────────────────────────────────────────────────
 function todayStr(): string {
-  const d = new Date();
-  return (
-    d.getFullYear() +
-    "-" + String(d.getMonth() + 1).padStart(2, "0") +
-    "-" + String(d.getDate()).padStart(2, "0")
-  );
+  return getDateKeyInTimeZone();
 }
 function strToUTC(s: string): Date {
   const [y, m, d] = s.split("-").map(Number);
@@ -205,8 +201,8 @@ export default function DiaryPage() {
 
   // ── Calendar ─────────────────────────────────────────────────
   const [showCal,  setShowCal]  = useState(false);
-  const [calYear,  setCalYear]  = useState(() => new Date().getFullYear());
-  const [calMonth, setCalMonth] = useState(() => new Date().getMonth());
+  const [calYear, setCalYear] = useState(() => Number(todayStr().slice(0, 4)));
+  const [calMonth, setCalMonth] = useState(() => Number(todayStr().slice(5, 7)) - 1);
 
   // ── Headings ─────────────────────────────────────────────────
   const [headings,      setHeadings]     = useState<DiaryHeading[]>([]);

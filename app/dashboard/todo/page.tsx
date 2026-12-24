@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { buildTodoDeleteUrl } from "@/app/lib/todo-utils.mjs";
+import { addDaysToDateKey, formatDateKey, formatDateInTimeZone, formatTimeInTimeZone, getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 import { DestructiveDialog } from "@/app/components/ui/Dialog";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -96,32 +97,38 @@ function getMotivationalToast(name: string): string {
 // ─── Date helpers ─────────────────────────────────────────────────────────────
 
 function todayISO(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  return getDateKeyInTimeZone();
 }
 
-function tomorrowISO(): string {
-  const d = new Date();
-  d.setDate(d.getDate() + 1);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function tomorrowISO(fromDate = todayISO()): string {
+  return addDaysToDateKey(fromDate, 1);
 }
 
 function fmtDate(iso: string): string {
-  const [y, m, d] = iso.split("-").map(Number);
-  const date = new Date(y, m - 1, d);
-  return date.toLocaleDateString("en-IN", {
-    weekday: "long",
-    year:    "numeric",
-    month:   "long",
-    day:     "numeric",
-  });
+  return formatDateKey(iso, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
 }
 
-function isYesterday(iso: string): boolean {
-  const d = new Date();
-  d.setDate(d.getDate() - 1);
-  const y = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  return iso === y;
+function isYesterday(iso: string, today = todayISO()): boolean {
+  return iso === addDaysToDateKey(today, -1);
+}
+
+function useIndiaToday(): string {
+  const [today, setToday] = useState(() => todayISO());
+  useEffect(() => {
+    const syncToday = () => {
+      const next = todayISO();
+      setToday((current) => current === next ? current : next);
+    };
+    const interval = window.setInterval(syncToday, 5_000);
+    window.addEventListener("focus", syncToday);
+    document.addEventListener("visibilitychange", syncToday);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener("focus", syncToday);
+      document.removeEventListener("visibilitychange", syncToday);
+    };
+  }, []);
+  return today;
 }
 
 // ─── Motivational Toast Component ─────────────────────────────────────────────
@@ -349,7 +356,7 @@ function TaskItem({
 
         {task.completedAt && task.completed && (
           <p className="text-[11px] mt-0.5" style={{ color: "var(--success)" }}>
-            ✓ Completed at {new Date(task.completedAt).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}
+            ✓ Completed at {formatTimeInTimeZone(task.completedAt, { hour: "2-digit", minute: "2-digit", hourCycle: "h12" })}
           </p>
         )}
       </div>
@@ -412,11 +419,11 @@ function TaskItem({
 
 // ─── History Day Card ─────────────────────────────────────────────────────────
 
-function HistoryDayCard({ day }: { day: HistoryDay }) {
+function HistoryDayCard({ day, today }: { day: HistoryDay; today: string }) {
   const [expanded, setExpanded] = useState(false);
   const pct    = day.totalTasks > 0 ? Math.round((day.completed / day.totalTasks) * 100) : 0;
   const color  = pct === 100 ? "var(--success)" : pct >= 50 ? "var(--warning-text)" : "var(--danger-text)";
-  const isYest = isYesterday(day.date);
+  const isYest = isYesterday(day.date, today);
 
   return (
     <div
@@ -489,6 +496,7 @@ function HistoryDayCard({ day }: { day: HistoryDay }) {
 // ─── Today Tab ────────────────────────────────────────────────────────────────
 
 function TodayTab({ userName }: { userName: string }) {
+  const today = useIndiaToday();
   const [tasks, setTasks]       = useState<Task[]>([]);
   const [loading, setLoading]   = useState(true);
   const [inputVal, setInputVal] = useState("");
@@ -502,7 +510,7 @@ function TodayTab({ userName }: { userName: string }) {
 
   const fetchTasks = useCallback(async () => {
     try {
-      const res  = await fetch("/api/todo");
+      const res  = await fetch(`/api/todo?date=${today}`, { cache: "no-store" });
       const data = await res.json();
       if (data.success) {
         setTasks(data.tasks);
@@ -513,9 +521,13 @@ function TodayTab({ userName }: { userName: string }) {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [today]);
 
   useEffect(() => {
+    setLoading(true);
+    setToastShownToday(false);
+    setToastMsg(null);
+    toastFiredRef.current = false;
     fetchTasks();
   }, [fetchTasks]);
 
@@ -531,12 +543,12 @@ function TodayTab({ userName }: { userName: string }) {
     fetch("/api/todo", {
       method:  "PATCH",
       headers: { "Content-Type": "application/json" },
-      body:    JSON.stringify({ action: "toast-shown" }),
+      body:    JSON.stringify({ action: "toast-shown", date: today }),
     })
       .then((r) => r.json())
       .then((data) => { if (data.success) setToastShownToday(true); })
       .catch(() => {});
-  }, [tasks, toastShownToday, userName]);
+  }, [tasks, toastShownToday, userName, today]);
 
   const completedCount = tasks.filter((t) => t.completed).length;
   const allDone        = tasks.length > 0 && completedCount === tasks.length;
@@ -554,7 +566,7 @@ function TodayTab({ userName }: { userName: string }) {
       const res  = await fetch("/api/todo", {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
-        body:    JSON.stringify({ text, category }),
+        body:    JSON.stringify({ text, category, date: today }),
       });
       const data = await res.json();
       if (data.success) {
@@ -583,7 +595,7 @@ function TodayTab({ userName }: { userName: string }) {
       const res  = await fetch("/api/todo", {
         method:  "PATCH",
         headers: { "Content-Type": "application/json" },
-        body:    JSON.stringify({ action: "toggle", taskId }),
+        body:    JSON.stringify({ action: "toggle", taskId, date: today }),
       });
       const data = await res.json();
       if (data.success) {
@@ -602,7 +614,7 @@ function TodayTab({ userName }: { userName: string }) {
     setTasks((prev) => prev.filter((t) => t.id !== taskId));
 
     try {
-      const res = await fetch(buildTodoDeleteUrl(taskId), { method: "DELETE" });
+      const res = await fetch(buildTodoDeleteUrl(taskId, today), { method: "DELETE" });
       const data = await res.json();
       if (!data.success) {
         toast.error(data.message || "Failed to delete task");
@@ -622,7 +634,7 @@ function TodayTab({ userName }: { userName: string }) {
       const res  = await fetch("/api/todo", {
         method:  "PATCH",
         headers: { "Content-Type": "application/json" },
-        body:    JSON.stringify({ action: "edit", taskId, text }),
+        body:    JSON.stringify({ action: "edit", taskId, text, date: today }),
       });
       const data = await res.json();
       if (data.success) {
@@ -646,7 +658,7 @@ function TodayTab({ userName }: { userName: string }) {
       const res  = await fetch("/api/todo", {
         method:  "PATCH",
         headers: { "Content-Type": "application/json" },
-        body:    JSON.stringify({ action: "mark-all" }),
+        body:    JSON.stringify({ action: "mark-all", date: today }),
       });
       const data = await res.json();
       if (data.success) {
@@ -828,7 +840,7 @@ function TodayTab({ userName }: { userName: string }) {
               className="text-[11px] font-mono px-2 py-0.5 rounded-full shrink-0"
               style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", color: "var(--primary)" }}
             >
-              {fmtDate(todayISO()).split(",")[0]}
+              {fmtDate(today).split(",")[0]}
             </span>
           </div>
 
@@ -906,6 +918,8 @@ function TodayTab({ userName }: { userName: string }) {
 // ─── Tomorrow Tab ─────────────────────────────────────────────────────────────
 
 function TomorrowTab({ userName }: { userName: string }) {
+  const today = useIndiaToday();
+  const tomorrow = tomorrowISO(today);
   const [tasks, setTasks]       = useState<Task[]>([]);
   const [loading, setLoading]   = useState(true);
   const [inputVal, setInputVal] = useState("");
@@ -916,8 +930,7 @@ function TomorrowTab({ userName }: { userName: string }) {
 
   const fetchTasks = useCallback(async () => {
     try {
-      const tomorrow = tomorrowISO();
-      const res  = await fetch(`/api/todo?date=${tomorrow}`);
+            const res  = await fetch(`/api/todo?date=${tomorrow}`, { cache: "no-store" });
       const data = await res.json();
       if (data.success) {
         setTasks(data.tasks);
@@ -927,9 +940,10 @@ function TomorrowTab({ userName }: { userName: string }) {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [tomorrow]);
 
   useEffect(() => {
+    setLoading(true);
     fetchTasks();
   }, [fetchTasks]);
 
@@ -944,8 +958,7 @@ function TomorrowTab({ userName }: { userName: string }) {
 
     setAdding(true);
     try {
-      const tomorrow = tomorrowISO();
-      const res  = await fetch("/api/todo", {
+            const res  = await fetch("/api/todo", {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
         body:    JSON.stringify({ text, category, date: tomorrow }),
@@ -966,8 +979,7 @@ function TomorrowTab({ userName }: { userName: string }) {
   };
 
   const handleToggle = async (taskId: string) => {
-    const tomorrow = tomorrowISO();
-    setTasks((prev) =>
+        setTasks((prev) =>
       prev.map((t) =>
         t.id === taskId
           ? { ...t, completed: !t.completed, completedAt: !t.completed ? new Date().toISOString() : null }
@@ -993,8 +1005,7 @@ function TomorrowTab({ userName }: { userName: string }) {
   };
 
   const handleDelete = async (taskId: string) => {
-    const tomorrow = tomorrowISO();
-    setTasks((prev) => prev.filter((t) => t.id !== taskId));
+        setTasks((prev) => prev.filter((t) => t.id !== taskId));
 
     try {
       const res = await fetch(buildTodoDeleteUrl(taskId, tomorrow), { method: "DELETE" });
@@ -1013,8 +1024,7 @@ function TomorrowTab({ userName }: { userName: string }) {
   };
 
   const handleEdit = async (taskId: string, text: string): Promise<void> => {
-    const tomorrow = tomorrowISO();
-    try {
+        try {
       const res  = await fetch("/api/todo", {
         method:  "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -1034,8 +1044,7 @@ function TomorrowTab({ userName }: { userName: string }) {
   };
 
   const handleMarkAll = async () => {
-    const tomorrow = tomorrowISO();
-    const allDone = tasks.length > 0 && tasks.every((t) => t.completed);
+        const allDone = tasks.length > 0 && tasks.every((t) => t.completed);
     if (allDone) return;
     
     setTasks((prev) =>
@@ -1231,7 +1240,7 @@ function TomorrowTab({ userName }: { userName: string }) {
               className="text-[11px] font-mono px-2 py-0.5 rounded-full shrink-0"
               style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", color: "var(--primary)" }}
             >
-              {fmtDate(tomorrowISO()).split(",")[0]}
+              {fmtDate(tomorrow).split(",")[0]}
             </span>
           </div>
 
@@ -1309,13 +1318,14 @@ function TomorrowTab({ userName }: { userName: string }) {
 // ─── History Tab ──────────────────────────────────────────────────────────────
 
 function HistoryTab() {
+  const today = useIndiaToday();
   const [history, setHistory] = useState<HistoryDay[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     (async () => {
       try {
-        const res  = await fetch("/api/todo/history?limit=30");
+        const res  = await fetch("/api/todo/history?limit=30", { cache: "no-store" });
         const data = await res.json();
         if (data.success) setHistory(data.history);
       } catch {
@@ -1324,7 +1334,7 @@ function HistoryTab() {
         setLoading(false);
       }
     })();
-  }, []);
+  }, [today]);
 
   if (loading) {
     return (
@@ -1376,7 +1386,7 @@ function HistoryTab() {
 
       <div className="flex flex-col gap-3 w-full">
         {history.map((day) => (
-          <HistoryDayCard key={day.date} day={day} />
+          <HistoryDayCard key={day.date} day={day} today={today} />
         ))}
       </div>
     </div>
@@ -1421,7 +1431,7 @@ export default function TodoPage() {
               To-Do List
             </h1>
             <p className="text-[11px]" style={{ color: "var(--muted)" }}>
-              {new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "short" })}
+              {formatDateInTimeZone(new Date(), { weekday: "long", day: "numeric", month: "short" })}
             </p>
           </div>
         </div>

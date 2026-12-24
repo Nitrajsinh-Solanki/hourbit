@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from "react";
 import { toast } from "react-hot-toast";
+import { getMonthKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 
 interface AnalysisData {
   summary: {
@@ -23,10 +24,7 @@ interface AnalysisData {
 export default function AnalysisTab() {
   const [analysisData, setAnalysisData] = useState<AnalysisData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [selectedMonth, setSelectedMonth] = useState<string>(() => {
-    const now = new Date();
-    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-  });
+  const [selectedMonth, setSelectedMonth] = useState<string>(() => getMonthKeyInTimeZone());
 
   useEffect(() => {
     fetchAnalysisData();

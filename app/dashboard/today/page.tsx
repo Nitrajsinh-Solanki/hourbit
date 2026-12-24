@@ -15,6 +15,7 @@ import Link from "next/link";
 import { useDiaryReminder } from "@/app/hooks/useDiaryReminder";
 import Button from "@/app/components/ui/Button";
 import { ConfirmDialog, Dialog } from "@/app/components/ui/Dialog";
+import { dateTimeInTimeZoneToUtc, formatDateInTimeZone, formatTimeInTimeZone, getDateKeyInTimeZone, getMinutesOfDayInTimeZone } from "@/app/lib/date-utils.mjs";
 
 // ─────────────────────────────────────────────────────────────────
 // CONSTANTS
@@ -102,19 +103,15 @@ function isoToHHMM(iso: string | null): string {
 }
 
 function nowHHMM(): string {
-  const d = new Date();
-  return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  return formatTimeInTimeZone(new Date(), { hour: "2-digit", minute: "2-digit", hourCycle: "h12" });
 }
 
 function todayLabel(): string {
-  return new Date().toLocaleDateString("en-IN", {
-    weekday: "long", day: "2-digit", month: "long", year: "numeric",
-  });
+  return formatDateInTimeZone(new Date(), { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
 }
 
 function todayDateStr(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  return getDateKeyInTimeZone();
 }
 
 function addMinsToTime(hhmm: string, mins: number): string {
@@ -563,11 +560,7 @@ function LiveTimer({
   useEffect(() => {
     function tick() {
       if (!entryHHMM) { setElapsed(0); return; }
-      const [h, m] = entryHHMM.split(":").map(Number);
-      const now    = new Date();
-      const entryMs = new Date(
-        now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0, 0
-      ).getTime();
+      const entryMs = dateTimeInTimeZoneToUtc(todayDateStr(), entryHHMM).getTime();
       const diffSecs = Math.max(0, Math.floor((Date.now() - entryMs) / 1000));
       setElapsed(Math.max(0, diffSecs - breakMinutes * 60));
     }
@@ -767,15 +760,9 @@ export default function TodayTrackPage() {
   const { triggerDiaryReminder } = useDiaryReminder();
 
   // Live now-minutes — ticks every minute so stats update when no exit set
-  const [nowMins, setNowMins] = useState(() => {
-    const d = new Date();
-    return d.getHours() * 60 + d.getMinutes();
-  });
+  const [nowMins, setNowMins] = useState(() => getMinutesOfDayInTimeZone());
   useEffect(() => {
-    const id = setInterval(() => {
-      const d = new Date();
-      setNowMins(d.getHours() * 60 + d.getMinutes());
-    }, 30000); // every 30s is fine for display
+    const id = setInterval(() => setNowMins(getMinutesOfDayInTimeZone()), 30000);
     return () => clearInterval(id);
   }, []);
 

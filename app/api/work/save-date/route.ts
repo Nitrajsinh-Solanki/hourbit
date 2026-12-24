@@ -5,6 +5,7 @@ import { requireAuth } from "@/app/lib/authGuard";
 import { connectDB }    from "@/app/lib/mongodb";
 import WorkLog          from "@/app/models/WorkLog";
 import User             from "@/app/models/User";
+import { getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 
 // ─────────────────────────────────────────────────────────────────
 // Server-side access rules (mirror UI constants exactly)
@@ -74,7 +75,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, message: "Invalid date. Use YYYY-MM-DD" }, { status: 400 });
     }
 
-    const todayStr = new Date().toISOString().slice(0, 10);
+    const todayStr = getDateKeyInTimeZone();
 
     if (date > todayStr) {
       return NextResponse.json({ success: false, message: "Cannot log work for a future date" }, { status: 400 });

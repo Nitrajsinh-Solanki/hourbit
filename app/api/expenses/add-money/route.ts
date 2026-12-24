@@ -5,23 +5,15 @@ import { connectDB } from "@/app/lib/mongodb";
 import Wallet from "@/app/models/Wallet";
 import Transaction from "@/app/models/Transaction";
 import { requireAuth } from "@/app/lib/authGuard";
+import { addDaysToDateKey, dateKeyToUtcDate, getDateKeyInTimeZone, isValidDateKey } from "@/app/lib/date-utils.mjs";
 
-function parseTransactionDate(date: unknown, timezoneOffsetMinutes: unknown) {
-  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
-  const [year, month, day] = date.split("-").map(Number);
-  const parsed = new Date(Date.UTC(year, month - 1, day));
-  if (parsed.getUTCFullYear() !== year || parsed.getUTCMonth() !== month - 1 || parsed.getUTCDate() !== day) return null;
-
-  const offset = Number.isInteger(timezoneOffsetMinutes) && Math.abs(Number(timezoneOffsetMinutes)) <= 840
-    ? Number(timezoneOffsetMinutes)
-    : 0;
-  const localToday = new Date(Date.now() - offset * 60_000).toISOString().slice(0, 10);
-  const oldestAllowed = new Date(Date.parse(localToday + "T00:00:00.000Z") - 90 * 86_400_000)
-    .toISOString().slice(0, 10);
-  if (date > localToday) return { error: "FUTURE" as const };
+function parseTransactionDate(date: unknown) {
+  if (!isValidDateKey(date)) return null;
+  const today = getDateKeyInTimeZone();
+  const oldestAllowed = addDaysToDateKey(today, -90);
+  if (date > today) return { error: "FUTURE" as const };
   if (date < oldestAllowed) return { error: "TOO_OLD" as const };
-  return { date: new Date(date + "T00:00:00.000Z") };
-}
+  return { date: dateKeyToUtcDate(date) };}
 
 
 export async function POST(request: Request) {
@@ -36,7 +28,7 @@ export async function POST(request: Request) {
 
     const userId = authResult.payload.userId;
     const body = await request.json();
-    const { amount, paymentMethod, note, date, timezoneOffsetMinutes } = body;
+    const { amount, paymentMethod, note, date } = body;
 
     if (typeof amount !== "number" || !Number.isFinite(amount) || amount <= 0) {
       return NextResponse.json(
@@ -52,7 +44,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const parsedDate = parseTransactionDate(date, timezoneOffsetMinutes);
+    const parsedDate = parseTransactionDate(date);
     if (!parsedDate) {
       return NextResponse.json({ error: "Date must be a valid YYYY-MM-DD value" }, { status: 400 });
     }
