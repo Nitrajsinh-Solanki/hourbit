@@ -46,11 +46,11 @@ test("history month filters use UTC half-open month boundaries", async () => {
   assert.match(route, /Date\.UTC\(year, monthNum, 1\)/);
   assert.match(route, /\$lt: endDate/);
 });
-test("successful transaction additions refresh mounted history views", async () => {
+test("transaction additions notify the mounted transaction history view", async () => {
   const page = await read("app/dashboard/expenses/page.tsx");
-  assert.ok((page.match(/dispatchEvent\(new Event\("expenses:changed"\)\)/g) || []).length >= 3);
-  assert.match(page, /addEventListener\("expenses:changed", refreshRecent\)/);
-  assert.match(page, /addEventListener\("expenses:changed", refreshTransactions\)/);
+  assert.equal((page.match(/dispatchEvent\\(new Event\\("expenses:changed"\\)\\)/g) || []).length, 3);
+  assert.match(page, /window\\.addEventListener\\("expenses:changed", refreshTransactions\\)/);
+  assert.match(page, /return \\(\\) => window\\.removeEventListener\\("expenses:changed", refreshTransactions\\)/);
 });
 test("mobile footer is compact and content clears it", async () => {
   const source = await read("app/dashboard/layout.tsx");
@@ -108,10 +108,12 @@ test("daily work-log save button keeps readable disabled styling and explains it
   assert.ok(page.includes("No changes to save"));
 });
 
-test("expense page reset excludes the shared dialog and its controls", async () => {
+test("expense page reset preserves shared dialog spacing and controls", async () => {
   const page = await read("app/dashboard/expenses/page.tsx");
+  const dialog = await read("app/components/ui/Dialog.tsx");
   assert.ok(page.includes(".exp-root *:not(dialog):not(dialog *)"));
   assert.ok(!page.includes(".exp-root * { box-sizing: border-box; margin: 0; padding: 0; }"));
-  assert.match(page, /<Dialog[\s\S]*?title="Delete all expense history\?"/);
-  assert.match(page, /className=\{"hb-dialog/);
+  assert.match(page, /<Dialog[\\s\\S]*?title="Delete all expense history\\?"/);
+  assert.match(dialog, /className=\\{"hb-dialog[^"]*p-5/);
+  assert.match(dialog, /className="mt-5 flex flex-wrap justify-end gap-2"/);
 });
