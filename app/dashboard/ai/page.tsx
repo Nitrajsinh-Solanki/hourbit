@@ -4,7 +4,7 @@ import { Bot, Send, Sparkles, UserRound, LoaderCircle, RotateCcw, ShieldCheck } 
 import Button from "@/app/components/ui/Button";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
-const STARTERS = ["How many hours did I work in the last 30 days?","Summarize my expenses from the last 90 days.","How many of my tasks are still incomplete?","How has my typing speed changed?"];
+const STARTERS = ["How many hours did I work in the last 30 days?","Summarize my expenses from the last 90 days.","How many of my tasks are still incomplete?","How has my typing speed changed?","How am I doing in Brain Quiz?","What is my current wallet balance?"];
 
 export default function HourbitAIPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);

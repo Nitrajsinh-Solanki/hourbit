@@ -24,6 +24,13 @@ export function normalizeChatMessages(value) {
   return { ok: true, messages };
 }
 
+export function asksAboutDiary(value) {
+  if (typeof value !== "string") return false;
+  return /\b(diary|journal|reflection|mood|entry|entries)\b/i.test(value)
+    || /\bwhat did i (?:write|record|note)\b/i.test(value)
+    || /\bmy (?:diary|journal|entries|notes)\b/i.test(value);
+}
+
 export function safeDate(value) {
   const date = value instanceof Date ? value : new Date(value);
   return Number.isNaN(date.getTime()) ? null : date.toISOString();
