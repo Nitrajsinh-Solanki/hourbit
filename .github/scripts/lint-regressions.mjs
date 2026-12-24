@@ -29,7 +29,7 @@ const diff = run(
   [
     "diff", "--name-only", "-z", "--diff-filter=ACMR",
     baseSha, headSha, "--",
-    "*.js", "*.jsx", "*.ts", "*.tsx",
+    "*.js", "*.jsx", "*.mjs", "*.ts", "*.tsx",
   ],
   root,
 );
