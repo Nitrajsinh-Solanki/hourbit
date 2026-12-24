@@ -39,7 +39,7 @@ export function Dialog({
         </Button>
       </div>
       {children ? <div className="mt-4">{children}</div> : null}
-      {footer ? <div className="mt-5 flex justify-end gap-2">{footer}</div> : null}
+      {footer ? <div className="mt-5 flex flex-wrap justify-end gap-2">{footer}</div> : null}
     </dialog>
   );
 }

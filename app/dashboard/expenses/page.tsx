@@ -141,7 +141,7 @@ const GLOBAL_CSS = `
     --shadow-lg: 0 10px 40px color-mix(in srgb, var(--overlay) 22%, transparent);
   }
 
-  .exp-root * { box-sizing: border-box; margin: 0; padding: 0; }
+  .exp-root *:not(dialog):not(dialog *) { box-sizing: border-box; margin: 0; padding: 0; }
   .exp-root {
     font-family: var(--font-manrope), system-ui, sans-serif;
     background: var(--background);
@@ -647,10 +647,12 @@ const GLOBAL_CSS = `
     box-sizing: border-box;
     width: min(calc(100vw - 32px), 440px);
     max-width: 440px;
+    max-height: calc(100vh - 32px);
     max-height: calc(100dvh - 32px);
     margin: auto;
     padding: 20px;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
   }
   .exp-root dialog.exp-modal > div + div { margin-top: 16px; }
@@ -683,6 +685,7 @@ const GLOBAL_CSS = `
     .exp-root dialog.exp-modal {
       width: 100%;
       max-width: none;
+      max-height: calc(100vh - env(safe-area-inset-top, 0px) - 8px);
       max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 8px);
       margin: auto 0 0;
       padding: 18px 16px calc(16px + env(safe-area-inset-bottom, 0px));
@@ -1984,16 +1987,18 @@ function TransactionsTab({
 
 function AnalysisTab() {
   const [data, setData] = useState<AnalysisData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loadedMonth, setLoadedMonth] = useState<string | null>(null);
   const [month, setMonth] = useState(monthStr());
+  const loading = loadedMonth !== month;
 
   useEffect(() => {
-    setLoading(true);
+    let cancelled = false;
     fetch(`/api/expenses/analysis?month=${month}`)
       .then((r) => r.json())
-      .then((d) => { if (d.success) setData(d); })
-      .catch(() => {})
-      .finally(() => setLoading(false));
+      .then((d) => { if (!cancelled && d.success) setData(d); })
+      .catch(() => { if (!cancelled) setData(null); })
+      .finally(() => { if (!cancelled) setLoadedMonth(month); });
+    return () => { cancelled = true; };
   }, [month]);
 
   if (loading) {
