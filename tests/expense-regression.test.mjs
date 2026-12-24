@@ -125,15 +125,18 @@ test("payment-method history filters include transfers touching either selected 
 });
 
 
-test("expense dialog styles are isolated from the page reset and remain scrollable", async () => {
+test("Expenses preserves its bespoke CSS reset while dialogs remain responsive", async () => {
   const page = await read("app/dashboard/expenses/page.tsx");
   const dialog = await read("app/components/ui/Dialog.tsx");
   const styles = await read("app/globals.css");
 
-  assert.ok(page.includes(".exp-root *:not(dialog):not(dialog *)"));
-  assert.ok(!page.includes(".exp-root * { box-sizing: border-box; margin: 0; padding: 0; }"));
+  // Keep the original Expenses visual reset; modal-specific styles provide
+  // viewport containment without changing the page's internal spacing.
+  assert.ok(page.includes(".exp-root * { box-sizing: border-box; margin: 0; padding: 0; }"));
+  assert.ok(!page.includes(".exp-root *:not(dialog):not(dialog *)"));
   assert.match(page, /\.exp-modal\s*\{[^}]*max-height: calc\(100vh - 32px\)/s);
+  assert.match(page, /\.exp-modal\s*\{[^}]*overflow-y: auto/s);
   assert.match(styles, /\.hb-dialog\s*\{[^}]*max-height:calc\(100dvh - 2rem\);[^}]*overflow-y:auto/s);
-  assert.match(styles, /width:calc\(100% - 1\.5rem\)/);
+  assert.match(styles, /margin:auto 0 0;\s*width:100%;\s*max-width:none;\s*max-height:calc\(100vh/s);
   assert.match(dialog, /mt-5 flex flex-wrap justify-end gap-2/);
 });
