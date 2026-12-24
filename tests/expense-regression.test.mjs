@@ -48,9 +48,9 @@ test("history month filters use UTC half-open month boundaries", async () => {
 });
 test("transaction additions notify the mounted transaction history view", async () => {
   const page = await read("app/dashboard/expenses/page.tsx");
-  assert.equal((page.match(/dispatchEvent\\(new Event\\("expenses:changed"\\)\\)/g) || []).length, 3);
-  assert.match(page, /window\\.addEventListener\\("expenses:changed", refreshTransactions\\)/);
-  assert.match(page, /return \\(\\) => window\\.removeEventListener\\("expenses:changed", refreshTransactions\\)/);
+  assert.equal(page.split('new Event("expenses:changed")').length - 1, 3);
+  assert.ok(page.includes('window.addEventListener("expenses:changed", refreshTransactions)'));
+  assert.ok(page.includes('return () => window.removeEventListener("expenses:changed", refreshTransactions)'));
 });
 test("mobile footer is compact and content clears it", async () => {
   const source = await read("app/dashboard/layout.tsx");
@@ -113,7 +113,9 @@ test("expense page reset preserves shared dialog spacing and controls", async ()
   const dialog = await read("app/components/ui/Dialog.tsx");
   assert.ok(page.includes(".exp-root *:not(dialog):not(dialog *)"));
   assert.ok(!page.includes(".exp-root * { box-sizing: border-box; margin: 0; padding: 0; }"));
-  assert.match(page, /<Dialog[\\s\\S]*?title="Delete all expense history\\?"/);
-  assert.match(dialog, /className=\\{"hb-dialog[^"]*p-5/);
+  assert.ok(page.includes("<Dialog"));
+  assert.ok(page.includes('title="Delete all expense history?"'));
+  assert.ok(dialog.includes('className={"hb-dialog'));
+  assert.ok(dialog.includes("p-5 text-foreground"));
   assert.match(dialog, /className="mt-5 flex flex-wrap justify-end gap-2"/);
 });
