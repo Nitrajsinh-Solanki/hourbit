@@ -645,14 +645,28 @@ const GLOBAL_CSS = `
      reset above also targets the shared dialog, so restore its spacing here. */
   .exp-root dialog.exp-modal {
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
     width: min(calc(100vw - 32px), 440px);
     max-width: 440px;
+    max-height: calc(100vh - 32px);
     max-height: calc(100dvh - 32px);
+    min-height: 0;
     margin: auto;
     padding: 20px;
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+  .exp-root dialog.exp-modal > .hb-dialog-header { flex: 0 0 auto; }
+  .exp-root dialog.exp-modal > .hb-dialog-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    overflow-x: auto;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
+  .exp-root dialog.exp-modal > .hb-dialog-footer { flex: 0 0 auto; }
   .exp-root dialog.exp-modal > div + div { margin-top: 16px; }
   .exp-root dialog.exp-modal > div:first-child > button { margin-left: auto; }
   .exp-root dialog.exp-modal .field { min-width: 0; }
@@ -683,6 +697,7 @@ const GLOBAL_CSS = `
     .exp-root dialog.exp-modal {
       width: 100%;
       max-width: none;
+      max-height: calc(100vh - env(safe-area-inset-top, 0px) - 8px);
       max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 8px);
       margin: auto 0 0;
       padding: 18px 16px calc(16px + env(safe-area-inset-bottom, 0px));
