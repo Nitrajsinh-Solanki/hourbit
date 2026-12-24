@@ -107,3 +107,11 @@ test("daily work-log save button keeps readable disabled styling and explains it
   assert.ok(page.includes("Clock in to enable saving"));
   assert.ok(page.includes("No changes to save"));
 });
+
+test("expense page reset excludes the shared dialog and its controls", async () => {
+  const page = await read("app/dashboard/expenses/page.tsx");
+  assert.ok(page.includes(".exp-root *:not(dialog):not(dialog *)"));
+  assert.ok(!page.includes(".exp-root * { box-sizing: border-box; margin: 0; padding: 0; }"));
+  assert.match(page, /<Dialog[\s\S]*?title="Delete all expense history\?"/);
+  assert.match(page, /className=\{"hb-dialog/);
+});
