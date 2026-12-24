@@ -139,7 +139,9 @@ const GLOBAL_CSS = `
     --shadow-lg: 0 10px 40px color-mix(in srgb, var(--overlay) 22%, transparent);
   }
 
-  .exp-root * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* Do not reset native dialogs or their contents: the shared Dialog uses
+     utility classes for its padding, spacing and footer controls. */
+  .exp-root *:not(dialog):not(dialog *) { box-sizing: border-box; margin: 0; padding: 0; }
   .exp-root {
     font-family: var(--font-manrope), system-ui, sans-serif;
     background: var(--background);
