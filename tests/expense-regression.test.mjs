@@ -46,11 +46,11 @@ test("history month filters use UTC half-open month boundaries", async () => {
   assert.match(route, /Date\.UTC\(year, monthNum, 1\)/);
   assert.match(route, /\$lt: endDate/);
 });
-test("successful transaction additions refresh mounted history views", async () => {
+test("transaction additions notify the mounted transaction history view", async () => {
   const page = await read("app/dashboard/expenses/page.tsx");
-  assert.ok((page.match(/dispatchEvent\(new Event\("expenses:changed"\)\)/g) || []).length >= 3);
-  assert.match(page, /addEventListener\("expenses:changed", refreshRecent\)/);
-  assert.match(page, /addEventListener\("expenses:changed", refreshTransactions\)/);
+  assert.equal(page.split('new Event("expenses:changed")').length - 1, 3);
+  assert.ok(page.includes('window.addEventListener("expenses:changed", refreshTransactions)'));
+  assert.ok(page.includes('return () => window.removeEventListener("expenses:changed", refreshTransactions)'));
 });
 test("mobile footer is compact and content clears it", async () => {
   const source = await read("app/dashboard/layout.tsx");
