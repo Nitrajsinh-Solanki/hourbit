@@ -1115,13 +1115,8 @@ export default function TypingPage() {
           position: relative; z-index: 2; animation: hist-dot-pulse 1.8s ease-in-out infinite;
           box-shadow: 0 0 4px 1px color-mix(in srgb, var(--primary) 55%, transparent);
         }
-        body[data-theme="light"] .ty-hist-link { color:var(--primary); background:color-mix(in srgb, var(--primary) 6%, transparent); border-color:color-mix(in srgb, var(--primary) 28%, transparent); }
-        body[data-theme="light"] .ty-hist-dot  { background:var(--primary); box-shadow:0 0 3px 1px color-mix(in srgb, var(--primary) 40%, transparent); }
-        @media (prefers-color-scheme:light) {
-          .ty-hist-link { color:var(--primary); background:color-mix(in srgb, var(--primary) 6%, transparent); border-color:color-mix(in srgb, var(--primary) 28%, transparent); }
-          .ty-hist-dot  { background:var(--primary); box-shadow:0 0 3px 1px color-mix(in srgb, var(--primary) 40%, transparent); }
-        }
-
+        html:not(.dark) .ty-hist-link { color:var(--primary); background:color-mix(in srgb, var(--primary) 6%, transparent); border-color:color-mix(in srgb, var(--primary) 28%, transparent); }
+        html:not(.dark) .ty-hist-dot  { background:var(--primary); box-shadow:0 0 3px 1px color-mix(in srgb, var(--primary) 40%, transparent); }
         .ty-caret {
           position: absolute;
           left: -1px;
@@ -1162,21 +1157,12 @@ export default function TypingPage() {
             color-mix(in srgb, var(--primary) 90%, transparent) 85%, transparent 100%);
           animation: laser-breathe 1s ease-in-out infinite;
         }
-        body[data-theme="light"] [data-cursor="laser"] .ty-caret {
+        html:not(.dark) [data-cursor="laser"] .ty-caret {
           background: linear-gradient(180deg,
             transparent 0%, color-mix(in srgb, var(--primary) 85%, transparent) 15%,
             var(--primary) 45%, var(--primary) 55%,
             color-mix(in srgb, var(--primary) 85%, transparent) 85%, transparent 100%);
         }
-        @media (prefers-color-scheme:light) {
-          [data-cursor="laser"] .ty-caret {
-            background: linear-gradient(180deg,
-              transparent 0%, color-mix(in srgb, var(--primary) 85%, transparent) 15%,
-              var(--primary) 45%, var(--primary) 55%,
-              color-mix(in srgb, var(--primary) 85%, transparent) 85%, transparent 100%);
-          }
-        }
-
         @keyframes electric-surge {
           0%,100% {
             opacity: 1;
@@ -1196,21 +1182,12 @@ export default function TypingPage() {
             color-mix(in srgb, var(--primary) 40%, transparent) 90%, transparent 100%);
           animation: electric-surge 700ms ease-in-out infinite;
         }
-        body[data-theme="light"] [data-cursor="electric"] .ty-caret {
+        html:not(.dark) [data-cursor="electric"] .ty-caret {
           background: linear-gradient(180deg,
             transparent 0%, color-mix(in srgb, var(--primary) 65%, transparent) 10%,
             var(--primary) 30%, var(--primary) 55%,
             color-mix(in srgb, var(--primary) 50%, transparent) 85%, transparent 100%);
         }
-        @media (prefers-color-scheme:light) {
-          [data-cursor="electric"] .ty-caret {
-            background: linear-gradient(180deg,
-              transparent 0%, color-mix(in srgb, var(--primary) 65%, transparent) 10%,
-              var(--primary) 30%, var(--primary) 55%,
-              color-mix(in srgb, var(--primary) 50%, transparent) 85%, transparent 100%);
-          }
-        }
-
         @keyframes poison-pulse {
           0%,100% {
             opacity: 1;
@@ -1228,15 +1205,9 @@ export default function TypingPage() {
             var(--success) 55%, var(--success) 78%, color-mix(in srgb, var(--success) 30%, transparent) 100%);
           animation: poison-pulse 1.4s ease-in-out infinite;
         }
-        body[data-theme="light"] [data-cursor="poison"] .ty-caret {
+        html:not(.dark) [data-cursor="poison"] .ty-caret {
           background: linear-gradient(180deg,color-mix(in srgb, var(--surface) 80%, transparent) 0%,var(--success) 12%,var(--success) 38%,var(--success) 64%,color-mix(in srgb, var(--success) 40%, transparent) 100%);
         }
-        @media (prefers-color-scheme:light) {
-          [data-cursor="poison"] .ty-caret {
-            background: linear-gradient(180deg,color-mix(in srgb, var(--surface) 80%, transparent) 0%,var(--success) 12%,var(--success) 38%,var(--success) 64%,color-mix(in srgb, var(--success) 40%, transparent) 100%);
-          }
-        }
-
         @keyframes heartbeat {
           0%   { opacity: .35; box-shadow: 0 0 2px 0px color-mix(in srgb, var(--danger-text) 20%, transparent); }
           10%  { opacity: 1;   box-shadow: 0 0 6px 0px color-mix(in srgb, var(--danger-text) 95%, transparent), 0 0 16px 2px color-mix(in srgb, var(--danger-text) 45%, transparent); }
@@ -1251,15 +1222,9 @@ export default function TypingPage() {
             var(--danger-text) 65%, color-mix(in srgb, var(--danger-text) 50%, transparent) 100%);
           animation: heartbeat 900ms ease-in-out infinite;
         }
-        body[data-theme="light"] [data-cursor="heartbeat"] .ty-caret {
+        html:not(.dark) [data-cursor="heartbeat"] .ty-caret {
           background: linear-gradient(180deg,color-mix(in srgb, var(--surface) 60%, transparent) 0%,var(--danger-text) 18%,var(--danger-text) 42%,var(--danger-text) 65%,color-mix(in srgb, var(--danger-text) 50%, transparent) 100%);
         }
-        @media (prefers-color-scheme:light) {
-          [data-cursor="heartbeat"] .ty-caret {
-            background: linear-gradient(180deg,color-mix(in srgb, var(--surface) 60%, transparent) 0%,var(--danger-text) 18%,var(--danger-text) 42%,var(--danger-text) 65%,color-mix(in srgb, var(--danger-text) 50%, transparent) 100%);
-          }
-        }
-
         @keyframes ninja-caret-pulse {
           0%,100% {
             opacity: 1;
@@ -1281,7 +1246,7 @@ export default function TypingPage() {
             color-mix(in srgb, var(--danger-text) 20%, transparent) 100%);
           animation: ninja-caret-pulse 600ms ease-in-out infinite;
         }
-        body[data-theme="light"] [data-cursor="ninja"] .ty-caret {
+        html:not(.dark) [data-cursor="ninja"] .ty-caret {
           background: linear-gradient(180deg,
             color-mix(in srgb, var(--surface) 90%, transparent) 0%,
             var(--danger-text) 12%,
@@ -1289,17 +1254,6 @@ export default function TypingPage() {
             var(--danger-text) 62%,
             color-mix(in srgb, var(--danger-text) 35%, transparent) 100%);
         }
-        @media (prefers-color-scheme:light) {
-          [data-cursor="ninja"] .ty-caret {
-            background: linear-gradient(180deg,
-              color-mix(in srgb, var(--surface) 90%, transparent) 0%,
-              var(--danger-text) 12%,
-              var(--danger-text) 35%,
-              var(--danger-text) 62%,
-              color-mix(in srgb, var(--danger-text) 35%, transparent) 100%);
-          }
-        }
-
         @keyframes ninja-word-fall {
           0%   { transform: translateY(0px) rotate(0deg) scaleY(1); opacity: 1; }
           12%  { transform: translateY(-3px) rotate(-0.5deg) scaleY(1.04); opacity: 1; }
@@ -1325,17 +1279,10 @@ export default function TypingPage() {
           z-index: 2;
           text-shadow: 0 0 8px color-mix(in srgb, var(--success) 55%, transparent), 0 0 16px color-mix(in srgb, var(--success) 22%, transparent);
         }
-        body[data-theme="light"] .ninja-frag-text {
+        html:not(.dark) .ninja-frag-text {
           color: var(--tc-ok, var(--success));
           text-shadow: 0 0 6px color-mix(in srgb, var(--success) 45%, transparent), 0 0 12px color-mix(in srgb, var(--success) 18%, transparent);
-        }
-        @media (prefers-color-scheme:light) {
-          .ninja-frag-text {
-            color: var(--tc-ok, var(--success));
-            text-shadow: 0 0 6px color-mix(in srgb, var(--success) 45%, transparent), 0 0 12px color-mix(in srgb, var(--success) 18%, transparent);
-          }
-        }
-        .ninja-slash-line {
+        }        .ninja-slash-line {
           position: absolute;
           top: 50%;
           left: -4px;
@@ -1361,23 +1308,13 @@ export default function TypingPage() {
           animation-delay: 0ms;
           will-change: transform, opacity;
         }
-        body[data-theme="light"] .ninja-slash-line {
+        html:not(.dark) .ninja-slash-line {
           background: linear-gradient(
             90deg, transparent 0%, color-mix(in srgb, var(--danger-text) 80%, transparent) 10%,
             var(--danger-text) 35%, var(--danger-text) 60%, color-mix(in srgb, var(--danger-text) 70%, transparent) 85%, transparent 100%
           );
           box-shadow: 0 0 3px 1px color-mix(in srgb, var(--danger-text) 55%, transparent), 0 0 7px 1px color-mix(in srgb, var(--danger-text) 25%, transparent);
         }
-        @media (prefers-color-scheme:light) {
-          .ninja-slash-line {
-            background: linear-gradient(
-              90deg, transparent 0%, color-mix(in srgb, var(--danger-text) 80%, transparent) 10%,
-              var(--danger-text) 35%, var(--danger-text) 60%, color-mix(in srgb, var(--danger-text) 70%, transparent) 85%, transparent 100%
-            );
-            box-shadow: 0 0 3px 1px color-mix(in srgb, var(--danger-text) 55%, transparent), 0 0 7px 1px color-mix(in srgb, var(--danger-text) 25%, transparent);
-          }
-        }
-
         .cs-row   { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
         .cs-label {
           font-size:10px; font-weight:700; letter-spacing:.08em;
@@ -1404,21 +1341,12 @@ export default function TypingPage() {
         .cs-pill--poison.cs-pill--active    { background:color-mix(in srgb, var(--success) 13%, transparent);  border-color:color-mix(in srgb, var(--success) 48%, transparent);  color:var(--success-soft); box-shadow:0 0 8px color-mix(in srgb, var(--success) 18%, transparent); }
         .cs-pill--heartbeat.cs-pill--active { background:color-mix(in srgb, var(--danger-text) 13%, transparent); border-color:color-mix(in srgb, var(--danger-text) 48%, transparent); color:var(--danger-soft); box-shadow:0 0 8px color-mix(in srgb, var(--danger-text) 18%, transparent); }
         .cs-pill--ninja.cs-pill--active     { background:color-mix(in srgb, var(--danger-text) 13%, transparent);   border-color:color-mix(in srgb, var(--danger-text) 50%, transparent);   color:var(--danger-text); box-shadow:0 0 8px color-mix(in srgb, var(--danger-text) 22%, transparent); }
-        body[data-theme="light"] .cs-pill--minimal.cs-pill--active   { background:color-mix(in srgb, var(--primary) 8%, transparent);   border-color:color-mix(in srgb, var(--primary) 40%, transparent);   color:var(--primary); box-shadow:none; }
-        body[data-theme="light"] .cs-pill--laser.cs-pill--active     { background:color-mix(in srgb, var(--primary) 8%, transparent);  border-color:color-mix(in srgb, var(--primary) 40%, transparent);  color:var(--primary); box-shadow:none; }
-        body[data-theme="light"] .cs-pill--electric.cs-pill--active  { background:color-mix(in srgb, var(--primary) 8%, transparent);   border-color:color-mix(in srgb, var(--primary) 40%, transparent);   color:var(--primary); box-shadow:none; }
-        body[data-theme="light"] .cs-pill--poison.cs-pill--active    { background:color-mix(in srgb, var(--success) 8%, transparent);   border-color:color-mix(in srgb, var(--success) 40%, transparent);   color:var(--success); box-shadow:none; }
-        body[data-theme="light"] .cs-pill--heartbeat.cs-pill--active { background:color-mix(in srgb, var(--danger-text) 8%, transparent);   border-color:color-mix(in srgb, var(--danger-text) 40%, transparent);   color:var(--danger-text); box-shadow:none; }
-        body[data-theme="light"] .cs-pill--ninja.cs-pill--active     { background:color-mix(in srgb, var(--danger-text) 7%, transparent);   border-color:color-mix(in srgb, var(--danger-text) 38%, transparent);  color:var(--danger-text); box-shadow:none; }
-        @media (prefers-color-scheme:light) {
-          .cs-pill--minimal.cs-pill--active   { background:color-mix(in srgb, var(--primary) 8%, transparent);   border-color:color-mix(in srgb, var(--primary) 40%, transparent);   color:var(--primary); box-shadow:none; }
-          .cs-pill--laser.cs-pill--active     { background:color-mix(in srgb, var(--primary) 8%, transparent);  border-color:color-mix(in srgb, var(--primary) 40%, transparent);  color:var(--primary); box-shadow:none; }
-          .cs-pill--electric.cs-pill--active  { background:color-mix(in srgb, var(--primary) 8%, transparent);   border-color:color-mix(in srgb, var(--primary) 40%, transparent);   color:var(--primary); box-shadow:none; }
-          .cs-pill--poison.cs-pill--active    { background:color-mix(in srgb, var(--success) 8%, transparent);   border-color:color-mix(in srgb, var(--success) 40%, transparent);   color:var(--success); box-shadow:none; }
-          .cs-pill--heartbeat.cs-pill--active { background:color-mix(in srgb, var(--danger-text) 8%, transparent);   border-color:color-mix(in srgb, var(--danger-text) 40%, transparent);   color:var(--danger-text); box-shadow:none; }
-          .cs-pill--ninja.cs-pill--active     { background:color-mix(in srgb, var(--danger-text) 7%, transparent);   border-color:color-mix(in srgb, var(--danger-text) 38%, transparent);  color:var(--danger-text); box-shadow:none; }
-        }
-
+        html:not(.dark) .cs-pill--minimal.cs-pill--active   { background:color-mix(in srgb, var(--primary) 8%, transparent);   border-color:color-mix(in srgb, var(--primary) 40%, transparent);   color:var(--primary); box-shadow:none; }
+        html:not(.dark) .cs-pill--laser.cs-pill--active     { background:color-mix(in srgb, var(--primary) 8%, transparent);  border-color:color-mix(in srgb, var(--primary) 40%, transparent);  color:var(--primary); box-shadow:none; }
+        html:not(.dark) .cs-pill--electric.cs-pill--active  { background:color-mix(in srgb, var(--primary) 8%, transparent);   border-color:color-mix(in srgb, var(--primary) 40%, transparent);   color:var(--primary); box-shadow:none; }
+        html:not(.dark) .cs-pill--poison.cs-pill--active    { background:color-mix(in srgb, var(--success) 8%, transparent);   border-color:color-mix(in srgb, var(--success) 40%, transparent);   color:var(--success); box-shadow:none; }
+        html:not(.dark) .cs-pill--heartbeat.cs-pill--active { background:color-mix(in srgb, var(--danger-text) 8%, transparent);   border-color:color-mix(in srgb, var(--danger-text) 40%, transparent);   color:var(--danger-text); box-shadow:none; }
+        html:not(.dark) .cs-pill--ninja.cs-pill--active     { background:color-mix(in srgb, var(--danger-text) 7%, transparent);   border-color:color-mix(in srgb, var(--danger-text) 38%, transparent);  color:var(--danger-text); box-shadow:none; }
         .custom-timer-group {
           display: flex;
           align-items: center;
@@ -1450,9 +1378,7 @@ export default function TypingPage() {
           background: color-mix(in srgb, var(--danger-text) 12%, transparent);
           border-color: color-mix(in srgb, var(--danger-text) 30%, transparent);
         }
-        body[data-theme="light"] .custom-timer-del { color: var(--danger-text); }
-        @media (prefers-color-scheme:light) { .custom-timer-del { color: var(--danger-text); } }
-
+        html:not(.dark) .custom-timer-del { color: var(--danger-text); }
         .ty-overlay {
           position:absolute; inset:0; border-radius:12px; z-index:20;
           display:flex; align-items:center; justify-content:center;

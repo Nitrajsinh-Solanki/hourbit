@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { APP_TIME_ZONE, addDaysToDateKey, dateKeyToUtcDate, getDateKeyInTimeZone, isValidDateKey } from "../app/lib/date-utils.mjs";
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 
 test("category removal is authenticated, user-scoped, and preserves transaction history", async () => {
@@ -29,17 +30,27 @@ test("clear history requires auth and atomically scopes deletion and resets both
   assert.match(route, /usedAt: null/);
   assert.match(route, /\{ \$set: \{ usedAt: now \} \}/);
 });
-test("transaction date validation uses strict date-only parsing and client timezone offset", async () => {
+test("transaction date validation uses strict India date-only parsing and a 90-day window", async () => {
   const money = await read("app/api/expenses/add-money/route.ts");
   const expense = await read("app/api/expenses/add-expense/route.ts");
   for (const source of [money, expense]) {
-    assert.ok(source.includes("/^\\d{4}-\\d{2}-\\d{2}$/"));
-    assert.match(source, /timezoneOffsetMinutes/);
-    assert.match(source, /Date\.UTC\(/);
-    assert.match(source, /T00:00:00\.000Z/);
+    assert.ok(source.includes("isValidDateKey(date)"));
+    assert.ok(source.includes("getDateKeyInTimeZone()"));
+    assert.ok(source.includes("addDaysToDateKey(today, -90)"));
+    assert.ok(source.includes("dateKeyToUtcDate(date)"));
+    assert.ok(source.includes("Date must be a valid YYYY-MM-DD value"));
   }
-  assert.match(expense, /category, note, date, timezoneOffsetMinutes/);
+  assert.ok(expense.includes("category, note, date"));
+
+  assert.equal(APP_TIME_ZONE, "Asia/Kolkata");
+  assert.equal(isValidDateKey("2024-02-29"), true);
+  assert.equal(isValidDateKey("2023-02-29"), false);
+  assert.equal(isValidDateKey("2024-2-09"), false);
+  assert.equal(dateKeyToUtcDate("2024-02-29").toISOString(), "2024-02-29T00:00:00.000Z");
+  assert.equal(addDaysToDateKey("2024-03-01", -1), "2024-02-29");
+  assert.equal(getDateKeyInTimeZone(new Date("2024-01-01T18:30:00.000Z")), "2024-01-02");
 });
+
 test("history month filters use UTC half-open month boundaries", async () => {
   const route = await read("app/api/expenses/transactions/route.ts");
   assert.match(route, /Date\.UTC\(year, monthNum - 1, 1\)/);

@@ -146,3 +146,22 @@ test("every app screen uses Indigo Focus semantic tokens directly", () => {
   assert.match(css, /caret-color:\s*var\(--primary\)/);
   assert.match(css, /select option\s*\{[^}]*background:\s*var\(--surface\)/s);
 });
+
+
+test("typing page light-mode overrides follow the selected app theme", () => {
+  const source = readFileSync(join(appDir, "dashboard", "typing", "page.tsx"), "utf8");
+  assert.doesNotMatch(source, /prefers-color-scheme/);
+  assert.doesNotMatch(source, /body\\[data-theme="light"\\]/);
+  assert.match(source, /html:not\\(\\.dark\\)/);
+});
+
+test("expense history deletion email uses the light Indigo palette", () => {
+  const mailer = readFileSync(join(appDir, "lib", "mailer.ts"), "utf8");
+  const start = mailer.indexOf("export async function sendExpenseHistoryDeletionOTPEmail");
+  assert.notEqual(start, -1);
+  const template = mailer.slice(start);
+  for (const color of ["#E3E6EF", "#14162B", "#EEF0FF", "#5B6078"]) {
+    assert.ok(template.includes(color), `expected expense deletion email to include ${color}`);
+  }
+  assert.doesNotMatch(template, /#e5e7eb|#171717|#f4f4f5|#52525b/i);
+});
