@@ -46,11 +46,11 @@ test("history month filters use UTC half-open month boundaries", async () => {
   assert.match(route, /Date\.UTC\(year, monthNum, 1\)/);
   assert.match(route, /\$lt: endDate/);
 });
-test("successful transaction additions refresh mounted history views", async () => {
+test("transaction additions notify the mounted transaction history view", async () => {
   const page = await read("app/dashboard/expenses/page.tsx");
-  assert.ok((page.match(/dispatchEvent\(new Event\("expenses:changed"\)\)/g) || []).length >= 3);
-  assert.match(page, /addEventListener\("expenses:changed", refreshRecent\)/);
-  assert.match(page, /addEventListener\("expenses:changed", refreshTransactions\)/);
+  assert.equal(page.split('new Event("expenses:changed")').length - 1, 3);
+  assert.ok(page.includes('window.addEventListener("expenses:changed", refreshTransactions)'));
+  assert.ok(page.includes('return () => window.removeEventListener("expenses:changed", refreshTransactions)'));
 });
 test("mobile footer is compact and content clears it", async () => {
   const source = await read("app/dashboard/layout.tsx");
@@ -79,4 +79,43 @@ test("wallet and transaction mutations use one database transaction", async () =
   assert.match(money, /Transaction\.create\(\[\{/);
   assert.match(expense, /Transaction\.create\(\[\{/);
   assert.match(batchDelete, /Transaction\.deleteMany\(\{ _id: \{ \$in: uniqueIds \}, userId \}\)/);
+});
+
+test("expense history OTP accepts only six numeric digits", async () => {
+  const page = await read("app/dashboard/expenses/page.tsx");
+  assert.ok(page.includes('replace(/\\D/g, "").slice(0, 6)'));
+  assert.ok(page.includes('!/^\\d{6}$/.test(clearHistoryOtp)'));
+  assert.match(page, /height: 48/);
+  assert.match(page, /pattern="\[0-9\]\{6\}"/);
+});
+
+test("mobile dialogs stay within the viewport and remain scrollable", async () => {
+  const styles = await read("app/globals.css");
+  const dialog = await read("app/components/ui/Dialog.tsx");
+  assert.match(styles, /max-height:calc\(100dvh - 2rem\)/);
+  assert.match(styles, /overflow-y:auto/);
+  assert.match(styles, /width:calc\(100% - 1\.5rem\)/);
+  assert.match(dialog, /flex flex-wrap justify-end gap-2/);
+});
+
+test("daily work-log save button keeps readable disabled styling and explains its state", async () => {
+  const page = await read("app/dashboard/today/page.tsx");
+  assert.match(page, /const canSave = Boolean\(entryTime\) && isDirty && !saving/);
+  assert.match(page, /disabled=\{!canSave\}/);
+  assert.ok(page.includes('background: canSave ? "var(--primary)" : "var(--surface)"'));
+  assert.ok(page.includes('color: canSave ? "var(--on-primary)" : "var(--muted)"'));
+  assert.ok(page.includes("Clock in to enable saving"));
+  assert.ok(page.includes("No changes to save"));
+});
+
+test("expense page reset preserves shared dialog spacing and controls", async () => {
+  const page = await read("app/dashboard/expenses/page.tsx");
+  const dialog = await read("app/components/ui/Dialog.tsx");
+  assert.ok(page.includes(".exp-root *:not(dialog):not(dialog *)"));
+  assert.ok(!page.includes(".exp-root * { box-sizing: border-box; margin: 0; padding: 0; }"));
+  assert.ok(page.includes("<Dialog"));
+  assert.ok(page.includes('title="Delete all expense history?"'));
+  assert.ok(dialog.includes('className={"hb-dialog'));
+  assert.ok(dialog.includes("p-5 text-foreground"));
+  assert.match(dialog, /className="mt-5 flex flex-wrap justify-end gap-2"/);
 });

@@ -1053,6 +1053,8 @@ export default function TodayTrackPage() {
     setShowClockOutConfirm(false);
   }
 
+  const canSave = Boolean(entryTime) && isDirty && !saving;
+
   // ── Save ─────────────────────────────────────────────────────
   const handleSave = async () => {
     if (!entryTime) { toast.error("Entry time is required"); return; }
@@ -1581,21 +1583,28 @@ export default function TodayTrackPage() {
                     </span>
                   )}
                   <button
+                    type="button"
                     onClick={handleSave}
-                    disabled={saving || !isDirty}
-                    className="flex items-center gap-2.5 px-8 py-3.5 rounded-xl font-mono font-medium text-[14px] transition-all border-none"
+                    disabled={!canSave}
+                    title={!entryTime ? "Clock in before saving your log" : !isDirty ? "There are no changes to save" : undefined}
+                    className="flex items-center gap-2.5 px-8 py-3.5 rounded-xl font-mono font-medium text-[14px] transition-all border"
                     style={{
-                      background: isDirty ? "var(--primary)" : "var(--border-strong)",
-                      boxShadow:  isDirty ? "0 0 24px color-mix(in srgb, var(--primary) 35%, transparent)" : "none",
-                      cursor:     isDirty ? "pointer" : "not-allowed",
-                      opacity:    isDirty ? 1 : 0.55,
-                      color:      isDirty ? "var(--on-primary)" : "var(--muted)",
+                      background: canSave ? "var(--primary)" : "var(--surface)",
+                      borderColor: canSave ? "transparent" : "var(--border-strong)",
+                      boxShadow: canSave ? "0 0 24px color-mix(in srgb, var(--primary) 35%, transparent)" : "none",
+                      cursor: canSave ? "pointer" : "not-allowed",
+                      opacity: 1,
+                      color: canSave ? "var(--on-primary)" : "var(--muted)",
                     }}
-                    onMouseEnter={e => { if (isDirty) (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)"; }}
+                    onMouseEnter={e => { if (canSave) (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)"; }}
                     onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = "none"; }}>
                     {saving
                       ? <><RefreshCw size={15} className="animate-spin" /> Saving...</>
-                      : <><Save size={15} /> Save Today&apos;s Log</>
+                      : !entryTime
+                        ? "Clock in to enable saving"
+                        : !isDirty
+                          ? "No changes to save"
+                          : <><Save size={15} /> Save Today&apos;s Log</>
                     }
                   </button>
                 </div>
