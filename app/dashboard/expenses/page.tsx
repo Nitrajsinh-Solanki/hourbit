@@ -1631,12 +1631,12 @@ function WalletCards({ wallet, loading }: { wallet: WalletData | null; loading: 
 
   const cards = [
     {
-      label: "Total Balance",
-      value: wallet?.totalBalance ?? 0,
-      sub: "Cash + Online",
-      icon: Wallet,
-      color: "var(--ac)",
-      accent: true,
+      label: "Online Balance",
+      value: wallet?.onlineBalance ?? 0,
+      sub: "UPI · Card · Net Banking",
+      icon: CreditCard,
+      color: "var(--blue)",
+      accent: false,
     },
     {
       label: "Cash Balance",
@@ -1647,12 +1647,12 @@ function WalletCards({ wallet, loading }: { wallet: WalletData | null; loading: 
       accent: false,
     },
     {
-      label: "Online Balance",
-      value: wallet?.onlineBalance ?? 0,
-      sub: "UPI · Card · Net Banking",
-      icon: CreditCard,
-      color: "var(--blue)",
-      accent: false,
+      label: "Total Balance",
+      value: wallet?.totalBalance ?? 0,
+      sub: "Cash + Online",
+      icon: Wallet,
+      color: "var(--ac)",
+      accent: true,
     },
   ];
 
