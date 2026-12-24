@@ -59,72 +59,8 @@ input[type="checkbox"],input[type="radio"],progress { accent-color:var(--primary
 a { color:inherit; }
 dialog { color:var(--foreground); }
 .hb-dialog::backdrop { background:var(--overlay); }
-.hb-dialog {
-  box-sizing:border-box;
-  display:flex;
-  flex-direction:column;
-  min-height:0;
-  max-height:calc(100vh - 2rem);
-  max-height:calc(100dvh - 2rem);
-  overflow:hidden;
-  overscroll-behavior:contain;
-  box-shadow:var(--shadow-lg);
-}
-.hb-dialog:not([open]) { display:none; }
-.hb-dialog-header { flex:0 0 auto; min-width:0; }
-.hb-dialog-body {
-  flex:1 1 auto;
-  min-height:0;
-  min-width:0;
-  overflow-x:auto;
-  overflow-y:auto;
-  overscroll-behavior:contain;
-  scrollbar-gutter:stable;
-}
-.hb-dialog-body :where(*) { min-width:0; }
-.hb-dialog-body :where(img,video,iframe,table) { max-width:100%; }
-.hb-dialog-footer {
-  display:flex;
-  flex:0 0 auto;
-  flex-wrap:wrap;
-  justify-content:flex-end;
-  gap:.5rem;
-  min-width:0;
-}
-.hb-dialog-footer > * { max-width:100%; }
-.hb-dialog-footer button { white-space:normal; }
-.hb-dialog :where(input:not([type="checkbox"]):not([type="radio"]),textarea,select) {
-  min-width:0;
-  max-width:100%;
-}
-@media (max-width:640px) {
-  .hb-dialog {
-    width:100%;
-    max-width:100%;
-    max-height:calc(100vh - env(safe-area-inset-top, 0px) - .5rem);
-    max-height:calc(100dvh - env(safe-area-inset-top, 0px) - .5rem);
-    margin:auto 0 0;
-    padding:16px 14px calc(16px + env(safe-area-inset-bottom, 0px));
-    border-radius:14px 14px 0 0;
-  }
-  .hb-dialog-body { scrollbar-gutter:auto; }
-  .hb-dialog-footer { justify-content:stretch; }
-  .hb-dialog-footer > * { flex:1 1 120px; }
-  .hb-dialog .grid.grid-cols-2,
-  .hb-dialog .grid.grid-cols-3,
-  .hb-dialog .grid.grid-cols-4 {
-    grid-template-columns:minmax(0,1fr);
-  }
-  .hb-dialog .p-6 { padding:1rem; }
-}
-@media (max-width:380px) {
-  .hb-dialog { padding:14px 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
-  .hb-dialog-footer {
-    display:grid;
-    grid-template-columns:minmax(0,1fr);
-  }
-  .hb-dialog-footer > * { width:100%; }
-}
+.hb-dialog { box-shadow:var(--shadow-lg); }
+@media (max-width:640px) { .hb-dialog { margin:auto 0 0; width:100%; max-width:none; border-radius:14px 14px 0 0; } }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; }
   *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }

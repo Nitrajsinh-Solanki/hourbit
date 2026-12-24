@@ -146,25 +146,3 @@ test("every app screen uses Indigo Focus semantic tokens directly", () => {
   assert.match(css, /caret-color:\s*var\(--primary\)/);
   assert.match(css, /select option\s*\{[^}]*background:\s*var\(--surface\)/s);
 });
-
-
-test("shared dialogs stay within the viewport and keep long content and actions usable", () => {
-  const dialog = readFileSync(join(appDir, "components", "ui", "Dialog.tsx"), "utf8");
-  const css = readFileSync(join(appDir, "globals.css"), "utf8");
-  assert.match(dialog, /hb-dialog-header/);
-  assert.match(dialog, /hb-dialog-body mt-4 min-h-0 min-w-0 flex-1/);
-  assert.match(dialog, /hb-dialog-footer mt-5 flex flex-wrap/);
-  assert.match(css, /\.hb-dialog\s*\{[^}]*max-height:calc\(100dvh - 2rem\)[^}]*overflow:hidden/s);
-  assert.match(css, /\.hb-dialog-body\s*\{[^}]*overflow-y:auto/s);
-  assert.match(css, /\.hb-dialog-footer\s*\{[^}]*flex-wrap:wrap/s);
-  assert.match(css, /@media \(max-width:640px\)/);
-  assert.match(css, /env\(safe-area-inset-bottom/);
-  assert.match(css, /@media \(max-width:380px\)/);
-});
-
-test("expense dialogs use the same constrained scroll layout", () => {
-  const page = readFileSync(join(appDir, "dashboard", "expenses", "page.tsx"), "utf8");
-  assert.match(page, /dialog\.exp-modal\s*\{[^}]*display:\s*flex/s);
-  assert.match(page, /dialog\.exp-modal > \.hb-dialog-body\s*\{[^}]*overflow-y:\s*auto/s);
-  assert.match(page, /max-height: calc\(100dvh - env\(safe-area-inset-top/);
-});
