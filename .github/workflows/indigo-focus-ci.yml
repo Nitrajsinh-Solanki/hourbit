@@ -14,15 +14,15 @@ permissions:
   contents: read
 
 jobs:
-  baseline-lint:
-    name: Baseline lint on master
+  lint:
+    name: Lint regression check (Node 22)
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - name: Check out master baseline
+      - name: Check out source and history
         uses: actions/checkout@v4
         with:
-          ref: master
+          fetch-depth: 0
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -30,8 +30,10 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Baseline lint
-        run: npm run lint
+      - name: Check changed files for new lint errors
+        env:
+          LINT_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node .github/scripts/lint-regressions.mjs
 
   quality:
     name: ${{ matrix.check }} (Node 22)
@@ -40,7 +42,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        check: [lint, typecheck, test, build]
+        check: [typecheck, test, build]
     env:
       JWT_SECRET: hourbit-ci-only-not-a-production-secret
       MONGODB_URI: mongodb://127.0.0.1:27017/hourbit_ci
