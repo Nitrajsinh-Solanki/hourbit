@@ -567,7 +567,7 @@ export default function HourbitAIPage() {
               placeholder="Message Hourbit AI…"
               aria-label="Message Hourbit AI"
               disabled={loading}
-              className="max-h-40 min-h-10 min-w-0 flex-1 resize-none overflow-y-auto bg-transparent px-2 py-2.5 text-sm leading-6 outline-none disabled:opacity-60"
+              className="max-h-40 min-h-10 min-w-0 flex-1 resize-none overflow-y-auto rounded-xl bg-transparent px-2 py-2.5 text-sm leading-6 outline-none focus-visible:bg-soft focus-visible:outline-none focus-visible:ring-0 disabled:opacity-60"
               style={{ color: "var(--foreground)", fontSize: "16px" }}
             />
             <button
