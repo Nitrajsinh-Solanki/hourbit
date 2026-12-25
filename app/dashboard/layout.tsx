@@ -559,6 +559,157 @@ function DashFooter({ sidebarCollapsed }: { sidebarCollapsed: boolean }) {
           .dash-footer { height: calc(50px + env(safe-area-inset-bottom, 0px)) !important; padding-left: 12px !important; padding-right: 12px !important; padding-bottom: env(safe-area-inset-bottom, 0px); gap: 8px; }
           .dash-footer > p { max-width: 48vw; overflow: hidden; text-overflow: ellipsis; font-size: 10px !important; }
           .dash-footer-links { gap: 12px !important; flex-shrink: 0; }
+          .hb-main-shell { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important; }
+        }
+      `}</style>
+
+      <p className="text-[12px] whitespace-nowrap" style={{ color: "var(--muted)" }}>
+        Made with <span style={{ color: "var(--danger-text)" }}>♥</span> —{" "}
+        <span style={{ color: "var(--foreground)" }}>Nikulsinh Solanki</span>
+      </p>
+
+      <div className="dash-footer-links flex items-center gap-4 sm:gap-5">
+        {[
+          {
+            href: "https://www.linkedin.com/in/nitrajsinh-solanki-647b11293",
+            icon: Linkedin,
+            label: "LinkedIn",
+          },
+          {
+            href: "https://github.com/Nitrajsinh-Solanki",
+            icon: Github,
+            label: "GitHub",
+          },
+          {
+            href: "https://nitrajsinh-solanki.vercel.app/",
+            icon: Globe,
+            label: "Portfolio",
+          },
+        ].map(({ href, icon: Icon, label }) => (
+          <a
+            key={label}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-[12px] transition-colors no-underline"
+            style={{ color: "var(--muted)" }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "var(--primary)")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "var(--muted)")}
+          >
+            <Icon size={13} />
+            <span className="hidden sm:inline">{label}</span>
+          </a>
+        ))}
+      </div>
+    </footer>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// ROOT LAYOUT — FIXED SHELL
+// ─────────────────────────────────────────────────────────────
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [fullName, setFullName] = useState("");
+  const [aiPanelState, setAiPanelState] = useState<"closed" | "open" | "minimized">("closed");
+  const pathname = usePathname();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (pathname === "/dashboard/ai") {
+      setAiPanelState("open");
+      router.replace("/dashboard/today");
+    }
+  }, [pathname, router]);
+
+  useEffect(() => {
+    // Defer browser-only preference hydration until after the initial render so
+    // the server and client markup stay in sync.
+    const timeout = window.setTimeout(() => {
+      try {
+        const stored = localStorage.getItem("hb-sidebar-collapsed");
+        if (stored !== null) setSidebarCollapsed(stored === "true");
+      } catch {
+        // Keep the default expanded sidebar if browser storage is unavailable.
+      }
+    }, 0);
+
+    return () => window.clearTimeout(timeout);
+  }, []);
+
+  const toggleCollapse = () => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      localStorage.setItem("hb-sidebar-collapsed", String(next));
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    fetch("/api/auth/me")
+      .then((r) => {
+        if (r.status === 401 || r.status === 403) {
+          router.replace("/auth/login");
+          return null;
+        }
+        return r.json();
+      })
+      .then((data) => {
+        if (!data) return;
+
+        if (!data.success) {
+          router.replace("/auth/login");
+          return;
+        }
+
+        setFullName(data.user.fullName || data.user.email || "");
+      })
+      .catch(() => router.replace("/auth/login"));
+  }, [router]);
+
+  useEffect(() => {
+    const handle = () => {
+      if (window.innerWidth >= 1024) setMobileOpen(false);
+    };
+
+    window.addEventListener("resize", handle);
+    return () => window.removeEventListener("resize", handle);
+  }, []);
+
+  const desktopLeft = sidebarCollapsed ? SIDEBAR_COLLAPSED : SIDEBAR_WIDTH;
+
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        background: "var(--background)",
+        color: "var(--foreground)",
+      }}
+    >
+      <DashNavbar
+        onMobileMenuToggle={() => setMobileOpen((prev) => !prev)}
+        mobileOpen={mobileOpen}
+        fullName={fullName}
+        assistantActive={aiPanelState !== "closed"}
+        onAssistantToggle={() => setAiPanelState((current) => reduceAiPanelState(current, "toggle"))}
+      />
+
+      <Sidebar
+        fullName={fullName}
+        mobileOpen={mobileOpen}
+        onMobileClose={() => setMobileOpen(false)}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={toggleCollapse}
+      />
+
+      {/* MAIN APP AREA */}
+      <div className={`hb-main-shell${aiPanelState === "open" ? " hb-main-shell--assistant" : ""}`}>
+        <style>{`
           .hb-main-shell {
             margin-left: 0;
             min-height: 100vh;
