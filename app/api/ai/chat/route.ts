@@ -13,6 +13,7 @@ import { TypingResult, TypingStats } from "@/app/models/TypingModels";
 import { Category, Subcategory, Level, UserLevelProgress } from "@/app/models/brain";
 import QuizAttemptResult from "@/app/models/brain/QuizAttemptResult";
 import { UserXp } from "@/app/models/brain/UserXp";
+import { addDaysToDateKey, getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 import {
   buildAiSystemPrompt,
   clampText,
@@ -128,6 +129,8 @@ export async function POST(request: NextRequest) {
   try {
     const userId = auth.payload.userId;
     const now = new Date();
+    const todayKey = getDateKeyInTimeZone(now);
+    const yesterdayKey = addDaysToDateKey(todayKey, -1);
     const since = new Date(now.getTime() - LOOKBACK_DAYS * 24 * 60 * 60 * 1000);
     const sinceDate = since.toISOString().slice(0, 10);
     const dataDomains = getChatDataIntents(validation.messages);
@@ -143,7 +146,13 @@ export async function POST(request: NextRequest) {
         to: now.toISOString(),
         lookbackDays: LOOKBACK_DAYS,
       };
-      context.dateConvention = "Date summaries use UTC unless a field is explicitly a date-only value.";
+      context.calendar = {
+        timeZone: "Asia/Kolkata",
+        today: todayKey,
+        yesterday: yesterdayKey,
+        generatedAt: now.toISOString(),
+      };
+      context.dateConvention = "Todo date keys and transaction date-only records are calendar dates in Asia/Kolkata. Transaction dates are stored as UTC-midnight anchors for those date keys; do not shift date-only values to another calendar day.";
       context.loadedDomains = dataDomains;
 
       if (dataDomains.includes("work")) {
@@ -237,7 +246,19 @@ export async function POST(request: NextRequest) {
               .lean(),
           ]);
           const transactionSummary = transactionSummaryRows[0] ?? { daily: [], byCategory: [], byType: [] };
+          const dailyExpense = (dateKey: string) => {
+            const row = transactionSummary.daily.find(
+              (item: any) => item?._id?.date === dateKey && item?._id?.type === "expense"
+            );
+            return {
+              date: dateKey,
+              totalAmount: row?.totalAmount ?? 0,
+              transactionCount: row?.transactionCount ?? 0,
+            };
+          };
           context.expenses = {
+            today: dailyExpense(todayKey),
+            yesterday: dailyExpense(yesterdayKey),
             summary90Days: transactionSummary,
             recentDetails: transactions.map((item) => ({
               date: safeDate(item.date)?.slice(0, 10) ?? null,
@@ -286,7 +307,24 @@ export async function POST(request: NextRequest) {
               },
             ]),
           ]);
+          const summarizeTaskDay = (dateKey: string) => {
+            const day = todoDays.find((item) => item.date === dateKey);
+            const tasks = (day?.tasks || []).map((task) => ({
+              text: clampText(task.text, 150),
+              completed: Boolean(task.completed),
+            }));
+            return {
+              date: dateKey,
+              totalTasks: tasks.length,
+              completedCount: tasks.filter((task) => task.completed).length,
+              pendingCount: tasks.filter((task) => !task.completed).length,
+              completedTaskTexts: tasks.filter((task) => task.completed).map((task) => task.text).slice(0, 100),
+              tasks: tasks.slice(0, 100),
+            };
+          };
           context.todos = {
+            today: summarizeTaskDay(todayKey),
+            yesterday: summarizeTaskDay(yesterdayKey),
             summary90Days: todoSummaryRows[0] ?? null,
             dailyDetails: todoDays.map((item) => ({
               date: clampText(item.date, 10),
@@ -296,7 +334,7 @@ export async function POST(request: NextRequest) {
               })),
             })),
           };
-          coverage.tasks = "The aggregate counts every task in the 90-day window; daily task text is limited to 20 items per date.";
+          coverage.tasks = "The aggregate counts every task in the 90-day window; today/yesterday summaries include exact counts and up to 100 task texts; dailyDetails is limited to 20 task texts per date.";
         });
       }
 
