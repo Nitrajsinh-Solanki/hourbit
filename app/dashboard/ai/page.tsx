@@ -11,7 +11,6 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
-import Button from "@/app/components/ui/Button";
 import MarkdownMessage from "@/app/components/ai/MarkdownMessage";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
