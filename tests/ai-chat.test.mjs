@@ -1,6 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { clampText, normalizeChatMessages, safeDate, MAX_MESSAGE_LENGTH, MAX_MESSAGES } from "../app/lib/ai-chat-utils.mjs";
+import {
+  asksAboutDiary,
+  buildAiSystemPrompt,
+  clampText,
+  getChatDataIntents,
+  normalizeChatMessages,
+  safeDate,
+  MAX_MESSAGE_LENGTH,
+  MAX_MESSAGES,
+} from "../app/lib/ai-chat-utils.mjs";
 
 test("accepts a bounded conversation ending in a user message", () => {
   const result = normalizeChatMessages([{ role: "user", content: "  How many hours did I work?  " }, { role: "assistant", content: "I can check." }, { role: "user", content: "For the last month." }]);
@@ -25,10 +34,55 @@ test("serializes valid dates and rejects invalid dates", () => {
   assert.equal(safeDate("not-a-date"), null);
   assert.equal(safeDate("2026-12-22"), "2026-12-22T00:00:00.000Z");
 });
-
-test("detects diary follow-ups without treating ordinary writing requests as diary queries", async () => {
-  const { asksAboutDiary } = await import("../app/lib/ai-chat-utils.mjs");
+test("detects diary follow-ups without treating ordinary writing requests as diary queries", () => {
   assert.equal(asksAboutDiary("Summarize my journal from last week"), true);
   assert.equal(asksAboutDiary("What did I write yesterday?"), true);
   assert.equal(asksAboutDiary("Write a short birthday message"), false);
+});
+
+test("loads only domains explicitly relevant to the latest message", () => {
+  assert.deepEqual(getChatDataIntents([{ role: "user", content: "How many hours did I work in the last 30 days?" }]), ["work"]);
+  assert.deepEqual(getChatDataIntents([{ role: "user", content: "Summarize my expenses and current wallet balance." }]), ["expenses", "wallet"]);
+  assert.deepEqual(getChatDataIntents([{ role: "user", content: "How has my typing speed changed?" }]), ["typing"]);
+  assert.deepEqual(getChatDataIntents([{ role: "user", content: "How am I doing in Brain Quiz?" }]), ["quiz"]);
+  assert.deepEqual(getChatDataIntents([{ role: "user", content: "What are my pending tasks?" }]), ["tasks"]);
+  assert.deepEqual(getChatDataIntents([{ role: "user", content: "Summarize my journal entries." }]), ["diary"]);
+  assert.deepEqual(getChatDataIntents([{ role: "user", content: "Explain JavaScript closures with an example." }]), []);
+});
+
+test("inherits a relevant data domain for short follow-ups, but resets for a new subject", () => {
+  const previous = [
+    { role: "user", content: "How much did I spend last week?" },
+    { role: "assistant", content: "Your total was 2,400." },
+  ];
+  assert.deepEqual(getChatDataIntents([...previous, { role: "user", content: "What about yesterday?" }]), ["expenses"]);
+  assert.deepEqual(getChatDataIntents([...previous, { role: "user", content: "Explain how promises work in JavaScript." }]), []);
+  assert.deepEqual(getChatDataIntents([...previous, { role: "user", content: "What is the capital of Japan?" }]), []);
+  assert.deepEqual(getChatDataIntents([...previous, { role: "user", content: "What about yesterday?" }]), ["expenses"]);
+});
+
+test("builds a focused prompt with table and factuality rules", () => {
+  const general = buildAiSystemPrompt([]);
+  assert.match(general, /Never emit HTML/);
+  assert.match(general, /valid GitHub-Flavored Markdown pipe table/);
+  assert.doesNotMatch(general, /EXPENSE DATA/);
+  const expenses = buildAiSystemPrompt(["expenses"]);
+  assert.match(expenses, /EXPENSE DATA/);
+  assert.doesNotMatch(expenses, /WORK DATA/);
+});
+
+
+test("allows longer assistant history without increasing the user input limit", () => {
+  const valid = normalizeChatMessages([
+    { role: "user", content: "First question" },
+    { role: "assistant", content: "a".repeat(5000) },
+    { role: "user", content: "Follow-up" },
+  ]);
+  assert.equal(valid.ok, true);
+  assert.equal(normalizeChatMessages([{ role: "user", content: "x".repeat(MAX_MESSAGE_LENGTH + 1) }]).ok, false);
+  assert.equal(normalizeChatMessages([
+    { role: "user", content: "First question" },
+    { role: "assistant", content: "a".repeat(12001) },
+    { role: "user", content: "Follow-up" },
+  ]).ok, false);
 });
