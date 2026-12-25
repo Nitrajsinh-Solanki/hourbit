@@ -32,6 +32,8 @@ import Logo from "../components/Logo";
 import Button from "../components/ui/Button";
 import ThemeToggle from "../components/ThemeToggle";
 import LogoutConfirmDialog from "../components/LogoutConfirmDialog";
+import GlobalAiAssistant from "./ai/GlobalAiAssistant";
+import { reduceAiPanelState } from "@/app/lib/ai-panel-state.mjs";
 
 // ─────────────────────────────────────────────────────────────
 // NAV ITEMS
@@ -43,7 +45,6 @@ const NAV_ITEMS = [
   { label: "Personal diary", href: "/dashboard/diary", icon: BookOpen },
   { label: "Brain quiz", href: "/dashboard/quiz", icon: Brain },
   { label: "Typing speed test", href: "/dashboard/typing", icon: Keyboard },
-  { label: "Hourbit AI", href: "/dashboard/ai", icon: Sparkles },
   { label: "Attendance history", href: "/dashboard/date-wise", icon: CalendarDays },
   { label: "Holidays", href: "/dashboard/holiday", icon: Palmtree },
   { label: "Work analysis", href: "/dashboard/analysis", icon: BarChart2 },
@@ -72,7 +73,6 @@ function Sidebar({
   onToggleCollapse: () => void;
 }) {
   const pathname = usePathname();
-  const isAiPage = pathname === "/dashboard/ai";
   const router = useRouter();
 
   const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
@@ -151,7 +151,7 @@ function Sidebar({
           onClick={onMobileClose}
           style={{
             top: NAVBAR_HEIGHT,
-            bottom: isAiPage ? "env(safe-area-inset-bottom, 0px)" : "calc(50px + env(safe-area-inset-bottom, 0px))",
+            bottom: "calc(50px + env(safe-area-inset-bottom, 0px))",
             background: "var(--overlay)",
             backdropFilter: "blur(3px)",
           }}
@@ -166,7 +166,7 @@ function Sidebar({
         }`}
         style={{
           top: NAVBAR_HEIGHT,
-          bottom: isAiPage ? "env(safe-area-inset-bottom, 0px)" : "calc(50px + env(safe-area-inset-bottom, 0px))",
+          bottom: "calc(50px + env(safe-area-inset-bottom, 0px))",
           width: `min(${SIDEBAR_WIDTH}px, calc(100vw - 48px))`,
           background: "var(--surface)",
           borderRight: "1px solid var(--border)",
@@ -192,7 +192,7 @@ function Sidebar({
         className="hidden lg:flex fixed left-0 z-40 flex-col transition-[width] duration-300 ease-in-out"
         style={{
           top: NAVBAR_HEIGHT,
-          bottom: isAiPage ? 0 : FOOTER_HEIGHT,
+          bottom: FOOTER_HEIGHT,
           width: `${sidebarWidth}px`,
           background: "var(--surface)",
           borderRight: "1px solid var(--border)",
@@ -443,10 +443,14 @@ function DashNavbar({
   onMobileMenuToggle,
   mobileOpen,
   fullName,
+  assistantActive,
+  onAssistantToggle,
 }: {
   onMobileMenuToggle: () => void;
   mobileOpen: boolean;
   fullName: string;
+  assistantActive: boolean;
+  onAssistantToggle: () => void;
 }) {
   const pathname = usePathname();
   const firstName = fullName.trim().split(/\s+/)[0] ?? "";
@@ -477,7 +481,7 @@ function DashNavbar({
           <Link href="/dashboard/today" className="flex items-center shrink-0 no-underline">
             <Logo />
           </Link>
-          <span className="ml-1 max-w-[38vw] truncate text-xs font-medium text-muted lg:hidden">{currentLabel}</span>
+          <span className="ml-1 hidden max-w-[28vw] truncate text-xs font-medium text-muted sm:inline lg:hidden">{currentLabel}</span>
         </div>
 
         <div className="hidden lg:flex flex-1 items-center px-6">
@@ -500,6 +504,22 @@ function DashNavbar({
               Nitrajsinh Solanki
             </span>
           </a>
+
+          <button
+            type="button"
+            onClick={onAssistantToggle}
+            aria-label={assistantActive ? "Close Hourbit AI" : "Open Hourbit AI"}
+            aria-pressed={assistantActive}
+            title={assistantActive ? "Close Hourbit AI" : "Ask Hourbit AI"}
+            className="inline-flex h-9 w-9 sm:w-auto shrink-0 items-center justify-center gap-2 rounded-full border-0 px-2.5 sm:px-3 text-sm font-semibold transition-colors"
+            style={{
+              color: "var(--soft-foreground)",
+              background: "var(--soft)",
+            }}
+          >
+            <Sparkles size={16} aria-hidden="true" />
+            <span className="hidden sm:inline">Ask AI</span>
+          </button>
 
           <ThemeToggle />
           <Link href="/dashboard/profile" aria-label="Open profile and settings" title={fullName || "Profile"}
@@ -539,176 +559,78 @@ function DashFooter({ sidebarCollapsed }: { sidebarCollapsed: boolean }) {
           .dash-footer { height: calc(50px + env(safe-area-inset-bottom, 0px)) !important; padding-left: 12px !important; padding-right: 12px !important; padding-bottom: env(safe-area-inset-bottom, 0px); gap: 8px; }
           .dash-footer > p { max-width: 48vw; overflow: hidden; text-overflow: ellipsis; font-size: 10px !important; }
           .dash-footer-links { gap: 12px !important; flex-shrink: 0; }
-          .hb-main-shell { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important; }
-        }
-      `}</style>
-
-      <p className="text-[12px] whitespace-nowrap" style={{ color: "var(--muted)" }}>
-        Made with <span style={{ color: "var(--danger-text)" }}>♥</span> —{" "}
-        <span style={{ color: "var(--foreground)" }}>Nikulsinh Solanki</span>
-      </p>
-
-      <div className="dash-footer-links flex items-center gap-4 sm:gap-5">
-        {[
-          {
-            href: "https://www.linkedin.com/in/nitrajsinh-solanki-647b11293",
-            icon: Linkedin,
-            label: "LinkedIn",
-          },
-          {
-            href: "https://github.com/Nitrajsinh-Solanki",
-            icon: Github,
-            label: "GitHub",
-          },
-          {
-            href: "https://nitrajsinh-solanki.vercel.app/",
-            icon: Globe,
-            label: "Portfolio",
-          },
-        ].map(({ href, icon: Icon, label }) => (
-          <a
-            key={label}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-[12px] transition-colors no-underline"
-            style={{ color: "var(--muted)" }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "var(--primary)")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "var(--muted)")}
-          >
-            <Icon size={13} />
-            <span className="hidden sm:inline">{label}</span>
-          </a>
-        ))}
-      </div>
-    </footer>
-  );
-}
-
-// ─────────────────────────────────────────────────────────────
-// ROOT LAYOUT — FIXED SHELL
-// ─────────────────────────────────────────────────────────────
-export default function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [fullName, setFullName] = useState("");
-  const isAiPage = usePathname() === "/dashboard/ai";
-
-  const router = useRouter();
-
-  useEffect(() => {
-    // Defer browser-only preference hydration until after the initial render so
-    // the server and client markup stay in sync.
-    const timeout = window.setTimeout(() => {
-      try {
-        const stored = localStorage.getItem("hb-sidebar-collapsed");
-        if (stored !== null) setSidebarCollapsed(stored === "true");
-      } catch {
-        // Keep the default expanded sidebar if browser storage is unavailable.
-      }
-    }, 0);
-
-    return () => window.clearTimeout(timeout);
-  }, []);
-
-  const toggleCollapse = () => {
-    setSidebarCollapsed((prev) => {
-      const next = !prev;
-      localStorage.setItem("hb-sidebar-collapsed", String(next));
-      return next;
-    });
-  };
-
-  useEffect(() => {
-    fetch("/api/auth/me")
-      .then((r) => {
-        if (r.status === 401 || r.status === 403) {
-          router.replace("/auth/login");
-          return null;
-        }
-        return r.json();
-      })
-      .then((data) => {
-        if (!data) return;
-
-        if (!data.success) {
-          router.replace("/auth/login");
-          return;
-        }
-
-        setFullName(data.user.fullName || data.user.email || "");
-      })
-      .catch(() => router.replace("/auth/login"));
-  }, [router]);
-
-  useEffect(() => {
-    const handle = () => {
-      if (window.innerWidth >= 1024) setMobileOpen(false);
-    };
-
-    window.addEventListener("resize", handle);
-    return () => window.removeEventListener("resize", handle);
-  }, []);
-
-  const desktopLeft = sidebarCollapsed ? SIDEBAR_COLLAPSED : SIDEBAR_WIDTH;
-
-  return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "var(--background)",
-        color: "var(--foreground)",
-      }}
-    >
-      <DashNavbar
-        onMobileMenuToggle={() => setMobileOpen((prev) => !prev)}
-        mobileOpen={mobileOpen}
-        fullName={fullName}
-      />
-
-      <Sidebar
-        fullName={fullName}
-        mobileOpen={mobileOpen}
-        onMobileClose={() => setMobileOpen(false)}
-        collapsed={sidebarCollapsed}
-        onToggleCollapse={toggleCollapse}
-      />
-
-      {/* MAIN APP AREA */}
-      <div className={`hb-main-shell${isAiPage ? " hb-main-shell--ai" : ""}`}>
-        <style>{`
           .hb-main-shell {
             margin-left: 0;
             min-height: 100vh;
             padding-top: ${NAVBAR_HEIGHT + 20}px;
             padding-bottom: ${FOOTER_HEIGHT + 24}px;
-            transition: margin-left 0.3s ease;
-          }
-
-          .hb-main-shell--ai {
-            height: 100dvh;
-            min-height: 0;
-            padding-top: ${NAVBAR_HEIGHT}px;
-            padding-bottom: env(safe-area-inset-bottom, 0px);
-            overflow: hidden;
-          }
-
-          .hb-main-shell--ai .hb-page-container {
-            width: 100%;
-            max-width: none;
-            height: calc(100dvh - ${NAVBAR_HEIGHT}px - env(safe-area-inset-bottom, 0px));
-            min-height: 0;
-            margin: 0;
-            padding: 0;
+            transition: margin-left 0.3s ease, margin-right 0.3s ease;
           }
 
           @media (min-width: 1024px) {
             .hb-main-shell {
               margin-left: ${desktopLeft}px;
+            }
+          }
+
+          @media (min-width: 1440px) {
+            .hb-main-shell--assistant {
+              margin-right: 416px;
+            }
+          }
+
+          .hb-ai-panel {
+            position: fixed;
+            z-index: 45;
+            left: 12px;
+            right: 12px;
+            bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+            height: min(72dvh, 620px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: var(--surface);
+            box-shadow: var(--shadow-lg);
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(12px);
+            transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+          }
+
+          .hb-ai-panel[data-state="open"] {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+          }
+
+          @media (min-width: 1024px) {
+            .hb-ai-panel {
+              left: auto;
+              right: 16px;
+              top: ${NAVBAR_HEIGHT + 12}px;
+              bottom: ${FOOTER_HEIGHT + 12}px;
+              width: min(400px, calc(100vw - 320px));
+              height: auto;
+            }
+
+            .hb-ai-launcher {
+              bottom: 80px !important;
+            }
+          }
+
+          @media (min-width: 1440px) {
+            .hb-ai-panel {
+              width: 400px;
+            }
+          }
+
+          @media (prefers-reduced-motion: reduce) {
+            .hb-ai-panel {
+              transition: none;
             }
           }
 
@@ -747,7 +669,32 @@ export default function DashboardLayout({
         <main className="hb-page-container">{children}</main>
       </div>
 
-      {!isAiPage && <DashFooter sidebarCollapsed={sidebarCollapsed} />}
+      <div
+        className="hb-ai-panel"
+        data-state={aiPanelState}
+        aria-label="Hourbit AI assistant"
+        aria-hidden={aiPanelState !== "open"}
+      >
+        <GlobalAiAssistant
+          onMinimize={() => setAiPanelState((current) => reduceAiPanelState(current, "minimize"))}
+          onClose={() => setAiPanelState((current) => reduceAiPanelState(current, "close"))}
+        />
+      </div>
+
+      {aiPanelState === "minimized" && (
+        <button
+          type="button"
+          className="hb-ai-launcher fixed right-4 bottom-[calc(58px+env(safe-area-inset-bottom,0px))] z-[45] inline-flex h-12 items-center gap-2 rounded-full border-0 px-4 text-sm font-semibold shadow-lg"
+          style={{ background: "var(--soft)", color: "var(--soft-foreground)", boxShadow: "var(--shadow-lg)" }}
+          onClick={() => setAiPanelState((current) => reduceAiPanelState(current, "open"))}
+          aria-label="Restore Hourbit AI"
+        >
+          <Sparkles size={17} aria-hidden="true" />
+          <span>Hourbit AI</span>
+        </button>
+      )}
+
+      <DashFooter sidebarCollapsed={sidebarCollapsed} />
     </div>
   );
 }
