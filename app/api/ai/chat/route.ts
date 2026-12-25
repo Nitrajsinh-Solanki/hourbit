@@ -268,7 +268,7 @@ export async function POST(request: NextRequest) {
               category: clampText(item.category, 80),
               note: clampText(item.note, 140),
             })),
-            currency: "The Transaction schema does not store a currency code or symbol.",
+            currency: "INR (₹), matching the Hourbit expenses interface. The currency is an app display convention, not a per-transaction database field.",
           };
           coverage.expenses = "Daily, type, and top-category aggregates cover the full 90-day window; recentDetails is limited to the latest 40 records.";
         });
