@@ -601,8 +601,18 @@ export default function DashboardLayout({
   const router = useRouter();
 
   useEffect(() => {
-    const stored = localStorage.getItem("hb-sidebar-collapsed");
-    if (stored !== null) setSidebarCollapsed(stored === "true");
+    // Defer browser-only preference hydration until after the initial render so
+    // the server and client markup stay in sync.
+    const timeout = window.setTimeout(() => {
+      try {
+        const stored = localStorage.getItem("hb-sidebar-collapsed");
+        if (stored !== null) setSidebarCollapsed(stored === "true");
+      } catch {
+        // Keep the default expanded sidebar if browser storage is unavailable.
+      }
+    }, 0);
+
+    return () => window.clearTimeout(timeout);
   }, []);
 
   const toggleCollapse = () => {
