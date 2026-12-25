@@ -56,8 +56,10 @@ export function getChatDataIntents(messages) {
   if (!FOLLOW_UP.test(latest)) return [];
 
   for (let index = userMessages.length - 2; index >= 0; index -= 1) {
-    const inherited = detectExplicitIntents(userMessages[index].content);
+    const previous = userMessages[index].content.trim();
+    const inherited = detectExplicitIntents(previous);
     if (inherited.length > 0) return inherited;
+    if (!FOLLOW_UP.test(previous)) break;
   }
   return [];
 }

@@ -94,3 +94,26 @@ test("does not load personal data for generic definitions", () => {
   assert.deepEqual(getChatDataIntents([{ role: "user", content: "Explain task queues." }]), []);
   assert.deepEqual(getChatDataIntents([{ role: "user", content: "What is an expense?" }]), []);
 });
+
+
+test("does not inherit an old data domain across a new general topic", () => {
+  const conversation = [
+    { role: "user", content: "How much did I spend last week?" },
+    { role: "assistant", content: "Your total was 2,400." },
+    { role: "user", content: "What is the capital of Japan?" },
+    { role: "assistant", content: "Tokyo." },
+    { role: "user", content: "Why?" },
+  ];
+  assert.deepEqual(getChatDataIntents(conversation), []);
+});
+
+test("preserves an intent through a chain of explicit follow-ups", () => {
+  const conversation = [
+    { role: "user", content: "How much did I spend last week?" },
+    { role: "assistant", content: "Your total was 2,400." },
+    { role: "user", content: "What about yesterday?" },
+    { role: "assistant", content: "Your total yesterday was 100." },
+    { role: "user", content: "And last month?" },
+  ];
+  assert.deepEqual(getChatDataIntents(conversation), ["expenses"]);
+});
