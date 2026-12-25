@@ -72,6 +72,7 @@ function Sidebar({
   onToggleCollapse: () => void;
 }) {
   const pathname = usePathname();
+  const isAiPage = pathname === "/dashboard/ai";
   const router = useRouter();
 
   const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
@@ -150,7 +151,7 @@ function Sidebar({
           onClick={onMobileClose}
           style={{
             top: NAVBAR_HEIGHT,
-            bottom: "calc(50px + env(safe-area-inset-bottom, 0px))",
+            bottom: isAiPage ? "env(safe-area-inset-bottom, 0px)" : "calc(50px + env(safe-area-inset-bottom, 0px))",
             background: "var(--overlay)",
             backdropFilter: "blur(3px)",
           }}
@@ -165,7 +166,7 @@ function Sidebar({
         }`}
         style={{
           top: NAVBAR_HEIGHT,
-          bottom: "calc(50px + env(safe-area-inset-bottom, 0px))",
+          bottom: isAiPage ? "env(safe-area-inset-bottom, 0px)" : "calc(50px + env(safe-area-inset-bottom, 0px))",
           width: `min(${SIDEBAR_WIDTH}px, calc(100vw - 48px))`,
           background: "var(--surface)",
           borderRight: "1px solid var(--border)",
@@ -191,7 +192,7 @@ function Sidebar({
         className="hidden lg:flex fixed left-0 z-40 flex-col transition-[width] duration-300 ease-in-out"
         style={{
           top: NAVBAR_HEIGHT,
-          bottom: FOOTER_HEIGHT,
+          bottom: isAiPage ? 0 : FOOTER_HEIGHT,
           width: `${sidebarWidth}px`,
           background: "var(--surface)",
           borderRight: "1px solid var(--border)",
@@ -595,6 +596,7 @@ export default function DashboardLayout({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [fullName, setFullName] = useState("");
+  const isAiPage = usePathname() === "/dashboard/ai";
 
   const router = useRouter();
 
@@ -667,7 +669,7 @@ export default function DashboardLayout({
       />
 
       {/* MAIN APP AREA */}
-      <div className="hb-main-shell">
+      <div className={`hb-main-shell${isAiPage ? " hb-main-shell--ai" : ""}`}>
         <style>{`
           .hb-main-shell {
             margin-left: 0;
@@ -675,6 +677,23 @@ export default function DashboardLayout({
             padding-top: ${NAVBAR_HEIGHT + 20}px;
             padding-bottom: ${FOOTER_HEIGHT + 24}px;
             transition: margin-left 0.3s ease;
+          }
+
+          .hb-main-shell--ai {
+            height: 100dvh;
+            min-height: 0;
+            padding-top: ${NAVBAR_HEIGHT}px;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            overflow: hidden;
+          }
+
+          .hb-main-shell--ai .hb-page-container {
+            width: 100%;
+            max-width: none;
+            height: calc(100dvh - ${NAVBAR_HEIGHT}px - env(safe-area-inset-bottom, 0px));
+            min-height: 0;
+            margin: 0;
+            padding: 0;
           }
 
           @media (min-width: 1024px) {
@@ -718,7 +737,7 @@ export default function DashboardLayout({
         <main className="hb-page-container">{children}</main>
       </div>
 
-      <DashFooter sidebarCollapsed={sidebarCollapsed} />
+      {!isAiPage && <DashFooter sidebarCollapsed={sidebarCollapsed} />}
     </div>
   );
 }

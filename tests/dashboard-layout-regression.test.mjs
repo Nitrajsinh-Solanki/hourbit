@@ -18,8 +18,8 @@ test("work-hours save button remains readable in both themes when disabled", () 
 test("dashboard sidebars stay below the fixed header and above the footer", () => {
   const source = read("app/dashboard/layout.tsx");
   assert.match(source, /className="fixed top-0 left-0 right-0 z-\[60\]"/);
-  assert.match(source, /top: NAVBAR_HEIGHT,[\s\S]*bottom: "calc\(50px \+ env\(safe-area-inset-bottom, 0px\)\)",[\s\S]*width: `min\(\$\{SIDEBAR_WIDTH\}px, calc\(100vw - 48px\)\)`/);
-  assert.match(source, /top: NAVBAR_HEIGHT,[\s\S]*bottom: FOOTER_HEIGHT,[\s\S]*width: `\$\{sidebarWidth\}px`/);
+  assert.ok(source.includes('bottom: isAiPage ? "env(safe-area-inset-bottom, 0px)" : "calc(50px + env(safe-area-inset-bottom, 0px))"'));
+  assert.ok(source.includes("bottom: isAiPage ? 0 : FOOTER_HEIGHT"));
   assert.match(source, /allowReorder=\{false\}/);
   assert.match(source, /allowReorder\s*$/m);
   assert.match(source, /flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain/);
@@ -29,7 +29,16 @@ test("dashboard sidebars stay below the fixed header and above the footer", () =
 test("mobile drawer preserves the navbar and footer while open", () => {
   const source = read("app/dashboard/layout.tsx");
   assert.match(source, /className="fixed inset-x-0 z-40 lg:hidden"/);
-  assert.match(source, /top: NAVBAR_HEIGHT,[\s\S]*bottom: "calc\(50px \+ env\(safe-area-inset-bottom, 0px\)\)",[\s\S]*background: "var\(--overlay\)"/);
+  assert.ok(source.includes('bottom: isAiPage ? "env(safe-area-inset-bottom, 0px)" : "calc(50px + env(safe-area-inset-bottom, 0px))"'));
   assert.ok(source.includes("fixed left-0 z-50 flex flex-col lg:hidden"));
   assert.match(source, /height: calc\(50px \+ env\(safe-area-inset-bottom, 0px\)\) !important/);
+});
+
+
+test("Hourbit AI uses the full viewport and hides only its dashboard footer", () => {
+  const source = read("app/dashboard/layout.tsx");
+  assert.ok(source.includes('const isAiPage = usePathname() === "/dashboard/ai"'));
+  assert.ok(source.includes("hb-main-shell--ai"));
+  assert.ok(source.includes("height: 100dvh"));
+  assert.ok(source.includes('{!isAiPage && <DashFooter sidebarCollapsed={sidebarCollapsed} />}'));
 });

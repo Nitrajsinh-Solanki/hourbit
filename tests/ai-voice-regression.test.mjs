@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import test from "node:test";
+
+const source = readFileSync(join(process.cwd(), "app/dashboard/ai/page.tsx"), "utf8");
+
+test("voice transcription auto-sends after a two-second recognition pause", () => {
+  assert.match(source, /const VOICE_AUTO_SEND_DELAY_MS = 2000/);
+  assert.match(source, /window\.setTimeout\([\s\S]*VOICE_AUTO_SEND_DELAY_MS\)/);
+  assert.match(source, /void sendMessage\(undefined, voiceDraft\)/);
+});
+
+test("voice auto-send can be canceled or edited before the delay expires", () => {
+  assert.match(source, /function cancelVoiceAutoSend\(\)/);
+  assert.match(source, /onClick=\{cancelVoiceAutoSend\}/);
+  assert.match(source, /cancelVoiceAutoSend\(\);\s*setInput\(event\.target\.value\)/);
+});
+
+test("voice recognition errors and manual stop do not send empty transcripts", () => {
+  assert.match(source, /voiceRecognitionErrorRef\.current = true/);
+  assert.match(source, /!suppressVoiceCommitRef\.current && !voiceRecognitionErrorRef\.current/);
+  assert.match(source, /if \(voiceDraft\.trim\(\)\)/);
+});

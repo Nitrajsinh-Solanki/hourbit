@@ -49,6 +49,7 @@ type SpeechWindow = Window & {
 
 const MAX_MESSAGE_LENGTH = 2000;
 const MAX_SPEECH_LENGTH = 4500;
+const VOICE_AUTO_SEND_DELAY_MS = 2000;
 
 function mergeTranscript(base: string, transcript: string) {
   const left = base.trimEnd();
@@ -100,7 +101,8 @@ export default function HourbitAIPage() {
   const [voiceInputSupported, setVoiceInputSupported] = useState<boolean | null>(null);
   const [voiceOutputSupported, setVoiceOutputSupported] = useState<boolean | null>(null);
   const [speakingIndex, setSpeakingIndex] = useState<number | null>(null);
-  const [mobilePanelHeight, setMobilePanelHeight] = useState<number | null>(null);
+  const [mobileViewportHeight, setMobileViewportHeight] = useState<number | null>(null);
+  const [voiceSendPending, setVoiceSendPending] = useState(false);
 
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -111,6 +113,9 @@ export default function HourbitAIPage() {
   const finalTranscriptRef = useRef("");
   const interimTranscriptRef = useRef("");
   const suppressVoiceCommitRef = useRef(false);
+  const voiceRecognitionErrorRef = useRef(false);
+  const voiceSendTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const messagesRef = useRef<ChatMessage[]>([]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -132,16 +137,16 @@ export default function HourbitAIPage() {
     );
   }, []);
 
-  // Keep the chat composer inside the visible mobile viewport when the
-  // on-screen keyboard opens or the browser chrome changes size.
+  // Keep the full-height chat surface aligned with the visible mobile viewport,
+  // including when the on-screen keyboard or browser chrome changes size.
   useEffect(() => {
     const updateMobileHeight = () => {
       if (window.innerWidth >= 640) {
-        setMobilePanelHeight(null);
+        setMobileViewportHeight(null);
         return;
       }
       const visibleHeight = window.visualViewport?.height ?? window.innerHeight;
-      setMobilePanelHeight(Math.max(120, Math.min(760, visibleHeight - 244)));
+      setMobileViewportHeight(Math.max(220, visibleHeight - 64));
     };
 
     updateMobileHeight();
@@ -156,14 +161,24 @@ export default function HourbitAIPage() {
     };
   }, []);
 
+  function cancelVoiceAutoSend() {
+    if (voiceSendTimeoutRef.current !== null) {
+      window.clearTimeout(voiceSendTimeoutRef.current);
+      voiceSendTimeoutRef.current = null;
+    }
+    setVoiceSendPending(false);
+  }
+
   function stopVoiceInput(commitTranscript = true) {
     const recognition = recognitionRef.current;
     if (!recognition) {
       setIsListening(false);
+      if (!commitTranscript) cancelVoiceAutoSend();
       return;
     }
 
     suppressVoiceCommitRef.current = !commitTranscript;
+    if (!commitTranscript) cancelVoiceAutoSend();
     setIsListening(false);
     try {
       recognition.stop();
@@ -192,6 +207,8 @@ export default function HourbitAIPage() {
     }
     if (loading) return;
 
+    cancelVoiceAutoSend();
+    voiceRecognitionErrorRef.current = false;
     const speechWindow = window as SpeechWindow;
     const SpeechRecognitionConstructor =
       speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
@@ -245,7 +262,10 @@ export default function HourbitAIPage() {
     };
 
     recognition.onerror = (event) => {
-      if (!suppressVoiceCommitRef.current && event.error !== "aborted") setError(recognitionErrorMessage(event.error));
+      if (!suppressVoiceCommitRef.current && event.error !== "aborted") {
+        voiceRecognitionErrorRef.current = true;
+        setError(recognitionErrorMessage(event.error));
+      }
       setIsListening(false);
     };
 
@@ -254,13 +274,23 @@ export default function HourbitAIPage() {
       recognitionRef.current = null;
       setIsListening(false);
 
-      if (!suppressVoiceCommitRef.current) {
+      if (!suppressVoiceCommitRef.current && !voiceRecognitionErrorRef.current) {
         const spokenText = [finalTranscriptRef.current, interimTranscriptRef.current]
           .filter(Boolean)
           .join(" ")
           .trim();
         if (spokenText) {
-          setInput(mergeTranscript(voiceBaseRef.current, spokenText).slice(0, MAX_MESSAGE_LENGTH));
+          const voiceDraft = mergeTranscript(voiceBaseRef.current, spokenText).slice(0, MAX_MESSAGE_LENGTH);
+          setInput(voiceDraft);
+
+          if (voiceDraft.trim()) {
+            setVoiceSendPending(true);
+            voiceSendTimeoutRef.current = window.setTimeout(() => {
+              voiceSendTimeoutRef.current = null;
+              setVoiceSendPending(false);
+              void sendMessage(undefined, voiceDraft);
+            }, VOICE_AUTO_SEND_DELAY_MS);
+          }
         }
       }
       suppressVoiceCommitRef.current = false;
@@ -330,15 +360,17 @@ export default function HourbitAIPage() {
     window.speechSynthesis.speak(utterance);
   }
 
-  async function sendMessage(event?: FormEvent) {
+  async function sendMessage(event?: FormEvent, messageOverride?: string) {
     event?.preventDefault();
-    const text = input.trim();
+    const text = (messageOverride ?? input).trim();
     if (!text || loading || sendingRef.current) return;
 
+    cancelVoiceAutoSend();
     stopVoiceInput(false);
     stopSpeaking();
     sendingRef.current = true;
-    const nextMessages: ChatMessage[] = [...messages, { role: "user", content: text }];
+    const nextMessages: ChatMessage[] = [...messagesRef.current, { role: "user", content: text }];
+    messagesRef.current = nextMessages;
     setMessages(nextMessages);
     setInput("");
     setError("");
@@ -357,7 +389,9 @@ export default function HourbitAIPage() {
       const answer = data.truncated
         ? data.answer + "\n\nThe response may be incomplete. Ask me to continue."
         : data.answer;
-      setMessages((current) => [...current, { role: "assistant", content: answer }]);
+      const completedMessages: ChatMessage[] = [...messagesRef.current, { role: "assistant", content: answer }];
+      messagesRef.current = completedMessages;
+      setMessages(completedMessages);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     } finally {
@@ -379,6 +413,7 @@ export default function HourbitAIPage() {
     if (loading) return;
     stopVoiceInput(false);
     stopSpeaking();
+    messagesRef.current = [];
     setMessages([]);
     setInput("");
     setError("");
@@ -397,6 +432,10 @@ export default function HourbitAIPage() {
           // Ignore an already-ended browser recognition session.
         }
       }
+      if (voiceSendTimeoutRef.current !== null) {
+        window.clearTimeout(voiceSendTimeoutRef.current);
+        voiceSendTimeoutRef.current = null;
+      }
       if (typeof window !== "undefined" && window.speechSynthesis) {
         window.speechSynthesis.cancel();
       }
@@ -404,62 +443,41 @@ export default function HourbitAIPage() {
   }, []);
 
   return (
-    <section className="mx-auto flex w-full max-w-4xl flex-col gap-4 sm:gap-5">
-      <header className="flex items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3">
-          <div
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-            style={{
-              background: "color-mix(in srgb, var(--primary) 12%, var(--surface))",
-              border: "1px solid color-mix(in srgb, var(--primary) 24%, var(--border))",
-              color: "var(--primary)",
-            }}
-          >
-            <Sparkles size={19} aria-hidden="true" />
-          </div>
-          <div className="min-w-0">
-            <h1 className="text-lg font-semibold tracking-tight sm:text-xl" style={{ color: "var(--foreground)" }}>Hourbit AI</h1>
-            <p className="text-[10px] leading-4" style={{ color: "var(--muted)" }}>Ask by typing or speaking</p>
-          </div>
+    <section
+      className="flex h-full min-h-0 w-full flex-col"
+      style={{ height: mobileViewportHeight ? `${mobileViewportHeight}px` : "100%" }}
+    >
+      <header className="flex h-12 shrink-0 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <Sparkles size={18} aria-hidden="true" style={{ color: "var(--primary)" }} />
+          <h1 className="truncate text-sm font-semibold tracking-tight sm:text-base" style={{ color: "var(--foreground)" }}>
+            Hourbit AI
+          </h1>
         </div>
-        <Button
+        <button
           type="button"
-          variant="ghost"
-          size="sm"
           onClick={startNewChat}
           disabled={messages.length === 0 || loading}
-          className="rounded-xl"
-          style={{ color: "var(--foreground)", border: "1px solid var(--border)", background: "var(--surface)" }}
+          className="inline-flex min-h-9 shrink-0 items-center gap-2 rounded-full border-0 bg-transparent px-3 text-sm font-medium transition-colors hover:bg-soft disabled:cursor-not-allowed disabled:opacity-40"
+          style={{ color: "var(--foreground)" }}
         >
           <RotateCcw size={14} aria-hidden="true" />
           New chat
-        </Button>
+        </button>
       </header>
 
-      <div
-        className="flex h-[min(68dvh,760px)] min-h-0 flex-col overflow-hidden rounded-2xl sm:min-h-[440px]"
-        style={{
-          height: mobilePanelHeight ? mobilePanelHeight + "px" : undefined,
-          background: "var(--surface)",
-          border: "1px solid var(--border)",
-        }}
-      >
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
         <div
           role="log"
           aria-label="Conversation"
           aria-live="polite"
           aria-relevant="additions"
-          className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto overscroll-contain p-4 sm:gap-6 sm:p-6"
+          className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain px-4 py-5 sm:gap-7 sm:px-6 sm:py-6 lg:px-8"
           style={{ WebkitOverflowScrolling: "touch" }}
         >
           {messages.length === 0 ? (
-            <div className="my-auto flex w-full flex-col items-center justify-center gap-3 px-2 py-10 text-center">
-              <div
-                className="flex h-12 w-12 items-center justify-center rounded-2xl"
-                style={{ color: "var(--primary)", background: "var(--soft)" }}
-              >
-                <Sparkles size={24} aria-hidden="true" />
-              </div>
+            <div className="mx-auto my-auto flex w-full max-w-3xl flex-col items-center justify-center gap-3 px-2 py-10 text-center">
+              <Sparkles size={28} aria-hidden="true" style={{ color: "var(--primary)" }} />
               <h2 className="text-xl font-semibold tracking-tight sm:text-2xl" style={{ color: "var(--foreground)" }}>
                 What can I help you with?
               </h2>
@@ -469,15 +487,15 @@ export default function HourbitAIPage() {
             </div>
           ) : (
             messages.map((message, index) => (
-              <div key={index} className="w-full">
+              <div key={index} className="mx-auto w-full max-w-3xl">
                 {message.role === "user" ? (
                   <div className="flex justify-end">
                     <div
-                      className="max-w-[90%] whitespace-pre-wrap break-words rounded-2xl px-4 py-3 text-sm leading-6 sm:max-w-[80%]"
+                      className="max-w-[90%] whitespace-pre-wrap break-words rounded-3xl px-4 py-3 text-sm leading-6 sm:max-w-[80%]"
                       style={{
-                        background: "var(--primary)",
-                        color: "var(--on-primary)",
-                        borderBottomRightRadius: 6,
+                        background: "var(--soft)",
+                        color: "var(--foreground)",
+                        borderBottomRightRadius: 7,
                       }}
                     >
                       {message.content}
@@ -493,12 +511,8 @@ export default function HourbitAIPage() {
                         disabled={voiceOutputSupported === false}
                         aria-label={speakingIndex === index ? "Stop reading response aloud" : "Read response aloud"}
                         title={voiceOutputSupported === false ? "Spoken replies are not supported in this browser" : speakingIndex === index ? "Stop reading" : "Read response aloud"}
-                        className="inline-flex min-h-9 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50"
-                        style={{
-                          borderColor: "var(--border)",
-                          background: "var(--surface)",
-                          color: "var(--muted)",
-                        }}
+                        className="inline-flex min-h-8 items-center gap-2 rounded-lg border-0 bg-transparent px-3 py-1.5 text-xs font-medium transition-colors hover:bg-soft disabled:cursor-not-allowed disabled:opacity-50"
+                        style={{ color: "var(--muted)" }}
                       >
                         {speakingIndex === index ? <VolumeX size={15} aria-hidden="true" /> : <Volume2 size={15} aria-hidden="true" />}
                         {speakingIndex === index ? "Stop reading" : "Read aloud"}
@@ -511,7 +525,7 @@ export default function HourbitAIPage() {
           )}
 
           {loading ? (
-            <div className="flex items-center gap-2.5 py-1 text-sm" style={{ color: "var(--muted)" }}>
+            <div className="mx-auto flex w-full max-w-3xl items-center gap-2.5 py-1 text-sm" style={{ color: "var(--muted)" }}>
               <LoaderCircle size={16} className="animate-spin" aria-hidden="true" />
               Thinking…
             </div>
@@ -520,11 +534,10 @@ export default function HourbitAIPage() {
           {error ? (
             <div
               role="alert"
-              className="rounded-xl px-3 py-2.5 text-sm"
+              className="mx-auto w-full max-w-3xl rounded-xl px-3 py-2.5 text-sm"
               style={{
                 background: "color-mix(in srgb, var(--danger) 9%, transparent)",
                 color: "var(--danger-text)",
-                border: "1px solid color-mix(in srgb, var(--danger) 20%, transparent)",
               }}
             >
               {error}
@@ -533,17 +546,24 @@ export default function HourbitAIPage() {
           <div ref={bottomRef} />
         </div>
 
-        <form onSubmit={(event) => void sendMessage(event)} className="shrink-0 border-t p-3 sm:p-4" style={{ borderColor: "var(--border)", paddingBottom: "max(12px, env(safe-area-inset-bottom, 0px))" }}>
+        <form
+          onSubmit={(event) => void sendMessage(event)}
+          className="mx-auto w-full max-w-3xl shrink-0 px-3 pb-3 pt-2 sm:px-6 sm:pb-4"
+          style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom, 0px))" }}
+        >
           <div
-            className="flex items-end gap-2 rounded-2xl p-2 transition-colors"
-            style={{ background: "var(--background)", border: "1px solid var(--border-strong)" }}
+            className="flex items-end gap-2 rounded-3xl p-2 sm:gap-3 sm:p-3"
+            style={{ background: "var(--surface)", boxShadow: "var(--shadow-sm)" }}
           >
             <textarea
               ref={inputRef}
               rows={1}
               maxLength={MAX_MESSAGE_LENGTH}
               value={input}
-              onChange={(event) => setInput(event.target.value)}
+              onChange={(event) => {
+                cancelVoiceAutoSend();
+                setInput(event.target.value);
+              }}
               onKeyDown={handleKeyDown}
               placeholder="Message Hourbit AI…"
               aria-label="Message Hourbit AI"
@@ -555,59 +575,59 @@ export default function HourbitAIPage() {
               type="button"
               onClick={toggleVoiceInput}
               disabled={loading}
-              aria-label={isListening ? "Stop voice input" : "Start voice input"}
+              aria-label={isListening ? "Finish voice input" : "Start voice input"}
               aria-pressed={isListening}
-              title={isListening ? "Stop voice input" : voiceInputSupported === false ? "Voice input is unavailable in this browser" : "Speak your message"}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+              title={isListening ? "Finish voice input" : voiceInputSupported === false ? "Voice input is unavailable in this browser" : "Speak your message"}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-0 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
               style={{
-                borderColor: isListening ? "var(--danger)" : "var(--border)",
-                background: isListening ? "var(--danger-soft)" : "var(--surface)",
+                background: isListening ? "var(--danger-soft)" : "var(--soft)",
                 color: isListening ? "var(--danger-text)" : "var(--muted)",
               }}
             >
               {isListening ? <MicOff size={18} aria-hidden="true" /> : <Mic size={18} aria-hidden="true" />}
             </button>
-            <Button
+            <button
               type="submit"
-              variant="primary"
-              size="md"
-              iconOnly
               disabled={!input.trim() || loading}
               aria-label="Send message"
-              className="h-10 w-10 shrink-0 rounded-xl"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-0 transition-colors disabled:cursor-not-allowed disabled:opacity-40"
               style={{ background: "var(--primary)", color: "var(--on-primary)" }}
             >
-              {loading ? <LoaderCircle size={17} className="animate-spin" /> : <ArrowUp size={19} />}
-            </Button>
+              {loading ? <LoaderCircle size={17} className="animate-spin" aria-hidden="true" /> : <ArrowUp size={19} aria-hidden="true" />}
+            </button>
           </div>
 
           {isListening ? (
-            <div role="status" aria-live="polite" className="mt-2 flex items-center gap-2 px-1 text-xs" style={{ color: "var(--danger-text)" }}>
-              <span className="h-2 w-2 animate-pulse rounded-full" style={{ background: "var(--danger)" }} />
-              Listening… speak now. Your words will appear above and can be edited before sending.
+            <div role="status" aria-live="polite" className="mt-2 flex items-center gap-2 px-2 text-xs" style={{ color: "var(--danger-text)" }}>
+              <span className="h-2 w-2 shrink-0 animate-pulse rounded-full" style={{ background: "var(--danger)" }} />
+              <span>Listening… pause when you finish and it will send automatically.</span>
               <button type="button" onClick={() => stopVoiceInput(true)} className="ml-auto shrink-0 border-0 bg-transparent p-1 font-semibold" style={{ color: "var(--danger-text)" }}>
-                Stop
+                Finish
+              </button>
+            </div>
+          ) : voiceSendPending ? (
+            <div role="status" aria-live="polite" className="mt-2 flex items-center gap-2 px-2 text-xs" style={{ color: "var(--muted)" }}>
+              <span>Sending your voice message automatically…</span>
+              <button type="button" onClick={cancelVoiceAutoSend} className="ml-auto shrink-0 border-0 bg-transparent p-1 font-semibold" style={{ color: "var(--primary)" }}>
+                Cancel
               </button>
             </div>
           ) : voiceInputSupported === false ? (
-            <p className="mt-2 px-1 text-[10px] leading-4" style={{ color: "var(--muted)" }}>
-              Voice typing is unavailable in this browser. Try the latest Safari on iPhone or Chrome on Android, or continue typing.
+            <p className="mt-2 px-2 text-[11px] leading-4" style={{ color: "var(--muted)" }}>
+              Voice input is unavailable in this browser. You can still type your message.
             </p>
           ) : (
-            <p className="mt-2 px-1 text-[10px] leading-4" style={{ color: "var(--muted)" }}>
-              Tap the microphone to dictate. Review the transcription, then send it when ready.
+            <p className="mt-2 px-2 text-[11px] leading-4" style={{ color: "var(--muted)" }}>
+              Voice messages send automatically after a 2-second pause. Edit the transcript to cancel auto-send.
             </p>
           )}
-          <div className="mt-1 flex items-center justify-between gap-2 px-1">
+
+          <div className="mt-1 flex items-center justify-between gap-2 px-2">
             <span className="text-[10px]" style={{ color: "var(--muted)" }}>Enter to send · Shift + Enter for a new line</span>
             <span className="text-[10px]" style={{ color: "var(--muted)" }}>{input.length}/{MAX_MESSAGE_LENGTH}</span>
           </div>
         </form>
       </div>
-
-      <p className="px-1 text-center text-[10px] leading-5" style={{ color: "var(--muted)" }}>
-        Relevant account data may be sent to Groq for account-specific answers. AI responses can be inaccurate. Voice transcription uses your browser’s speech service; some browsers may process audio online. Spoken replies use your device’s speech engine.
-      </p>
     </section>
   );
 }
