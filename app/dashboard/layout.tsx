@@ -695,7 +695,7 @@ export default function DashboardLayout({
         onMobileMenuToggle={() => setMobileOpen((prev) => !prev)}
         mobileOpen={mobileOpen}
         fullName={fullName}
-        assistantActive={aiPanelState !== "closed"}
+        assistantActive={aiPanelState === "open"}
         onAssistantToggle={() => setAiPanelState((current) => reduceAiPanelState(current, "toggle"))}
       />
 
