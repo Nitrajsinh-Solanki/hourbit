@@ -146,23 +146,30 @@ function Sidebar({
     <>
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-30 lg:hidden"
+          className="fixed inset-x-0 z-40 lg:hidden"
           onClick={onMobileClose}
-          style={{ background: "var(--overlay)", backdropFilter: "blur(3px)" }}
+          style={{
+            top: NAVBAR_HEIGHT,
+            bottom: "calc(50px + env(safe-area-inset-bottom, 0px))",
+            background: "var(--overlay)",
+            backdropFilter: "blur(3px)",
+          }}
         />
       )}
 
       {/* Mobile */}
       <aside
-        className={`fixed top-0 left-0 h-screen z-40 flex flex-col lg:hidden transition-transform duration-300 ease-in-out ${
+        aria-label="Dashboard navigation"
+        className={`fixed left-0 z-50 flex flex-col lg:hidden transition-transform duration-300 ease-in-out ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
         style={{
-          width: `${SIDEBAR_WIDTH}px`,
+          top: NAVBAR_HEIGHT,
+          bottom: "calc(50px + env(safe-area-inset-bottom, 0px))",
+          width: `min(${SIDEBAR_WIDTH}px, calc(100vw - 48px))`,
           background: "var(--surface)",
           borderRight: "1px solid var(--border)",
-          paddingTop: `${NAVBAR_HEIGHT}px`,
-          paddingBottom: `${FOOTER_HEIGHT}px`,
+          overflow: "hidden",
         }}
       >
         <SidebarContent
@@ -172,6 +179,7 @@ function Sidebar({
           onLinkClick={onMobileClose}
           onLogout={requestLogout}
           onToggleCollapse={undefined}
+          allowReorder={false}
           navItems={navItems}
           onReorder={reorderNavItems}
         />
@@ -179,13 +187,14 @@ function Sidebar({
 
       {/* Desktop */}
       <aside
-        className="hidden lg:flex fixed top-0 left-0 h-screen z-40 flex-col transition-all duration-300 ease-in-out"
+        aria-label="Dashboard navigation"
+        className="hidden lg:flex fixed left-0 z-40 flex-col transition-[width] duration-300 ease-in-out"
         style={{
+          top: NAVBAR_HEIGHT,
+          bottom: FOOTER_HEIGHT,
           width: `${sidebarWidth}px`,
           background: "var(--surface)",
           borderRight: "1px solid var(--border)",
-          paddingTop: `${NAVBAR_HEIGHT}px`,
-          paddingBottom: `${FOOTER_HEIGHT}px`,
           overflow: "hidden",
         }}
       >
@@ -196,6 +205,7 @@ function Sidebar({
           onLinkClick={() => {}}
           onLogout={requestLogout}
           onToggleCollapse={onToggleCollapse}
+          allowReorder
           navItems={navItems}
           onReorder={reorderNavItems}
         />
@@ -219,6 +229,7 @@ function SidebarContent({
   onLinkClick,
   onLogout,
   onToggleCollapse,
+  allowReorder,
   navItems,
   onReorder,
 }: {
@@ -228,6 +239,7 @@ function SidebarContent({
   onLinkClick: () => void;
   onLogout: () => void;
   onToggleCollapse?: () => void;
+  allowReorder: boolean;
   navItems: typeof NAV_ITEMS;
   onReorder: (fromHref: string, toHref: string) => void;
 }) {
@@ -298,7 +310,7 @@ function SidebarContent({
         </div>
       )}
 
-      <nav className="flex-1 overflow-y-auto overflow-x-hidden px-3 py-4 space-y-1">
+      <nav className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain px-3 py-4 space-y-1">
         {navItems.map(({ label, href, icon: Icon }, index) => {
           const active =
             pathname === href ||
@@ -309,8 +321,8 @@ function SidebarContent({
             <Link
               href={href}
               onClick={onLinkClick}
-              title={collapsed ? label : "Drag to reorder"}
-              draggable={!collapsed}
+              title={collapsed ? label : allowReorder ? "Drag to reorder" : label}
+              draggable={allowReorder && !collapsed}
               onDragStart={(e) => {
                 if (collapsed) return;
                 e.dataTransfer.effectAllowed = "move";
@@ -330,7 +342,7 @@ function SidebarContent({
               }}
               className="flex-1 min-w-0 flex h-10 items-center gap-3 rounded-[10px] text-sm font-medium transition-colors duration-[120ms] no-underline"
               style={{
-                cursor: collapsed ? "pointer" : "grab",
+                cursor: collapsed || !allowReorder ? "pointer" : "grab",
                 background: active ? "var(--soft)" : "transparent",
                 border: "1px solid transparent",
                 borderLeft: active ? "3px solid var(--primary)" : "3px solid transparent",
@@ -361,9 +373,9 @@ function SidebarContent({
                 }}
               />
               {!collapsed && <span className="flex-1 min-w-0">{label}</span>}
-              {!collapsed && <GripVertical size={15} aria-hidden="true" style={{ color: "var(--muted)", flexShrink: 0 }} />}
+              {!collapsed && allowReorder && <GripVertical size={15} aria-hidden="true" style={{ color: "var(--muted)", flexShrink: 0 }} />}
             </Link>
-            {!collapsed && (
+            {!collapsed && allowReorder && (
               <div className="flex flex-col shrink-0">
                 <button
                   type="button"
@@ -441,7 +453,7 @@ function DashNavbar({
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-30"
+      className="fixed top-0 left-0 right-0 z-[60]"
       style={{
         height: `${NAVBAR_HEIGHT}px`,
         background: "var(--surface)",
@@ -523,10 +535,10 @@ function DashFooter({ sidebarCollapsed }: { sidebarCollapsed: boolean }) {
           }
         }
         @media (max-width: 1023px) {
-          .dash-footer { height: 50px !important; padding-left: 12px !important; padding-right: 12px !important; gap: 8px; }
+          .dash-footer { height: calc(50px + env(safe-area-inset-bottom, 0px)) !important; padding-left: 12px !important; padding-right: 12px !important; padding-bottom: env(safe-area-inset-bottom, 0px); gap: 8px; }
           .dash-footer > p { max-width: 48vw; overflow: hidden; text-overflow: ellipsis; font-size: 10px !important; }
           .dash-footer-links { gap: 12px !important; flex-shrink: 0; }
-          .hb-main-shell { padding-bottom: 72px !important; }
+          .hb-main-shell { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important; }
         }
       `}</style>
 

@@ -1568,17 +1568,18 @@ export default function TodayTrackPage() {
                     </span>
                   )}
                   <button
+                    type="button"
                     onClick={handleSave}
                     disabled={saving || !isDirty}
-                    className="flex items-center gap-2.5 px-8 py-3.5 rounded-xl font-mono font-medium text-[14px] transition-all border-none"
+                    className="inline-flex min-h-12 items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 rounded-xl font-mono font-medium text-[13px] sm:text-[14px] transition-[background-color,color,border-color,box-shadow,transform] duration-150 border"
                     style={{
-                      background: isDirty ? "var(--primary)" : "var(--border-strong)",
-                      boxShadow:  isDirty ? "0 0 24px color-mix(in srgb, var(--primary) 35%, transparent)" : "none",
-                      cursor:     isDirty ? "pointer" : "not-allowed",
-                      opacity:    isDirty ? 1 : 0.55,
-                      color:      isDirty ? "var(--on-primary)" : "var(--muted)",
+                      background: isDirty && !saving ? "var(--primary)" : "var(--soft)",
+                      borderColor: isDirty && !saving ? "var(--primary)" : "var(--border)",
+                      boxShadow: isDirty && !saving ? "0 0 24px color-mix(in srgb, var(--primary) 28%, transparent)" : "none",
+                      cursor: isDirty && !saving ? "pointer" : "not-allowed",
+                      color: isDirty && !saving ? "var(--on-primary)" : "var(--muted)",
                     }}
-                    onMouseEnter={e => { if (isDirty) (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)"; }}
+                    onMouseEnter={e => { if (isDirty && !saving) (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)"; }}
                     onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = "none"; }}>
                     {saving
                       ? <><RefreshCw size={15} className="animate-spin" /> Saving...</>
