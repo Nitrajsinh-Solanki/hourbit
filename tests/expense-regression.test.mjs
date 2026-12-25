@@ -4,20 +4,27 @@ import { readFile } from "node:fs/promises";
 import { APP_TIME_ZONE, addDaysToDateKey, dateKeyToUtcDate, getDateKeyInTimeZone, isValidDateKey } from "../app/lib/date-utils.mjs";
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 
-test("category removal is authenticated, user-scoped, and preserves transaction history", async () => {
+test("category removal deletes only the authenticated user's category and preserves transaction history", async () => {
   const route = await read("app/api/expenses/categories/route.ts");
-  assert.match(route, /export async function DELETE/);
-  assert.match(route, /requireAuth\(\)/);
-  assert.match(route, /ExpenseCategory\.deleteOne\(\{ userId, name \}\)/);
-  assert.match(route, /isHidden: true/);
-  assert.doesNotMatch(route, /Transaction\.(delete|update|find)/);
+  const remove = route.slice(route.indexOf("export async function DELETE"));
+  assert.match(remove, /requireAuth\(\)/);
+  assert.match(remove, /ExpenseCategory\.deleteOne\(\{ userId, name \}\)\.collation/);
+  assert.match(remove, /result\.deletedCount === 0/);
+  assert.doesNotMatch(remove, /isHidden:\s*true/);
+  assert.doesNotMatch(remove, /Transaction\.(delete|update|find)/);
 });
-test("default category visibility is persisted per user", async () => {
-  const model = await read("app/models/ExpenseCategory.ts");
+test("expense categories are user-created only and legacy hidden categories return only when re-added", async () => {
   const route = await read("app/api/expenses/categories/route.ts");
+  const get = route.slice(route.indexOf("export async function GET"), route.indexOf("export async function POST"));
+  const post = route.slice(route.indexOf("export async function POST"), route.indexOf("export async function DELETE"));
+  const model = await read("app/models/ExpenseCategory.ts");
+  assert.doesNotMatch(route, /DEFAULT_CATEGORIES|visibleDefaults|defaultCategories/);
   assert.match(model, /isHidden:[\s\S]*default: false/);
-  assert.match(route, /savedCategories\.filter\(\(category\) => category\.isHidden\)/);
-  assert.match(route, /hiddenDefaults\.has\(name\.toLowerCase\(\)\)/);
+  assert.match(get, /ExpenseCategory\.find\(\{[\s\S]*userId,[\s\S]*isHidden:\s*\{ \$ne: true \}/);
+  assert.match(get, /categories\.map\(\(category\) => category\.name\)/);
+  assert.match(post, /collation\(\{ locale: "en", strength: 2 \}\)/);
+  assert.match(post, /existingCategory\.isHidden = false/);
+  assert.match(post, /This category already exists/);
 });
 test("clear history requires auth and atomically scopes deletion and resets both balances", async () => {
   const route = await read("app/api/expenses/transactions/clear-history/route.ts");
