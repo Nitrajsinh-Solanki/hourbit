@@ -9,7 +9,6 @@ import {
   Plus,
   Trash2,
   Pencil,
-  CheckCheck,
   History,
   ListTodo,
   X,
@@ -550,11 +549,6 @@ function TodayTab({ userName }: { userName: string }) {
       .catch(() => {});
   }, [tasks, toastShownToday, userName, today]);
 
-  const completedCount = tasks.filter((t) => t.completed).length;
-  const allDone        = tasks.length > 0 && completedCount === tasks.length;
-  const progress       = tasks.length > 0 ? Math.round((completedCount / tasks.length) * 100) : 0;
-  const progressColor  = allDone ? "var(--success)" : progress >= 50 ? "var(--warning-text)" : "var(--primary)";
-
   const handleAdd = async () => {
     const text = inputVal.trim();
     if (!text) return;
@@ -649,29 +643,6 @@ function TodayTab({ userName }: { userName: string }) {
     }
   };
 
-  const handleMarkAll = async () => {
-    if (allDone) return;
-    setTasks((prev) =>
-      prev.map((t) => ({ ...t, completed: true, completedAt: t.completedAt || new Date().toISOString() }))
-    );
-    try {
-      const res  = await fetch("/api/todo", {
-        method:  "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body:    JSON.stringify({ action: "mark-all", date: today }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        setTasks(data.tasks);
-        setToastShownToday(data.allCompletedToastShown);
-      } else {
-        fetchTasks();
-      }
-    } catch {
-      toast.error("Failed to mark all");
-      fetchTasks();
-    }
-  };
 
   if (loading) {
     return (
@@ -690,60 +661,6 @@ function TodayTab({ userName }: { userName: string }) {
       {toastMsg && (
         <MotivationalToast message={toastMsg} onDone={() => setToastMsg(null)} />
       )}
-
-      <div
-        className="rounded-xl px-3.5 sm:px-4 py-2.5 w-full"
-        style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
-      >
-        <div className="flex items-center justify-between gap-2 mb-2 flex-wrap" >
-          <p className="text-[13px] font-semibold" style={{ color: "var(--foreground)" }}>
-            {allDone
-              ? "🎉 All done for today!"
-              : tasks.length === 0
-              ? "No tasks yet — add your first task"
-              : "Today's progress"}
-          </p>
-
-          <div className="flex items-center gap-2 flex-wrap">
-            <span
-              className="text-[11px] font-mono px-2.5 py-1 rounded-lg"
-              style={{ background: "var(--soft)", color: "var(--muted)", border: "1px solid var(--border-strong)" }}
-            >
-              {tasks.length} total
-            </span>
-            <span
-              className="text-[11px] font-mono px-2.5 py-1 rounded-lg"
-              style={{ background: "color-mix(in srgb, var(--success) 8%, transparent)", color: "var(--success)", border: "1px solid color-mix(in srgb, var(--success) 15%, transparent)" }}
-            >
-              {completedCount} done
-            </span>
-            <span
-              className="text-[11px] font-mono px-2.5 py-1 rounded-lg"
-              style={{
-                background: tasks.length - completedCount > 0 ? "color-mix(in srgb, var(--warning-text) 8%, transparent)" : "color-mix(in srgb, var(--success) 8%, transparent)",
-                color:      tasks.length - completedCount > 0 ? "var(--warning-text)" : "var(--success)",
-                border:     tasks.length - completedCount > 0 ? "1px solid color-mix(in srgb, var(--warning-text) 15%, transparent)" : "1px solid color-mix(in srgb, var(--success) 15%, transparent)",
-              }}
-            >
-              {tasks.length - completedCount} left
-            </span>
-            <p className="font-mono font-bold text-[13px]" style={{ color: progressColor }}>
-              {progress}%
-            </p>
-          </div>
-        </div>
-
-        <div className="rounded-full overflow-hidden" style={{ height: 5, background: "var(--soft)" }}>
-          <div
-            className="h-full rounded-full transition-all duration-700"
-            style={{
-              width:      `${progress}%`,
-              background: `linear-gradient(90deg, ${progressColor}, ${progressColor}99)`,
-              minWidth:   progress > 0 ? 12 : 0,
-            }}
-          />
-        </div>
-      </div>
 
       <div
         className="rounded-2xl p-4 sm:p-5 w-full"
@@ -843,23 +760,6 @@ function TodayTab({ userName }: { userName: string }) {
               {fmtDate(today).split(",")[0]}
             </span>
           </div>
-
-          {tasks.length > 0 && !allDone && (
-            <button
-              onClick={handleMarkAll}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12px] font-semibold border-none cursor-pointer transition-all shrink-0"
-              style={{
-                background: "color-mix(in srgb, var(--success) 10%, transparent)",
-                color:      "var(--success)",
-                border:     "1px solid color-mix(in srgb, var(--success) 22%, transparent)",
-              }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--success) 20%, transparent)"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--success) 10%, transparent)"; }}
-            >
-              <CheckCheck size={13} />
-              Mark All Done
-            </button>
-          )}
         </div>
 
         <div className="p-3 sm:p-4 flex flex-col gap-2.5">
@@ -1043,30 +943,6 @@ function TomorrowTab({ userName }: { userName: string }) {
     }
   };
 
-  const handleMarkAll = async () => {
-        const allDone = tasks.length > 0 && tasks.every((t) => t.completed);
-    if (allDone) return;
-    
-    setTasks((prev) =>
-      prev.map((t) => ({ ...t, completed: true, completedAt: t.completedAt || new Date().toISOString() }))
-    );
-    try {
-      const res  = await fetch("/api/todo", {
-        method:  "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body:    JSON.stringify({ action: "mark-all", date: tomorrow }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        setTasks(data.tasks);
-      } else {
-        fetchTasks();
-      }
-    } catch {
-      toast.error("Failed to mark all");
-      fetchTasks();
-    }
-  };
 
   if (loading) {
     return (
@@ -1243,23 +1119,6 @@ function TomorrowTab({ userName }: { userName: string }) {
               {fmtDate(tomorrow).split(",")[0]}
             </span>
           </div>
-
-          {tasks.length > 0 && !allDone && (
-            <button
-              onClick={handleMarkAll}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12px] font-semibold border-none cursor-pointer transition-all shrink-0"
-              style={{
-                background: "color-mix(in srgb, var(--success) 10%, transparent)",
-                color:      "var(--success)",
-                border:     "1px solid color-mix(in srgb, var(--success) 22%, transparent)",
-              }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--success) 20%, transparent)"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "color-mix(in srgb, var(--success) 10%, transparent)"; }}
-            >
-              <CheckCheck size={13} />
-              Mark All Done
-            </button>
-          )}
         </div>
 
         <div className="p-3 sm:p-4 flex flex-col gap-2.5">
