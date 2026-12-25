@@ -96,9 +96,11 @@ function recognitionErrorMessage(code: string) {
 export default function GlobalAiAssistant({
   onMinimize,
   onClose,
+  isOpen,
 }: {
   onMinimize: () => void;
   onClose: () => void;
+  isOpen: boolean;
 }) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -142,6 +144,32 @@ export default function GlobalAiAssistant({
       typeof SpeechSynthesisUtterance !== "undefined"
     );
   }, []);
+
+  useEffect(() => {
+    if (isOpen) return;
+
+    // The global panel remains mounted while hidden. Stop media capture and
+    // speech playback when it is closed or minimized, but keep the chat draft.
+    suppressVoiceCommitRef.current = true;
+    const recognition = recognitionRef.current;
+    recognitionRef.current = null;
+    if (recognition) {
+      try {
+        recognition.abort();
+      } catch {
+        // Ignore an already-ended recognition session.
+      }
+    }
+    if (voiceSendTimeoutRef.current !== null) {
+      window.clearTimeout(voiceSendTimeoutRef.current);
+      voiceSendTimeoutRef.current = null;
+    }
+    setIsListening(false);
+    setVoiceSendPending(false);
+    speechRef.current = null;
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    setSpeakingIndex(null);
+  }, [isOpen]);
 
   function cancelVoiceAutoSend() {
     if (voiceSendTimeoutRef.current !== null) {
