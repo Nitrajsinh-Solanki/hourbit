@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { ReactNode } from "react";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Toaster } from "react-hot-toast";
+import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL, AUTHOR } from "@/app/lib/seo";
 import "./globals.css";
 
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-screen flex flex-col bg-background text-foreground font-sans">
         {children}
         <Toaster position="bottom-right" toastOptions={{ style: { background: "var(--surface-raised)", color: "var(--foreground)", border: "1px solid var(--border)", borderRadius: "10px", boxShadow: "var(--shadow-md)", fontFamily: "var(--font-inter)" } }} />
+        <Analytics />
       </body>
     </html>
   );
