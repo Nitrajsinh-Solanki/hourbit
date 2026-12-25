@@ -82,8 +82,9 @@ test("transaction additions notify the mounted transaction history view", async 
 test("mobile footer is compact and content clears it", async () => {
   const source = await read("app/dashboard/layout.tsx");
   assert.match(source, /@media \(max-width: 1023px\)/);
-  assert.match(source, /height: 50px !important/);
-  assert.match(source, /padding-bottom: 72px !important/);
+  assert.match(source, /height: calc\(50px \+ env\(safe-area-inset-bottom, 0px\)\) !important/);
+  assert.match(source, /padding-bottom: env\(safe-area-inset-bottom, 0px\)/);
+  assert.match(source, /padding-bottom: calc\(72px \+ env\(safe-area-inset-bottom, 0px\)\) !important/);
 });
 
 test("analysis, daily buckets and trend calculations share UTC date-only boundaries", async () => {

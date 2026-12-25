@@ -30,6 +30,6 @@ test("mobile drawer preserves the navbar and footer while open", () => {
   const source = read("app/dashboard/layout.tsx");
   assert.match(source, /className="fixed inset-x-0 z-40 lg:hidden"/);
   assert.match(source, /top: NAVBAR_HEIGHT,[\s\S]*bottom: "calc\(50px \+ env\(safe-area-inset-bottom, 0px\)\)",[\s\S]*background: "var\(--overlay\)"/);
-  assert.match(source, /className="fixed left-0 z-50 flex flex-col lg:hidden/);
+  assert.ok(source.includes("fixed left-0 z-50 flex flex-col lg:hidden"));
   assert.match(source, /height: calc\(50px \+ env\(safe-area-inset-bottom, 0px\)\) !important/);
 });

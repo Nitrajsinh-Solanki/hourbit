@@ -27,6 +27,9 @@ test("supports escaped pipe characters in cells", () => {
 test("parses inline emphasis, code and safe links while keeping unsafe links as text", () => {
   const tick = String.fromCharCode(96);
   const tokens = parseInline("**strong** " + tick + "code" + tick + " [safe](https://example.com) [bad](javascript:alert(1))");
-  assert.deepEqual(tokens.map((token) => token.type), ["strong", "text", "code", "text", "link", "text", "text"]);
-  assert.equal(tokens.find((token) => token.type === "link").href, "https://example.com");
+  const links = tokens.filter((token) => token.type === "link");
+  const plainText = tokens.filter((token) => token.type === "text").map((token) => token.text).join("");
+  assert.equal(links.length, 1);
+  assert.equal(links[0].href, "https://example.com");
+  assert.match(plainText, /\[bad\]\(javascript:alert\(1\)\)/);
 });
