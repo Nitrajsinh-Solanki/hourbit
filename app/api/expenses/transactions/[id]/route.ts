@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import { connectDB } from "@/app/lib/mongodb";
 import Transaction from "@/app/models/Transaction";
 import Wallet from "@/app/models/Wallet";
+import ExpenseCategory from "@/app/models/ExpenseCategory";
 import { requireAuth } from "@/app/lib/authGuard";
 
 // ─── GET: fetch single transaction ────────────────────────────────────────────
@@ -66,9 +67,14 @@ export async function PATCH(
   if (paymentMethod !== undefined && !["cash", "online"].includes(paymentMethod)) {
     return NextResponse.json({ error: "Invalid payment method" }, { status: 400 });
   }
-  if (category !== undefined && (typeof category !== "string" || category.length > 100)) {
+  if (category !== undefined && (
+    typeof category !== "string" ||
+    !category.trim() ||
+    category.trim().length > 50
+  )) {
     return NextResponse.json({ error: "Invalid category" }, { status: 400 });
   }
+  const normalizedCategory = typeof category === "string" ? category.trim() : undefined;
   if (note !== undefined && (typeof note !== "string" || note.length > 1000)) {
     return NextResponse.json({ error: "Invalid note" }, { status: 400 });
   }
@@ -94,6 +100,21 @@ export async function PATCH(
       if (transaction.type === "transfer") {
         response = { status: 409, body: { error: "Transfers cannot be edited. Delete this transfer and create a new one." } };
         return;
+      }
+
+      // New category selections must come from this user's saved category list.
+      // Keep an existing historical label when the transaction itself is edited.
+      if (normalizedCategory !== undefined && normalizedCategory !== transaction.category) {
+        const savedCategory = await ExpenseCategory.findOne({
+          userId,
+          name: normalizedCategory,
+          isHidden: { $ne: true },
+        }).collation({ locale: "en", strength: 2 }).session(session);
+
+        if (!savedCategory) {
+          response = { status: 400, body: { error: "Choose a category from your saved categories or add it first" } };
+          return;
+        }
       }
 
       const wallet = await Wallet.findOne({ userId }).session(session);
@@ -163,7 +184,7 @@ export async function PATCH(
       wallet.onlineBalance = nextOnline;
       transaction.amount = newAmount;
       transaction.paymentMethod = newMethod;
-      if (category !== undefined) transaction.category = category;
+      if (normalizedCategory !== undefined) transaction.category = normalizedCategory;
       if (note !== undefined) transaction.note = note;
       transaction.date = newDate;
 

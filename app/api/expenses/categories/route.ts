@@ -4,20 +4,6 @@ import { connectDB } from "@/app/lib/mongodb";
 import ExpenseCategory from "@/app/models/ExpenseCategory";
 import { requireAuth } from "@/app/lib/authGuard";
 
-const DEFAULT_CATEGORIES = [
-  "Food",
-  "Travel",
-  "Petrol",
-  "Shopping",
-  "Bills",
-  "Health",
-  "Entertainment",
-  "Rent",
-  "Recharge",
-  "Groceries",
-  "Miscellaneous",
-];
-
 export async function GET() {
   try {
     const authResult = await requireAuth();
@@ -28,20 +14,14 @@ export async function GET() {
     const userId = authResult.payload.userId;
     await connectDB();
 
-    const savedCategories = await ExpenseCategory.find({ userId }).sort({ name: 1 }).lean();
-    const hiddenDefaults = new Set(
-      savedCategories.filter((category) => category.isHidden).map((category) => category.name.toLowerCase())
-    );
-    const customCategories = savedCategories
-      .filter((category) => !category.isHidden)
-      .map((category) => category.name);
-    const visibleDefaults = DEFAULT_CATEGORIES.filter((name) => !hiddenDefaults.has(name.toLowerCase()));
+    const categories = await ExpenseCategory.find({
+      userId,
+      isHidden: { $ne: true },
+    }).sort({ name: 1 }).lean();
 
     return NextResponse.json({
       success: true,
-      categories: [...visibleDefaults, ...customCategories],
-      defaultCategories: visibleDefaults,
-      customCategories,
+      categories: categories.map((category) => category.name),
     });
   } catch (error) {
     console.error("Error fetching categories:", error);
@@ -69,11 +49,30 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Category name must be 50 characters or fewer" }, { status: 400 });
     }
 
-    if (DEFAULT_CATEGORIES.some((category) => category.toLowerCase() === trimmedName.toLowerCase())) {
-      return NextResponse.json({ error: "This category already exists as a default category" }, { status: 400 });
+    await connectDB();
+
+    // A legacy category may be hidden from the old default-category system.
+    // It becomes a regular user category only when the user explicitly adds it.
+    const existingCategory = await ExpenseCategory.findOne({
+      userId,
+      name: trimmedName,
+    }).collation({ locale: "en", strength: 2 });
+
+    if (existingCategory) {
+      if (!existingCategory.isHidden) {
+        return NextResponse.json({ error: "This category already exists" }, { status: 400 });
+      }
+
+      existingCategory.isHidden = false;
+      await existingCategory.save();
+
+      return NextResponse.json({
+        success: true,
+        message: "Category added successfully",
+        category: existingCategory.name,
+      });
     }
 
-    await connectDB();
     try {
       const category = await ExpenseCategory.create({ userId, name: trimmedName, isHidden: false });
       return NextResponse.json({
@@ -108,15 +107,13 @@ export async function DELETE(request: Request) {
     }
 
     await connectDB();
-    const defaultName = DEFAULT_CATEGORIES.find((category) => category.toLowerCase() === name.toLowerCase());
-    if (defaultName) {
-      await ExpenseCategory.findOneAndUpdate(
-        { userId, name: defaultName },
-        { $set: { isHidden: true }, $setOnInsert: { userId, name: defaultName } },
-        { upsert: true, new: true, runValidators: true }
-      );
-    } else {
-      await ExpenseCategory.deleteOne({ userId, name });
+    const result = await ExpenseCategory.deleteOne({ userId, name }).collation({
+      locale: "en",
+      strength: 2,
+    });
+
+    if (result.deletedCount === 0) {
+      return NextResponse.json({ error: "Category not found" }, { status: 404 });
     }
 
     return NextResponse.json({ success: true, message: "Category removed" });

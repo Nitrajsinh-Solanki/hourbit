@@ -51,6 +51,15 @@ test("transaction date validation uses strict India date-only parsing and a 90-d
   assert.equal(getDateKeyInTimeZone(new Date("2024-01-01T18:30:00.000Z")), "2024-01-02");
 });
 
+test("editing an expense cannot assign a category that the user has not saved", async () => {
+  const route = await read("app/api/expenses/transactions/[id]/route.ts");
+  assert.match(route, /import ExpenseCategory from/);
+  assert.match(route, /normalizedCategory !== transaction\.category/);
+  assert.match(route, /ExpenseCategory\.findOne\(\{[\s\S]*userId,[\s\S]*name: normalizedCategory,[\s\S]*isHidden: \{ \$ne: true \}/);
+  assert.match(route, /Choose a category from your saved categories or add it first/);
+  assert.match(route, /if \(normalizedCategory !== undefined\) transaction\.category = normalizedCategory/);
+});
+
 test("history month filters use UTC half-open month boundaries", async () => {
   const route = await read("app/api/expenses/transactions/route.ts");
   assert.match(route, /Date\.UTC\(year, monthNum - 1, 1\)/);

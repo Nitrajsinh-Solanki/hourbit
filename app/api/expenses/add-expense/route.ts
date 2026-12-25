@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import { NextResponse } from "next/server";
 import { connectDB } from "@/app/lib/mongodb";
 import Wallet from "@/app/models/Wallet";
+import ExpenseCategory from "@/app/models/ExpenseCategory";
 import Transaction from "@/app/models/Transaction";
 import { requireAuth } from "@/app/lib/authGuard";
 import { addDaysToDateKey, dateKeyToUtcDate, getDateKeyInTimeZone, isValidDateKey } from "@/app/lib/date-utils.mjs";
@@ -44,12 +45,13 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!category) {
+    if (typeof category !== "string" || !category.trim() || category.trim().length > 50) {
       return NextResponse.json(
-        { error: "Category is required" },
+        { error: "A valid category is required" },
         { status: 400 }
       );
     }
+    const normalizedCategory = category.trim();
 
     const parsedDate = parseTransactionDate(date);
     if (!parsedDate) {
@@ -64,6 +66,19 @@ export async function POST(request: Request) {
     const transactionDate = parsedDate.date;
 
     await connectDB();
+
+    const savedCategory = await ExpenseCategory.findOne({
+      userId,
+      name: normalizedCategory,
+      isHidden: { $ne: true },
+    }).collation({ locale: "en", strength: 2 });
+
+    if (!savedCategory) {
+      return NextResponse.json(
+        { error: "Choose a category from your saved categories or add it first" },
+        { status: 400 }
+      );
+    }
 
     let wallet: any = null;
     let transaction: any = null;
@@ -93,7 +108,7 @@ export async function POST(request: Request) {
           type: "expense",
           amount,
           paymentMethod,
-          category,
+          category: savedCategory.name,
           note: note || "",
           date: transactionDate,
         }], { session });

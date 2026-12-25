@@ -21,7 +21,7 @@ const ExpenseCategorySchema = new Schema<IExpenseCategory>(
       required: true,
       trim: true,
     },
-    // Default categories are stored only when hidden; custom categories remain visible.
+    // Legacy hidden categories stay hidden until the user explicitly adds them again.
     isHidden: {
       type: Boolean,
       default: false,

@@ -89,11 +89,6 @@ const minDateStr = () => addDaysToDateKey(todayStr(), -90);
 const formatDisplayDate = (dateString: string) =>
   formatDateKey(dateString.slice(0, 10), { day: "2-digit", month: "short", year: "numeric" });
 
-const DEFAULT_CATEGORIES = [
-  "Food", "Travel", "Petrol", "Shopping", "Bills",
-  "Health", "Entertainment", "Rent", "Recharge", "Groceries", "Miscellaneous",
-];
-
 const CAT_COLORS = ["var(--primary)"];
 
 // ─── Global CSS ───────────────────────────────────────────────────────────────
@@ -1235,8 +1230,9 @@ function AddExpenseModal({
             className="inp"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
+            disabled={categories.length === 0}
           >
-            <option value="">Select a category…</option>
+            <option value="">{categories.length > 0 ? "Select a category…" : "Add a category first"}</option>
             {categories.map((c) => (
               <option key={c} value={c}>
                 {c}
@@ -1387,8 +1383,9 @@ function EditModal({
               className="inp"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
+            disabled={categories.length === 0}
             >
-              <option value="">Select a category…</option>
+              <option value="">{categories.length > 0 ? "Select a category…" : "Add a category first"}</option>
               {categories.map((c) => (
                 <option key={c} value={c}>
                   {c}
@@ -2282,7 +2279,7 @@ function ManageTab({
     <>
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       <div className="surface" style={{ padding: 20 }}>
-        <p className="section-title"><Tag size={14} color="var(--ac)" />Add Custom Category</p>
+        <p className="section-title"><Tag size={14} color="var(--ac)" />Add Category</p>
         <div className="category-add-row">
           <input
             className="inp category-add-input"
@@ -2309,17 +2306,23 @@ function ManageTab({
 
       <div className="surface" style={{ padding: 20 }}>
         <p className="section-title"><Layers size={14} color="var(--ac)" />All Categories ({categories.length})</p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          {categories.map((cat, i) => (
-            <span key={cat} className="category-chip" style={{ padding: "6px 9px 6px 12px", borderRadius: 7, fontSize: 12, fontWeight: 500, background: "var(--sf2)", border: "1px solid var(--b1)", color: "var(--tx2)", display: "inline-flex", alignItems: "center", gap: 7 }}>
-              <span style={{ width: 6, height: 6, borderRadius: "50%", background: CAT_COLORS[i % CAT_COLORS.length], flexShrink: 0 }} />
-              {cat}
-              <button type="button" aria-label={"Remove " + cat + " category"} title="Remove category" disabled={removingCategory === cat} onClick={() => setCategoryToRemove(cat)} style={{ border: 0, background: "transparent", color: "var(--tx3)", padding: 2, display: "inline-flex", cursor: "pointer", opacity: removingCategory === cat ? 0.5 : 1 }}>
-                {removingCategory === cat ? <Loader2 size={12} className="spin" /> : <X size={12} />}
-              </button>
-            </span>
-          ))}
-        </div>
+        {categories.length > 0 ? (
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {categories.map((cat, i) => (
+              <span key={cat} className="category-chip" style={{ padding: "6px 9px 6px 12px", borderRadius: 7, fontSize: 12, fontWeight: 500, background: "var(--sf2)", border: "1px solid var(--b1)", color: "var(--tx2)", display: "inline-flex", alignItems: "center", gap: 7 }}>
+                <span style={{ width: 6, height: 6, borderRadius: "50%", background: CAT_COLORS[i % CAT_COLORS.length], flexShrink: 0 }} />
+                {cat}
+                <button type="button" aria-label={"Remove " + cat + " category"} title="Remove category" disabled={removingCategory === cat} onClick={() => setCategoryToRemove(cat)} style={{ border: 0, background: "transparent", color: "var(--tx3)", padding: 2, display: "inline-flex", cursor: "pointer", opacity: removingCategory === cat ? 0.5 : 1 }}>
+                  {removingCategory === cat ? <Loader2 size={12} className="spin" /> : <X size={12} />}
+                </button>
+              </span>
+            ))}
+          </div>
+        ) : (
+          <p style={{ color: "var(--tx3)", fontSize: 13 }}>
+            No categories yet. Add your first category above.
+          </p>
+        )}
       </div>
 
       <div className="surface" style={{ padding: 20, border: "1px solid color-mix(in srgb, var(--danger-text) 35%, transparent)" }}>
@@ -2394,7 +2397,7 @@ function ManageTab({
 export default function ExpensesPage() {
   const [wallet, setWallet] = useState<WalletData | null>(null);
   const [walletLoading, setWalletLoading] = useState(true);
-  const [categories, setCategories] = useState<string[]>(DEFAULT_CATEGORIES);
+  const [categories, setCategories] = useState<string[]>([]);
   const [activeTab, setActiveTab] = useState<"transactions" | "analysis" | "manage">("transactions");
   const [addMoneyOpen, setAddMoneyOpen] = useState(false);
   const [transferOpen, setTransferOpen] = useState(false);
