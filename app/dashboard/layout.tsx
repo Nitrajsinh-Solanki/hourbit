@@ -827,6 +827,7 @@ export default function DashboardLayout({
         aria-hidden={aiPanelState !== "open"}
       >
         <GlobalAiAssistant
+          isOpen={aiPanelState === "open"}
           onMinimize={() => setAiPanelState((current) => reduceAiPanelState(current, "minimize"))}
           onClose={() => setAiPanelState((current) => reduceAiPanelState(current, "close"))}
         />
