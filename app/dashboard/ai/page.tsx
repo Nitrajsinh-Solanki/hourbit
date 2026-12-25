@@ -113,7 +113,7 @@ export default function HourbitAIPage() {
   const interimTranscriptRef = useRef("");
   const suppressVoiceCommitRef = useRef(false);
   const voiceRecognitionErrorRef = useRef(false);
-  const voiceSendTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const voiceSendTimeoutRef = useRef<number | null>(null);
   const messagesRef = useRef<ChatMessage[]>([]);
 
   useEffect(() => {
