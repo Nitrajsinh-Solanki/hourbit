@@ -141,7 +141,7 @@ export default function HourbitAIPage() {
         return;
       }
       const visibleHeight = window.visualViewport?.height ?? window.innerHeight;
-      setMobilePanelHeight(Math.max(180, Math.min(760, visibleHeight - 224)));
+      setMobilePanelHeight(Math.max(120, Math.min(760, visibleHeight - 244)));
     };
 
     updateMobileHeight();
@@ -223,6 +223,7 @@ export default function HourbitAIPage() {
     };
 
     recognition.onresult = (event) => {
+      if (suppressVoiceCommitRef.current) return;
       let finalText = finalTranscriptRef.current;
       let interimText = "";
 
@@ -244,7 +245,7 @@ export default function HourbitAIPage() {
     };
 
     recognition.onerror = (event) => {
-      if (event.error !== "aborted") setError(recognitionErrorMessage(event.error));
+      if (!suppressVoiceCommitRef.current && event.error !== "aborted") setError(recognitionErrorMessage(event.error));
       setIsListening(false);
     };
 
