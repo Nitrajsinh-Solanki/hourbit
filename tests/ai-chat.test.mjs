@@ -86,3 +86,11 @@ test("allows longer assistant history without increasing the user input limit", 
     { role: "user", content: "Follow-up" },
   ]).ok, false);
 });
+
+
+test("does not load personal data for generic definitions", () => {
+  assert.deepEqual(getChatDataIntents([{ role: "user", content: "What does WPM mean?" }]), []);
+  assert.deepEqual(getChatDataIntents([{ role: "user", content: "What is a wallet?" }]), []);
+  assert.deepEqual(getChatDataIntents([{ role: "user", content: "Explain task queues." }]), []);
+  assert.deepEqual(getChatDataIntents([{ role: "user", content: "What is an expense?" }]), []);
+});
