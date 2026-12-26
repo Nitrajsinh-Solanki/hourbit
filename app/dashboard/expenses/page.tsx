@@ -1685,6 +1685,7 @@ function TransactionsTab({
   const [filterMethod, setFilterMethod] = useState("");
   const [filterCategory, setFilterCategory] = useState("");
   const [filterMonth, setFilterMonth] = useState(monthStr());
+  const [filterDate, setFilterDate] = useState("");
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [editTxn, setEditTxn] = useState<Transaction | null>(null);
   const [deleteTxn, setDeleteTxn] = useState<Transaction | null>(null);
@@ -1700,6 +1701,7 @@ function TransactionsTab({
     if (filterMethod) p.set("paymentMethod", filterMethod);
     if (filterCategory) p.set("category", filterCategory);
     if (filterMonth) p.set("month", filterMonth);
+    if (filterDate) p.set("date", filterDate);
     if (search) p.set("search", search);
     try {
       const res = await fetch(`/api/expenses/transactions?${p}`);
@@ -1710,7 +1712,7 @@ function TransactionsTab({
       }
     } catch {}
     finally { setLoading(false); }
-  }, [page, filterType, filterMethod, filterCategory, filterMonth, search]);
+  }, [page, filterType, filterMethod, filterCategory, filterMonth, filterDate, search]);
 
   useEffect(() => { fetchTxns(); }, [fetchTxns]);
   useEffect(() => {
@@ -1718,7 +1720,7 @@ function TransactionsTab({
     window.addEventListener("expenses:changed", refreshTransactions);
     return () => window.removeEventListener("expenses:changed", refreshTransactions);
   }, [fetchTxns]);
-  useEffect(() => { setSelected(new Set()); }, [filterType, filterMethod, filterCategory, filterMonth, search, page]);
+  useEffect(() => { setSelected(new Set()); }, [filterType, filterMethod, filterCategory, filterMonth, filterDate, search, page]);
 
   const toggleSelect = (id: string) => {
     setSelected((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
@@ -1858,7 +1860,8 @@ function TransactionsTab({
           )}
         </div>
 
-        <input className="filter-select" type="month" value={filterMonth} onChange={(e) => { setFilterMonth(e.target.value); setPage(1); }} />
+        <input className="filter-select" aria-label="Filter by month" type="month" value={filterMonth} onChange={(e) => { setFilterMonth(e.target.value); setFilterDate(""); setPage(1); }} />
+        <input className="filter-select" aria-label="Filter by date" type="date" value={filterDate} onChange={(e) => { setFilterDate(e.target.value); setPage(1); }} />
 
         <select className="filter-select" value={filterType} onChange={(e) => { setFilterType(e.target.value); setPage(1); }}>
           <option value="">All types</option>
