@@ -170,13 +170,14 @@ test("Expenses preserves its bespoke CSS reset while dialogs remain responsive",
 });
 
 
-test("transaction history supports an exact date filter while retaining month filtering", async () => {
+test("transaction history uses one exact date selector without a duplicate month selector", async () => {
   const route = await read("app/api/expenses/transactions/route.ts");
   const page = await read("app/dashboard/expenses/page.tsx");
   assert.match(route, /const date = searchParams\.get\("date"\)/);
   assert.match(route, /if \(date && isValidDateKey\(date\)\)/);
   assert.match(route, /dateKeyToUtcDate\(date\)/);
-  assert.match(route, /else if \(month\)/);
   assert.match(page, /aria-label="Filter by date" type="date"/);
   assert.match(page, /p\.set\("date", filterDate\)/);
+  assert.doesNotMatch(page, /aria-label="Filter by month"/);
+  assert.doesNotMatch(page, /filterMonth|p\.set\("month"/);
 });
