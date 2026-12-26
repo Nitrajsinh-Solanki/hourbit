@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/app/lib/mongodb";
 import Transaction from "@/app/models/Transaction";
 import { requireAuth } from "@/app/lib/authGuard";
+import { isValidDateKey, dateKeyToUtcDate } from "@/app/lib/date-utils.mjs";
 
 export async function GET(request: Request) {
   try {
@@ -25,6 +26,7 @@ export async function GET(request: Request) {
     const paymentMethod = searchParams.get("paymentMethod");
     const category = searchParams.get("category");
     const month = searchParams.get("month");
+    const date = searchParams.get("date");
     const search = searchParams.get("search");
 
     await connectDB();
@@ -48,7 +50,11 @@ export async function GET(request: Request) {
       query.category = category;
     }
 
-    if (month) {
+    if (date && isValidDateKey(date)) {
+      const startDate = dateKeyToUtcDate(date);
+      const endDate = new Date(startDate.getTime() + 24 * 60 * 60 * 1000);
+      query.date = { $gte: startDate, $lt: endDate };
+    } else if (month) {
       const [year, monthNum] = month.split("-").map(Number);
       if (Number.isInteger(year) && Number.isInteger(monthNum) && monthNum >= 1 && monthNum <= 12) {
         const startDate = new Date(Date.UTC(year, monthNum - 1, 1));
