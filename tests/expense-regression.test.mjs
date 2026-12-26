@@ -168,3 +168,15 @@ test("Expenses preserves its bespoke CSS reset while dialogs remain responsive",
   assert.match(styles, /margin:auto 0 0;\s*width:100%;\s*max-width:none;\s*max-height:calc\(100vh/s);
   assert.match(dialog, /mt-5 flex flex-wrap justify-end gap-2/);
 });
+
+
+test("transaction history supports an exact date filter while retaining month filtering", async () => {
+  const route = await read("app/api/expenses/transactions/route.ts");
+  const page = await read("app/dashboard/expenses/page.tsx");
+  assert.match(route, /const date = searchParams\.get\("date"\)/);
+  assert.match(route, /if \(date && isValidDateKey\(date\)\)/);
+  assert.match(route, /dateKeyToUtcDate\(date\)/);
+  assert.match(route, /else if \(month\)/);
+  assert.match(page, /aria-label="Filter by date" type="date"/);
+  assert.match(page, /p\.set\("date", filterDate\)/);
+});
