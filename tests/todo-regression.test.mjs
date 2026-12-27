@@ -124,3 +124,13 @@ test("to-do page queries the explicit India date and refreshes on rollover", asy
   assert.doesNotMatch(page, /JSON.stringify\(\{ action: "mark-all", date: today \}\)/);
   assert.doesNotMatch(page, /Mark All Done|Today\'s progress/);
 });
+
+test("personal and work task cards use distinct semantic theme colors", async () => {
+  const page = await read("app/dashboard/todo/page.tsx");
+  assert.match(page, /const categoryColor = \(task\.category \?\? "personal"\) === "work" \? "var\(--success\)" : "var\(--primary\)"/);
+  assert.match(page, /background: `color-mix\(in srgb, \$\{categoryColor\} 14%, var\(--surface\)\)`/);
+  assert.match(page, /color: `color-mix\(in srgb, \$\{categoryColor\} 88%, var\(--foreground\)\)`/);
+  const styles = await read("app/globals.css");
+  assert.match(styles, /\.dark\s*\{[\s\S]*?--success:/);
+  assert.match(styles, /\.dark\s*\{[\s\S]*?--primary:/);
+});
