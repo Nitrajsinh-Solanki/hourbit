@@ -15,7 +15,7 @@ test("work-hours save button remains readable in both themes when disabled", () 
 test("dashboard navigation stays layered below the navbar and above the footer", () => {
   const source = read("app/dashboard/layout.tsx");
   assert.match(source, /className="fixed top-0 left-0 right-0 z-\[60\]"/);
-  assert.match(source, /className="fixed left-0 z-50 flex flex-col lg:hidden/);
+  assert.match(source, /className=\\{`fixed left-0 z-50 flex flex-col lg:hidden/);
   assert.match(source, /bottom: FOOTER_HEIGHT/);
   assert.match(source, /allowReorder=\{false\}/);
   assert.match(source, /flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain/);
@@ -24,7 +24,7 @@ test("mobile drawer preserves the navbar and compact footer", () => {
   const source = read("app/dashboard/layout.tsx");
   assert.match(source, /className="fixed inset-x-0 z-40 lg:hidden"/);
   assert.match(source, /bottom: "calc\(50px \+ env\(safe-area-inset-bottom, 0px\)\)"/);
-  assert.match(source, /className="fixed left-0 z-50 flex flex-col lg:hidden/);
+  assert.match(source, /className=\\{`fixed left-0 z-50 flex flex-col lg:hidden/);
   assert.match(source, /height: calc\(50px \+ env\(safe-area-inset-bottom, 0px\)\) !important/);
   assert.match(source, /className="fixed top-0 left-0 right-0 z-\[60\]"/);
 });
