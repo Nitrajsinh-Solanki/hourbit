@@ -1035,7 +1035,7 @@ export default function SubcategoriesPage() {
 
         {/* ── MOBILE CARDS (< md) ── */}
         {!fetchLoading && sorted.length > 0 && (
-          <div className="flex flex-col gap-3 md:hidden">
+          <div className="flex flex-col gap-3 xl:hidden">
             {sorted.map(sub => (
               <SubcategoryCard
                 key={sub._id}
@@ -1053,7 +1053,7 @@ export default function SubcategoriesPage() {
         {/* ── DESKTOP TABLE (≥ md) ── */}
         {!fetchLoading && sorted.length > 0 && (
           <div
-            className="rounded-2xl overflow-hidden hidden md:block"
+            className="rounded-2xl overflow-hidden hidden xl:block"
             style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
           >
             {/* Header */}

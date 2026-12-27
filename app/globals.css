@@ -122,3 +122,40 @@ dialog { color:var(--foreground); }
     animation:none !important;
   }
 }
+
+/* Admin shell: use an overlay drawer until there is room for the fixed sidebar. */
+.admin-main {
+  width: 100%;
+  min-width: 0;
+  margin-left: 0;
+  padding-top: 64px;
+  padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px));
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.admin-content {
+  width: 100%;
+  max-width: 1400px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: 1rem;
+}
+.admin-footer {
+  left: 0;
+  right: 0;
+  height: calc(44px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-sizing: border-box;
+  min-width: 0;
+  transition: left 0.3s ease;
+}
+@media (min-width: 768px) {
+  .admin-content { padding: 1.5rem; }
+}
+@media (min-width: 1024px) {
+  .admin-main { margin-left: var(--admin-sidebar-width); }
+  .admin-footer { left: var(--admin-sidebar-width); }
+}
+@media (max-width: 400px) {
+  .admin-footer > p { max-width: calc(100vw - 140px); }
+}

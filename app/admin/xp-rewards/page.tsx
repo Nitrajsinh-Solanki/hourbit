@@ -630,7 +630,7 @@ export default function XPRewardsPage() {
 
           {/* MOBILE CARDS */}
           {!levelsLoading && filteredLevels.length > 0 && (
-            <div className="flex flex-col gap-3 md:hidden">
+            <div className="flex flex-col gap-3 xl:hidden">
               {filteredLevels.map(level => (
                 <div
                   key={level._id}
@@ -687,7 +687,7 @@ export default function XPRewardsPage() {
 
           {/* DESKTOP TABLE */}
           {!levelsLoading && filteredLevels.length > 0 && (
-            <div className="rounded-2xl overflow-hidden hidden md:block" style={{ border: "1px solid var(--border-strong)" }}>
+            <div className="rounded-2xl overflow-hidden hidden xl:block" style={{ border: "1px solid var(--border-strong)" }}>
               {/* Header */}
               <div
                 className="grid items-center px-5 py-3"
