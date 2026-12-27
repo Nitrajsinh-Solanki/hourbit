@@ -121,5 +121,6 @@ test("to-do page queries the explicit India date and refreshes on rollover", asy
   assert.match(page, /useIndiaToday/);
   assert.ok(page.includes("`/api/todo?date=${today}`"));
   assert.ok(page.includes("window.setInterval(syncToday, 5_000)"));
-  assert.ok(page.includes("JSON.stringify({ action: \"mark-all\", date: today })"));
+  assert.doesNotMatch(page, /JSON.stringify\(\{ action: "mark-all", date: today \}\)/);
+  assert.doesNotMatch(page, /Mark All Done|Today\'s progress/);
 });
