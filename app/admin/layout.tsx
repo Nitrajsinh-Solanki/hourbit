@@ -214,6 +214,15 @@ function Sidebar({
   const [loggingOut, setLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileOpen]);
+
   const requestLogout = () => {
     if (loggingOut) return;
     setLogoutError(null);
@@ -246,7 +255,7 @@ function Sidebar({
     <>
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-30 md:hidden"
+          className="fixed inset-0 z-30 lg:hidden"
           onClick={onMobileClose}
           style={{ backdropFilter: "blur(2px)" }}
         />
@@ -254,15 +263,15 @@ function Sidebar({
 
       {/* Mobile sidebar */}
       <aside
-        className={`fixed top-0 left-0 h-screen z-40 flex flex-col md:hidden transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 left-0 h-[100dvh] z-40 flex flex-col lg:hidden transition-transform duration-300 ease-in-out ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
         style={{
-          width:         `${SIDEBAR_WIDTH}px`,
+          width:         "min(240px, calc(100vw - 3rem))",
           background:    "var(--background)",
           borderRight:   "1px solid var(--border-strong)",
           paddingTop:    "64px",
-          paddingBottom: "44px",
+          paddingBottom: "calc(44px + env(safe-area-inset-bottom, 0px))",
         }}
       >
         <SidebarContent
@@ -277,7 +286,7 @@ function Sidebar({
 
       {/* Desktop sidebar */}
       <aside
-        className="hidden md:flex fixed top-0 left-0 h-screen z-40 flex-col transition-all duration-300 ease-in-out"
+        className="hidden lg:flex fixed top-0 left-0 h-[100dvh] z-40 flex-col transition-all duration-300 ease-in-out"
         style={{
           width:         `${sidebarWidth}px`,
           background:    "var(--background)",
@@ -377,7 +386,7 @@ useEffect(() => {
         {/* Left: hamburger + logo */}
         <div className="flex items-center gap-3">
           <button
-            className="md:hidden w-9 h-9 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all"
+            className="lg:hidden w-9 h-9 rounded-lg flex items-center justify-center border-none cursor-pointer transition-all"
             style={{ background: "var(--soft)", color: "var(--muted)" }}
             onClick={() => setMobileOpen(o => !o)}
           >
@@ -389,7 +398,7 @@ useEffect(() => {
         </div>
 
         {/* Center title */}
-        <div className="hidden md:flex items-center gap-2">
+        <div className="hidden lg:flex items-center gap-2">
           <span
             className="font-mono font-bold text-[15px] tracking-wider uppercase px-3 py-1 rounded-full"
             style={{
@@ -419,34 +428,20 @@ useEffect(() => {
 
       {/* ── MAIN CONTENT ── */}
       <main
-        className="transition-all duration-300 ease-in-out"
-        style={{
-          marginLeft:    `${sidebarWidth}px`,
-          paddingTop:    "64px",
-          paddingBottom: "44px",
-          minHeight:     "100vh",
-        }}
+        className="admin-main transition-all duration-300 ease-in-out"
+        style={{ "--admin-sidebar-width": `${sidebarWidth}px` } as React.CSSProperties}
       >
-        <div className="hidden md:block" />
-        <div className="md:hidden" style={{ marginLeft: 0 }} />
-        <div className="p-4 md:p-6" style={{ maxWidth: "1400px" }}>
+        <div className="admin-content">
           {children}
         </div>
       </main>
 
       {/* ── FOOTER ── */}
       <footer
-        className="fixed bottom-0 z-50 flex items-center justify-between px-5"
-        style={{
-          left:       `${sidebarWidth}px`,
-          right:      0,
-          height:     "44px",
-          background: "var(--background)",
-          borderTop:  "1px solid var(--border-strong)",
-          transition: "left 0.3s ease",
-        }}
+        className="admin-footer fixed bottom-0 z-50 flex items-center justify-between px-3 sm:px-5"
+        style={{ "--admin-sidebar-width": `${sidebarWidth}px`, background: "var(--background)", borderTop: "1px solid var(--border-strong)" } as React.CSSProperties}
       >
-        <p className="text-xs" style={{ color: "var(--muted)", whiteSpace: "nowrap" }}>
+        <p className="text-xs min-w-0 truncate" style={{ color: "var(--muted)", whiteSpace: "nowrap" }}>
           Made with <span style={{ color: "var(--danger)" }}>♥</span> by{" "}
           <a
             href="https://nitrajsinh-solanki.vercel.app/"
@@ -458,7 +453,7 @@ useEffect(() => {
             Nitrajsinh (Nikul) Solanki
           </a>
         </p>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
           <a
             href="https://www.linkedin.com/in/nitrajsinh-solanki-647b11293"
             target="_blank" rel="noopener noreferrer"

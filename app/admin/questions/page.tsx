@@ -710,7 +710,7 @@ function QuestionCard({
       </div>
 
       {/* Actions */}
-      <div className="grid grid-cols-4 gap-2 pt-1" style={{ borderTop: "1px solid var(--border)" }}>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1" style={{ borderTop: "1px solid var(--border)" }}>
         <button
           onClick={() => onPreview(q)}
           className="flex items-center justify-center gap-1 py-2 rounded-xl text-[12px] font-medium border-none cursor-pointer"
@@ -1375,7 +1375,7 @@ export default function QuestionsPage() {
 
         {/* ── MOBILE CARDS ── */}
         {!fetchLoading && sorted.length > 0 && (
-          <div className="flex flex-col gap-3 md:hidden">
+          <div className="flex flex-col gap-3 xl:hidden">
             {sorted.map(q => (
               <QuestionCard
                 key={q._id} q={q}
@@ -1390,7 +1390,7 @@ export default function QuestionsPage() {
 
         {/* ── DESKTOP TABLE ── */}
         {!fetchLoading && sorted.length > 0 && (
-          <div className="rounded-2xl overflow-hidden hidden md:block" style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
+          <div className="rounded-2xl overflow-hidden hidden xl:block" style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
             {/* Header */}
             <div
               className="grid items-center px-4 py-3"
