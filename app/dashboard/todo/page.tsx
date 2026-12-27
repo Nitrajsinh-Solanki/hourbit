@@ -230,6 +230,7 @@ function TaskItem({
   const [deleting, setDeleting] = useState(false);
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const inputRef                = useRef<HTMLInputElement>(null);
+  const categoryColor = (task.category ?? "personal") === "work" ? "var(--success)" : "var(--primary)";
 
   useEffect(() => {
     if (editing) inputRef.current?.focus();
@@ -271,8 +272,8 @@ function TaskItem({
     <div
       className="group flex items-start gap-3 rounded-xl px-4 py-3 transition-all duration-200"
       style={{
-        background: `color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "var(--primary)" : "var(--primary)"} 12%, var(--surface))`,
-        border: `1px solid color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "var(--primary)" : "var(--primary)"} ${task.completed ? "28%" : "20%"}, var(--border-strong))`,
+        background: `color-mix(in srgb, ${categoryColor} 14%, var(--surface))`,
+        border: `1px solid color-mix(in srgb, ${categoryColor} ${task.completed ? "30%" : "42%"}, var(--border-strong))`,
         opacity: deleting ? 0.5 : 1,
       }}
     >
@@ -347,7 +348,7 @@ function TaskItem({
             >
               {task.text}
             </p>
-            <span className="inline-flex mt-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-md" style={{ color: (task.category ?? "personal") === "work" ? "color-mix(in srgb, var(--primary) 85%, var(--foreground))" : "color-mix(in srgb, var(--primary) 85%, var(--foreground))", background: `color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "var(--primary)" : "var(--primary)"} 18%, var(--surface))`, border: `1px solid color-mix(in srgb, ${(task.category ?? "personal") === "work" ? "var(--primary)" : "var(--primary)"} 24%, var(--border-strong))` }}>
+            <span className="inline-flex mt-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-md" style={{ color: `color-mix(in srgb, ${categoryColor} 88%, var(--foreground))`, background: `color-mix(in srgb, ${categoryColor} 20%, var(--surface))`, border: `1px solid color-mix(in srgb, ${categoryColor} 42%, var(--border-strong))` }}>
               {(task.category ?? "personal") === "work" ? "Work" : "Personal"}
             </span>
           </>
