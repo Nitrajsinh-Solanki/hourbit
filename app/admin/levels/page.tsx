@@ -1339,7 +1339,7 @@ export default function LevelsPage() {
 
         {/* ── MOBILE CARDS ── */}
         {!fetchLoading && sorted.length > 0 && (
-          <div className="flex flex-col gap-3 xl:hidden">
+          <div className="flex flex-col gap-3 md:hidden">
             {sorted.map(level => (
               <LevelCard
                 key={level._id}
@@ -1357,7 +1357,7 @@ export default function LevelsPage() {
         {/* ── DESKTOP TABLE ── */}
         {!fetchLoading && sorted.length > 0 && (
           <div
-            className="rounded-2xl overflow-hidden hidden xl:block"
+            className="rounded-2xl overflow-hidden hidden md:block"
             style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
           >
             {/* Table Header */}

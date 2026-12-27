@@ -17,7 +17,7 @@ test("admin shell uses a mobile drawer and reserves sidebar space only on deskto
   assert.doesNotMatch(layout, /marginLeft:\s*`\$\{sidebarWidth\}px`/);
 
   assert.match(css, /\.admin-main\s*\{[^}]*margin-left:\s*0/);
-  assert.match(css, /@media\s*\(min-width:\s*1024px\)\s*\{\s*\.admin-main\s*\{\s*margin-left:\s*var\(--admin-sidebar-width\)/);
+  assert.match(css, /@media\s*\(min-width:\s*1024px\)\s*\{\s*\.admin-main\s*\{\s*width:\s*calc\(100% - var\(--admin-sidebar-width\)\);\s*margin-left:\s*var\(--admin-sidebar-width\)/);
   assert.match(css, /\.admin-footer\s*\{[^}]*left:\s*0/);
   assert.match(css, /\.admin-content\s*\{[^}]*min-width:\s*0/);
 });

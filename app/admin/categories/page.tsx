@@ -887,7 +887,7 @@ export default function CategoriesPage() {
 
         {/* ── MOBILE CARDS (< md) ── */}
         {!fetchLoading && sorted.length > 0 && (
-          <div className="flex flex-col gap-3 xl:hidden">
+          <div className="flex flex-col gap-3 md:hidden">
             {sorted.map((cat, idx) => (
               <CategoryCard
                 key={cat._id}
@@ -906,7 +906,7 @@ export default function CategoriesPage() {
         {/* ── DESKTOP TABLE (≥ md) ── */}
         {!fetchLoading && sorted.length > 0 && (
           <div
-            className="rounded-2xl overflow-hidden hidden xl:block"
+            className="rounded-2xl overflow-hidden hidden md:block"
             style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}
           >
             {/* Header */}

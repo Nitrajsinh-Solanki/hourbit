@@ -153,7 +153,10 @@ dialog { color:var(--foreground); }
   .admin-content { padding: 1.5rem; }
 }
 @media (min-width: 1024px) {
-  .admin-main { margin-left: var(--admin-sidebar-width); }
+  .admin-main {
+    width: calc(100% - var(--admin-sidebar-width));
+    margin-left: var(--admin-sidebar-width);
+  }
   .admin-footer { left: var(--admin-sidebar-width); }
 }
 @media (max-width: 400px) {
