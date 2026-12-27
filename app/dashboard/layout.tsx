@@ -180,7 +180,7 @@ function Sidebar({
           onLinkClick={onMobileClose}
           onLogout={requestLogout}
           onToggleCollapse={undefined}
-          allowReorder={false}
+          allowReorder
           navItems={navItems}
           onReorder={reorderNavItems}
         />
