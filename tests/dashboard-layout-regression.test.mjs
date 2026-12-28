@@ -17,7 +17,9 @@ test("dashboard navigation stays layered below the navbar and above the footer",
   assert.match(source, /className="fixed top-0 left-0 right-0 z-\[60\]"/);
   assert.match(source, /className=\{`fixed left-0 z-50 flex flex-col lg:hidden/);
   assert.match(source, /bottom: FOOTER_HEIGHT/);
-  assert.match(source, /allowReorder=\{false\}/);
+  assert.match(source, /onToggleCollapse=\{undefined\}\s+allowReorder=\{true\}/);
+  assert.match(source, /onToggleCollapse=\{onToggleCollapse\}\s+allowReorder\b/);
+  assert.match(source, /draggable=\{allowReorder && !collapsed\}/);
   assert.match(source, /flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain/);
 });
 test("mobile drawer preserves the navbar and compact footer", () => {
@@ -37,6 +39,7 @@ test("global AI is mounted in the dashboard shell rather than a full-page AI rou
   assert.match(layout, /data-state=\{aiPanelState\}/);
   assert.match(layout, /aria-hidden=\{aiPanelState !== "open"\}/);
   assert.match(layout, /onAssistantToggle=\{\(\) => setAiPanelState/);
+  assert.match(layout, /window\.setTimeout\(\(\) => setAiPanelState\("open"\), 0\)/);
   assert.match(assistant, /aria-label="Message Hourbit AI"/);
   assert.match(legacyRoute, /return null/);
 });

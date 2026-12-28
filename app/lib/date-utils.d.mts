@@ -8,4 +8,5 @@ export function formatDateKey(dateKey: string, options?: Intl.DateTimeFormatOpti
 export function formatDateInTimeZone(value?: Date | string | number, options?: Intl.DateTimeFormatOptions, locale?: string, timeZone?: string): string;
 export function formatTimeInTimeZone(value?: Date | string | number, options?: Intl.DateTimeFormatOptions, locale?: string, timeZone?: string): string;
 export function getMinutesOfDayInTimeZone(value?: Date | string | number, timeZone?: string): number;
+export function formatTimeKeyInTimeZone(value?: Date | string | number, timeZone?: string): string;
 export function dateTimeInTimeZoneToUtc(dateKey: string, time: string): Date;

@@ -19,6 +19,8 @@ export function formatDateKey(dateKey, options = {}, locale = "en-IN") { return 
 export function formatDateInTimeZone(value = new Date(), options = {}, locale = "en-IN", timeZone = APP_TIME_ZONE) { return new Intl.DateTimeFormat(locale, { ...options, timeZone }).format(toDate(value)); }
 export function formatTimeInTimeZone(value = new Date(), options = { hour: "2-digit", minute: "2-digit", hourCycle: "h12" }, locale = "en-IN", timeZone = APP_TIME_ZONE) { return new Intl.DateTimeFormat(locale, { ...options, timeZone }).format(toDate(value)); }
 export function getMinutesOfDayInTimeZone(value = new Date(), timeZone = APP_TIME_ZONE) { const p = new Intl.DateTimeFormat("en-GB", { timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(toDate(value)); const h = Number(p.find((x) => x.type === "hour")?.value ?? 0); const m = Number(p.find((x) => x.type === "minute")?.value ?? 0); return h * 60 + m; }
+/** Return a canonical 24-hour HH:mm wall-clock key for an instant in a timezone. */
+export function formatTimeKeyInTimeZone(value = new Date(), timeZone = APP_TIME_ZONE) { const totalMinutes = getMinutesOfDayInTimeZone(value, timeZone); const hour = Math.floor(totalMinutes / 60); const minute = totalMinutes % 60; return String(hour).padStart(2, "0") + ":" + String(minute).padStart(2, "0"); }
 /** Convert an India wall-clock date/time into a UTC instant. */
 export function dateTimeInTimeZoneToUtc(dateKey, time) {
   if (!isValidDateKey(dateKey) || typeof time !== "string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) throw new RangeError("A valid date key and HH:MM time are required");

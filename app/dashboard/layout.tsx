@@ -180,7 +180,7 @@ function Sidebar({
           onLinkClick={onMobileClose}
           onLogout={requestLogout}
           onToggleCollapse={undefined}
-          allowReorder
+          allowReorder={true}
           navItems={navItems}
           onReorder={reorderNavItems}
         />
@@ -622,7 +622,8 @@ export default function DashboardLayout({
 
   useEffect(() => {
     if (pathname === "/dashboard/ai") {
-      setAiPanelState("open");
+      // Defer the state update from the effect while the legacy route redirects.
+      window.setTimeout(() => setAiPanelState("open"), 0);
       router.replace("/dashboard/today");
     }
   }, [pathname, router]);

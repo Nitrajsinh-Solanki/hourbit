@@ -15,7 +15,7 @@ import Link from "next/link";
 import { useDiaryReminder } from "@/app/hooks/useDiaryReminder";
 import Button from "@/app/components/ui/Button";
 import { ConfirmDialog, Dialog } from "@/app/components/ui/Dialog";
-import { dateTimeInTimeZoneToUtc, formatDateInTimeZone, formatTimeInTimeZone, getDateKeyInTimeZone, getMinutesOfDayInTimeZone } from "@/app/lib/date-utils.mjs";
+import { dateTimeInTimeZoneToUtc, formatDateInTimeZone, formatTimeKeyInTimeZone, getDateKeyInTimeZone, getMinutesOfDayInTimeZone } from "@/app/lib/date-utils.mjs";
 
 // ─────────────────────────────────────────────────────────────────
 // CONSTANTS
@@ -103,7 +103,7 @@ function isoToHHMM(iso: string | null): string {
 }
 
 function nowHHMM(): string {
-  return formatTimeInTimeZone(new Date(), { hour: "2-digit", minute: "2-digit", hourCycle: "h12" });
+  return formatTimeKeyInTimeZone();
 }
 
 function todayLabel(): string {
