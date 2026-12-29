@@ -116,7 +116,8 @@ export default async function PublicInfoPage({ params }: PageProps) {
                 </ol>
               )}
               {section.table && (
-                <div className="mt-5 overflow-x-auto rounded-xl border border-border">
+                <div role="region" aria-label={section.table.caption || "Comparison table"} tabIndex={0} className="mt-5 overflow-x-auto overscroll-x-contain rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <p className="border-b border-border px-4 py-2 text-xs text-muted sm:hidden">Swipe horizontally to see all columns.</p>
                   <table className="w-full min-w-[34rem] text-left text-sm">
                     <caption className="px-4 py-3 text-left text-xs text-muted">{section.table.caption}</caption>
                     <thead className="bg-surface text-foreground">
