@@ -7,7 +7,7 @@ const read = (path) => readFileSync(join(process.cwd(), path), "utf8");
 
 test("compact desktop AI opens as a drawer without squeezing the dashboard content", () => {
   const source = read("app/dashboard/layout.tsx");
-  assert.match(source, /@media \(min-width: 1024px\)[\s\S]*?left: \$\{desktopLeft\}px;[\s\S]*?width: auto;/);
+  assert.match(source, /@media \(min-width: 1024px\)[\s\S]*?left: auto;[\s\S]*?width: min\(400px, calc\(100vw - \$\{desktopLeft \+ 24\}px\)\);/);
   assert.match(source, /@media \(min-width: 1440px\)[\s\S]*?\.hb-main-shell--assistant\s*\{\s*margin-right: 416px;/);
   assert.match(source, /@media \(min-width: 1440px\)[\s\S]*?\.hb-ai-panel\s*\{\s*left: auto;/);
 });
