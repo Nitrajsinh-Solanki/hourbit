@@ -230,3 +230,26 @@ For each viewport, check both light and dark themes, portrait and landscape orie
 Hourbit is **largely responsive by design**, and several important pages already have thoughtful mobile-specific layouts. The most meaningful code-level issue is the narrow dashboard content area when the AI panel is open at the 1024px breakpoint. Authentication pages also have avoidable viewport-height stacking, while a few admin forms/cards can be more comfortable on 320px phones.
 
 Treat this report as a prioritized engineering review, not a device-certification result: complete the browser QA matrix before declaring the app fully verified across phones, tablets, laptops, and wide desktops.
+
+
+## 9. Implementation acceptance checklist
+
+Use this checklist when the responsive fixes are implemented. Keep an item unchecked until its behavior has been verified in a browser at the viewport sizes listed in Section 6.
+
+- [ ] **RSP-01 — Compact desktop AI layout:** at 1024px and 1280px, opening Hourbit AI does not compress the main content into an unusable column; verify with both sidebar states and with the AI panel expanded.
+- [ ] **RSP-02 — Authentication page height:** auth screens do not stack a full viewport beneath the navbar; short screens scroll naturally and long forms remain reachable.
+- [ ] **RSP-03 — Authentication card padding:** login, registration, forgot/reset password, and verification cards remain comfortable at 320px and 360px.
+- [ ] **RSP-04 — Admin user wallet cards:** balance tiles and large currency values remain readable without clipping or forced page overflow.
+- [ ] **RSP-05 — Admin edit dialogs:** category and subcategory order/status controls stack when the dialog is narrow; labels and select values remain visible.
+- [ ] **RSP-06 — Dashboard header:** logo, menu, AI action, theme, and profile remain visible and operable at 320px, 360px, and mobile landscape.
+- [ ] **RSP-07 — Auth decorative glow:** decorative background effects do not increase document scroll width on mobile.
+- [ ] **RSP-08 — Wide tables:** horizontal scrolling is confined to the table wrapper, has a discoverable affordance, and is usable with touch and keyboard.
+
+### Release sign-off
+
+- [ ] All in-scope public, authentication, dashboard, and admin routes have been checked at the applicable viewports.
+- [ ] The full review has been repeated in light and dark themes.
+- [ ] Keyboard-visible form states and short landscape viewports have been tested.
+- [ ] No unexplained page-wide horizontal overflow remains.
+- [ ] Screenshots and any remaining known limitations are attached to the implementation PR.
+- [ ] Quiz-player routes remain out of scope for this review.
