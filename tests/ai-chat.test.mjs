@@ -5,6 +5,7 @@ import {
   buildAiSystemPrompt,
   clampText,
   getChatDataIntents,
+  getRequestedDateKey,
   normalizeChatMessages,
   safeDate,
   MAX_MESSAGE_LENGTH,
@@ -116,4 +117,36 @@ test("preserves an intent through a chain of explicit follow-ups", () => {
     { role: "user", content: "And last month?" },
   ];
   assert.deepEqual(getChatDataIntents(conversation), ["expenses"]);
+});
+
+
+test("detects natural-language expense questions for exact calendar dates", () => {
+  assert.deepEqual(getChatDataIntents([{ role: "user", content: "what are expenses of the 27 december" }]), ["expenses"]);
+  assert.deepEqual(getChatDataIntents([{ role: "user", content: "What were my expenses on 27th December?" }]), ["expenses"]);
+  assert.deepEqual(getChatDataIntents([{ role: "user", content: "How much did I spend on December 27, 2026?" }]), ["expenses"]);
+  assert.deepEqual(getChatDataIntents([{ role: "user", content: "Show transactions for 27/12/2026" }]), ["expenses"]);
+  assert.deepEqual(getChatDataIntents([{ role: "user", content: "What is an expense ratio?" }]), []);
+});
+
+test("resolves explicit and inferred dates without shifting India calendar dates", () => {
+  const ask = (content, today = "2026-12-29") => getRequestedDateKey([{ role: "user", content }], today);
+  assert.equal(ask("what are expenses of the 27 december"), "2026-12-27");
+  assert.equal(ask("show expenses for 27th of December"), "2026-12-27");
+  assert.equal(ask("expenses on December 27th, 2025"), "2025-12-27");
+  assert.equal(ask("show transactions 27/12/2026"), "2026-12-27");
+  assert.equal(ask("expenses for yesterday"), "2026-12-28");
+  assert.equal(ask("expenses today"), "2026-12-29");
+  assert.equal(ask("expenses on 31 February"), null);
+  assert.equal(ask("expenses for 27 December", "2027-01-05"), "2026-12-27");
+  assert.equal(ask("expenses for a date I forgot"), null);
+});
+
+test("a date-only follow-up inherits the previous expense data intent", () => {
+  const conversation = [
+    { role: "user", content: "How much did I spend last week?" },
+    { role: "assistant", content: "Let me check." },
+    { role: "user", content: "What about 27 December?" },
+  ];
+  assert.deepEqual(getChatDataIntents(conversation), ["expenses"]);
+  assert.equal(getRequestedDateKey(conversation, "2026-12-29"), "2026-12-27");
 });
