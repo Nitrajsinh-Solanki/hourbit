@@ -193,3 +193,12 @@ test("expense prompt distinguishes zero expenses, no transactions, and limited d
   assert.match(prompt, /zero totalTransactionCount means no transaction records of any type/);
   assert.match(prompt, /Never infer that a date has no records from recentDetails/);
 });
+
+
+test("Groq requests use medium reasoning without exposing reasoning traces or raising the completion cap", () => {
+  const route = readFileSync(join(process.cwd(), "app/api/ai/chat/route.ts"), "utf8");
+  assert.match(route, /reasoning_effort: "medium"/);
+  assert.match(route, /include_reasoning: false/);
+  assert.match(route, /max_completion_tokens: 2400/);
+  assert.doesNotMatch(route, /reasoning_effort: "low"/);
+});

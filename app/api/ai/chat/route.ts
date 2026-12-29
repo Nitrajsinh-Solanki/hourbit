@@ -592,7 +592,7 @@ export async function POST(request: NextRequest) {
         model: MODEL,
         messages: modelMessages,
         max_completion_tokens: 2400,
-        reasoning_effort: "low",
+        reasoning_effort: "medium",
         include_reasoning: false,
         temperature: 0.2,
         stream: false,
