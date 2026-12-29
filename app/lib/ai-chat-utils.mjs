@@ -4,7 +4,7 @@ export const MAX_MESSAGES = 12;
 
 const DATA_INTENTS = [
   ["work", /\b(?:work(?:ed|ing)?\s+(?:hours?|time|days?|logs?|history|summary|schedule|performance)|(?:hours?|time)\s+(?:(?:did|have)\s+i\s+)?work(?:ed)?|office\s+(?:hours?|time)|productive\s+(?:hours?|time)|overtime|attendance|timesheets?|work[- ]?logs?|work (?:today|yesterday|this week|last week|this month|last month)|productivity\s+(?:stats?|summary|trend|performance)|my productivity)\b/i],
-  ["expenses", /\b(?:my expenses?|expense\s+(?:summary|history|report|breakdown|categories)|expenses?\s+(?:from|for|over|in|on|of|during|around|between|this|last)|spend(?:ing)?\s+(?:money|on|in|for|by|across|category)|my spending|spent\s+(?:on|in|for)|my transactions?|transactions?\s+(?:this|last|in|from|for|history)|my purchases?|purchases?\s+(?:i|from)|my income|income\s+(?:this|last|in|from)|money\s+spent|how much (?:did i )?spend)\b/i],
+  ["expenses", /\b(?:my expenses?|expense\s+(?:summary|history|report|breakdown|categories)|expenses?\s+(?:from|for|over|in|on|during|around|between|this|last)|spend(?:ing)?\s+(?:money|on|in|for|by|across|category)|my spending|spent\s+(?:on|in|for)|my transactions?|transactions?\s+(?:this|last|in|from|for|history)|my purchases?|purchases?\s+(?:i|from)|my income|income\s+(?:this|last|in|from)|money\s+spent|how much (?:did i )?spend)\b/i],
   ["wallet", /\b(?:my wallet|wallet balance|cash balance|online balance|current balance|cash on hand|my cash|my online balance)\b/i],
   ["tasks", /\b(?:my\s+(?:to[\s-]?dos?|tasks?)|(?:to[\s-]?dos?|tasks?)\s+(?:list|summary|count|history|due|pending|incomplete|completed|remaining|overdue|today|this week)|(?:pending|incomplete|completed|remaining|overdue)\s+tasks?|how many\s+(?:of my\s+)?tasks?|tasks?\s+(?:are|still|remain|left|completed|pending))\b/i],
   ["typing", /\b(?:my typing|typing\s+(?:speed|accuracy|results?|history|performance|tests?)|words per minute|my wpm|(?:highest|best|average) wpm|wpm\s+(?:average|history|stats?|score))\b/i],
@@ -136,7 +136,7 @@ export function getChatDataIntents(messages) {
     const previous = userMessages[index].content.trim();
     const inherited = detectExplicitIntents(previous);
     if (inherited.length > 0) return inherited;
-    if (!FOLLOW_UP.test(previous)) break;
+    if (!FOLLOW_UP.test(previous) && !DATE_ONLY_FOLLOW_UP.test(previous)) break;
   }
   return [];
 }
