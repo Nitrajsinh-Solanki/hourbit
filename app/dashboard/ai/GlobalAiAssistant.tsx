@@ -4,6 +4,8 @@ import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
 import {
   ArrowUp,
   LoaderCircle,
+  Maximize2,
+  Minimize2,
   Mic,
   Minus,
   MicOff,
@@ -96,10 +98,14 @@ function recognitionErrorMessage(code: string) {
 export default function GlobalAiAssistant({
   onMinimize,
   onClose,
+  onToggleExpand,
+  isExpanded,
   isOpen,
 }: {
   onMinimize: () => void;
   onClose: () => void;
+  onToggleExpand: () => void;
+  isExpanded: boolean;
   isOpen: boolean;
 }) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -467,10 +473,20 @@ export default function GlobalAiAssistant({
         <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
+            onClick={onToggleExpand}
+            aria-label={isExpanded ? "Exit full view" : "Expand Hourbit AI"}
+            title={isExpanded ? "Exit full view" : "Expand"}
+            className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full border-0 bg-transparent transition-colors hover:bg-soft"
+            style={{ color: "var(--muted)" }}
+          >
+            {isExpanded ? <Minimize2 size={17} aria-hidden="true" /> : <Maximize2 size={17} aria-hidden="true" />}
+          </button>
+          <button
+            type="button"
             onClick={onMinimize}
             aria-label="Minimize Hourbit AI"
             title="Minimize"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border-0 bg-transparent transition-colors hover:bg-soft"
+            className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full border-0 bg-transparent transition-colors hover:bg-soft"
             style={{ color: "var(--muted)" }}
           >
             <Minus size={17} aria-hidden="true" />
@@ -644,18 +660,9 @@ export default function GlobalAiAssistant({
                 Cancel
               </button>
             </div>
-          ) : voiceInputSupported === false ? (
-            <p className="mt-2 px-2 text-[11px] leading-4" style={{ color: "var(--muted)" }}>
-              Voice input is unavailable in this browser. You can still type your message.
-            </p>
-          ) : (
-            <p className="mt-2 px-2 text-[11px] leading-4" style={{ color: "var(--muted)" }}>
-              Voice messages send automatically after a 2-second pause. Edit the transcript to cancel auto-send.
-            </p>
-          )}
+          ) : null}
 
-          <div className="mt-1 flex items-center justify-between gap-2 px-2">
-            <span className="text-[10px]" style={{ color: "var(--muted)" }}>Enter to send · Shift + Enter for a new line</span>
+          <div className="mt-1 flex items-center justify-end gap-2 px-2">
             <span className="text-[10px]" style={{ color: "var(--muted)" }}>{input.length}/{MAX_MESSAGE_LENGTH}</span>
           </div>
         </form>
