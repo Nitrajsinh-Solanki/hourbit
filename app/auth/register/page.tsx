@@ -98,7 +98,6 @@ export default function RegisterPage() {
   return (
     <div
       className="relative flex-1 flex flex-col items-center justify-center px-4 py-6 sm:py-10 bg-background"
-      style={{ paddingTop: "calc(64px + 32px)" }}
     >
       {/* background glow */}
       <div
