@@ -13,11 +13,12 @@ import { TypingResult, TypingStats } from "@/app/models/TypingModels";
 import { Category, Subcategory, Level, UserLevelProgress } from "@/app/models/brain";
 import QuizAttemptResult from "@/app/models/brain/QuizAttemptResult";
 import { UserXp } from "@/app/models/brain/UserXp";
-import { addDaysToDateKey, getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
+import { addDaysToDateKey, dateKeyToUtcDate, getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 import {
   buildAiSystemPrompt,
   clampText,
   getChatDataIntents,
+  getRequestedDateKey,
   normalizeChatMessages,
   safeDate,
 } from "@/app/lib/ai-chat-utils.mjs";
@@ -131,9 +132,12 @@ export async function POST(request: NextRequest) {
     const now = new Date();
     const todayKey = getDateKeyInTimeZone(now);
     const yesterdayKey = addDaysToDateKey(todayKey, -1);
+    const expensesSince = dateKeyToUtcDate(addDaysToDateKey(todayKey, -(LOOKBACK_DAYS - 1)));
+    const expensesUntil = dateKeyToUtcDate(addDaysToDateKey(todayKey, 1));
     const since = new Date(now.getTime() - LOOKBACK_DAYS * 24 * 60 * 60 * 1000);
     const sinceDate = since.toISOString().slice(0, 10);
     const dataDomains = getChatDataIntents(validation.messages);
+    const requestedExpenseDateKey = dataDomains.includes("expenses") ? getRequestedDateKey(validation.messages, todayKey) : null;
     const context: Record<string, unknown> = {};
 
     if (dataDomains.length > 0) {
@@ -199,7 +203,7 @@ export async function POST(request: NextRequest) {
         loaders.push(async () => {
           const [transactionSummaryRows, transactions] = await Promise.all([
             Transaction.aggregate([
-              { $match: { userId: userObjectId, date: { $gte: since } } },
+              { $match: { userId: userObjectId, date: { $gte: expensesSince, $lt: expensesUntil } } },
               {
                 $facet: {
                   daily: [
@@ -239,8 +243,8 @@ export async function POST(request: NextRequest) {
                 },
               },
             ]),
-            Transaction.find({ userId, date: { $gte: since } })
-              .select("type amount category note date paymentMethod")
+            Transaction.find({ userId, date: { $gte: expensesSince, $lt: expensesUntil } })
+              .select("type amount category note date paymentMethod toPaymentMethod")
               .sort({ date: -1 })
               .limit(40)
               .lean(),
