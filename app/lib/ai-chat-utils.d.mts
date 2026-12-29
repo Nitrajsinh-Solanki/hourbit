@@ -5,6 +5,7 @@ export function normalizeChatMessages(value: unknown):
   | { ok: true; messages: ChatMessage[] }
   | { ok: false; error: string };
 export function getChatDataIntents(messages: ChatMessage[]): ChatDataDomain[];
+export function getRequestedDateKey(messages: ChatMessage[], todayDateKey: string): string | null;
 export function buildAiSystemPrompt(dataDomains?: ChatDataDomain[]): string;
 export function asksAboutDiary(value: unknown): boolean;
 export function safeDate(value: Date | string | number): string | null;
