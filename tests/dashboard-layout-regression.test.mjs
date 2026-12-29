@@ -43,3 +43,22 @@ test("global AI is mounted in the dashboard shell rather than a full-page AI rou
   assert.match(assistant, /aria-label="Message Hourbit AI"/);
   assert.match(legacyRoute, /return null/);
 });
+
+
+test("global AI uses a full-height drawer and supports an expanded full-screen view", () => {
+  const layout = read("app/dashboard/layout.tsx");
+  const assistant = read("app/dashboard/ai/GlobalAiAssistant.tsx");
+  assert.match(layout, /\.hb-ai-panel\s*\{[\s\S]*?inset: 0;[\s\S]*?height: 100dvh;/);
+  assert.match(layout, /\.hb-ai-panel--expanded\s*\{[\s\S]*?width: 100vw;[\s\S]*?height: 100dvh;/);
+  assert.match(layout, /aiExpanded \? " hb-ai-panel--expanded" : ""/);
+  assert.match(layout, /onToggleExpand=\{\(\) => setAiExpanded/);
+  assert.match(assistant, /aria-label=\{isExpanded \? "Exit full view" : "Expand Hourbit AI"\}/);
+  assert.match(assistant, /className="hidden sm:inline-flex h-9 w-9/);
+});
+
+test("mobile AI header keeps only the close control and requested helper copy is removed", () => {
+  const assistant = read("app/dashboard/ai/GlobalAiAssistant.tsx");
+  assert.match(assistant, /aria-label="Close Hourbit AI"/);
+  assert.doesNotMatch(assistant, /Voice messages send automatically after a 2-second pause/);
+  assert.doesNotMatch(assistant, /Enter to send · Shift \+ Enter for a new line/);
+});
