@@ -14,7 +14,7 @@ const DATA_INTENTS = [
 
 
 const MONTH_NAMES = "january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec";
-const DATE_ONLY_FOLLOW_UP = /^(?:(?:and|what about|how about)\s+)?(?:the\s+)?(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)(?:,?\s+\d{4})?|(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?)[?.! ]*$/i;
+const DATE_ONLY_FOLLOW_UP = /^(?:(?:and|what about|how about)\s+)?(?:(?:on|for)\s+)?(?:the\s+)?(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/. -]\d{1,2}[/. -]\d{4}|\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)(?:,?\s+\d{4})?|(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?)[?.! ]*$/i;
 
 function makeDateKey(year, month, day) {
   if (![year, month, day].every(Number.isInteger) || year < 1900 || year > 2200 || month < 1 || month > 12 || day < 1 || day > 31) return null;
@@ -43,7 +43,7 @@ export function getRequestedDateKey(messages, todayDateKey) {
     ...(value.match(dayMonthPattern) ?? []),
     ...(value.match(monthDayPattern) ?? []),
   ];
-  if (relativeDateMentions.length > 1 || explicitDateMentions.length > 1) return null;
+  if (relativeDateMentions.length + explicitDateMentions.length > 1) return null;
   if (/\btoday\b/i.test(value)) return todayDateKey;
   if (/\byesterday\b/i.test(value)) return new Date(Date.UTC(todayYear, todayMonth - 1, todayDay - 1)).toISOString().slice(0, 10);
   if (/\btomorrow\b/i.test(value)) return new Date(Date.UTC(todayYear, todayMonth - 1, todayDay + 1)).toISOString().slice(0, 10);
