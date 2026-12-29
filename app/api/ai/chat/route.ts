@@ -298,8 +298,8 @@ export async function POST(request: NextRequest) {
                   },
                 },
               ]),
-              Transaction.find(dateQuery)
-                .select("type amount category note date paymentMethod toPaymentMethod")
+              Transaction.find({ ...dateQuery, type: "expense" })
+                .select("type amount category note date paymentMethod")
                 .sort({ createdAt: 1, _id: 1 })
                 .limit(50)
                 .lean(),
@@ -328,7 +328,7 @@ export async function POST(request: NextRequest) {
                 note: clampText(item.note, 140),
               })),
               transactionDetailsReturned: dateTransactions.length,
-              transactionDetailsComplete: totalRecordCount <= dateTransactions.length,
+              transactionDetailsComplete: getTypeSummary("expense").transactionCount <= dateTransactions.length,
               transactionDetailsLimit: 50,
             };
           }
