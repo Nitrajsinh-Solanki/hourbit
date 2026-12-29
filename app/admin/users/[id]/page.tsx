@@ -633,21 +633,21 @@ function ExpensesTab({ userId }: { userId: string }) {
 
       {/* ── Wallet balances ── */}
       {wallet && (
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
           {[
             { label: "Cash Balance",   value: wallet.cashBalance,   color: "var(--success)",      bg: "color-mix(in srgb, var(--success) 10%, transparent)" },
             { label: "Online Balance", value: wallet.onlineBalance, color: "var(--primary)",      bg: "color-mix(in srgb, var(--primary) 10%, transparent)" },
             { label: "Total Balance",  value: wallet.totalBalance,  color: "var(--primary)", bg: "color-mix(in srgb, var(--danger) 10%, transparent)" },
           ].map(({ label, value, color, bg }) => (
-            <div key={label} className="rounded-xl p-4"
+            <div key={label} className="min-w-0 rounded-xl p-4"
               style={{ background: "var(--surface)", border: "1px solid var(--border-strong)" }}>
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: bg }}>
                   <Wallet size={13} style={{ color }} />
                 </div>
-                <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--muted)" }}>{label}</p>
+                <p className="min-w-0 break-words text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--muted)" }}>{label}</p>
               </div>
-              <p className="font-mono font-bold text-[20px]" style={{ color }}>{fmtCurrency(value)}</p>
+              <p className="font-mono font-bold text-base sm:text-[20px] break-words [overflow-wrap:anywhere]" style={{ color }}>{fmtCurrency(value)}</p>
             </div>
           ))}
         </div>
@@ -668,7 +668,7 @@ function ExpensesTab({ userId }: { userId: string }) {
               style={{ background: "var(--soft)", border: "1px solid var(--border)" }}>
               <div className="flex items-center gap-1.5 mb-1.5">
                 <Icon size={11} style={{ color }} />
-                <p className="text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--muted)" }}>{label}</p>
+                <p className="min-w-0 break-words text-[10px] font-bold uppercase tracking-widest" style={{ color: "var(--muted)" }}>{label}</p>
               </div>
               <p className="font-mono font-bold text-[15px] truncate" style={{ color }}>{value}</p>
             </div>
@@ -813,21 +813,29 @@ export default function UserDetailPage() {
 
   const [user,      setUser]      = useState<UserProfile | null>(null);
   const [overview,  setOverview]  = useState<Overview | null>(null);
-  const [loading,   setLoading]   = useState(true);
+  const [loadedUserId, setLoadedUserId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<"overview" | "work" | "diary" | "typing" | "expenses">("overview");
+  const loading = loadedUserId !== userId;
 
   useEffect(() => {
     if (!userId) return;
-    setLoading(true);
+    let cancelled = false;
+
     fetch(`/api/admin/users/${userId}/fulldata?section=overview`)
       .then(r => r.json())
       .then(d => {
-        if (d.success) {
+        if (!cancelled && d.success) {
           setUser(d.user as UserProfile);
           setOverview(d.overview);
         }
       })
-      .finally(() => setLoading(false));
+      .finally(() => {
+        if (!cancelled) setLoadedUserId(userId);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [userId]);
 
   if (loading) {

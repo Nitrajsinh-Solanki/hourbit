@@ -640,7 +640,8 @@ function DailyLogTable({ days, year, month }: { days: DayData[]; year: number; m
         </span>
       </div>
       <div className="rounded-2xl overflow-hidden" style={{ border: "1px solid var(--border)" }}>
-        <div className="overflow-x-auto">
+        <div role="region" aria-label="Daily work log table" tabIndex={0} className="overflow-x-auto overscroll-x-contain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <p className="mb-2 text-xs text-muted sm:hidden">Swipe horizontally to see all columns.</p>
           <table className="w-full" style={{ borderCollapse: "collapse", minWidth: 560 }}>
             <thead>
               <tr style={{ background: "var(--soft)" }}>

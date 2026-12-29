@@ -97,13 +97,12 @@ export default function RegisterPage() {
 
   return (
     <div
-      className="relative min-h-screen flex flex-col items-center justify-center px-4 py-10 bg-background"
-      style={{ paddingTop: "calc(64px + 32px)" }}
+      className="relative flex-1 flex flex-col items-center justify-center px-4 py-6 sm:py-10 bg-background"
     >
       {/* background glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] rounded-full"
+        className="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[700px] h-[350px] rounded-full"
         style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", filter: "blur(110px)" }}
       />
 

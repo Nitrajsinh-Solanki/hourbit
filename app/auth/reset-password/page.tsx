@@ -79,13 +79,12 @@ function ResetPasswordForm() {
 
   return (
     <div
-      className="relative min-h-screen flex flex-col items-center justify-center px-4 py-20 bg-background"
-      style={{ paddingTop: "calc(64px + 40px)" }}
+      className="relative flex-1 flex flex-col items-center justify-center px-4 py-6 sm:py-10 bg-background"
     >
       {/* glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] rounded-full"
+        className="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[700px] h-[350px] rounded-full"
         style={{ background: "color-mix(in srgb, var(--primary) 10%, transparent)", filter: "blur(110px)" }}
       />
 
@@ -134,7 +133,7 @@ function ResetPasswordForm() {
 
       {/* success state */}
       {done ? (
-        <div className="relative z-10 w-full max-w-[420px] bg-surface border border-success rounded-2xl p-8 text-center">
+        <div className="relative z-10 w-full max-w-[420px] bg-surface border border-success rounded-2xl p-5 sm:p-8 text-center">
           <div className="w-16 h-16 rounded-full bg-success-soft border border-success flex items-center justify-center text-[32px] mx-auto mb-5">
             ✓
           </div>
@@ -145,7 +144,7 @@ function ResetPasswordForm() {
         </div>
       ) : (
         /* card */
-        <div className="relative z-10 w-full max-w-[420px] bg-surface border border-border rounded-2xl p-8">
+        <div className="relative z-10 w-full max-w-[420px] bg-surface border border-border rounded-2xl p-5 sm:p-8">
 
           <div className="flex flex-col gap-5">
 
@@ -259,7 +258,7 @@ export default function ResetPasswordPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="flex-1 min-h-[50vh] flex items-center justify-center bg-background">
           <div className="w-6 h-6 rounded-full border-2 border-primary border-t-transparent animate-spin" />
         </div>
       }
