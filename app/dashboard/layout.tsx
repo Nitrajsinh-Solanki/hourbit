@@ -617,6 +617,7 @@ export default function DashboardLayout({
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [fullName, setFullName] = useState("");
   const [aiPanelState, setAiPanelState] = useState<"closed" | "open" | "minimized">("closed");
+  const [aiExpanded, setAiExpanded] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
 
@@ -725,7 +726,7 @@ export default function DashboardLayout({
             }
           }
 
-          @media (min-width: 1440px) {
+          @media (min-width: 1024px) {
             .hb-main-shell--assistant {
               margin-right: 416px;
             }
@@ -733,16 +734,17 @@ export default function DashboardLayout({
 
           .hb-ai-panel {
             position: fixed;
-            z-index: 45;
-            left: 12px;
-            right: 12px;
-            bottom: calc(58px + env(safe-area-inset-bottom, 0px));
-            height: min(72dvh, 620px);
+            z-index: 70;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            border: 1px solid var(--border);
-            border-radius: 20px;
+            border: 0;
+            border-left: 1px solid var(--border);
+            border-radius: 0;
             background: var(--surface);
             box-shadow: var(--shadow-lg);
             visibility: hidden;
@@ -762,11 +764,12 @@ export default function DashboardLayout({
           @media (min-width: 1024px) {
             .hb-ai-panel {
               left: auto;
-              right: 16px;
-              top: ${NAVBAR_HEIGHT + 12}px;
-              bottom: ${FOOTER_HEIGHT + 12}px;
+              right: 0;
+              top: 0;
+              bottom: 0;
               width: min(400px, calc(100vw - 320px));
-              height: auto;
+              height: 100vh;
+              height: 100dvh;
             }
 
             .hb-ai-launcher {
@@ -774,10 +777,15 @@ export default function DashboardLayout({
             }
           }
 
-          @media (min-width: 1440px) {
-            .hb-ai-panel {
-              width: 400px;
-            }
+          .hb-ai-panel--expanded {
+            z-index: 90;
+            inset: 0;
+            width: 100vw;
+            max-width: none;
+            height: 100vh;
+            height: 100dvh;
+            border: 0;
+            border-radius: 0;
           }
 
           @media (prefers-reduced-motion: reduce) {
@@ -822,15 +830,20 @@ export default function DashboardLayout({
       </div>
 
       <div
-        className="hb-ai-panel"
+        className={`hb-ai-panel${aiExpanded ? " hb-ai-panel--expanded" : ""}`}
         data-state={aiPanelState}
         aria-label="Hourbit AI assistant"
         aria-hidden={aiPanelState !== "open"}
       >
         <GlobalAiAssistant
           isOpen={aiPanelState === "open"}
+          isExpanded={aiExpanded}
+          onToggleExpand={() => setAiExpanded((current) => !current)}
           onMinimize={() => setAiPanelState((current) => reduceAiPanelState(current, "minimize"))}
-          onClose={() => setAiPanelState((current) => reduceAiPanelState(current, "close"))}
+          onClose={() => {
+            setAiExpanded(false);
+            setAiPanelState((current) => reduceAiPanelState(current, "close"));
+          }}
         />
       </div>
 
