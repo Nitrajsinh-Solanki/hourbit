@@ -27,6 +27,7 @@ test("auth pages use the shared viewport shell instead of nested full-screen hei
   ]) {
     const page = read(path);
     assert.doesNotMatch(page, /min-h-screen/);
+    assert.doesNotMatch(page, /paddingTop: "calc\\(64px/);
     assert.match(page, /relative flex-1 flex flex-col/);
   }
 });
