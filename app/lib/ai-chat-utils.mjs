@@ -39,7 +39,7 @@ export function getRequestedDateKey(messages, todayDateKey) {
   const monthDayPattern = new RegExp("\\b(?:" + MONTH_NAMES + ")\\s+\\d{1,2}(?:st|nd|rd|th)?\\b", "gi");
   const explicitDateMentions = [
     ...(value.match(/\b\d{4}-\d{1,2}-\d{1,2}\b/g) ?? []),
-    ...(value.match(/\b\d{1,2}[/.]\d{1,2}[/.]\d{4}\b/g) ?? []),
+    ...(value.match(/\b\d{1,2}[./-]\d{1,2}[./-]\d{4}\b/g) ?? []),
     ...(value.match(dayMonthPattern) ?? []),
     ...(value.match(monthDayPattern) ?? []),
   ];
@@ -50,7 +50,7 @@ export function getRequestedDateKey(messages, todayDateKey) {
 
   let match = value.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/);
   if (match) return makeDateKey(Number(match[1]), Number(match[2]), Number(match[3]));
-  match = value.match(/\b(\d{1,2})[/.](\d{1,2})[/.](\d{4})\b/);
+  match = value.match(/\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b/);
   if (match) return makeDateKey(Number(match[3]), Number(match[2]), Number(match[1]));
 
   const monthPattern = "(?:" + MONTH_NAMES + ")";
@@ -110,7 +110,7 @@ function detectExplicitIntents(value) {
   const hasRelativeDate = /\b(?:today|yesterday|tonight|tomorrow|this week|last week|this month|last month)\b/i.test(value);
   if (hasRelativeDate && /\b(?:tasks?|to[\s-]?dos?)\b/i.test(value)) detected.push("tasks");
   if (hasRelativeDate && /\b(?:expenses?|spend(?:ing)?|spent|transactions?|purchases?)\b/i.test(value)) detected.push("expenses");
-  const hasCalendarDate = /\b(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.]\d{1,2}[/.]\d{4}|\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)|(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\s+\d{1,2}(?:st|nd|rd|th)?)\b/i.test(value);
+  const hasCalendarDate = /\b(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[./-]\d{1,2}[./-]\d{4}|\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)|(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\s+\d{1,2}(?:st|nd|rd|th)?)\b/i.test(value);
   if (hasCalendarDate && /\b(?:expenses?|spent|spend|spending|transactions?|purchases?)\b/i.test(value)) detected.push("expenses");
 
   // Also cover natural task-status wording such as "tasks done" or "tasks finished".
