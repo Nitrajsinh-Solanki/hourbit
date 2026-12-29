@@ -42,7 +42,7 @@ test("auth cards and decorative glows are constrained for narrow phones", () => 
     "app/auth/verify-account/page.tsx",
   ]) {
     const page = read(path);
-    assert.doesNotMatch(page, /w-\[700px\]/);
+    assert.doesNotMatch(page, /\sw-\[700px\]/);
     assert.match(page, /w-full max-w-\[700px\]/);
     if (path !== "app/auth/register/page.tsx") {
       assert.match(page, /p-5 sm:p-8/);
