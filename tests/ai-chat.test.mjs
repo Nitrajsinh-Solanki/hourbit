@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import {
   asksAboutDiary,
   buildAiSystemPrompt,
@@ -169,4 +171,25 @@ test("dated expense follow-ups may include an on/for preposition and chain safel
   ];
   assert.deepEqual(getChatDataIntents(conversation), ["expenses"]);
   assert.equal(getRequestedDateKey(conversation, "2026-12-29"), "2026-12-28");
+});
+
+
+test("AI expense context uses exact user-scoped calendar-day queries and complete aggregates", () => {
+  const route = readFileSync(join(process.cwd(), "app/api/ai/chat/route.ts"), "utf8");
+  assert.match(route, /getRequestedDateKey\(validation\.messages, todayKey\)/);
+  assert.match(route, /const dateQuery = \{ userId: userObjectId, date: \{ \$gte: dateStart, \$lt: dateEnd \} \}/);
+  assert.match(route, /Transaction\.countDocuments\(dateQuery\)/);
+  assert.match(route, /expenseContext\.requestedDate = \{/);
+  assert.match(route, /transactionDetailsComplete:/);
+  assert.match(route, /calendarStartDate = addDaysToDateKey\(todayKey, -\(LOOKBACK_DAYS - 1\)\)/);
+  assert.match(route, /date: \{ \$gte: expensesSince, \$lt: expensesUntil \}/);
+  assert.match(route, /userId: userObjectId/);
+});
+
+test("expense prompt distinguishes zero expenses, no transactions, and limited detail samples", () => {
+  const prompt = buildAiSystemPrompt(["expenses"]);
+  assert.match(prompt, /exact lookup for the requested Asia\/Kolkata calendar date across all stored history/);
+  assert.match(prompt, /zero expense count with totalTransactionCount greater than zero/);
+  assert.match(prompt, /zero totalTransactionCount means no transaction records of any type/);
+  assert.match(prompt, /Never infer that a date has no records from recentDetails/);
 });
