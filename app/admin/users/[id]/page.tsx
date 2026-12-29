@@ -813,21 +813,29 @@ export default function UserDetailPage() {
 
   const [user,      setUser]      = useState<UserProfile | null>(null);
   const [overview,  setOverview]  = useState<Overview | null>(null);
-  const [loading,   setLoading]   = useState(true);
+  const [loadedUserId, setLoadedUserId] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<"overview" | "work" | "diary" | "typing" | "expenses">("overview");
+  const loading = loadedUserId !== userId;
 
   useEffect(() => {
     if (!userId) return;
-    setLoading(true);
+    let cancelled = false;
+
     fetch(`/api/admin/users/${userId}/fulldata?section=overview`)
       .then(r => r.json())
       .then(d => {
-        if (d.success) {
+        if (!cancelled && d.success) {
           setUser(d.user as UserProfile);
           setOverview(d.overview);
         }
       })
-      .finally(() => setLoading(false));
+      .finally(() => {
+        if (!cancelled) setLoadedUserId(userId);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [userId]);
 
   if (loading) {
