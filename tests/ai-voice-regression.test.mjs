@@ -24,3 +24,10 @@ test("hidden global assistant cancels capture, pending sends and speech playback
   assert.match(source, /window\.clearTimeout\(voiceSendTimeoutRef\.current\)/);
   assert.match(source, /window\.speechSynthesis\.cancel\(\)/);
 });
+
+
+test("voice auto-send behavior remains enabled without explanatory helper text", () => {
+  assert.match(source, /const VOICE_AUTO_SEND_DELAY_MS = 2000/);
+  assert.doesNotMatch(source, /Voice messages send automatically after a 2-second pause/);
+  assert.doesNotMatch(source, /Enter to send/);
+});
