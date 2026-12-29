@@ -466,19 +466,19 @@ function DashNavbar({
         backdropFilter: "blur(14px)",
       }}
     >
-      <div className="h-full flex items-center px-4 sm:px-5 lg:px-6 xl:px-8">
+      <div className="h-full flex items-center gap-2 px-2.5 sm:px-5 lg:px-6 xl:px-8">
         {/* LEFT */}
-        <div className="flex items-center gap-3 shrink-0 min-w-fit">
+        <div className="flex min-w-0 shrink items-center gap-1.5 sm:gap-3">
           <button
             onClick={onMobileMenuToggle}
-            className="lg:hidden p-2 rounded-xl transition-colors cursor-pointer border-none bg-transparent"
+            className="lg:hidden shrink-0 p-1.5 sm:p-2 rounded-xl transition-colors cursor-pointer border-none bg-transparent"
             style={{ color: "var(--foreground)" }}
             aria-label="Toggle menu"
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
 
-          <Link href="/dashboard/today" className="flex items-center shrink-0 no-underline">
+          <Link href="/dashboard/today" className="flex min-w-0 shrink items-center no-underline">
             <Logo />
           </Link>
           <span className="ml-1 hidden max-w-[28vw] truncate text-xs font-medium text-muted sm:inline lg:hidden">{currentLabel}</span>
@@ -489,7 +489,7 @@ function DashNavbar({
         </div>
 
         {/* RIGHT */}
-        <div className="flex items-center gap-3 shrink-0 ml-auto min-w-fit">
+        <div className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-3 ml-auto">
           <a
             href="https://nitrajsinh-solanki.vercel.app/"
             target="_blank"
@@ -726,7 +726,7 @@ export default function DashboardLayout({
             }
           }
 
-          @media (min-width: 1024px) {
+          @media (min-width: 1440px) {
             .hb-main-shell--assistant {
               margin-right: 416px;
             }
@@ -763,17 +763,24 @@ export default function DashboardLayout({
 
           @media (min-width: 1024px) {
             .hb-ai-panel {
-              left: auto;
+              left: ${desktopLeft}px;
               right: 0;
               top: 0;
               bottom: 0;
-              width: min(400px, calc(100vw - 320px));
+              width: auto;
               height: 100vh;
               height: 100dvh;
             }
 
             .hb-ai-launcher {
               bottom: 80px !important;
+            }
+          }
+
+          @media (min-width: 1440px) {
+            .hb-ai-panel {
+              left: auto;
+              width: min(400px, calc(100vw - 320px));
             }
           }
 
