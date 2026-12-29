@@ -763,11 +763,11 @@ export default function DashboardLayout({
 
           @media (min-width: 1024px) {
             .hb-ai-panel {
-              left: ${desktopLeft}px;
+              left: auto;
               right: 0;
               top: 0;
               bottom: 0;
-              width: auto;
+              width: min(400px, calc(100vw - ${desktopLeft + 24}px));
               height: 100vh;
               height: 100dvh;
             }
