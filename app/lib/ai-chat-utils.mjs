@@ -4,13 +4,64 @@ export const MAX_MESSAGES = 12;
 
 const DATA_INTENTS = [
   ["work", /\b(?:work(?:ed|ing)?\s+(?:hours?|time|days?|logs?|history|summary|schedule|performance)|(?:hours?|time)\s+(?:(?:did|have)\s+i\s+)?work(?:ed)?|office\s+(?:hours?|time)|productive\s+(?:hours?|time)|overtime|attendance|timesheets?|work[- ]?logs?|work (?:today|yesterday|this week|last week|this month|last month)|productivity\s+(?:stats?|summary|trend|performance)|my productivity)\b/i],
-  ["expenses", /\b(?:my expenses?|expense\s+(?:summary|history|report|breakdown|categories)|expenses?\s+(?:from|for|over|in|this|last)|spend(?:ing)?\s+(?:money|on|in|for|by|across|category)|my spending|spent\s+(?:on|in|for)|my transactions?|transactions?\s+(?:this|last|in|from|for|history)|my purchases?|purchases?\s+(?:i|from)|my income|income\s+(?:this|last|in|from)|money\s+spent|how much (?:did i )?spend)\b/i],
+  ["expenses", /\b(?:my expenses?|expense\s+(?:summary|history|report|breakdown|categories)|expenses?\s+(?:from|for|over|in|on|of|during|around|between|this|last)|spend(?:ing)?\s+(?:money|on|in|for|by|across|category)|my spending|spent\s+(?:on|in|for)|my transactions?|transactions?\s+(?:this|last|in|from|for|history)|my purchases?|purchases?\s+(?:i|from)|my income|income\s+(?:this|last|in|from)|money\s+spent|how much (?:did i )?spend)\b/i],
   ["wallet", /\b(?:my wallet|wallet balance|cash balance|online balance|current balance|cash on hand|my cash|my online balance)\b/i],
   ["tasks", /\b(?:my\s+(?:to[\s-]?dos?|tasks?)|(?:to[\s-]?dos?|tasks?)\s+(?:list|summary|count|history|due|pending|incomplete|completed|remaining|overdue|today|this week)|(?:pending|incomplete|completed|remaining|overdue)\s+tasks?|how many\s+(?:of my\s+)?tasks?|tasks?\s+(?:are|still|remain|left|completed|pending))\b/i],
   ["typing", /\b(?:my typing|typing\s+(?:speed|accuracy|results?|history|performance|tests?)|words per minute|my wpm|(?:highest|best|average) wpm|wpm\s+(?:average|history|stats?|score))\b/i],
   ["quiz", /\b(?:brain quiz|my quiz(?:zes)?|quiz results?|quiz performance|quiz history|quiz attempts?|quiz score|experience points|my xp|level progress)\b/i],
   ["diary", /\b(?:my diary|my journal|diary entries|journal entries|diary entry|journal entry|my mood entries|my personal notes|what did i (?:write|record|note))\b/i],
 ];
+
+
+const MONTH_NAMES = "january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec";
+const DATE_ONLY_FOLLOW_UP = /^(?:(?:and|what about|how about|on|for)\s+)?(?:the\s+)?(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)(?:,?\s+\d{4})?|(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?)[?.! ]*$/i;
+
+function makeDateKey(year, month, day) {
+  if (![year, month, day].every(Number.isInteger) || year < 1900 || year > 2200 || month < 1 || month > 12 || day < 1 || day > 31) return null;
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
+  return String(year).padStart(4, "0") + "-" + String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+}
+function monthNumber(name) {
+  return ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"].indexOf(name.toLowerCase().slice(0, 3)) + 1;
+}
+
+/** Resolve an explicit date from the latest user message using Hourbit's India date convention. */
+export function getRequestedDateKey(messages, todayDateKey) {
+  if (!Array.isArray(messages) || typeof todayDateKey !== "string") return null;
+  const [todayYear, todayMonth, todayDay] = todayDateKey.split("-").map(Number);
+  if (!makeDateKey(todayYear, todayMonth, todayDay)) return null;
+  const latest = [...messages].reverse().find((item) => item?.role === "user" && typeof item.content === "string");
+  if (!latest) return null;
+  const value = latest.content.trim();
+  if (/\btoday\b/i.test(value)) return todayDateKey;
+  if (/\byesterday\b/i.test(value)) return new Date(Date.UTC(todayYear, todayMonth - 1, todayDay - 1)).toISOString().slice(0, 10);
+  if (/\btomorrow\b/i.test(value)) return new Date(Date.UTC(todayYear, todayMonth - 1, todayDay + 1)).toISOString().slice(0, 10);
+
+  let match = value.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/);
+  if (match) return makeDateKey(Number(match[1]), Number(match[2]), Number(match[3]));
+  match = value.match(/\b(\d{1,2})[/.](\d{1,2})[/.](\d{4})\b/);
+  if (match) return makeDateKey(Number(match[3]), Number(match[2]), Number(match[1]));
+
+  const monthPattern = "(?:" + MONTH_NAMES + ")";
+  match = value.match(new RegExp("\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?(" + monthPattern + ")(?:,?\\s+(\\d{4}))?\\b", "i"));
+  if (match) {
+    const day = Number(match[1]), month = monthNumber(match[2]);
+    let year = match[3] ? Number(match[3]) : todayYear;
+    let key = makeDateKey(year, month, day);
+    if (!match[3] && key && key > todayDateKey) key = makeDateKey(year - 1, month, day);
+    return key;
+  }
+  match = value.match(new RegExp("\\b(" + monthPattern + ")\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s+(\\d{4}))?\\b", "i"));
+  if (match) {
+    const month = monthNumber(match[1]), day = Number(match[2]);
+    let year = match[3] ? Number(match[3]) : todayYear;
+    let key = makeDateKey(year, month, day);
+    if (!match[3] && key && key > todayDateKey) key = makeDateKey(year - 1, month, day);
+    return key;
+  }
+  return null;
+}
 
 const FOLLOW_UP = /^(?:and\s+(?:what about|how about)\s+(?:it|that|those|them|yesterday|today|this week|last week|this month|last month)\b|and\s+(?:yesterday|today|this week|last week|this month|last month)\b|what about\s+(?:it|that|those|them|yesterday|today|this week|last week|this month|last month|the same|the other)\b|how about\s+(?:it|that|those|them|yesterday|today|this week|last week|this month|last month|the same|the other)\b|then\s+(?:for\s+(?:yesterday|today|this week|last week|this month|last month)|the same)\b|why(?:\s+(?:is that|was that|did that|does that|is it|so))?[?.! ]*$|how so[?.! ]*|can you explain (?:that|it|this|the result|the calculation)\b|could you explain (?:that|it|this|the result|the calculation)\b|show(?: me)?\s+(?:more|details?)(?:\s+(?:about|on|for)\s+(?:it|that|those|them))?\??$|break\s+(?:it|that)\s+down\b|compare\s+(?:it|that|them)\b|same\s+(?:period|range)\b|do that\b|what does that mean\b|for\s+(?:yesterday|today|this week|last week|this month|last month)\b|(?:yesterday|today|this week|last week|this month|last month)\??$)/i;
 
@@ -49,6 +100,8 @@ function detectExplicitIntents(value) {
   const hasRelativeDate = /\b(?:today|yesterday|tonight|tomorrow|this week|last week|this month|last month)\b/i.test(value);
   if (hasRelativeDate && /\b(?:tasks?|to[\s-]?dos?)\b/i.test(value)) detected.push("tasks");
   if (hasRelativeDate && /\b(?:expenses?|spend(?:ing)?|spent|transactions?|purchases?)\b/i.test(value)) detected.push("expenses");
+  const hasCalendarDate = /\b(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.]\d{1,2}[/.]\d{4}|\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)|(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\s+\d{1,2}(?:st|nd|rd|th)?)\b/i.test(value);
+  if (hasCalendarDate && /\b(?:expenses?|spent|spend|spending|transactions?|purchases?)\b/i.test(value)) detected.push("expenses");
 
   // Also cover natural task-status wording such as "tasks done" or "tasks finished".
   if (/\b(?:tasks?|to[\s-]?dos?)\b/i.test(value)
@@ -67,7 +120,7 @@ export function getChatDataIntents(messages) {
   const latest = userMessages[userMessages.length - 1].content.trim();
   const explicit = detectExplicitIntents(latest);
   if (explicit.length > 0) return explicit;
-  if (!FOLLOW_UP.test(latest)) return [];
+  if (!FOLLOW_UP.test(latest) && !DATE_ONLY_FOLLOW_UP.test(latest)) return [];
 
   for (let index = userMessages.length - 2; index >= 0; index -= 1) {
     const previous = userMessages[index].content.trim();
