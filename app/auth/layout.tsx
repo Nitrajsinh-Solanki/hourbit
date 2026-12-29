@@ -43,7 +43,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground">
+    <div className="min-h-dvh flex flex-col bg-background text-foreground">
 
       {/* ══════════════════════════════════════════════════════════
           TOP NAVBAR  — mirrors app/components/Navbar.tsx exactly
@@ -159,7 +159,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           `grow` pushes the footer to the bottom on short pages.
           Auth pages handle their own internal padding/centering.
       ══════════════════════════════════════════════════════════ */}
-      <main className="grow">
+      <main className="grow flex flex-col">
         {children}
       </main>
 
