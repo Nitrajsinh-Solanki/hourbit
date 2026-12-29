@@ -112,6 +112,8 @@ function detectExplicitIntents(value) {
   if (hasRelativeDate && /\b(?:expenses?|spend(?:ing)?|spent|transactions?|purchases?)\b/i.test(value)) detected.push("expenses");
   const hasCalendarDate = /\b(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[./-]\d{1,2}[./-]\d{4}|\d{1,2}(?:st|nd|rd|th)?\s+(?:of\s+)?(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)|(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\s+\d{1,2}(?:st|nd|rd|th)?)\b/i.test(value);
   if (hasCalendarDate && /\b(?:expenses?|spent|spend|spending|transactions?|purchases?)\b/i.test(value)) detected.push("expenses");
+  const hasNamedMonthPeriod = /\b(?:of|in|for|during|over)\s+(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)(?:\s+\d{4})?\b/i.test(value);
+  if (hasNamedMonthPeriod && /\b(?:expenses?|expenditure|expenditures|spent|spend|spending|transactions?|purchases?)\b/i.test(value)) detected.push("expenses");
 
   // Also cover natural task-status wording such as "tasks done" or "tasks finished".
   if (/\b(?:tasks?|to[\s-]?dos?)\b/i.test(value)
