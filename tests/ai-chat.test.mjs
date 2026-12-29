@@ -150,3 +150,23 @@ test("a date-only follow-up inherits the previous expense data intent", () => {
   assert.deepEqual(getChatDataIntents(conversation), ["expenses"]);
   assert.equal(getRequestedDateKey(conversation, "2026-12-29"), "2026-12-27");
 });
+
+
+test("does not guess a single day when a question mentions multiple dates", () => {
+  const ask = (content) => getRequestedDateKey([{ role: "user", content }], "2026-12-29");
+  assert.equal(ask("Compare expenses on 27 November and 2 December"), null);
+  assert.equal(ask("Compare spending today and yesterday"), null);
+  assert.equal(ask("Expenses for 27-12-2026"), "2026-12-27");
+});
+
+test("dated expense follow-ups may include an on/for preposition and chain safely", () => {
+  const conversation = [
+    { role: "user", content: "How much did I spend last week?" },
+    { role: "assistant", content: "Let me check." },
+    { role: "user", content: "What about 27 December?" },
+    { role: "assistant", content: "You spent..." },
+    { role: "user", content: "And on 28 December?" },
+  ];
+  assert.deepEqual(getChatDataIntents(conversation), ["expenses"]);
+  assert.equal(getRequestedDateKey(conversation, "2026-12-29"), "2026-12-28");
+});
