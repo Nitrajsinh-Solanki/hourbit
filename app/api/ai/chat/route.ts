@@ -260,7 +260,7 @@ export async function POST(request: NextRequest) {
               transactionCount: row?.transactionCount ?? 0,
             };
           };
-          context.expenses = {
+          const expenseContext: Record<string, unknown> = {
             today: dailyExpense(todayKey),
             yesterday: dailyExpense(yesterdayKey),
             summary90Days: transactionSummary,
@@ -274,7 +274,66 @@ export async function POST(request: NextRequest) {
             })),
             currency: "INR (₹), matching the Hourbit expenses interface. The currency is an app display convention, not a per-transaction database field.",
           };
-          coverage.expenses = "Daily, type, and top-category aggregates cover the full 90-day window; recentDetails is limited to the latest 40 records.";
+          expenseContext.calendarStartDate = addDaysToDateKey(todayKey, -(LOOKBACK_DAYS - 1));
+          expenseContext.calendarEndDate = todayKey;
+          if (requestedExpenseDateKey) {
+            const dateStart = dateKeyToUtcDate(requestedExpenseDateKey);
+            const dateEnd = dateKeyToUtcDate(addDaysToDateKey(requestedExpenseDateKey, 1));
+            const dateQuery = { userId: userObjectId, date: { $gte: dateStart, $lt: dateEnd } };
+            const [dateAggregates, dateTransactions, totalRecordCount] = await Promise.all([
+              Transaction.aggregate([
+                { $match: dateQuery },
+                {
+                  $facet: {
+                    byType: [{ $group: { _id: "$type", totalAmount: { $sum: "$amount" }, transactionCount: { $sum: 1 } } }],
+                    expenseByCategory: [
+                      { $match: { type: "expense" } },
+                      { $group: { _id: { $ifNull: ["$category", "Uncategorized"] }, totalAmount: { $sum: "$amount" }, transactionCount: { $sum: 1 } } },
+                      { $sort: { totalAmount: -1 } },
+                    ],
+                    expenseByPaymentMethod: [
+                      { $match: { type: "expense" } },
+                      { $group: { _id: "$paymentMethod", totalAmount: { $sum: "$amount" }, transactionCount: { $sum: 1 } } },
+                    ],
+                  },
+                },
+              ]),
+              Transaction.find(dateQuery)
+                .select("type amount category note date paymentMethod toPaymentMethod")
+                .sort({ createdAt: 1, _id: 1 })
+                .limit(50)
+                .lean(),
+              Transaction.countDocuments(dateQuery),
+            ]);
+            const exactDate = dateAggregates[0] ?? { byType: [], expenseByCategory: [], expenseByPaymentMethod: [] };
+            const getTypeSummary = (type: string) => {
+              const row = (exactDate.byType ?? []).find((item: any) => item?._id === type);
+              return { totalAmount: row?.totalAmount ?? 0, transactionCount: row?.transactionCount ?? 0 };
+            };
+            expenseContext.requestedDate = {
+              date: requestedExpenseDateKey,
+              dateConvention: "Asia/Kolkata calendar date; the stored database date is a UTC-midnight anchor and must not be shifted.",
+              totalTransactionCount: totalRecordCount,
+              expense: getTypeSummary("expense"),
+              income: getTypeSummary("add_money"),
+              transfers: getTypeSummary("transfer"),
+              expenseByCategory: exactDate.expenseByCategory ?? [],
+              expenseByPaymentMethod: exactDate.expenseByPaymentMethod ?? [],
+              transactionDetails: dateTransactions.map((item) => ({
+                type: item.type,
+                amount: item.amount,
+                paymentMethod: item.paymentMethod,
+                toPaymentMethod: item.toPaymentMethod ?? null,
+                category: clampText(item.category, 80),
+                note: clampText(item.note, 140),
+              })),
+              transactionDetailsReturned: dateTransactions.length,
+              transactionDetailsComplete: totalRecordCount <= dateTransactions.length,
+              transactionDetailsLimit: 50,
+            };
+          }
+          context.expenses = expenseContext;
+          coverage.expenses = "90-calendar-day aggregates cover all dates from calendarStartDate through calendarEndDate; recentDetails is limited to the latest 40. requestedDate, when present, is an exact all-time lookup with complete totals and counts; its detail list is limited to 50.";
         });
       }
 
