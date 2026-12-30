@@ -7,7 +7,7 @@ import { AUTHOR, absoluteUrl } from "@/app/lib/seo";
 
 export const metadata: Metadata = {
   title: { absolute: "Hour Bit — Free Work Hours Tracker & Leave Time Calculator" },
-  description: "Track work hours, predict leave time, manage tasks and expenses, practise typing, take quizzes and journal in one free account.",
+  description: "Track work hours, predict leave time, chat with Hourbit AI, review expenses with AI, manage tasks, practise typing, take quizzes and journal in one free account.",
   authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
   creator: AUTHOR.name,
   alternates: { canonical: absoluteUrl("/") },
@@ -17,14 +17,14 @@ export const metadata: Metadata = {
     url: absoluteUrl("/"),
     siteName: "Hour Bit",
     title: "Hour Bit — Work Smarter. Track Your Day.",
-    description: "Track work hours, calculate leave time, plan tasks, take quizzes, write privately and manage expenses.",
+    description: "Track work hours, calculate leave time, chat with Hourbit AI, review expenses with AI, plan tasks, take quizzes and journal.",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Hour Bit — Work smarter. Track your day." }],
   },
   twitter: {
     card: "summary_large_image",
     creator: "@Nitrajsinh_S",
     title: "Hour Bit — Work Smarter. Track Your Day.",
-    description: "Work hours, tasks, quizzes, diary, typing practice and expense tracking in one workspace.",
+    description: "Work hours, Hourbit AI chat, AI expense reviews, tasks, quizzes, diary and typing practice in one workspace.",
     images: ["/opengraph-image"],
   },
   robots: {
@@ -63,7 +63,7 @@ const structuredData = {
       name: "Hour Bit",
       url: absoluteUrl("/"),
       publisher: { "@id": `${absoluteUrl("/")}#organization` },
-      description: "A productivity workspace for work-hour tracking, tasks, quizzes, journaling, typing practice and expense tracking.",
+      description: "A productivity workspace for work-hour tracking, Hourbit AI chat, AI expense reviews, tasks, quizzes, journaling and typing practice.",
     },
     {
       "@type": "FAQPage",
@@ -81,13 +81,15 @@ const structuredData = {
       url: absoluteUrl("/"),
       applicationCategory: "BusinessApplication",
       operatingSystem: "Any device with a modern web browser",
-      description: "A web-based productivity app with work-hour tracking, leave-time estimates, tasks, quizzes, a private diary, typing tests and expense tracking.",
+      description: "A web-based productivity app with work-hour tracking, leave-time estimates, Hourbit AI chat, AI-powered monthly expense reviews, tasks, quizzes, a private diary and typing tests.",
       featureList: [
         "Work hours tracking and leave-time prediction",
         "Brain Quiz with categories, levels and XP",
         "Private online diary",
         "Typing speed test and history",
         "Personal expense tracking",
+        "AI-powered monthly expense review and budgeting observations",
+        "Hourbit AI chat assistant",
         "Daily To-Do List",
         "Public leave-time calculator",
       ],

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Brain, BookOpen, Calculator, Clock, Keyboard, ListChecks, Sparkles, Wallet } from "lucide-react";
+import { ArrowRight, Brain, BookOpen, Calculator, Clock, Keyboard, Lightbulb, ListChecks, Sparkles, Wallet } from "lucide-react";
 
 interface FAQ { q: string; a: string; }
 const TOOLS = [
@@ -9,6 +9,7 @@ const TOOLS = [
   { href: "/online-diary", title: "Personal diary", description: "Keep dated journal entries and revisit your notes in one private space.", icon: BookOpen },
   { href: "/typing-speed-test", title: "Typing speed test", description: "Measure WPM and accuracy, then follow your progress over time.", icon: Keyboard },
   { href: "/expense-tracker", title: "Expense tracker", description: "Record money in and out and understand where your money goes.", icon: Wallet },
+  { href: "/expense-tracker", title: "AI spending review", description: "Get an AI-generated monthly review of spending patterns, category focus areas and practical budgeting suggestions.", icon: Lightbulb },
   { href: "/todo-list", title: "Daily to-do", description: "Plan today, prepare tomorrow and keep track of completed tasks.", icon: ListChecks },
   { href: "/dashboard/ai", title: "Hourbit AI", description: "Ask questions about your workday, tasks and personal activity.", icon: Sparkles },
 ];
@@ -19,7 +20,8 @@ const STEPS = [
 ];
 export const HOME_FAQS: FAQ[] = [
   { q: "Is Hour Bit free to use?", a: "Hour Bit is currently free to use. Account-based tools are available after registration, while the leave-time calculator can be used without signing in." },
-  { q: "What tools does Hour Bit include?", a: "Hour Bit includes Work Hours Tracker, Leave-Time Calculator, Brain Quiz, Personal Diary, Typing Speed Test, Expense Tracker, Daily To-Do and Hourbit AI chat." },
+  { q: "What tools does Hour Bit include?", a: "Hour Bit includes Work Hours Tracker, Leave-Time Calculator, Brain Quiz, Personal Diary, Typing Speed Test, Expense Tracker with AI Spending Review, Daily To-Do and Hourbit AI chat." },
+  { q: "Can Hour Bit analyse my expenses with AI?", a: "Yes. Open Expense Tracker and use AI Spending Review to get a monthly summary, compare spending with the previous period and see cautious suggestions based on your recorded expenses. Add expenses for the month before requesting a review." },
   { q: "Can I use the leave-time calculator without an account?", a: "Yes. The public calculator works in your browser without registration. Saving work logs and using your personal workspace requires an account." },
   { q: "Can I track flexible work hours?", a: "Yes. Set your own productive-hours target and record the start time and breaks that apply to your workday." },
   { q: "Is the personal diary private?", a: "Diary entries are stored against your account and diary APIs require authentication. Keep your sign-in details private." },
@@ -69,7 +71,7 @@ export default function HomePage() {
           <div className="mb-8 max-w-[560px]">
             <p className="mb-2 text-xs font-medium uppercase tracking-[0.12em] text-primary">One workspace</p>
             <h2 className="text-[26px] font-semibold leading-9 tracking-tight sm:text-[30px]">Everything for your workday</h2>
-            <p className="mt-2 text-sm leading-[22px] text-muted">Eight practical tools, one consistent place to use them.</p>
+            <p className="mt-2 text-sm leading-[22px] text-muted">Nine practical tools, one consistent place to use them.</p>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {TOOLS.map(({ href, title, description, icon: Icon }) => (
