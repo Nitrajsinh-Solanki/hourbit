@@ -14,7 +14,7 @@ import { resolveTodoDate } from "@/app/lib/todo-utils.mjs";
 import { getDateKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 
 // Extend the embedded task schema so category persists while old tasks remain valid.
-Todo.schema.path("tasks").schema.add({ category: { type: String, enum: ["personal", "work"], default: "personal" } });
+Todo.schema.path("tasks")!.schema!.add({ category: { type: String, enum: ["personal", "work"], default: "personal" } });
 
 const MAX_TASKS = 20;
 const MAX_CHAR  = 150;
