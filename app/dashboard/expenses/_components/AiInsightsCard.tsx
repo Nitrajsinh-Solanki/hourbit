@@ -40,10 +40,9 @@ export default function AiInsightsCard({
 }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [consentGiven, setConsentGiven] = useState(false);
 
   const analyse = async () => {
-    if (loading || !consentGiven || !/^[a-f0-9]{64}$/.test(signature)) return;
+    if (loading || !/^[a-f0-9]{64}$/.test(signature)) return;
 
     setLoading(true);
     setError("");
@@ -86,26 +85,16 @@ export default function AiInsightsCard({
       </p>
       <div style={column}>
         <p style={muted}>
-          With your permission, Hourbit sends this month&apos;s totals, a previous-month comparison, category names,
-          payment-method totals, and up to five largest expense amounts with their day of the month to Groq.
-          Transaction notes, transaction IDs, and account identifiers are not sent.
+          Hourbit sends this month&apos;s totals, a previous-month comparison, category names, payment-method totals,
+          and up to five largest expense amounts with their day of the month to Groq. Transaction notes, transaction IDs,
+          and account identifiers are not sent.
         </p>
-        <label style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: 12, color: "var(--tx2)" }}>
-          <input
-            type="checkbox"
-            checked={consentGiven}
-            disabled={loading}
-            onChange={(event) => setConsentGiven(event.target.checked)}
-            style={{ marginTop: 2, accentColor: "var(--ac)" }}
-          />
-          <span>I agree to send this month&apos;s spending summary to Groq to generate suggestions.</span>
-        </label>
         <div>
           <button
             type="button"
             className="btn btn-primary btn-sm"
             onClick={() => void analyse()}
-            disabled={loading || !consentGiven || !/^[a-f0-9]{64}$/.test(signature)}
+            disabled={loading || !/^[a-f0-9]{64}$/.test(signature)}
           >
             {loading && <Loader2 size={13} className="spin" />}
             {loading ? "Analysing…" : result ? "Analyse again" : "Analyse this month"}
