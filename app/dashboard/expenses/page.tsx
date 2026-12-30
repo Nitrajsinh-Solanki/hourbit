@@ -3,6 +3,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Dialog, DestructiveDialog } from "@/app/components/ui/Dialog";
+import AiInsightsCard, { type InsightResult } from "./_components/AiInsightsCard";
 import { addDaysToDateKey, formatDateKey, getDateKeyInTimeZone, getMonthKeyInTimeZone } from "@/app/lib/date-utils.mjs";
 import {
   Wallet,
@@ -70,6 +71,7 @@ interface AnalysisData {
   paymentMethodBreakdown: { method: string; amount: number }[];
   monthlyTrend: { month: string; amount: number }[];
   insights: string[];
+  insightsSignature: string;
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -1959,11 +1961,22 @@ function TransactionsTab({
 
 // ─── Analysis Tab ─────────────────────────────────────────────────────────────
 
-function AnalysisTab() {
+function AnalysisTab({
+  aiResults,
+  onAiResult,
+  onStale,
+  refreshVersion,
+}: {
+  aiResults: Record<string, InsightResult>;
+  onAiResult: (month: string, result: InsightResult) => void;
+  onStale: () => void;
+  refreshVersion: number;
+}) {
   const [data, setData] = useState<AnalysisData | null>(null);
-  const [loadedMonth, setLoadedMonth] = useState<string | null>(null);
+  const [loadedRequestKey, setLoadedRequestKey] = useState<string | null>(null);
   const [month, setMonth] = useState(monthStr());
-  const loading = loadedMonth !== month;
+  const requestKey = month + ":" + refreshVersion;
+  const loading = loadedRequestKey !== requestKey;
 
   useEffect(() => {
     let cancelled = false;
@@ -1971,9 +1984,9 @@ function AnalysisTab() {
       .then((r) => r.json())
       .then((d) => { if (!cancelled && d.success) setData(d); })
       .catch(() => { if (!cancelled) setData(null); })
-      .finally(() => { if (!cancelled) setLoadedMonth(month); });
+      .finally(() => { if (!cancelled) setLoadedRequestKey(requestKey); });
     return () => { cancelled = true; };
-  }, [month]);
+  }, [month, refreshVersion, requestKey]);
 
   if (loading) {
     return (
@@ -1998,6 +2011,18 @@ function AnalysisTab() {
           </span>
         )}
       </div>
+
+      {/* AI review is opt-in and bound to this exact server-generated data snapshot. */}
+      {summary.expenseCount > 0 && (
+        <AiInsightsCard
+          key={month + ":" + data.insightsSignature}
+          month={month}
+          signature={data.insightsSignature}
+          result={aiResults[month]}
+          onResult={onAiResult}
+          onStale={onStale}
+        />
+      )}
 
       {/* Summary cards */}
       <div className="summary-4col">
@@ -2399,6 +2424,14 @@ export default function ExpensesPage() {
   const [walletLoading, setWalletLoading] = useState(true);
   const [categories, setCategories] = useState<string[]>([]);
   const [activeTab, setActiveTab] = useState<"transactions" | "analysis" | "manage">("transactions");
+  const [aiResults, setAiResults] = useState<Record<string, InsightResult>>({});
+  const [analysisRefreshVersion, setAnalysisRefreshVersion] = useState(0);
+  const refreshAnalysis = useCallback(() => {
+    setAnalysisRefreshVersion((version) => version + 1);
+  }, []);
+  const saveAiResult = useCallback((month: string, result: InsightResult) => {
+    setAiResults((previous) => ({ ...previous, [month]: result }));
+  }, []);
   const [addMoneyOpen, setAddMoneyOpen] = useState(false);
   const [transferOpen, setTransferOpen] = useState(false);
   const [addExpenseOpen, setAddExpenseOpen] = useState(false);
@@ -2443,18 +2476,18 @@ export default function ExpensesPage() {
         <AddMoneyModal
           open={addMoneyOpen}
           onClose={() => setAddMoneyOpen(false)}
-          onSuccess={(w) => { setWallet(w); setAddMoneyOpen(false); }}
+          onSuccess={(w) => { setWallet(w); setAddMoneyOpen(false); refreshAnalysis(); }}
         />
         <AddTransferModal
           open={transferOpen}
           onClose={() => setTransferOpen(false)}
-          onSuccess={(w) => { setWallet(w); setTransferOpen(false); }}
+          onSuccess={(w) => { setWallet(w); setTransferOpen(false); refreshAnalysis(); }}
           wallet={wallet}
         />
         <AddExpenseModal
           open={addExpenseOpen}
           onClose={() => setAddExpenseOpen(false)}
-          onSuccess={(w) => { setWallet(w); setAddExpenseOpen(false); }}
+          onSuccess={(w) => { setWallet(w); setAddExpenseOpen(false); refreshAnalysis(); }}
           categories={categories}
           wallet={wallet}
         />
@@ -2503,7 +2536,14 @@ export default function ExpensesPage() {
 
           <div className="fade-in" key={activeTab}>
             {activeTab === "transactions" && <TransactionsTab categories={categories} wallet={wallet} onWalletUpdate={setWallet} />}
-            {activeTab === "analysis" && <AnalysisTab />}
+            {activeTab === "analysis" && (
+              <AnalysisTab
+                aiResults={aiResults}
+                onAiResult={saveAiResult}
+                onStale={refreshAnalysis}
+                refreshVersion={analysisRefreshVersion}
+              />
+            )}
             {activeTab === "manage" && <ManageTab categories={categories} onCategoriesUpdate={fetchCategories} />}
           </div>
         </div>
