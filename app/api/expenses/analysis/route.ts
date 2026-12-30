@@ -3,7 +3,8 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/app/lib/mongodb";
 import Transaction from "@/app/models/Transaction";
 import { requireAuth } from "@/app/lib/authGuard";
-import { getMonthKeyInTimeZone } from "@/app/lib/date-utils.mjs";
+import { getDateKeyInTimeZone, getMonthKeyInTimeZone } from "@/app/lib/date-utils.mjs";
+import { buildExpenseDigest, buildExpenseDigestSignature } from "@/app/lib/expense-insights.mjs";
 
 export async function GET(request: Request) {
   try {
@@ -36,7 +37,9 @@ export async function GET(request: Request) {
     const transactions = await Transaction.find({
       userId,
       date: { $gte: startDate, $lt: endDate },
-    }).lean();
+    })
+      .select("type amount paymentMethod category date -_id")
+      .lean();
 
     const expenses = transactions.filter((t) => t.type === "expense");
     const moneyAdded = transactions.filter((t) => t.type === "add_money");
@@ -67,11 +70,21 @@ export async function GET(request: Request) {
     const daysInMonth = new Date(Date.UTC(startDate.getUTCFullYear(), startDate.getUTCMonth() + 1, 0)).getUTCDate();
     const averageDailySpend = totalSpent / daysInMonth;
     const prevMonthStart = new Date(Date.UTC(startDate.getUTCFullYear(), startDate.getUTCMonth() - 1, 1));
-    const prevMonthTotal = (await Transaction.find({
+    const previousRows = await Transaction.find({
       userId,
       type: "expense",
       date: { $gte: prevMonthStart, $lt: startDate },
-    }).lean()).reduce((sum, t) => sum + t.amount, 0);
+    })
+      .select("type amount paymentMethod category date -_id")
+      .lean();
+    const prevMonthTotal = previousRows.reduce((sum, t) => sum + t.amount, 0);
+    const insightsMonth = `${startDate.getUTCFullYear()}-${String(startDate.getUTCMonth() + 1).padStart(2, "0")}`;
+    const insightsSignature = buildExpenseDigestSignature(buildExpenseDigest({
+      month: insightsMonth,
+      todayKey: getDateKeyInTimeZone(),
+      current: transactions,
+      previous: previousRows,
+    }));
 
     const insights: string[] = [];
     if (biggestCategory !== "None") insights.push(`You spent most on ${biggestCategory} this month.`);
@@ -112,6 +125,7 @@ export async function GET(request: Request) {
       ],
       monthlyTrend,
       insights,
+      insightsSignature,
     });
   } catch (error: any) {
     console.error("Error fetching analysis:", error);

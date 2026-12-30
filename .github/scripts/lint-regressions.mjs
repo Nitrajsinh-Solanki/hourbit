@@ -105,7 +105,9 @@ try {
   const currentMessages = lint(root, files);
 
   const fingerprint = (message) =>
-    JSON.stringify([message.path, message.severity, message.ruleId, message.message]);
+    // Compare diagnostic text, not the code frame: moving lines above an
+    // existing finding must not make that same finding look newly introduced.
+    JSON.stringify([message.path, message.severity, message.ruleId, message.message.split("\n")[0]]);
 
   const baselineCounts = new Map();
   for (const message of baselineMessages) {
