@@ -136,3 +136,16 @@ test("Analysis response exposes the same server-built digest signature", async (
   assert.match(route, /buildExpenseDigestSignature/);
   assert.match(route, /insightsSignature/);
 });
+
+
+test("AI request failures explicitly preserve the standard Smart Insights fallback", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const card = await readFile(new URL("../app/dashboard/expenses/_components/AiInsightsCard.tsx", import.meta.url), "utf8");
+  const page = await readFile(new URL("../app/dashboard/expenses/page.tsx", import.meta.url), "utf8");
+
+  assert.match(card, /catch \{/);
+  assert.match(card, /!response\.ok/);
+  assert.match(card, /AI review unavailable\. Your standard Smart Insights are still shown below\./);
+  assert.match(page, /\{insights\.length > 0 && \(/);
+  assert.match(page, /Smart Insights/);
+});

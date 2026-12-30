@@ -113,7 +113,14 @@ export default function AiInsightsCard({
         </div>
 
         <div aria-live="polite" style={column}>
-          {error && <p role="alert" style={{ fontSize: 13, color: "var(--red)" }}>{error}</p>}
+          {error && (
+            <div role="status" style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+              <p style={{ fontSize: 12, color: "var(--tx2)" }}>
+                AI review unavailable. Your standard Smart Insights are still shown below.
+              </p>
+              <p role="alert" style={{ fontSize: 13, color: "var(--red)" }}>{error}</p>
+            </div>
+          )}
           {result && (
             <>
               {resultIsStale && (
