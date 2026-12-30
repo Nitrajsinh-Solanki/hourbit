@@ -84,11 +84,6 @@ export default function AiInsightsCard({
         AI Spending Review
       </p>
       <div style={column}>
-        <p style={muted}>
-          Hourbit sends this month&apos;s totals, a previous-month comparison, category names, payment-method totals,
-          and up to five largest expense amounts with their day of the month to Groq. Transaction notes, transaction IDs,
-          and account identifiers are not sent.
-        </p>
         <div>
           <button
             type="button"
