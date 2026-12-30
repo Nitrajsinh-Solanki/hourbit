@@ -149,3 +149,13 @@ test("AI request failures explicitly preserve the standard Smart Insights fallba
   assert.match(page, /\{insights\.length > 0 && \(/);
   assert.match(page, /Smart Insights/);
 });
+
+test("AI review does not require a separate consent checkbox", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const card = await readFile(new URL("../app/dashboard/expenses/_components/AiInsightsCard.tsx", import.meta.url), "utf8");
+
+  assert.doesNotMatch(card, /consentGiven|setConsentGiven|type="checkbox"|With your permission|I agree to send/);
+  assert.match(card, /Hourbit sends this month&apos;s totals/);
+  assert.match(card, /onClick=\{\(\) => void analyse\(\)\}/);
+  assert.match(card, /fetch\("\/api\/expenses\/ai-insights"/);
+});
