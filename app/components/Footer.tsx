@@ -28,7 +28,7 @@ const SOCIAL_LINKS = [
   { href: "https://x.com/Nitrajsinh_S", label: "X / Twitter", icon: <Twitter size={15} />, rel: "noopener noreferrer" },
   { href: "https://www.linkedin.com/in/nitrajsinh-solanki-647b11293", label: "LinkedIn", icon: <Linkedin size={15} />, rel: "noopener noreferrer" },
   { href: "https://github.com/Nitrajsinh-Solanki", label: "GitHub", icon: <Github size={15} />, rel: "noopener noreferrer" },
-  { href: "https://nitrajsinh-solanki.vercel.app/", label: "Portfolio", icon: <Globe size={15} />, rel: "noopener noreferrer" },
+  { href: "https://www.nitrajsinh-solanki.in", label: "Portfolio", icon: <Globe size={15} />, rel: "noopener noreferrer" },
 ];
 
 export default function Footer() {
@@ -85,7 +85,7 @@ export default function Footer() {
           <p className="text-[12px] text-muted">
             © {new Date().getFullYear()} Hour Bit · Built with{" "}
             <span className="text-danger-text" aria-hidden="true">♥</span> by{" "}
-            <Link href="https://nitrajsinh-solanki.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-muted no-underline transition-colors hover:text-primary">
+            <Link href="https://www.nitrajsinh-solanki.in" target="_blank" rel="noopener noreferrer" className="text-muted no-underline transition-colors hover:text-primary">
               Nitrajsinh (Nikul) Solanki
             </Link>
           </p>
