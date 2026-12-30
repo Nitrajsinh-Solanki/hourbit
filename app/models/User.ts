@@ -140,6 +140,12 @@ const UserSchema = new Schema(
       default: null,
     },
 
+    // SHA-256 of the one-time reset token held by the browser that verified the OTP.
+    resetTokenHash: {
+      type: String,
+      default: null,
+    },
+
     // Incremented after password changes/resets to revoke all previously
     // issued JWT sessions without maintaining a server-side session table.
     tokenVersion: {

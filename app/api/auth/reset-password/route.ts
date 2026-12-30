@@ -25,6 +25,11 @@ import bcrypt from "bcryptjs";
 import { connectDB }        from "@/app/lib/mongodb";
 import User                 from "@/app/models/User";
 import { limitResetPassword } from "@/app/lib/rateLimiter";
+import {
+  RESET_TOKEN_COOKIE,
+  RESET_TOKEN_COOKIE_OPTIONS,
+  hashResetToken,
+} from "@/app/lib/reset-token";
 
 // How long the verified state is valid after verify-reset-otp (in ms)
 const VERIFIED_STATE_EXPIRY_MS = 15 * 60 * 1000; // 15 minutes
@@ -73,10 +78,20 @@ export async function POST(req: NextRequest) {
     }
 
     // ── 4. DB lookup ──────────────────────────────────────────────────────────
+    // The cookie is scoped to this endpoint and is issued only after successful OTP verification.
+    const resetToken = req.cookies.get(RESET_TOKEN_COOKIE)?.value;
+    if (!resetToken) {
+      return NextResponse.json(
+        { success: false, message: "Reset session missing or expired. Please restart the password reset flow." },
+        { status: 403 }
+      );
+    }
+    const resetTokenHash = hashResetToken(resetToken);
+
     await connectDB();
 
     const user = await User.findOne({ email }).select(
-      "password otp otpExpiry resetOtpVerified resetOtpVerifiedAt status"
+      "password otp otpExpiry resetOtpVerified resetOtpVerifiedAt resetTokenHash status"
     );
 
     if (!user) {
@@ -103,6 +118,14 @@ export async function POST(req: NextRequest) {
     //
     // An attacker calling this endpoint directly (without going through
     // /verify-reset-otp) will NEVER have these fields set to valid values.
+
+    // Bind the reset proof to the browser that completed OTP verification.
+    if (!user.resetTokenHash || user.resetTokenHash !== resetTokenHash) {
+      return NextResponse.json(
+        { success: false, message: "Reset session is invalid. Please restart the password reset flow." },
+        { status: 403 }
+      );
+    }
 
     if (!user.resetOtpVerified) {
       return NextResponse.json(
@@ -131,6 +154,7 @@ export async function POST(req: NextRequest) {
       user.resetOtpVerifiedAt = null;
       user.otp                = null;
       user.otpExpiry          = null;
+      user.resetTokenHash      = null;
       await user.save();
 
       return NextResponse.json(
@@ -154,6 +178,7 @@ export async function POST(req: NextRequest) {
         otp: user.otp,
         otpExpiry: { $gt: now },
         resetOtpVerified: true,
+        resetTokenHash,
         resetOtpVerifiedAt: {
           $gte: new Date(now.getTime() - VERIFIED_STATE_EXPIRY_MS),
           $lte: now,
@@ -171,6 +196,7 @@ export async function POST(req: NextRequest) {
           otpExpiry: 1,
           resetOtpVerified: 1,
           resetOtpVerifiedAt: 1,
+          resetTokenHash: 1,
           blockedUntil: 1,
         },
         $inc: { tokenVersion: 1 },
@@ -184,10 +210,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    return NextResponse.json({
+    const response = NextResponse.json({
       success: true,
       message: "Password reset successfully. You can now log in with your new password.",
     });
+    response.cookies.set(RESET_TOKEN_COOKIE, "", {
+      ...RESET_TOKEN_COOKIE_OPTIONS,
+      maxAge: 0,
+    });
+    return response;
 
   } catch (error) {
     console.error("RESET PASSWORD ERROR:", error);
