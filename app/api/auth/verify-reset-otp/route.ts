@@ -15,6 +15,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB }         from "@/app/lib/mongodb";
 import User                  from "@/app/models/User";
 import { verifyOtp } from "@/app/lib/otp";
+import {
+  RESET_TOKEN_COOKIE,
+  RESET_TOKEN_COOKIE_OPTIONS,
+  RESET_TOKEN_TTL_SECONDS,
+  createResetToken,
+  hashResetToken,
+} from "@/app/lib/reset-token";
 import { RateLimit }         from "@/app/models/RateLimit";
 import {
   isOtpBlocked,
@@ -128,6 +135,8 @@ export async function POST(req: NextRequest) {
     // /reset-password directly (skipping this route) cannot set these fields.
     user.resetOtpVerified   = true;
     user.resetOtpVerifiedAt = new Date();
+    const resetToken = createResetToken();
+    user.resetTokenHash = hashResetToken(resetToken);
     // Do NOT clear user.otp yet — reset-password will do a final check there
     await user.save();
 
@@ -135,10 +144,15 @@ export async function POST(req: NextRequest) {
     const failKey = `otp-fail:${ENDPOINT}:${email}`;
     await RateLimit.deleteOne({ key: failKey });
 
-    return NextResponse.json({
+    const response = NextResponse.json({
       success: true,
       message: "OTP verified. You may now reset your password.",
     });
+    response.cookies.set(RESET_TOKEN_COOKIE, resetToken, {
+      ...RESET_TOKEN_COOKIE_OPTIONS,
+      maxAge: RESET_TOKEN_TTL_SECONDS,
+    });
+    return response;
 
   } catch (error) {
     console.error("VERIFY RESET OTP ERROR:", error);

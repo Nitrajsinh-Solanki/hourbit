@@ -106,6 +106,7 @@ export async function POST(req: NextRequest) {
     user.otpExpiry           = new Date(Date.now() + 10 * 60 * 1000);
     user.resetOtpVerified    = false;
     user.resetOtpVerifiedAt  = null;
+    user.resetTokenHash      = null;
     await user.save();
 
     await sendOTPEmail(email, otp);
