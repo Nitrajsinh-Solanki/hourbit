@@ -1,229 +1,208 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Nitrajsinh-Solanki/hourbit/master/public/icon-512.png" alt="Hour Bit app icon" width="88" />
+  <img src="https://raw.githubusercontent.com/Nitrajsinh-Solanki/hourbit/master/public/icon-512.png" alt="Hour Bit app icon" width="92" />
 </p>
 
 <h1 align="center">Hour Bit</h1>
 
 <p align="center">
-  <strong>Make every hour count.</strong><br />
-  A calm, practical workspace for your workday, personal routines, learning and everyday finances.
+  <strong>Your all-in-one productivity workspace.</strong><br />
+  Plan your day. Manage your time. Stay organised. Understand your progress.
 </p>
 
 <p align="center">
-  <a href="https://hourbit-web.vercel.app/"><img src="https://img.shields.io/badge/Live%20app-hourbit--web.vercel.app-4F46E5?style=flat-square" alt="Live app" /></a>
-  <a href="https://github.com/Nitrajsinh-Solanki/hourbit/blob/master/LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue?style=flat-square" alt="Apache 2.0 license" /></a>
-  <a href="https://github.com/Nitrajsinh-Solanki/hourbit/actions/workflows/indigo-focus-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Nitrajsinh-Solanki/hourbit/indigo-focus-ci.yml?branch=master&style=flat-square&label=checks" alt="GitHub Actions checks" /></a>
+  <a href="https://hourbit-web.vercel.app/"><img src="https://img.shields.io/badge/Explore%20Hour%20Bit-Open%20the%20app-4F46E5?style=for-the-badge" alt="Explore Hour Bit" /></a>
 </p>
 
 <p align="center">
-  <a href="https://hourbit-web.vercel.app/">Open Hour Bit</a> ·
-  <a href="https://hourbit-web.vercel.app/leave-time-calculator">Try the leave-time calculator</a> ·
-  <a href="https://nitrajsinh-solanki.vercel.app/">Meet the creator</a>
+  <a href="https://hourbit-web.vercel.app/">Website</a> ·
+  <a href="https://hourbit-web.vercel.app/leave-time-calculator">Leave-Time Calculator</a> ·
+  <a href="https://hourbit-web.vercel.app/privacy-policy">Privacy</a> ·
+  <a href="https://hourbit-web.vercel.app/terms">Terms</a>
 </p>
 
 ---
 
-## What is Hour Bit?
+## One place to manage more of your day
 
-Hour Bit brings everyday productivity tools together in one web app. Track how your workday is progressing, estimate when you can finish, organise tasks, understand your spending, keep a diary, practise typing and challenge yourself with quizzes.
+Productivity is not just about finishing a task list. It is also about using time intentionally, keeping track of responsibilities, understanding everyday spending, building useful skills and making room to reflect.
 
-The goal is simple: make useful personal tools easy to reach, without spreading your daily records across a collection of unrelated apps.
+**Hour Bit brings these parts of everyday productivity into one connected workspace.**
 
-**Live website:** [https://hourbit-web.vercel.app](https://hourbit-web.vercel.app)
+Instead of moving between separate tools for work hours, planning, personal notes, expenses and practice, Hour Bit gives you one place to organise your day and return to your records. Whether you are structuring a workday, planning what comes next, reviewing your spending or making time to learn, the tools are available from the same platform.
 
-## Explore the tools
+**Make every hour count.**
 
-### Workday and time
+<p align="center">
+  <a href="https://hourbit-web.vercel.app/auth/register"><strong>Get started with Hour Bit →</strong></a>
+</p>
 
-- **Work Hours Tracker** — record clock-in and clock-out times, add breaks, set a productive-hours target and follow your workday progress.
-- **Attendance history and analytics** — revisit date-wise work records, correct entries, mark holidays and review work patterns.
-- **Leave-Time Calculator** — estimate your finish time from your start time, excluded break duration and productive-hours target. The public calculator runs without an account and also handles shifts that finish on a later day.
+## Your productivity toolkit
 
-### Planning and personal records
+Hour Bit brings together tools for the different ways you manage your time, responsibilities and personal progress.
 
-- **Daily To-Do List** — organise tasks for today and tomorrow, mark work complete and revisit recent task history.
-- **Personal Diary** — write dated entries, organise writing with headings and mood labels, and search your saved entries.
+### ⏱️ Manage your workday
 
-### Learning and practice
+**Work Hours Tracker**
 
-- **Brain Quiz** — practise with questions arranged by category and level, use hints, earn XP and review your quiz results.
-- **Typing Speed Test** — practise with timed passages, measure words per minute (WPM) and accuracy, and review saved results.
+Keep a clear record of your workday. Record when you start and finish, add breaks, set your productive-hours target and follow your progress.
 
-### Money and insights
+- Track clock-in, clock-out and break time.
+- Set a default productive-hours target and adjust it for a particular day.
+- Review and correct previous work records.
+- Keep track of holidays and attendance history.
+- Use workday analytics to understand your recorded time.
 
-- **Expense Tracker** — record money in and out, organise transactions and categories, and review your personal spending summaries.
-- **AI Spending Review** — request a monthly review of recorded expenses, including a summary, comparisons, areas to pay attention to and practical suggestions. Treat AI output as a starting point and check it against your actual records.
+**Leave-Time Calculator**
 
-### Hourbit AI
+Know when your workday is expected to finish. Enter your start time, excluded breaks and productive-hours target to calculate an estimated leave time.
 
-The dashboard includes a conversational assistant that can answer questions using relevant information from your Hour Bit activity, such as work records, tasks, expenses, diary entries and learning progress. It is designed to help you understand your own records—not to replace your judgement.
+- Calculate your expected finish time in seconds.
+- Add together multiple breaks.
+- Support different daily work-hour targets.
+- Handle shifts that finish on the following day.
+- Use the public calculator without creating an account.
 
-> **Access note:** The leave-time calculator and selected sample/practice experiences are available publicly. An account is needed to save and use your personal dashboard records, such as attendance, tasks, expenses, diary entries and progress.
+[Calculate your leave time →](https://hourbit-web.vercel.app/leave-time-calculator)
 
-## Public pages
+### ✅ Plan and organise your day
 
-You can explore the public product pages before creating an account:
+**Daily To-Do List**
 
-| Page | What it covers |
+Turn your plans into manageable actions. Keep today's priorities visible, prepare for tomorrow and track what you have completed.
+
+- Organise tasks for today and tomorrow.
+- Mark tasks as complete as you make progress.
+- Revisit recent task history.
+- Keep everyday priorities in one place.
+
+### 💰 Understand your money
+
+**Expense Tracker**
+
+Build a clearer picture of your personal finances by recording money coming in and going out.
+
+- Record expenses and money added.
+- Organise transactions with categories.
+- Review spending summaries and activity.
+- Use your records to understand where your money goes.
+
+**AI Spending Review**
+
+Go beyond a transaction list with an AI-generated monthly review. Ask Hour Bit to summarise your recorded spending, compare periods and highlight categories or patterns worth reviewing.
+
+- Review a monthly spending summary.
+- Compare spending with the previous period.
+- Identify categories to pay attention to.
+- Get practical budgeting observations based on recorded transactions.
+
+AI suggestions are informational starting points, not a substitute for checking your own records and making considered financial decisions.
+
+### 🧠 Learn and improve
+
+**Brain Quiz**
+
+Make learning part of your routine with quizzes arranged by category and level.
+
+- Explore topics and quiz levels.
+- Use hints while practising.
+- Earn XP as you complete levels.
+- Review answers and follow your progress.
+
+**Typing Speed Test**
+
+Practise typing and measure how your speed and accuracy develop.
+
+- Take timed typing tests.
+- Measure words per minute (WPM).
+- Track typing accuracy.
+- Review saved results and progress.
+
+### ✍️ Keep a personal record
+
+**Personal Diary**
+
+Give your thoughts and experiences a place of their own. Create dated entries, organise them and return to previous writing when you need to.
+
+- Write and manage dated diary entries.
+- Organise entries with headings and mood labels.
+- Search saved writing.
+- Keep personal entries within your account.
+
+### ✨ Ask Hourbit AI
+
+**Hourbit AI** is a conversational assistant inside the productivity workspace. It can use relevant information from your Hour Bit activity to help you understand your records and think through questions about your workday, tasks, expenses, diary and learning progress.
+
+Use it as a way to explore your own information—not as a replacement for your judgement. AI responses may be incomplete or inaccurate, so check important details against the original records.
+
+---
+
+## How the pieces work together
+
+Hour Bit is designed to support a practical productivity cycle:
+
+| Your day | How Hour Bit helps |
 | --- | --- |
-| [Home](https://hourbit-web.vercel.app/) | Product overview and tool directory |
-| [Work Hours Tracker](https://hourbit-web.vercel.app/work-hours-tracker) | Work sessions, breaks, attendance and analytics |
-| [Leave-Time Calculator](https://hourbit-web.vercel.app/leave-time-calculator) | Free finish-time calculation |
-| [Daily To-Do List](https://hourbit-web.vercel.app/todo-list) | Daily task planning |
-| [Expense Tracker](https://hourbit-web.vercel.app/expense-tracker) | Expense and transaction tracking |
-| [Online Diary](https://hourbit-web.vercel.app/online-diary) | Personal journaling |
-| [Typing Speed Test](https://hourbit-web.vercel.app/typing-speed-test) | Typing practice and measurement |
-| [Brain Quiz](https://hourbit-web.vercel.app/brain-quiz) | Quiz categories and sample practice |
-| [Privacy Policy](https://hourbit-web.vercel.app/privacy-policy) | Privacy and data-handling information |
-| [Terms](https://hourbit-web.vercel.app/terms) | Service terms |
+| **Plan** | Put priorities into your Daily To-Do List and prepare for tomorrow. |
+| **Track** | Record work sessions, breaks and productive hours. |
+| **Understand** | Review attendance, expenses and personal activity in one workspace. |
+| **Improve** | Practise typing, take quizzes and build learning momentum. |
+| **Reflect** | Keep diary entries and use Hourbit AI to explore relevant records. |
 
-## Technology
+The benefit is having different parts of everyday productivity organised in one place, so you can spend less effort switching between tools and more effort on the things you want to get done.
 
-Hour Bit is built with a modern TypeScript web stack.
+## Start using Hour Bit
 
-| Area | Technology |
+Hour Bit is available on the web and works in a modern browser.
+
+1. Visit [hourbit-web.vercel.app](https://hourbit-web.vercel.app/).
+2. Create an account to use your personal productivity workspace.
+3. Open the tool that fits what you need to do.
+4. Keep your records up to date and return to them as your day progresses.
+
+The **Leave-Time Calculator** and selected sample/practice experiences are available publicly. An account is required to save and manage personal records such as work history, tasks, expenses, diary entries and learning progress.
+
+<p align="center">
+  <a href="https://hourbit-web.vercel.app/auth/register"><strong>Start organising your day with Hour Bit →</strong></a>
+</p>
+
+## Privacy and responsible AI
+
+Your productivity records can be personal. Hour Bit protects dashboard and API access with authenticated sessions and stores workspace records in MongoDB.
+
+When you choose to use **Hourbit AI** or **AI Spending Review**, relevant information from your account may be sent to Groq to generate the requested response. Only use these AI features with information you are comfortable having processed by the AI provider. For details about product data handling, read the [Privacy Policy](https://hourbit-web.vercel.app/privacy-policy).
+
+A few important boundaries:
+
+- Work-hour estimates are planning aids; they do not replace an employer's official attendance, payroll, overtime or leave rules.
+- AI-generated responses and spending suggestions can be inaccurate. Verify them before relying on them.
+- Keep your account credentials private and review the product's [Terms of Use](https://hourbit-web.vercel.app/terms).
+
+## Explore Hour Bit
+
+| Discover | Visit |
 | --- | --- |
-| Application framework | [Next.js](https://nextjs.org/) App Router |
-| UI | [React](https://react.dev/) and [Tailwind CSS](https://tailwindcss.com/) |
-| Language | [TypeScript](https://www.typescriptlang.org/) |
-| Database | [MongoDB](https://www.mongodb.com/) with [Mongoose](https://mongoosejs.com/) |
-| Authentication | JWT-based sessions using `jsonwebtoken` and `jose` |
-| Email | [Nodemailer](https://nodemailer.com/) with Gmail transport for verification emails |
-| AI features | [Groq API](https://console.groq.com/) using its OpenAI-compatible chat completions API |
-| Charts and analytics | [Recharts](https://recharts.org/) and [Vercel Analytics](https://vercel.com/analytics) |
-| Tests | Node.js built-in test runner |
+| Main workspace | [hourbit-web.vercel.app](https://hourbit-web.vercel.app/) |
+| Work Hours Tracker | [Explore work-hour tracking](https://hourbit-web.vercel.app/work-hours-tracker) |
+| Leave-Time Calculator | [Calculate your finish time](https://hourbit-web.vercel.app/leave-time-calculator) |
+| Daily To-Do List | [Explore task planning](https://hourbit-web.vercel.app/todo-list) |
+| Expense Tracker | [Explore expense management](https://hourbit-web.vercel.app/expense-tracker) |
+| Personal Diary | [Explore online diary](https://hourbit-web.vercel.app/online-diary) |
+| Typing Speed Test | [Practise typing](https://hourbit-web.vercel.app/typing-speed-test) |
+| Brain Quiz | [Explore brain quiz](https://hourbit-web.vercel.app/brain-quiz) |
+| Privacy Policy | [Read privacy policy](https://hourbit-web.vercel.app/privacy-policy) |
+| Terms of Use | [Read terms](https://hourbit-web.vercel.app/terms) |
 
-## Run Hour Bit locally
+## About Hour Bit
 
-### Prerequisites
+Hour Bit is created by **Nitrajsinh Solanki** with the aim of bringing everyday productivity into one practical digital workspace.
 
-- **Node.js 22 or later** (the repository's GitHub Actions checks use Node.js 22).
-- npm.
-- A MongoDB database, either local or hosted.
-- A Gmail account configured for app-password access if you want to test account-verification emails.
-- A Groq API key if you want to use Hourbit AI and AI Spending Review locally.
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Nitrajsinh-Solanki/hourbit.git
-cd hourbit
-```
-
-### 2. Install dependencies
-
-```bash
-npm ci
-```
-
-### 3. Configure environment variables
-
-Create a `.env.local` file in the project root:
-
-```dotenv
-# Required: MongoDB connection string.
-# Hour Bit connects to the "hourbit" database.
-MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-host>/
-
-# Required: use a long, random value and keep it private.
-JWT_SECRET=replace-with-a-long-random-secret
-
-# Required for account verification and OTP email.
-# The mailer currently uses Gmail transport.
-EMAIL_USER=your-gmail-address
-EMAIL_PASS=your-gmail-app-password
-
-# Required only for AI features.
-GROQ_API_KEY=your-groq-api-key
-
-# Optional: model override. Defaults to openai/gpt-oss-120b.
-GROQ_MODEL=openai/gpt-oss-120b
-
-# Optional: used to generate canonical URLs and verification links.
-# Set this to the local origin while developing locally.
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-```
-
-Keep real credentials in your local environment or deployment secret manager. **Never commit `.env.local`, database credentials, email app passwords or API keys.** Do not expose server secrets through client-side code or `NEXT_PUBLIC_*` variables.
-
-The core app needs MongoDB and a JWT secret. Email credentials are needed for registration verification and other OTP email flows. The Groq key enables the AI assistant and AI spending review; the rest of the workspace can be developed without it.
-
-### 4. Start the development server
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-## Useful commands
-
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the local development server |
-| `npm run lint` | Run ESLint |
-| `npm test` | Run the Node.js test suite |
-| `npm run typecheck` | Run TypeScript type checking |
-| `npm run build` | Create a production build |
-| `npm run start` | Start the production server (after building) |
-
-Before submitting a change, run the checks relevant to your work. The GitHub Actions workflow on `master` runs lint-regression checks, type checking, tests and a production build with Node.js 22.
-
-## Project structure
-
-The main application areas are organised as follows:
-
-```text
-hourbit/
-├── app/
-│   ├── (public)/       # Public landing page and product information pages
-│   ├── admin/          # Administrative workspace
-│   ├── api/            # Next.js route handlers and application APIs
-│   ├── auth/           # Sign-in, registration and account recovery pages
-│   ├── components/     # Shared UI and public-facing components
-│   ├── dashboard/      # Authenticated productivity workspace
-│   ├── lib/            # Database, auth, date, email and feature utilities
-│   └── models/         # Mongoose data models
-├── docs/               # Product specifications and engineering notes
-├── public/             # App icons and public static assets
-├── tests/              # Automated regression and feature tests
-├── .github/workflows/  # CI checks
-├── LICENSE
-├── package.json
-└── README.md
-```
-
-## Data, privacy and AI
-
-Hour Bit stores personal workspace records in MongoDB and protects dashboard/API access with authenticated sessions. Keep your account credentials private and use the [Privacy Policy](https://hourbit-web.vercel.app/privacy-policy) for the product's published data-handling details.
-
-When you use **Hourbit AI** or **AI Spending Review**, relevant information from your account may be sent to Groq to generate the requested response. Do not submit information you are not comfortable having processed by the AI provider. AI-generated summaries and suggestions can be inaccurate; verify important details against your own records.
-
-The work-hours and leave-time calculations are planning aids. They do not replace an employer's official attendance, payroll, overtime or leave policies.
-
-## Contributing
-
-Bug reports, thoughtful suggestions and improvements are welcome.
-
-1. Check existing issues before opening a new one.
-2. Keep changes focused and avoid including credentials, personal data or generated secrets.
-3. Add or update tests when changing behaviour.
-4. Run the relevant lint, test, type-check and build commands before opening a pull request.
-5. Explain the problem being solved and the behaviour changed.
+- **Website:** [hourbit-web.vercel.app](https://hourbit-web.vercel.app/)
+- **Creator:** [Nitrajsinh Solanki](https://nitrajsinh-solanki.vercel.app/)
+- **GitHub:** [Nitrajsinh-Solanki/hourbit](https://github.com/Nitrajsinh-Solanki/hourbit)
+- **Contact:** [nrsolanki2005@gmail.com](mailto:nrsolanki2005@gmail.com)
 
 ## License
 
-Copyright © 2026 Nitrajsinh Solanki.
+Hour Bit is licensed under the **Apache License 2.0**.
 
-Hour Bit is licensed under the **Apache License 2.0**. You may use, modify and distribute the project under the terms of that license. Read the complete [LICENSE](LICENSE) before using or redistributing the code.
-
-SPDX identifier: `Apache-2.0`.
-
-## Author
-
-**Nitrajsinh Solanki**
-
-- Portfolio: [nitrajsinh-solanki.vercel.app](https://nitrajsinh-solanki.vercel.app/)
-- GitHub: [@Nitrajsinh-Solanki](https://github.com/Nitrajsinh-Solanki)
-- Project: [github.com/Nitrajsinh-Solanki/hourbit](https://github.com/Nitrajsinh-Solanki/hourbit)
-- Feedback: [nrsolanki2005@gmail.com](mailto:nrsolanki2005@gmail.com)
+Copyright © 2026 Nitrajsinh Solanki. See the [LICENSE](LICENSE) file for the full terms.
