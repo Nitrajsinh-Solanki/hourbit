@@ -53,6 +53,12 @@ npm run build
 npm run start
 ```
 
+## License
+
+Copyright © 2026 Nitrajsinh Solanki.
+
+Hourbit is licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for the complete license text. The SPDX license identifier is `Apache-2.0`.
+
 ## Author
 
 Nitrajsinh Solanki — https://nitrajsinh-solanki.vercel.app/
