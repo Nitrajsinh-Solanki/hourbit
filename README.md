@@ -123,7 +123,7 @@ Create a `.env.local` file in the project root:
 ```dotenv
 # Required: MongoDB connection string.
 # Hour Bit connects to the "hourbit" database.
-MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-host>/<database>
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-host>/
 
 # Required: use a long, random value and keep it private.
 JWT_SECRET=replace-with-a-long-random-secret
