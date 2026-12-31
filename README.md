@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/hourbit-readme-hero.svg" alt="Hour Bit — one workspace for workday tracking, daily planning, expenses, personal notes, learning and AI." width="100%" />
+  <img src="https://raw.githubusercontent.com/Nitrajsinh-Solanki/hourbit/master/docs/assets/hourbit-readme-hero.svg" alt="Hour Bit — one workspace for workday tracking, daily planning, expenses, personal notes, learning and AI." width="100%" />
 </p>
 
 <p align="center">
