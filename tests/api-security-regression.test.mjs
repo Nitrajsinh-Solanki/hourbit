@@ -113,5 +113,5 @@ test("expense and task mutation guards retain user and date scoping", async () =
   assert.match(todo, /userId:\s*user\.userId/);
   assert.match(todo, /"tasks\.id":\s*taskId/);
   assert.match(workDate, /requireAuth\(\)/);
-  assert.match(workDate, /auth\.payload\.userId/);
+  assert.match(workDate, /decoded\.userId/);
 });
