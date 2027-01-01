@@ -6,7 +6,11 @@ const MAX_RESPONSE_CHARS = 12_000;
 const ESSENTIAL_CATEGORY = /\b(rent|housing|mortgage|medicine|medication|medical|health(?:care)?|loan|emi|debt|insurance|education|tuition|school|college|grocer(?:y|ies)|food|utilities|electricity|water|gas|childcare)\b/i;
 const UNSAFE_ADVICE = /(?:\b(?:skip|stop|cancel|delay|miss|ignore|reduce|cut|avoid|drop|discontinue)\b.{0,80}\b(?:rent|medicine|medication|medical|health(?:care)?|loan|emi|insurance|tuition|education|school|grocer(?:y|ies)|food|utilities|electricity|water|gas|childcare)\b)|(?:\b(?:rent|medicine|medication|medical|health(?:care)?|loan|emi|insurance|tuition|education|school|grocer(?:y|ies)|food|utilities|electricity|water|gas|childcare)\b.{0,80}\b(?:skip|stop|cancel|delay|miss|ignore|reduce|cut|avoid|drop|discontinue)\b)|\b(?:invest(?:ment|ing)?|stocks?|shares?|crypto(?:currency)?|mutual funds?|options trading|forex|borrow money|take out a loan|credit card debt)\b/i;
 
-const money = (value) => Math.round((value + Number.EPSILON) * 100) / 100;
+const money = (value) => {
+  const scaled = value * 100;
+  const adjustment = Number.EPSILON * Math.max(1, Math.abs(scaled));
+  return (Math.sign(scaled || 1) * Math.round(Math.abs(scaled) + adjustment)) / 100;
+};
 const safeAmount = (value) => {
   const amount = Number(value);
   return Number.isFinite(amount) && amount > 0 ? amount : 0;
