@@ -94,6 +94,9 @@ export default function AiInsightsCard({
             {loading && <Loader2 size={13} className="spin" />}
             {loading ? "Analysing…" : result ? "Analyse again" : "Analyse this month"}
           </button>
+          <p style={{ ...muted, marginTop: 8 }}>
+            Hourbit sends this month&apos;s totals to its AI service to generate spending insights.
+          </p>
         </div>
 
         <div aria-live="polite" style={column}>
