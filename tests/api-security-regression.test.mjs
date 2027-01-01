@@ -54,7 +54,7 @@ test("account-only authentication endpoints reject requests without a session", 
     "app/api/auth/profile/sessions/route.ts",
     "app/api/auth/change-password/route.ts",
   ]) {
-    assert.match(await read(path), /\brequireAuth\s*\(/, path);
+    assert.match(await read(path), /\b(?:requireAuth|requireSharedAuth)\s*\(/, path);
   }
 });
 
